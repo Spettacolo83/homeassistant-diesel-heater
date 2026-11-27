@@ -8,13 +8,15 @@ The tested device exposes service FFF0 with the split layout FFF1 write/write-wi
 
 Before runtime polling, the controller requires its app-defined configuration exchange: `29 0D 5C` with the numeric controller code must return `5C16`, then `29 0D FF` reads initial run settings before the `5A25` status poll. The `5C16` response supplies the controller-reported target range.
 
-Verified features are native authorization, status reception, supply voltage, target temperature, cabin temperature, temperature setting, ON, and controlled OFF. The 39-byte `5A25` status frame is parsed only for those confirmed fields. Unknown fields are intentionally not interpreted.
+Verified features are native authorization, status reception, supply voltage, target temperature, cabin temperature, temperature setting, ON, and controlled OFF. The 39-byte `5A25` status reply carries the current heater readings, including the live pump frequency.
 
 Observed running states are 1, 2, 4, and 5. Observed shutdown/off states are 7, 8, and 0. The controller also reports 160 for standby and 171 for wind mode. A controlled shutdown was observed as `5 -> 7 -> 8 -> 0`; OFF is a normal cooldown request, not an electrical power cut.
 
 ## Limitations and authorization
 
-Fuel level, case temperature, fan level, altitude, pump settings, timers, and other undocumented fields are not implemented for this transport. Generic legacy commands fail closed, and legacy time synchronization is skipped.
+The protocol sensor reports DZ06 Neo. The Pump Frequency sensor shows the live frequency from the status reply. A zero frequency during a reported burn leaves that sensor unavailable and fuel tracking uses the existing level-based estimate. When both live frequency and configured pump flow are available, fuel tracking uses those values instead. In Temperature mode without a reported level, the fallback uses the minimum-level estimate.
+
+Fuel level, fan level control on the legacy path, pump settings writes, timers, and other undocumented fields remain outside this support. Generic legacy commands fail closed, and legacy time synchronization is skipped.
 
 The current default connection password is `100000000` (`05 F5 E1 00`). The controller app exposes a device-password entry, so this value is configurable rather than a universal credential. The default successfully re-authorized the tested heater, but the implementation has only been validated on that one controller.
 

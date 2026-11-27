@@ -27,6 +27,7 @@ from .const import (
     DOMAIN,
     RUNNING_MODE_NAMES,
     RUNNING_STEP_NAMES,
+    RUNNING_STEP_RUNNING,
     CONF_NEO_CONTROLLER_TYPE,
 )
 from .temperature import NativeTemperatureMixin
@@ -131,6 +132,7 @@ async def async_setup_entry(
 
     if coordinator.is_warm_drive_controller:
         entities.append(VevorMotorSpeedSensor(coordinator))
+    if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller:
         entities.append(VevorPumpFrequencySensor(coordinator))
     if coordinator.is_warm_drive_controller:
         entities.append(
@@ -504,7 +506,7 @@ class VevorMotorSpeedSensor(VevorSensorBase):
 
 
 class VevorPumpFrequencySensor(VevorSensorBase):
-    """Live dosing-pump frequency reported by the Warm Drive status frame."""
+    """Live dosing-pump frequency reported by the DZ06 Neo status frame."""
 
     _attr_icon = "mdi:pump"
     _attr_device_class = SensorDeviceClass.FREQUENCY
@@ -519,7 +521,10 @@ class VevorPumpFrequencySensor(VevorSensorBase):
     @property
     def native_value(self) -> float | None:
         """Return the pump frequency in Hz."""
-        return self.coordinator.data.get("pump_frequency")
+        frequency = self.coordinator.data.get("pump_frequency")
+        if frequency == 0 and self.coordinator.data.get("running_step") == RUNNING_STEP_RUNNING:
+            return None
+        return frequency
 
 
 class VevorErrorCodeSensor(VevorSensorBase):
