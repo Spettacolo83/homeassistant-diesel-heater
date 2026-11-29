@@ -125,11 +125,18 @@ async def test_versioned_hcalory_does_not_use_legacy_probe(variant):
 
 
 @pytest.mark.asyncio
-async def test_dedicated_bd39_transport_does_not_use_legacy_probe():
+@pytest.mark.parametrize("with_hybrid_service", [False, True])
+async def test_dedicated_bd39_transport_does_not_use_legacy_probe(with_hybrid_service):
     coordinator, client = candidate("Hcalory")
     notify = SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=["notify"])
     write = SimpleNamespace(uuid=source.HCALORY_MVP2_WRITE_UUID, properties=["write"])
     client.services = [SimpleNamespace(uuid=source.HCALORY_MVP2_SERVICE_UUID, characteristics=[notify, write])]
+    if with_hybrid_service:
+        hybrid_notify = SimpleNamespace(uuid=notify.uuid, properties=notify.properties)
+        hybrid_write = SimpleNamespace(uuid=write.uuid, properties=write.properties)
+        client.services.insert(0, SimpleNamespace(
+            uuid=source.SERVICE_UUID, characteristics=[hybrid_notify, hybrid_write],
+        ))
     coordinator._async_password_handshake = AsyncMock(return_value=True)
     coordinator._send_wake_up_ping = AsyncMock()
     coordinator._identify_legacy_fff0_response = AsyncMock()
@@ -140,6 +147,85 @@ async def test_dedicated_bd39_transport_does_not_use_legacy_probe():
         await coordinator._ensure_connected()
     coordinator._identify_legacy_fff0_response.assert_not_awaited()
     assert coordinator._hcalory_mvp2_device
+    assert coordinator._characteristic is notify
+    client.start_notify.assert_awaited_once_with(notify, coordinator._notification_callback)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("write_properties", "response"),
+    [(["write", "write-without-response"], False), (["write"], True)],
+)
+async def test_ffe0_hcalory_connects_using_the_bdf7_bdf8_pair(write_properties, response):
+    coordinator, client = candidate("Heater5024")
+    coordinator._hcalory_variant = None
+    coordinator._passkey = 0
+    notify = SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=["notify"])
+    write = SimpleNamespace(
+        uuid=source.HCALORY_MVP2_WRITE_UUID, service_uuid=source.SERVICE_UUID, properties=write_properties,
+    )
+    service_marker = SimpleNamespace(uuid=source.HCALORY_MVP2_SERVICE_UUID, properties=["read"])
+    client.services = [
+        SimpleNamespace(uuid=source.SERVICE_UUID, characteristics=[service_marker, write, notify]),
+    ]
+    coordinator._identify_legacy_fff0_response = AsyncMock()
+    status = hcalory_status(0x85, 0)
+
+    async def respond(characteristic, packet, *, response):
+        assert characteristic is write
+        if packet[7:9] == bytes.fromhex("0a0c"):
+            coordinator._notification_callback(
+                0, bytearray.fromhex("000300010001000B0C00000601000000000114"),
+            )
+        elif packet[7:9] == bytes.fromhex("0a0a"):
+            coordinator._notification_callback(0, status)
+
+    client.write_gatt_char = AsyncMock(side_effect=respond)
+    client.stop_notify = AsyncMock()
+    with (
+        patch.object(source, "establish_connection", AsyncMock(return_value=client)),
+        patch.object(source.asyncio, "sleep", AsyncMock()),
+    ):
+        await coordinator._ensure_connected()
+
+    assert coordinator.protocol_mode == 7
+    assert coordinator._hcalory_mvp2_device
+    assert coordinator._notification_data == status
+    assert not coordinator._protocol.needs_password_handshake
+    coordinator._identify_legacy_fff0_response.assert_not_awaited()
+    client.start_notify.assert_awaited_once_with(notify, coordinator._notification_callback)
+    calls = client.write_gatt_char.await_args_list
+    assert [call.args[1][7:9] for call in calls] == [bytes.fromhex("0a0c"), bytes.fromhex("0a0a")]
+    assert all(call.kwargs == {"response": response} for call in calls)
+
+    await coordinator._cleanup_connection()
+    client.stop_notify.assert_awaited_once_with(notify)
+    assert coordinator._protocol.needs_password_handshake
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("notify_properties", [None, ["read"]])
+async def test_incomplete_bdf_pair_leaves_normal_ffe0_transport_available(notify_properties):
+    coordinator, client = candidate("Heater5024")
+    normal = SimpleNamespace(uuid=source.CHARACTERISTIC_UUID, properties=["notify", "write"])
+    write = SimpleNamespace(uuid=source.HCALORY_MVP2_WRITE_UUID, properties=["write"])
+    characteristics = [normal, write]
+    if notify_properties is not None:
+        characteristics.append(
+            SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=notify_properties)
+        )
+    client.services = [SimpleNamespace(uuid=source.SERVICE_UUID, characteristics=characteristics)]
+    coordinator._send_wake_up_ping = AsyncMock()
+
+    with (
+        patch.object(source, "establish_connection", AsyncMock(return_value=client)),
+        patch.object(source.asyncio, "sleep", AsyncMock()),
+    ):
+        await coordinator._ensure_connected()
+
+    assert not coordinator._is_hcalory_device
+    assert coordinator._characteristic is normal
+    client.start_notify.assert_awaited_once_with(normal.uuid, coordinator._notification_callback)
 
 
 @pytest.mark.asyncio
