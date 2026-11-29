@@ -441,6 +441,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Return human-readable protocol name with variant details."""
         from .const import PROTOCOL_MODE_NAMES
 
+        if self.is_dz06_neo or (
+            self._protocol_mode == 0 and self.data.get("neo_raw_state") is not None
+        ):
+            return "DZ06 Neo"
+
         base_name = PROTOCOL_MODE_NAMES.get(self._protocol_mode, "Unknown")
 
         # For Hcalory, add MVP1/MVP2 variant
@@ -1216,19 +1221,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return self.data.get("running_state") == RUNNING_STATE_ON
         return self.data.get("running_step") == RUNNING_STEP_RUNNING
 
-    def _warm_drive_fuel_rate(self) -> float | None:
-        """Return Warm Drive fuel use in L/h from the live pump frequency.
-
-        Each pump stroke delivers the configured pump flow per 1000 strokes,
-        so L/h = Hz * 3600 * (mL / 1000) / 1000. Returns None when the
-        frequency or pump flow is unknown so callers can fall back.
-        """
-        if not self.is_warm_drive_controller:
-            return None
+    def _neo_pump_fuel_rate(self) -> float | None:
+        """Estimate L/h from DZ06 Neo live frequency and configured pump flow."""
         frequency = self.data.get("pump_frequency")
         flow_ml = WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type"))
-        if not isinstance(frequency, (int, float)) or flow_ml is None:
+        if (
+            not isinstance(frequency, (int, float))
+            or frequency <= 0
+            or flow_ml is None
+            or not self.is_dz06_neo
+        ):
+            # A zero report while running provides no usable live rate.
+            # Use the same estimate as when the pump configuration is absent.
             return None
+        # Pump flow is mL per 1000 strokes in the Neo and Warm Drive apps.
         return frequency * flow_ml * 0.0036
 
     def _cronus_fuel_rate(self) -> float:
@@ -1331,9 +1337,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self._protocol_mode == 9:
             return self._cronus_fuel_rate() * elapsed_seconds / 3600.0
 
-        warm_drive_rate = self._warm_drive_fuel_rate()
-        if warm_drive_rate is not None:
-            return warm_drive_rate * elapsed_seconds / 3600.0
+        neo_pump_rate = self._neo_pump_fuel_rate()
+        if neo_pump_rate is not None:
+            return neo_pump_rate * elapsed_seconds / 3600.0
 
         power_level = self.data.get("set_level")
 
@@ -1372,11 +1378,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._session_skip_refuel_delta = False
 
         # Calculate instantaneous consumption rate.
-        warm_drive_rate = self._warm_drive_fuel_rate()
+        neo_pump_rate = self._neo_pump_fuel_rate()
         if self._protocol_mode == 9:
             hourly_consumption = self._cronus_fuel_rate()
-        elif warm_drive_rate is not None:
-            hourly_consumption = warm_drive_rate if self._is_running_for_tracking() else 0.0
+        elif neo_pump_rate is not None:
+            hourly_consumption = neo_pump_rate if self._is_running_for_tracking() else 0.0
         else:
             power_level = self.data.get("set_level")
 
@@ -2437,6 +2443,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         advertised_name,
                         data[2],
                     )
+                # Both APKs read the pump flow index from byte 16 of 5C16.
+                self.data["pump_type"] = data[16]
                 if self.is_warm_drive_controller:
                     self._warm_drive_board_config = bytearray(data)
                     self.data.update(
@@ -2444,7 +2452,6 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             "auto_start_stop": data[14] == 1,
                             "warm_drive_max_heat": data[13] == 2,
                             "tank_volume": data[15],
-                            "pump_type": data[16],
                         }
                     )
                     self._logger.debug(
@@ -2473,6 +2480,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 celsius = round((value - 32) * 5 / 9) if previous_fahrenheit else value
                                 self.data[key] = self._dz06_neo_display_temperature(celsius)
             if len(data) == 39 and data[:2] == bytearray((0x5A, 0x25)):
+                # Both APKs read live pump frequency from byte 16 in tenths of Hz.
+                self.data["pump_frequency"] = data[16] / 10.0
                 if not self.is_warm_drive_controller:
                     self._handle_legacy_dz06_neo_status(data)
                     return
@@ -2490,11 +2499,6 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     "connected": True,
                     "supply_voltage": int.from_bytes(data[5:7], "big") / 10.0,
                     "error_code": (data[4] - 1) if data[4] > 1 else data[4],
-                    # Byte 16 is the live dosing-pump frequency in 0.1 Hz
-                    # (the Warm Drive 0x26 configuration bounds it to 15-55),
-                    # not a 1-10 level. Warm Drive has no gear byte: its
-                    # manual level is the 3 °C target ladder 8, 11, ..., 35.
-                    "pump_frequency": data[16] / 10.0,
                     "motor_speed": int.from_bytes(data[7:9], "big"),
                     "fire_temperature": fire_temperature,
                     "hot_water_temperature": hot_water_temperature,

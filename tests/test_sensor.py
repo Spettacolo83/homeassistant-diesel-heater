@@ -471,6 +471,20 @@ class TestAsyncSetupEntry:
 
 
     @pytest.mark.asyncio
+    async def test_async_setup_entry_adds_legacy_neo_pump_sensor(self):
+        coordinator = create_mock_coordinator(protocol_mode=0)
+        coordinator.is_dz06_neo = True
+        coordinator.is_warm_drive_controller = False
+        async_add_entities = MagicMock()
+
+        await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
+
+        assert any(
+            isinstance(entity, VevorPumpFrequencySensor)
+            for entity in async_add_entities.call_args[0][0]
+        )
+
+    @pytest.mark.asyncio
     async def test_async_setup_entry_adds_warm_drive_water_temperatures(self):
         coordinator = create_mock_coordinator(protocol_mode=0)
         coordinator.is_warm_drive_controller = True
