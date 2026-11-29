@@ -25,6 +25,8 @@ from . import VevorHeaterConfigEntry
 from .faults import error_name
 from .const import (
     DOMAIN,
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
     RUNNING_MODE_NAMES,
     RUNNING_STEP_NAMES,
     CONF_NEO_CONTROLLER_TYPE,
@@ -449,6 +451,8 @@ class VevorRunningModeSensor(VevorSensorBase):
     def native_value(self) -> str | None:
         """Return the state."""
         mode = self.coordinator.data.get("running_mode")
+        if mode == AA_MAX_HEAT_MODE and self.coordinator.supports_aa_max_heat is True:
+            return AA_MAX_HEAT_NAME
         return RUNNING_MODE_NAMES.get(mode, f"Unknown ({mode})")
 
 

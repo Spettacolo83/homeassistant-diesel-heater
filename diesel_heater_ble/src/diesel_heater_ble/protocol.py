@@ -184,6 +184,7 @@ class HeaterState:
     hardware_version: int | None = None
     software_version: int | None = None
     motherboard_version: int | None = None
+    aa_level_limit: int | None = None
     cbff_mainboard_type: int | None = None
     part_number: str | None = None
 
@@ -390,6 +391,15 @@ class ProtocolAA66(VevorCommandMixin, HeaterProtocol):
         return parsed
 
 
+def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
+    """Return the AirHeaterBLE level limit for a recognized encrypted AA board."""
+    if motherboard == 6:
+        return 5
+    if len(data) > 17 and data[17] == 0xF0:
+        return 4
+    return None
+
+
 class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
     """AA55 encrypted protocol (mode=2, 48 bytes decrypted).
 
@@ -445,11 +455,12 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
             if part != 0:
                 parsed["part_number"] = format(part, 'x')
 
-        # Byte 44: Motherboard version
-        if len(data) > 44:
-            mb = _u8_to_number(data[44])
-            if mb != 0:
-                parsed["motherboard_version"] = mb
+        # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
+        motherboard = data[44] if len(data) > 44 else 0
+        if motherboard:
+            parsed["motherboard_version"] = motherboard
+        if (limit := _encrypted_aa_level_limit(data, motherboard)) is not None:
+            parsed["aa_level_limit"] = limit
 
         # Bytes 19-20: Device time (minutes from midnight, issue #48)
         if len(data) > 20:
@@ -582,11 +593,12 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
             if part != 0:
                 parsed["part_number"] = format(part, 'x')
 
-        # Byte 44: Motherboard version
-        if len(data) > 44:
-            mb = _u8_to_number(data[44])
-            if mb != 0:
-                parsed["motherboard_version"] = mb
+        # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
+        motherboard = data[44] if len(data) > 44 else 0
+        if motherboard:
+            parsed["motherboard_version"] = motherboard
+        if (limit := _encrypted_aa_level_limit(data, motherboard)) is not None:
+            parsed["aa_level_limit"] = limit
 
         # Bytes 19-20: Device time (minutes from midnight, issue #48)
         if len(data) > 20:
@@ -1563,7 +1575,11 @@ class ProtocolCBFF(HeaterProtocol):
         packet = self._decode_feaa_packet(data)
         if packet is None or len(packet) < 25 or packet[6:8] != bytes((0x80, 0x03)):
             return None
-        return {"cbff_language_mask": int.from_bytes(packet[16:18], "little")}
+        metadata = {"cbff_language_mask": int.from_bytes(packet[16:18], "little")}
+        if len(packet) >= 29 and packet[27] in (1, 2):
+            # AirHeaterBLE uses these max_gear enumerators for four/five levels.
+            metadata["cbff_level_limit"] = packet[27] + 3
+        return metadata
 
     def parse_settings_response(self, data: bytearray) -> dict[str, Any] | None:
         """Refresh settings from the full attribute replies handled by the app."""
@@ -1664,7 +1680,9 @@ class ProtocolCBFF(HeaterProtocol):
             return False
 
         header = (_u8_to_number(data[0]) << 8) | _u8_to_number(data[1])
-        if header != PROTOCOL_HEADER_FEAA:
+        # AirHeaterBLE uses the same FEAA header for air conditioners, but
+        # protocol version 0x0A has a different payload layout.
+        if header != PROTOCOL_HEADER_FEAA or data[2] == 0x0A:
             return False
 
         packet_length = _u8_to_number(data[4]) | (_u8_to_number(data[5]) << 8)

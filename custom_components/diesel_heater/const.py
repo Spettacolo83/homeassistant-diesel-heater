@@ -1,5 +1,6 @@
 """Constants for the Diesel Heater integration."""
-from typing import Final
+from collections.abc import Mapping
+from typing import Any, Final
 
 # Re-export all protocol constants from the diesel-heater-ble PyPI package.
 # This allows entity files to keep using `from .const import X` unchanged.
@@ -437,6 +438,23 @@ PROTOCOL_MODE_NAMES: Final = {
     8: "HeatGenie",
     9: "Webasto Cronus",
 }
+
+AA_MAX_HEAT_MODE: Final = 4
+AA_MAX_HEAT_NAME: Final = "Max Heat"
+
+
+def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
+    """Return the confirmed level limit of the active heater protocol."""
+    if protocol_mode == 5:
+        return ABBA_MAX_LEVEL
+    if protocol_mode in (2, 4):
+        limit = data.get("aa_level_limit")
+    elif protocol_mode == 6:
+        limit = data.get("cbff_level_limit")
+    else:
+        return MAX_LEVEL
+    return limit if isinstance(limit, int) and limit in (4, 5) else MAX_LEVEL
+
 
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"
