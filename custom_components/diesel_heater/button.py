@@ -9,6 +9,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .capabilities import controller_capabilities
 from .const import DOMAIN, PROTOCOL_MODE_FDIK, RUNNING_MODE_LEVEL, RUNNING_MODE_TEMPERATURE
 from .coordinator import VevorHeaterCoordinator
 
@@ -32,26 +33,24 @@ async def async_setup_entry(
             ),
         ])
         return
-    if coordinator.protocol_mode == 9:
-        if coordinator.has_cronus_fuel_estimate:
-            async_add_entities([VevorResetFuelLevelButton(coordinator)])
-        return
-
-    entities = [
-        VevorResetFuelLevelButton(coordinator),
-        VevorPowerOffNowButton(coordinator),
-        VevorRunBurnoffButton(coordinator),
-    ]
-    if coordinator.supports_time_sync:
-        entities.insert(0, VevorTimeSyncButton(coordinator))
-
+    capabilities = controller_capabilities(coordinator)
+    entities: list[ButtonEntity] = []
+    if capabilities["time_sync"]:
+        entities.append(VevorTimeSyncButton(coordinator))
+    if capabilities["fuel"]:
+        entities.append(VevorResetFuelLevelButton(coordinator))
+    if capabilities["burnoff"]:
+        entities.extend([
+            VevorPowerOffNowButton(coordinator),
+            VevorRunBurnoffButton(coordinator),
+        ])
     if coordinator.supports_fuel_priming is True:
         entities.extend([
             VevorFuelPrimingButton(coordinator, start=True),
             VevorFuelPrimingButton(coordinator, start=False),
         ])
-
-    async_add_entities(entities)
+    if entities:
+        async_add_entities(entities)
 
 
 class FDIKControlButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):
