@@ -142,9 +142,9 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
             )
 
         # Check if in Temperature mode (RUNNING_MODE_TEMPERATURE = 1)
-        from .const import RUNNING_MODE_TEMPERATURE
+        from .const import RUNNING_MODE_MAX_HEAT, RUNNING_MODE_TEMPERATURE
         running_mode = self.coordinator.data.get("running_mode")
-        if running_mode == RUNNING_MODE_TEMPERATURE:
+        if running_mode in (RUNNING_MODE_TEMPERATURE, RUNNING_MODE_MAX_HEAT):
             return False
 
         return True

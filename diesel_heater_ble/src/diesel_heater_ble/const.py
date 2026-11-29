@@ -61,13 +61,15 @@ RUNNING_STEP_NAMES: Final = {
 RUNNING_MODE_MANUAL: Final = 0
 RUNNING_MODE_LEVEL: Final = 1
 RUNNING_MODE_TEMPERATURE: Final = 2
-RUNNING_MODE_VENTILATION: Final = 3  # ABBA only: fan-only mode when heater is off
+RUNNING_MODE_VENTILATION: Final = 3
+RUNNING_MODE_MAX_HEAT: Final = 4
 
 RUNNING_MODE_NAMES: Final = {
     RUNNING_MODE_MANUAL: "Off",
     RUNNING_MODE_LEVEL: "Level",
     RUNNING_MODE_TEMPERATURE: "Temperature",
     RUNNING_MODE_VENTILATION: "Ventilation",
+    RUNNING_MODE_MAX_HEAT: "Max Heat",
 }
 
 # ABBA Protocol status mapping (byte 4)
@@ -81,6 +83,7 @@ ABBA_STATUS_MAP: Final = {
 
 # CBFF Protocol (Sunster/v2.1) run_state mapping (byte 10)
 CBFF_RUN_STATE_ON: Final = {2, 5, 6}
+CBFF_MAX_HEAT_MAINBOARD_TYPES: Final = frozenset((1, 10))
 
 # ABBA Protocol error codes
 ABBA_ERROR_NONE: Final = 0

@@ -1359,8 +1359,8 @@ class TestProtocolCBFF:
         assert result["set_level"] == 6  # now_gear in temp mode
 
     def test_parse_other_mode(self):
-        """run_mode values other than 1, 2, or 3 → RUNNING_MODE_MANUAL."""
-        for mode in (0, 4):
+        """Unknown wire modes fall back to RUNNING_MODE_MANUAL."""
+        for mode in (0, 5, 255):
             data = _make_cbff_data(run_mode=mode)
             result = self.proto.parse(data)
             assert result["running_mode"] == 0  # RUNNING_MODE_MANUAL

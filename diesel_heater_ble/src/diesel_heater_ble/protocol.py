@@ -24,6 +24,7 @@ from typing import Any
 
 from .const import (
     ABBA_STATUS_MAP,
+    CBFF_MAX_HEAT_MAINBOARD_TYPES,
     CBFF_RUN_STATE_ON,
     ENCRYPTION_KEY,
     HCALORY_ALTITUDE_TOGGLE_CMD,
@@ -54,6 +55,7 @@ from .const import (
     MIN_TEMP_CELSIUS,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MANUAL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_STEP_COOLDOWN,
@@ -798,12 +800,18 @@ class ProtocolHeatGenie(HeaterProtocol):
     _COMMAND_ACK = 0x41
     _STATUS_TYPE = 0xF2
     _COMMAND_BUTTON = 0x61
+    _COMMAND_MANUAL_PUMP = 0x62
     _COMMAND_AUTO_UPDATE = 0x65
     _COMMAND_SHORT_PARAMETER = 0x66
     _BUTTON_ON = 1
     _BUTTON_OFF = 2
     _BUTTON_SWITCH_TEMP_TO_CELSIUS = 8
     _BUTTON_SWITCH_TEMP_TO_FAHRENHEIT = 10
+    _BUTTON_PUMP_ON = 11
+    _BUTTON_PUMP_OFF = 12
+    PRIMING_SECONDS = 20
+    STANDBY_STATE = 5
+    PRIMING_STATE = 7
     _REGISTER_AREA = 2
     _SHORT_RUN_MODE = 0
     _SHORT_TARGET_TEMP = 1
@@ -863,6 +871,14 @@ class ProtocolHeatGenie(HeaterProtocol):
     def _button_frame(self, button: int) -> bytearray:
         """Build a button frame with the app's per-command acknowledgement nonce."""
         return self._frame(self._COMMAND_BUTTON, button, randrange(255), 0)
+
+    def build_fuel_priming_setup(self) -> bytearray:
+        """Enter manual pump mode with the app's default controller-side cutoff."""
+        return self._frame(self._COMMAND_MANUAL_PUMP, self.PRIMING_SECONDS, randrange(255), 0)
+
+    def build_fuel_priming_button(self, *, start: bool) -> bytearray:
+        """Start or stop the timed pumping phase after entering manual pump mode."""
+        return self._button_frame(self._BUTTON_PUMP_ON if start else self._BUTTON_PUMP_OFF)
 
     def build_command(self, command: int, argument: int, passkey: int) -> bytearray:
         """Translate standard integration commands to verified app frames."""
@@ -942,6 +958,9 @@ class ProtocolHeatGenie(HeaterProtocol):
             "running_state": int(state in (1, 2, 3)),
             "running_step": running_step,
             "heatgenie_raw_state": state,
+            "heatgenie_priming_remaining": (
+                int.from_bytes(registers[12:14], "little") if state == self.PRIMING_STATE else None
+            ),
             "running_mode": running_mode,
             "heatgenie_last_button": registers[34],
             "heatgenie_last_button_nonce": registers[35],
@@ -1223,6 +1242,7 @@ class ProtocolCBFF(HeaterProtocol):
     FEAA_MODE_LEVEL: int = 1
     FEAA_MODE_TEMPERATURE: int = 2
     FEAA_MODE_VENTILATION: int = 3
+    FEAA_MODE_MAX_HEAT: int = 4
 
     # Defaults when no state is known yet
     _DEFAULT_MODE: int = 1   # level
@@ -1236,6 +1256,7 @@ class ProtocolCBFF(HeaterProtocol):
         # a single command sets both, so we need to remember the last values)
         self._last_mode: int = self._DEFAULT_MODE
         self._last_param: int = self._DEFAULT_PARAM
+        self._last_run_param: int | None = None
         self._v21_settings: bytes | None = None
         self._mainboard_type: int | None = None
         self._last_power_on: bool | None = None
@@ -1337,7 +1358,7 @@ class ProtocolCBFF(HeaterProtocol):
             power = int(bool(self._last_power_on)) if mode == 3 else 1
             packet = self._build_feaa(cmd_1=0x01, cmd_2=power, payload=payload)
 
-        # Set mode (cmd 2): argument=1 for level, argument=2 for temperature
+        # Set mode (cmd 2): 1=Level, 2=Temperature, 3=Ventilation, 4=Max Heat
         # @Xev (issue #45): use last known param for the target mode
         elif command == 2:
             if argument == 3:
@@ -1347,6 +1368,16 @@ class ProtocolCBFF(HeaterProtocol):
                     raise ValueError("CBFF ventilation selection requires a supported, powered-on controller")
                 param = self._last_fan_level or 1
                 payload = bytes([3, param, 0xFF, 0xFF])
+            elif argument == self.FEAA_MODE_MAX_HEAT:
+                if (
+                    self._mainboard_type not in CBFF_MAX_HEAT_MAINBOARD_TYPES
+                    or not self._last_power_on
+                    or self._last_run_param is None
+                ):
+                    raise ValueError("CBFF Max Heat selection requires a supported, powered-on controller")
+                # The app changes only the mode for Max Heat and keeps the
+                # raw run parameter from the last validated status.
+                payload = bytes([self.FEAA_MODE_MAX_HEAT, self._last_run_param, 0xFF, 0xFF])
             elif argument == 1:
                 # Switch to level mode — use last_param if we were in level, else default 5
                 param = self._last_param if self._last_mode == self.FEAA_MODE_LEVEL else self._DEFAULT_PARAM
@@ -1415,7 +1446,7 @@ class ProtocolCBFF(HeaterProtocol):
 
         return packet
 
-    def _update_last_state(self, parsed: dict[str, Any]) -> None:
+    def _update_last_state(self, parsed: dict[str, Any], run_param: int) -> None:
         """Update _last_mode/_last_param from parsed heater status.
 
         This allows power on/off and mode switch commands to use the
@@ -1424,7 +1455,12 @@ class ProtocolCBFF(HeaterProtocol):
         self._mainboard_type = parsed.get("cbff_mainboard_type")
         self._last_power_on = bool(parsed["running_state"])
         mode = parsed.get("running_mode")
-        if mode == RUNNING_MODE_LEVEL:
+        if mode != RUNNING_MODE_MANUAL:
+            self._last_run_param = run_param
+        if mode == RUNNING_MODE_MAX_HEAT:
+            self._last_mode = self.FEAA_MODE_MAX_HEAT
+            self._last_param = run_param
+        elif mode == RUNNING_MODE_LEVEL:
             self._last_mode = self.FEAA_MODE_LEVEL
             level = parsed.get("set_level")
             if level is not None:
@@ -1456,7 +1492,7 @@ class ProtocolCBFF(HeaterProtocol):
                 return None
             if envelope is not data:
                 parsed["_cbff_decrypted"] = True
-            self._update_last_state(parsed)
+            self._update_last_state(parsed, envelope[12])
             self._remember_v21_settings(envelope)
             return parsed
 
@@ -1465,7 +1501,7 @@ class ProtocolCBFF(HeaterProtocol):
         decoded_status = False
         parsed = self._parse_cbff_fields(data)
         if raw_status and not self._is_data_suspect(parsed):
-            self._update_last_state(parsed)
+            self._update_last_state(parsed, data[12])
             self._remember_v21_settings(data)
             return parsed
 
@@ -1476,7 +1512,7 @@ class ProtocolCBFF(HeaterProtocol):
             parsed_dec = self._parse_cbff_fields(decrypted)
             if decoded_status and not self._is_data_suspect(parsed_dec):
                 parsed_dec["_cbff_decrypted"] = True
-                self._update_last_state(parsed_dec)
+                self._update_last_state(parsed_dec, decrypted[12])
                 self._remember_v21_settings(decrypted)
                 return parsed_dec
 
@@ -1577,15 +1613,28 @@ class ProtocolCBFF(HeaterProtocol):
         )
 
     def reports_ventilation(self, data: bytearray) -> bool:
-        """Require telemetry from this reply, not the previous mode or a bare ACK."""
+        """Return whether this reply contains a ventilation status."""
+        return self.reports_run_mode(data, self.FEAA_MODE_VENTILATION)
+
+    def reports_run_mode(self, data: bytearray, mode: int) -> bool:
+        """Require valid telemetry reporting the requested wire mode."""
         packet = self._decode_feaa_packet(data)
         if packet is not None:
-            return len(packet) >= 46 and packet[11] == 3
+            return (
+                len(packet) >= 46
+                and (packet[6:8] == bytes((0x80, 0)) or self._is_feaa_run_reply(packet))
+                and packet[11] == mode
+                and not self._is_data_suspect(self._parse_cbff_fields(packet))
+            )
+        candidates = [data]
         if self._device_sn:
-            decrypted = self._decrypt_cbff(data, self._device_sn)
-            if self._is_status_packet(decrypted) and not self._is_data_suspect(self._parse_cbff_fields(decrypted)):
-                return decrypted[11] == 3
-        return self._is_status_packet(data) and data[11] == 3
+            candidates.append(self._decrypt_cbff(data, self._device_sn))
+        return any(
+            self._is_status_packet(candidate)
+            and candidate[11] == mode
+            and not self._is_data_suspect(self._parse_cbff_fields(candidate))
+            for candidate in candidates
+        )
 
     def _decode_feaa_packet(self, data: bytearray) -> bytearray | None:
         """Return a validated raw FEAA packet from raw or encrypted input."""
@@ -1788,7 +1837,7 @@ class ProtocolCBFF(HeaterProtocol):
         # Byte 14: run_step
         parsed["running_step"] = _u8_to_number(data[14])
 
-        # Byte 11: run_mode (1=Level, 2=Temperature, 3=Ventilation)
+        # Byte 11: run_mode (1=Level, 2=Temperature, 3=Ventilation, 4=Max Heat)
         run_mode = _u8_to_number(data[11])
         if run_mode == 1:
             parsed["running_mode"] = RUNNING_MODE_LEVEL
@@ -1796,6 +1845,8 @@ class ProtocolCBFF(HeaterProtocol):
             parsed["running_mode"] = RUNNING_MODE_TEMPERATURE
         elif run_mode == 3:
             parsed["running_mode"] = RUNNING_MODE_VENTILATION
+        elif run_mode == 4:
+            parsed["running_mode"] = RUNNING_MODE_MAX_HEAT
         else:
             parsed["running_mode"] = RUNNING_MODE_MANUAL
 
@@ -1807,6 +1858,12 @@ class ProtocolCBFF(HeaterProtocol):
             parsed["set_temp"] = run_param
             # Byte 13: now_gear (current gear in temp mode)
             parsed["set_level"] = max(1, min(10, _u8_to_number(data[13])))
+        elif parsed["running_mode"] == RUNNING_MODE_MAX_HEAT:
+            # Max Heat has no adjustable target. Keep the current gear for
+            # telemetry and fuel estimation when the controller reports it.
+            parsed["set_temp"] = None
+            gear = _u8_to_number(data[13])
+            parsed["set_level"] = gear if 1 <= gear <= 10 else None
         else:
             parsed["set_temp"] = run_param
 
