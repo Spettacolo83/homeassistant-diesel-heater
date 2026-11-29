@@ -19,6 +19,7 @@ from .const import (
     LANGUAGE_OPTIONS,
     PUMP_TYPE_OPTIONS,
     RUNNING_MODE_LEVEL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_MODE_NAMES,
@@ -180,6 +181,8 @@ class VevorHeaterModeSelect(SelectEntity):
         ):
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
 
+        if self.coordinator.protocol_mode == 6 and self.coordinator.supports_cbff_max_heat:
+            base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_MAX_HEAT])
         return base_options
 
     @property

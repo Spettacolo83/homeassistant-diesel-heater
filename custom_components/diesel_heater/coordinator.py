@@ -46,6 +46,7 @@ from .const import (
     ABBA_WRITE_UUID,
     AUTO_OFFSET_THRESHOLD,
     AUTO_OFFSET_THROTTLE_SECONDS,
+    CBFF_MAX_HEAT_MAINBOARD_TYPES,
     CHARACTERISTIC_UUID,
     CHARACTERISTIC_UUID_ALT,
     CONF_AUTO_OFFSET_ENABLED,
@@ -102,6 +103,7 @@ from .const import (
     PROTOCOL_HEADER_CBFF,
     PROTOCOL_HEADER_AA77,
     RUNNING_MODE_LEVEL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_STATE_OFF,
@@ -416,6 +418,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def supports_cbff_ventilation(self) -> bool:
         """Mirror Sunster's mainboard-type ventilation capability."""
         return self._protocol_mode == 6 and self.data.get("cbff_mainboard_type") in (1, 11, 21)
+
+    @property
+    def supports_cbff_max_heat(self) -> bool:
+        """Mirror the Sunster app's mainboard-type Max Heat capability."""
+        return (
+            self._protocol_mode == 6
+            and self.data.get("cbff_mainboard_type") in CBFF_MAX_HEAT_MAINBOARD_TYPES
+        )
 
     @property
     def cronus_fuel_profile(self) -> dict[str, object] | None:
@@ -3941,23 +3951,18 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             if len(reply) < 3 or reply[2] != command:
                                 self._notification_data = None
                                 continue
-                        if (
-                            self._protocol_mode == 6
-                            and isinstance(self._protocol, ProtocolCBFF)
-                            and not self._protocol.matches_response(self._notification_data, command)
-                        ):
-                            self._logger.debug(
-                                "Ignoring FEAA notification from a different command family"
-                            )
-                            self._notification_data = None
-                            continue
-                        if (
-                            isinstance(self._protocol, ProtocolCBFF)
-                            and (command, argument) == (2, RUNNING_MODE_VENTILATION)
-                            and not self._protocol.reports_ventilation(self._notification_data)
-                        ):
-                            self._notification_data = None
-                            continue
+                        if self._protocol_mode == 6 and isinstance(self._protocol, ProtocolCBFF):
+                            reply = self._notification_data
+                            if command == 2 and argument in (RUNNING_MODE_VENTILATION, RUNNING_MODE_MAX_HEAT):
+                                matched = self._protocol.reports_run_mode(reply, argument)
+                            else:
+                                matched = self._protocol.matches_response(reply, command)
+                            if not matched:
+                                self._logger.debug(
+                                    "Ignoring FEAA notification that does not confirm command %d", command
+                                )
+                                self._notification_data = None
+                                continue
                         if self._protocol_mode == 7 and command in (9, 18, 22):
                             key = "high_altitude" if command == 9 else "auto_start_stop"
                             if self.data.get(key) != argument:
@@ -4629,7 +4634,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self.async_request_refresh()
 
     async def async_set_mode(self, mode: int) -> bool:
-        """Set running mode (0=Manual, 1=Level, 2=Temperature, 3=Ventilation).
+        """Set the controller running mode, including supported special modes.
 
         Ventilation uses the supported controller-specific fan-only mode.
         """
@@ -4681,8 +4686,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 await self._refresh_after_control_command()
             return success
 
-        # Standard modes (0-2)
-        mode = max(0, min(2, mode))
+        if mode == RUNNING_MODE_MAX_HEAT:
+            if not self.supports_cbff_max_heat or self.data.get("running_state") != RUNNING_STATE_ON:
+                self._logger.info("Max Heat requires a supported, powered-on CBFF controller")
+                return False
+        else:
+            mode = max(0, min(2, mode))
         command_mode = mode
         if self._protocol_mode == 8:
             command_mode = {
