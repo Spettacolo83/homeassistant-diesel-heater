@@ -259,7 +259,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._time_synced_this_connection = False
         self._time_synced_this_session = False
         self._is_hcalory_device = False  # True if using Hcalory MVP1/MVP2 protocol
-        self._hcalory_mvp2_device = False  # Confirmed by the BD39 GATT service
+        self._hcalory_mvp2_device = False  # Dedicated BD39 or split BDF7/BDF8 transport
         self._hcalory_write_char = None  # Hcalory devices use separate write characteristic
         self._legacy_fff0_candidate = False
         self._hcalory_variant: HcaloryVariant | None = None
@@ -2054,49 +2054,46 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
             hcalory_variant = getattr(self, "_hcalory_variant", None)
 
-            # First, check for Hcalory MVP2 device (service bd39)
-            for service in self._client.services:
-                if service.uuid.lower() == HCALORY_MVP2_SERVICE_UUID.lower():
-                    self._logger.info("🔍 Detected Hcalory MVP2 heater (service bd39)")
-                    self._is_hcalory_device = True
-                    self._hcalory_mvp2_device = True
-                    self._protocol_mode = 7  # Hcalory protocol
-                    self._protocol = self._protocols[7]
-                    # The app selects its command family from the advertisement
-                    # variant, independently of the GATT service it found.
-                    if hasattr(self._protocol, "set_mvp_version"):
-                        self._protocol.set_mvp_version(
-                            hcalory_variant is None
-                            or uses_mvp2_commands(hcalory_variant)
-                        )
+            # Prefer the dedicated BD39 service. Some controllers put the
+            # same Hcalory endpoints under FFE0, which AA55/AA66 also uses.
+            mvp2_services = [
+                service for service in self._client.services
+                if service.uuid.lower() in (HCALORY_MVP2_SERVICE_UUID, SERVICE_UUID)
+            ]
+            mvp2_services.sort(key=lambda service: service.uuid.lower() != HCALORY_MVP2_SERVICE_UUID)
+            for service in mvp2_services:
+                characteristics = {char.uuid.lower(): char for char in service.characteristics}
+                notify = characteristics.get(HCALORY_MVP2_NOTIFY_UUID)
+                write = characteristics.get(HCALORY_MVP2_WRITE_UUID)
+                if service.uuid.lower() == SERVICE_UUID and not (
+                    notify and write
+                    and ("notify" in notify.properties or "indicate" in notify.properties)
+                    and ("write" in write.properties or "write-without-response" in write.properties)
+                ):
+                    continue
 
-                    self._protocol.set_transport(bd39=True)
+                self._logger.info("Detected Hcalory BDF7/BDF8 transport on service %s", service.uuid)
+                self._is_hcalory_device = True
+                self._hcalory_mvp2_device = True
+                self._protocol_mode = 7
+                self._protocol = self._protocols[7]
+                # The advertisement selects the command family independently
+                # of the service containing the characteristic pair.
+                if hasattr(self._protocol, "set_mvp_version"):
+                    self._protocol.set_mvp_version(
+                        hcalory_variant is None or uses_mvp2_commands(hcalory_variant)
+                    )
 
-                    # Optimize update interval for Hcalory (@Xev: 15s → 5s)
-                    # Hcalory needs faster polling for stability (app polls ~2s)
-                    self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
-                    self._logger.info("⏱️ Optimized update interval for Hcalory: %ds", UPDATE_INTERVAL_HCALORY)
-
-                    # Log all characteristics in this service for debugging
-                    char_list = [f"{c.uuid} (props: {c.properties})" for c in service.characteristics]
-                    self._logger.info("📋 Hcalory service characteristics: %s", char_list)
-
-                    # Find notify and write characteristics
-                    for char in service.characteristics:
-                        if char.uuid.lower() == HCALORY_MVP2_NOTIFY_UUID.lower():
-                            self._characteristic = char
-                            self._active_char_uuid = HCALORY_MVP2_NOTIFY_UUID
-                            self._logger.info("✅ Found Hcalory notify characteristic (bdf8): %s", char.uuid)
-                        elif char.uuid.lower() == HCALORY_MVP2_WRITE_UUID.lower():
-                            self._hcalory_write_char = char
-                            self._logger.info("✅ Found Hcalory write characteristic (bdf7): %s", char.uuid)
-
-                    # Warning if write characteristic not found
-                    if not self._hcalory_write_char:
-                        self._logger.warning(
-                            "⚠️ Hcalory device but bdf7 write characteristic not found!"
-                        )
-                    break
+                # Reuse the existing startup framing for the BDF7/BDF8 pair.
+                self._protocol.set_transport(bd39=True)
+                self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
+                if notify:
+                    self._characteristic = notify
+                    self._active_char_uuid = HCALORY_MVP2_NOTIFY_UUID
+                self._hcalory_write_char = write
+                if not write:
+                    self._logger.warning("Hcalory device but bdf7 write characteristic not found")
+                break
 
             # The Hcalory app also uses FFF0/FFF2/FFF1 for MVP1 and for
             # advertised MVP variants. Do not route a positively identified
@@ -2300,9 +2297,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
             # Start notifications on the discovered characteristic
             if "notify" in self._characteristic.properties or "indicate" in self._characteristic.properties:
-                await self._client.start_notify(
-                    self._active_char_uuid, self._notification_callback
-                )
+                # The same BDF8 UUID can appear under both BD39 and FFE0.
+                notify_target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
+                await self._client.start_notify(notify_target, self._notification_callback)
                 self._logger.debug("Started notifications on %s", self._active_char_uuid)
             else:
                 self._logger.warning("Characteristic does not support notify")
@@ -3006,14 +3003,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if self._client:
                 try:
                     if self._client.is_connected:
-                        # Stop notifications using the active UUID
                         if self._characteristic and self._active_char_uuid and (
                             "notify" in self._characteristic.properties
                             or "indicate" in self._characteristic.properties
                         ):
                             try:
+                                notify_target = (
+                                    self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
+                                )
                                 async with asyncio.timeout(3):
-                                    await self._client.stop_notify(self._active_char_uuid)
+                                    await self._client.stop_notify(notify_target)
                                 self._logger.debug("Stopped notifications on %s", self._active_char_uuid)
                             except Exception as err:
                                 self._logger.debug("Could not stop notifications: %s", err)
@@ -3194,12 +3193,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         return safe.hex()
 
     async def _write_gatt(self, packet: bytearray) -> None:
-        """Write a packet to the appropriate BLE characteristic.
-
-        Preserve no-response writes except for legacy ABBA FFF2 characteristics
-        that advertise only acknowledged writes. Heater status still arrives
-        separately through notifications.
-        """
+        """Write a packet to the appropriate BLE characteristic."""
         if self._stopping:
             raise BleakError("Heater integration is unloading")
         if getattr(self, "_is_cronus_device", False) and getattr(self, "_cronus_write_char", None):
@@ -3223,12 +3217,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             char_uuid = write_char.uuid if write_char else "unknown"
             protocol_name = "Vevor/Sunster"
 
-        # AirHeaterCC writes through the discovered FFF2 characteristic without
-        # forcing WRITE_NO_RESPONSE. Honor write-only ABBA controllers, including
-        # the read-only ABBA probe while FFF0 identity is still undecided.
+        # Honor write-only ABBA FFF2 and hybrid FFE0/BDF7 endpoints.
+        # Heater status still arrives separately through notifications.
+        abba_write = packet[:2] == bytes((0xBA, 0xAB)) and char_uuid.lower() == ABBA_WRITE_UUID
+        hybrid_hcalory_write = (
+            self._is_hcalory_device
+            and char_uuid.lower() == HCALORY_MVP2_WRITE_UUID
+            and getattr(write_char, "service_uuid", "").lower() == SERVICE_UUID
+        )
         response = (
-            packet[:2] == bytes((0xBA, 0xAB))
-            and char_uuid.lower() == ABBA_WRITE_UUID.lower()
+            (abba_write or hybrid_hcalory_write)
             and "write" in write_char.properties
             and "write-without-response" not in write_char.properties
         )
