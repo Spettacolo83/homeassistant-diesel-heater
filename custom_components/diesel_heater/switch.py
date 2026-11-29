@@ -40,7 +40,7 @@ async def async_setup_entry(
     entities: list[SwitchEntity] = [
         VevorHeaterPowerSwitch(coordinator),
     ]
-    if mode == PROTOCOL_MODE_FDIK:
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
         async_add_entities(entities)
         return
     if capabilities["non_cronus"]:

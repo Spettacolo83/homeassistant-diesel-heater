@@ -65,7 +65,7 @@ async def async_setup_entry(
         VevorProtocolSensor(coordinator),
     ]
 
-    if mode == PROTOCOL_MODE_FDIK:
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
         entities.append(VevorRunningStepSensor(coordinator))
         async_add_entities(entities)
         return
