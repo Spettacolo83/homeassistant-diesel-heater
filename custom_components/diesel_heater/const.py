@@ -32,6 +32,7 @@ from diesel_heater_ble.const import (  # noqa: F401
     PROTOCOL_HEADER_ABBA,
     PROTOCOL_HEADER_BAAB,
     PROTOCOL_HEADER_CBFF,
+    PROTOCOL_MODE_FDIK,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MANUAL,
     RUNNING_MODE_NAMES,
@@ -436,6 +437,7 @@ PROTOCOL_MODE_NAMES: Final = {
     7: "Hcalory",
     8: "HeatGenie",
     9: "Webasto Cronus",
+    PROTOCOL_MODE_FDIK: "FDIK A5.0",
 }
 
 # Local per-heater estimate overrides, in litres per hour for each level.

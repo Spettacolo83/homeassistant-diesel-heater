@@ -1,19 +1,26 @@
 """Switch platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
-from .const import CONF_EXTERNAL_TEMP_SENSOR, DOMAIN, RUNNING_MODE_TEMPERATURE, RUNNING_STATE_ON
+from .const import (
+    CONF_EXTERNAL_TEMP_SENSOR,
+    DOMAIN,
+    PROTOCOL_MODE_FDIK,
+    RUNNING_MODE_TEMPERATURE,
+    RUNNING_STATE_ON,
+)
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -33,6 +40,9 @@ async def async_setup_entry(
     entities: list[SwitchEntity] = [
         VevorHeaterPowerSwitch(coordinator),
     ]
+    if mode == PROTOCOL_MODE_FDIK:
+        async_add_entities(entities)
+        return
     if mode != 9:
         entities.append(VevorBurnoffSwitch(coordinator))
 
@@ -87,10 +97,25 @@ class VevorHeaterPowerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEn
             if coordinator.protocol_mode == 9
             else {
                 "identifiers": {(DOMAIN, coordinator.address)},
+                "name": "FDIK Diesel Heater",
+                "manufacturer": "FDIK",
+                "model": "A5.0 protocol",
+            }
+            if coordinator.protocol_mode == PROTOCOL_MODE_FDIK
+            else {
+                "identifiers": {(DOMAIN, coordinator.address)},
                 "name": "Vevor Diesel Heater",
                 "manufacturer": "Vevor",
                 "model": "Diesel Heater",
             }
+        )
+
+    @property
+    def available(self) -> bool:
+        """Require known FDIK power state in addition to coordinator availability."""
+        return super().available and (
+            self.coordinator.protocol_mode != PROTOCOL_MODE_FDIK
+            or self.coordinator.data.get("running_state") is not None
         )
 
     @property
@@ -100,10 +125,18 @@ class VevorHeaterPowerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEn
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the heater on."""
+        if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+            if not await self.coordinator.async_fdik_control(3, 1):
+                raise HomeAssistantError("FDIK did not confirm power on")
+            return
         await self.coordinator.async_turn_on()
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the heater off."""
+        if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+            if not await self.coordinator.async_fdik_control(3, 0):
+                raise HomeAssistantError("FDIK did not confirm power off")
+            return
         await self.coordinator.async_turn_off()
 
     @callback

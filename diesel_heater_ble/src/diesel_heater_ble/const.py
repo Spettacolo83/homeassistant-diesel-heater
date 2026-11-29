@@ -33,6 +33,9 @@ HCALORY_MVP2_NOTIFY_UUID: Final = "0000bdf8-0000-1000-8000-00805f9b34fb"
 # XOR encryption key for encrypted protocols
 ENCRYPTION_KEY: Final = [112, 97, 115, 115, 119, 111, 114, 100]  # "password"
 
+# FDIK protocol identifier
+PROTOCOL_MODE_FDIK: Final = 10
+
 # Running states
 RUNNING_STATE_OFF: Final = 0
 RUNNING_STATE_ON: Final = 1

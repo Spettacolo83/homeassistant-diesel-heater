@@ -63,6 +63,7 @@ from .const import (
     RUNNING_STEP_VENTILATION,
     SUNSTER_V21_KEY,
     PROTOCOL_HEADER_FEAA,
+    PROTOCOL_MODE_FDIK,
 )
 
 # ---------------------------------------------------------------------------
@@ -969,6 +970,54 @@ class ProtocolHeatGenie(HeaterProtocol):
         )
 
         return parsed
+
+
+class ProtocolFDIK(HeaterProtocol):
+    """FDIK A5.0 six-byte AA55 status and app controls."""
+
+    protocol_mode = PROTOCOL_MODE_FDIK
+    name = "FDIK A5.0"
+    STATUS_REQUEST = bytes.fromhex("aa 55 02 cc 00 cd")
+    _STEPS = {
+        0x00: RUNNING_STEP_STANDBY,
+        0x01: RUNNING_STEP_RUNNING,
+        0x02: RUNNING_STEP_COOLDOWN,
+        0x04: RUNNING_STEP_VENTILATION,
+    }
+
+    def parse(self, data: bytearray) -> dict[str, Any] | None:
+        """Decode BD telemetry. DD acknowledgements and ED are not status."""
+        if len(data) != 7 or data[:3] != b"\xaa\x55\xbd":
+            return None
+        if sum(data[:-1]) & 0xFF != data[-1]:
+            return None
+        step = self._STEPS.get(data[3])
+        return {
+            "running_step": step,
+            "cab_temperature": data[4] - 30,
+            "supply_voltage": data[5],
+            "running_state": int(data[3] in (1, 4)) if step is not None else None,
+            "temp_unit": 0,
+        }
+
+    def build_command(self, command: int, argument: int, passkey: int) -> bytearray:
+        """Build a documented FDIK command. There is no passkey field."""
+        if command == 1 and argument == 0:
+            return bytearray(self.STATUS_REQUEST)
+
+        button = {
+            (3, 0): 1,  # Both directions use the same power toggle.
+            (3, 1): 1,
+            (5, 1): 2,  # Relative adjustment to the current mode.
+            (5, -1): 3,
+            (2, RUNNING_MODE_LEVEL): 5,
+            (2, RUNNING_MODE_TEMPERATURE): 6,
+        }.get((command, argument))
+        if button is None:
+            raise ValueError("Unsupported FDIK A5.0 command")
+        packet = bytearray((0xAA, 0x55, 0x03, 0xBB, button))
+        packet.append(sum(packet) & 0xFF)
+        return packet
 
 
 class ProtocolABBA(HeaterProtocol):

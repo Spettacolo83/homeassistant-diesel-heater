@@ -26,6 +26,7 @@ from .faults import error_name
 from .const import (
     DOMAIN,
     RUNNING_MODE_NAMES,
+    PROTOCOL_MODE_FDIK,
     RUNNING_STEP_NAMES,
     CONF_NEO_CONTROLLER_TYPE,
 )
@@ -62,6 +63,11 @@ async def async_setup_entry(
         VevorSupplyVoltageSensor(coordinator),
         VevorProtocolSensor(coordinator),
     ]
+
+    if mode == PROTOCOL_MODE_FDIK:
+        entities.append(VevorRunningStepSensor(coordinator))
+        async_add_entities(entities)
+        return
 
     if mode != 9 or coordinator.data.get("cronus_controller_type") == "air":
         entities.append(VevorSetLevelSensor(coordinator))
@@ -189,6 +195,13 @@ class VevorSensorBase(CoordinatorEntity[VevorHeaterCoordinator], SensorEntity):
                 "model": "Cronus Smart",
             }
             if coordinator.protocol_mode == 9
+            else {
+                "identifiers": {(DOMAIN, coordinator.address)},
+                "name": "FDIK Diesel Heater",
+                "manufacturer": "FDIK",
+                "model": "A5.0 protocol",
+            }
+            if coordinator.protocol_mode == PROTOCOL_MODE_FDIK
             else {
                 "identifiers": {(DOMAIN, coordinator.address)},
                 "name": "Vevor Diesel Heater",

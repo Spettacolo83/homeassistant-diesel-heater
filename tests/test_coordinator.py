@@ -4061,6 +4061,14 @@ class TestEnsureConnected:
         mock_client.services = [mock_service]
         mock_client.start_notify = AsyncMock()
 
+        async def write_gatt(_char, packet, *, response):
+            if packet[:4].hex() == "baab04cc":
+                coordinator._notification_callback(
+                    0, bytearray.fromhex("abba11cc") + bytearray(17)
+                )
+
+        mock_client.write_gatt_char = AsyncMock(side_effect=write_gatt)
+
         with patch(
             "custom_components.diesel_heater.coordinator.establish_connection",
             new_callable=AsyncMock,

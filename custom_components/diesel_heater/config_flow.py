@@ -17,6 +17,7 @@ from homeassistant.helpers import selector
 from .const import (
     ABBA_MAX_LEVEL,
     MAX_LEVEL,
+    PROTOCOL_MODE_FDIK,
     CONF_FUEL_RATES,
     CONF_AUTO_OFFSET_MAX,
     CONF_CRONUS_HEATER_MODEL,
@@ -362,6 +363,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
+        if mode == PROTOCOL_MODE_FDIK:
+            return set()
         # An unloaded entry has no validated protocol. Keep recovery credentials
         # editable, but never advertise Cronus model selection without evidence.
         known = type(mode) is int and mode in range(1, 10)

@@ -1,17 +1,18 @@
 """Button platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
-from .const import DOMAIN
+from .const import DOMAIN, PROTOCOL_MODE_FDIK, RUNNING_MODE_LEVEL, RUNNING_MODE_TEMPERATURE
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -21,6 +22,16 @@ async def async_setup_entry(
 ) -> None:
     """Set up Vevor Heater buttons."""
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+        async_add_entities([
+            FDIKControlButton(coordinator, "level_up", "Level Up", 5, 1),
+            FDIKControlButton(coordinator, "level_down", "Level Down", 5, -1),
+            FDIKControlButton(coordinator, "level_mode", "Select Level Mode", 2, RUNNING_MODE_LEVEL),
+            FDIKControlButton(
+                coordinator, "temperature_mode", "Select Temperature Mode", 2, RUNNING_MODE_TEMPERATURE
+            ),
+        ])
+        return
     if coordinator.protocol_mode == 9:
         if coordinator.has_cronus_fuel_estimate:
             async_add_entities([VevorResetFuelLevelButton(coordinator)])
@@ -35,6 +46,32 @@ async def async_setup_entry(
         entities.insert(0, VevorTimeSyncButton(coordinator))
 
     async_add_entities(entities)
+
+
+class FDIKControlButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):
+    """Expose an app button when the selected mode or target cannot be read back."""
+
+    _attr_has_entity_name = True
+
+    def __init__(
+        self, coordinator: VevorHeaterCoordinator, key: str, name: str, command: int, argument: int
+    ) -> None:
+        super().__init__(coordinator)
+        self._attr_name = name
+        self._attr_unique_id = f"{coordinator.address}_fdik_{key}"
+        self._attr_device_info = {
+            "identifiers": {(DOMAIN, coordinator.address)},
+            "name": "FDIK Diesel Heater",
+            "manufacturer": "FDIK",
+            "model": "A5.0 protocol",
+        }
+        self._command = command
+        self._argument = argument
+
+    async def async_press(self) -> None:
+        """Send the corresponding app command once."""
+        if not await self.coordinator.async_fdik_control(self._command, self._argument):
+            raise HomeAssistantError(f"Could not send {self.name} to FDIK heater")
 
 
 class VevorTimeSyncButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):

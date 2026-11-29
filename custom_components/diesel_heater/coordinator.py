@@ -106,6 +106,7 @@ from .const import (
     RUNNING_MODE_VENTILATION,
     RUNNING_STATE_OFF,
     RUNNING_STATE_ON,
+    PROTOCOL_MODE_FDIK,
     RUNNING_STEP_COOLDOWN,
     RUNNING_STEP_SELF_TEST,
     RUNNING_STEP_RUNNING,
@@ -143,6 +144,7 @@ from diesel_heater_ble import (
     ProtocolAA66Encrypted,
     ProtocolABBA,
     ProtocolCronus,
+    ProtocolFDIK,
     ProtocolHeatGenie,
     ProtocolCBFF,
     ProtocolHcalory,
@@ -225,9 +227,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             8: ProtocolHeatGenie(),
             7: ProtocolHcalory(),
             9: ProtocolCronus(),
+            PROTOCOL_MODE_FDIK: ProtocolFDIK(),
         }
         self._is_abba_device = False  # True if using ABBA/HeaterCC protocol
         self._abba_write_char = None  # ABBA devices use separate write characteristic
+        self._fdik_probe_active = False
+        self._fdik_session_verified = False
         self._is_heatgenie_device = False
         self._heatgenie_write_char = None
         self._is_cronus_device = False
@@ -1946,8 +1951,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 if self._supports_hcalory_fuel():
                     await self._check_daily_reset()
                 self._session_fuel_delta = self._consume_hcalory_fuel(report)
-                self._update_fuel_tracking(elapsed_seconds)
-                self._update_runtime_tracking(elapsed_seconds)
+                if self._protocol_mode != PROTOCOL_MODE_FDIK:
+                    self._update_fuel_tracking(elapsed_seconds)
+                    self._update_runtime_tracking(elapsed_seconds)
 
                 if getattr(self, "_session_fuel_dirty", False) and await self.async_save_data():
                     self._session_fuel_dirty = False
@@ -2038,6 +2044,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._active_char_uuid = None
             self._is_abba_device = False
             self._abba_write_char = None
+            self._fdik_session_verified = False
             self._is_hcalory_device = False
             self._hcalory_mvp2_device = False
             self._hcalory_write_char = None
@@ -2181,8 +2188,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         elif legacy_abba:
                             self._logger.info("Detected ABBA/HeaterCC legacy FFF0 layout")
                             self._is_abba_device = True
-                            self._protocol_mode = 5
-                            self._protocol = self._protocols[5]
+                            if self._protocol_mode != PROTOCOL_MODE_FDIK:
+                                self._protocol_mode = 5
+                                self._protocol = self._protocols[5]
                             self._characteristic = fff1_char
                             self._active_char_uuid = fff1_char.uuid
                             self._abba_write_char = fff2_char
@@ -2338,6 +2346,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     await self._send_dz06_neo_board_info()
                 # Both successful startup reads carry the current local timestamp.
                 self._time_synced_this_connection = True
+            elif self._protocol_mode == PROTOCOL_MODE_FDIK:
+                if not await self._probe_fdik_status():
+                    raise BleakError("No valid FDIK status after reconnect")
             elif self._is_cronus_device:
                 self._logger.debug("Cronus ready; polling record cache")
             elif (
@@ -2347,7 +2358,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             ):
                 # Both HeaterCC apps initialize the clock after subscription,
                 # without waiting for the first status report.
-                await self._initialize_abba_session()
+                fdik_hint = self._looks_like_fdik()
+                if fdik_hint:
+                    await self._probe_fdik_status()
+                if self._protocol_mode != PROTOCOL_MODE_FDIK:
+                    abba_initialized = await self._initialize_abba_session()
+                    if not abba_initialized and not fdik_hint:
+                        await self._probe_fdik_status()
             else:
                 # The Sunster app retains the known V2.1 protocol across a
                 # reconnect, then sends a fresh handshake after notifications
@@ -2358,7 +2375,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     # A shared legacy FFF0 advertisement is not final identity.
                     # Try the native Hcalory read first; only an unanswered
                     # candidate needs the alternate HeaterCC startup sequence.
-                    if self._legacy_fff0_candidate:
+                    if self._legacy_fff0_candidate and not await self._probe_fdik_status():
                         await self._initialize_abba_session()
                 else:
                     self._queue_v21_handshake(self._protocol)
@@ -2655,6 +2672,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     def _parse_response(self, data: bytearray) -> None:
         """Parse response from heater using protocol handler classes."""
+        if self._protocol_mode == PROTOCOL_MODE_FDIK or (
+            getattr(self, "_fdik_probe_active", False) and data[:2] == b"\xaa\x55"
+        ):
+            self._parse_fdik_status(data)
+            return
         if len(data) < 8:
             # AA77 ACK is 10 bytes - check before discarding
             header_short = (_u8_to_number(data[0]) << 8) | _u8_to_number(data[1]) if len(data) >= 2 else 0
@@ -3001,6 +3023,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _cleanup_connection(self) -> None:
         """Clean up BLE connection properly."""
+        self._fdik_session_verified = False
         self._legacy_fff0_candidate = False
         try:
             if self._client:
@@ -3193,7 +3216,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             safe[17:21] = bytes(4)
         return safe.hex()
 
-    async def _write_gatt(self, packet: bytearray) -> None:
+    async def _write_gatt(self, packet: bytes | bytearray) -> None:
         """Write a packet to the appropriate BLE characteristic.
 
         Preserve no-response writes except for legacy ABBA FFF2 characteristics
@@ -3214,10 +3237,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             write_char = self._hcalory_write_char
             char_uuid = write_char.uuid
             protocol_name = "Hcalory"
-        elif self._is_abba_device and self._abba_write_char:
+        elif self._abba_write_char and (
+            self._is_abba_device or self._protocol_mode == PROTOCOL_MODE_FDIK
+        ):
             write_char = self._abba_write_char
             char_uuid = write_char.uuid
-            protocol_name = "ABBA"
+            protocol_name = (
+                "FDIK"
+                if self._protocol_mode == PROTOCOL_MODE_FDIK or packet == ProtocolFDIK.STATUS_REQUEST
+                else "ABBA"
+            )
         else:
             write_char = self._characteristic
             char_uuid = write_char.uuid if write_char else "unknown"
@@ -3227,7 +3256,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # forcing WRITE_NO_RESPONSE. Honor write-only ABBA controllers, including
         # the read-only ABBA probe while FFF0 identity is still undecided.
         response = (
-            packet[:2] == bytes((0xBA, 0xAB))
+            (
+                packet[:2] == bytes((0xBA, 0xAB))
+                or self._protocol_mode == PROTOCOL_MODE_FDIK
+                or packet == ProtocolFDIK.STATUS_REQUEST
+            )
             and char_uuid.lower() == ABBA_WRITE_UUID.lower()
             and "write" in write_char.properties
             and "write-without-response" not in write_char.properties
@@ -3238,6 +3271,128 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             "Sent %d bytes to %s (char %s)",
             len(packet), protocol_name, char_uuid[-4:]
         )
+
+    def _looks_like_fdik(self) -> bool:
+        """Use the captured advertisement as a probe hint only."""
+        discovery = bluetooth.async_last_service_info(self.hass, self.address, connectable=True)
+        if not discovery or discovery.service_uuids:
+            return False
+        name = discovery.name or ""
+        if not (len(name) == 10 and name.startswith("Heater") and name[6:].isdigit()):
+            return False
+        try:
+            mac = bytes.fromhex(self.address.replace(":", ""))
+        except ValueError:
+            return False
+        company = int.from_bytes(mac[:2], "little")
+        return len(mac) == 6 and discovery.manufacturer_data.get(company) == mac[2:]
+
+    def _has_fdik_transport(self) -> bool:
+        """Check the shared legacy FFF0 characteristic directions."""
+        write_char = self._abba_write_char or self._hcalory_write_char
+        return bool(
+            self._active_char_uuid
+            and self._active_char_uuid.lower() == ABBA_NOTIFY_UUID
+            and self._characteristic
+            and "notify" in self._characteristic.properties
+            and write_char
+            and write_char.uuid.lower() == ABBA_WRITE_UUID
+            and {"write", "write-without-response"}.intersection(write_char.properties)
+        )
+
+    async def _probe_fdik_status(self, timeout: float = 2.0) -> bool:
+        """Confirm FDIK from a valid BD reply to its read-only probe."""
+        if not self._has_fdik_transport():
+            return False
+        self._notification_data = None
+        self._fdik_probe_active = True
+        try:
+            await asyncio.wait_for(self._write_gatt(ProtocolFDIK.STATUS_REQUEST), timeout=timeout)
+            for _ in range(int(timeout / 0.05)):
+                if (
+                    self._protocol_mode == PROTOCOL_MODE_FDIK
+                    and self._notification_data is not None
+                ):
+                    return True
+                await asyncio.sleep(0.05)
+        except (BleakError, TimeoutError) as err:
+            self._logger.debug("FDIK status probe failed: %s", err)
+        finally:
+            self._fdik_probe_active = False
+        return False
+
+    def _parse_fdik_status(self, data: bytearray) -> None:
+        """Apply validated FDIK telemetry and resolve the shared FFF0 route."""
+        protocol = self._protocols[PROTOCOL_MODE_FDIK]
+        parsed = protocol.parse(data)
+        if parsed is None:
+            return
+        if self._protocol_mode != PROTOCOL_MODE_FDIK:
+            self._logger.info("Confirmed FDIK A5.0 from FFF0 status response")
+            self._protocol_mode = PROTOCOL_MODE_FDIK
+            self._protocol = protocol
+            if self._legacy_fff0_candidate:
+                self._abba_write_char = self._hcalory_write_char
+                self._hcalory_write_char = None
+                self._is_hcalory_device = False
+                self._hcalory_variant = None
+                self._legacy_fff0_candidate = False
+                self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
+        self._fdik_session_verified = True
+        self._heater_uses_fahrenheit = False
+        self.data.update(parsed)
+        self.data["connected"] = True
+        self._apply_ui_temperature_offset()
+        self._notification_data = data
+
+    async def async_fdik_control(self, command: int, argument: int) -> bool:
+        """Send one FDIK control and publish any status received in the transaction."""
+        if self._protocol_mode != PROTOCOL_MODE_FDIK:
+            return False
+        success = await self._send_command(command, argument)
+        self.async_update_listeners()
+        return success
+
+    async def _send_fdik_command(self, command: int, argument: int) -> bool:
+        """Execute an FDIK transaction under the coordinator command lock."""
+        if self._protocol_mode != PROTOCOL_MODE_FDIK or not self._has_fdik_transport():
+            return False
+        try:
+            packet = self._protocols[PROTOCOL_MODE_FDIK].build_command(command, argument, 0)
+            if command == 1:
+                return await self._probe_fdik_status()
+            if not self._fdik_session_verified:
+                return False
+            if command == 3:
+                if not await self._probe_fdik_status():
+                    return False
+                active = self.data.get("running_state")
+                if active is None:
+                    return False
+                if active == argument:
+                    return True
+                if argument == 1 and self.data.get("running_step") != RUNNING_STEP_STANDBY:
+                    return False
+            await self._write_gatt(packet)
+        except (BleakError, TimeoutError, ValueError) as err:
+            self._logger.warning("FDIK command %d failed: %s", command, err)
+            return False
+
+        if command != 3:
+            # BD does not report gear, temperature target or selected heat mode.
+            return True
+
+        # Poll only for status after a toggle. Repeating the toggle could
+        # reverse an operation that succeeded but reported late.
+        for _ in range(3):
+            await asyncio.sleep(0.25)
+            if (
+                await self._probe_fdik_status()
+                and self.data.get("running_state") == argument
+                and (argument == 0 or self.data.get("running_step") == RUNNING_STEP_RUNNING)
+            ):
+                return True
+        return False
 
     async def _identify_legacy_fff0_response(self) -> None:
         """Probe a legacy ECB candidate without discarding a delayed ABBA reply."""
@@ -3848,6 +4003,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             )
             return False
 
+        if self._protocol_mode == PROTOCOL_MODE_FDIK:
+            return await self._send_fdik_command(command, argument)
         if self._protocol_mode == 8:
             return await self._send_heatgenie_command(command, argument, timeout)
 
@@ -4282,7 +4439,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return
             if self.data.get("running_state") == 0 or self.data.get("running_step") == RUNNING_STEP_COOLDOWN:
                 return
-        await self._burnoff.start(shutdown_after=shutdown_after)
+        if self._protocol_mode != PROTOCOL_MODE_FDIK:
+            await self._burnoff.start(shutdown_after=shutdown_after)
 
     async def async_run_burnoff(self) -> None:
         """Run a max-power burn-off without shutting down afterwards."""
@@ -4331,6 +4489,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def async_turn_on(self) -> None:
         """Turn heater on."""
+        if self._protocol_mode == PROTOCOL_MODE_FDIK:
+            await self.async_fdik_control(3, 1)
+            return
         if self._protocol_mode == 9:
             if await self._async_write_cronus_record("power", bytes((1, 1))):
                 await self.async_request_refresh()
@@ -4355,6 +4516,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         configured duration, restores the previous heating mode, then sends the
         real power-off command. Pass immediate=True to skip burn-off.
         """
+        if self._protocol_mode == PROTOCOL_MODE_FDIK:
+            await self.async_fdik_control(3, 0)
+            return
         if self._protocol_mode == 9:
             if await self._async_write_cronus_record("power", bytes((1, 0))):
                 await self.async_request_refresh()
@@ -4396,6 +4560,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         - Hcalory uses SEPARATE commands: cmd 5 for level, cmd 4 for temperature
         - AAXX protocols use SAME command (cmd 4) for both level and temperature
         """
+        if self._protocol_mode == PROTOCOL_MODE_FDIK:
+            return False
         if self._protocol_mode == 9:
             if self.data.get("cronus_controller_type") != "air":
                 self._logger.warning("Cronus water controllers do not expose an air level")
@@ -4633,6 +4799,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         Ventilation uses the supported controller-specific fan-only mode.
         """
+        if self._protocol_mode == PROTOCOL_MODE_FDIK:
+            return await self.async_fdik_control(2, mode)
         if self._burnoff.active and not self._burnoff.cycle.applying:
             self._logger.info("Ignoring mode change during burn-off")
             return False
