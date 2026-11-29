@@ -23,6 +23,8 @@ from .const import (
     RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
     RUNNING_MODE_NAMES,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
@@ -172,6 +174,8 @@ class VevorHeaterModeSelect(SelectEntity):
 
         if self.coordinator.protocol_mode == 6 and self.coordinator.supports_cbff_max_heat:
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_MAX_HEAT])
+        if self.coordinator.supports_aa_max_heat is True:
+            base_options.append(AA_MAX_HEAT_NAME)
         return base_options
 
     @property
@@ -194,12 +198,18 @@ class VevorHeaterModeSelect(SelectEntity):
             return RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION]
 
         mode = self.coordinator.data.get("running_mode")
+        if mode == AA_MAX_HEAT_MODE and self.coordinator.supports_aa_max_heat is True:
+            return AA_MAX_HEAT_NAME
         if mode is not None:
             return RUNNING_MODE_NAMES.get(mode)
         return None
 
     async def async_select_option(self, option: str) -> None:
         """Change the running mode."""
+        if option == AA_MAX_HEAT_NAME and self.coordinator.supports_aa_max_heat is True:
+            await self.coordinator.async_set_mode(AA_MAX_HEAT_MODE)
+            return
+
         # Find the mode value for the selected option
         mode_value = None
         for mode, name in RUNNING_MODE_NAMES.items():

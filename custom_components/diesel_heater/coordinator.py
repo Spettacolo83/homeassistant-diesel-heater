@@ -40,6 +40,7 @@ from .hcalory import (
     uses_mvp2_commands,
 )
 from .const import (
+    AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
     ABBA_NOTIFY_UUID,
     ABBA_SERVICE_UUID,
@@ -138,6 +139,7 @@ from .const import (
     UPDATE_INTERVAL,
     UPDATE_INTERVAL_HCALORY,
     WARM_DRIVE_PUMP_FLOW_ML,
+    heater_max_level,
 )
 from diesel_heater_ble import (
     HeaterProtocol,
@@ -236,6 +238,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._abba_write_char = None  # ABBA devices use separate write characteristic
         self._fdik_probe_active = False
         self._fdik_session_verified = False
+        self._abba_split_ffe0 = False
         self._is_heatgenie_device = False
         self._heatgenie_write_char = None
         self._is_cronus_device = False
@@ -419,6 +422,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         return self.data.get("motherboard_version") in (3, 4, 5) or (
             self.data.get("running_mode") == RUNNING_MODE_VENTILATION
         )
+
+    @property
+    def supports_aa_max_heat(self) -> bool:
+        """AirHeaterBLE advertises Max Heat on encrypted AA board version 5."""
+        return self._protocol_mode in (2, 4) and self.data.get("motherboard_version") == 5
 
     @property
     def supports_cbff_ventilation(self) -> bool:
@@ -2057,6 +2065,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._is_abba_device = False
             self._abba_write_char = None
             self._fdik_session_verified = False
+            self._abba_split_ffe0 = False
             self._is_hcalory_device = False
             self._hcalory_mvp2_device = False
             self._hcalory_write_char = None
@@ -2299,6 +2308,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 if char.uuid.lower() == char_uuid.lower():
                                     self._characteristic = char
                                     self._active_char_uuid = char_uuid
+                                    if service_uuid == SERVICE_UUID:
+                                        self._select_split_ffe0_abba(char, service.characteristics)
                                     self._logger.info(
                                         "✅ Found Vevor heater characteristic: %s (service: %s)",
                                         char_uuid, service_uuid
@@ -2363,6 +2374,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     raise BleakError("No valid FDIK status after reconnect")
             elif self._is_cronus_device:
                 self._logger.debug("Cronus ready; polling record cache")
+            elif self._abba_split_ffe0:
+                if not await self._probe_split_ffe0_abba():
+                    raise BleakError("No valid ABBA status on split FFE0 transport")
+                await self._initialize_abba_session()
             elif (
                 self._is_abba_device
                 and self._active_char_uuid.lower() == ABBA_NOTIFY_UUID.lower()
@@ -2408,6 +2423,34 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Clean up on any connection failure
             await self._cleanup_connection()
             raise
+
+    def _select_split_ffe0_abba(self, writer: Any, characteristics: list[Any]) -> None:
+        """Route a separate FFE0 notifier provisionally, preserving combined AA."""
+        if "notify" in writer.properties or "indicate" in writer.properties:
+            return
+        if not {"write", "write-without-response"}.intersection(writer.properties):
+            return
+        notifiers = [char for char in characteristics if "notify" in char.properties]
+        if len(notifiers) != 1:
+            return
+        self._characteristic = notifiers[0]
+        self._active_char_uuid = notifiers[0].uuid
+        self._abba_write_char = writer
+        self._is_abba_device = True
+        self._abba_split_ffe0 = True
+        self._logger.debug("Split FFE0: FFE1 writer and %s notifier", self._active_char_uuid)
+
+    async def _probe_split_ffe0_abba(self) -> bool:
+        """Require validated ABBA status on this transport before clock writes."""
+        self._notification_data = None
+        # CC is a read-only status request. Connecting via FFE0 says nothing
+        # about the protocol until the controller responds.
+        await self._write_gatt(self._protocols[5].build_command(1, 0, self._passkey))
+        for _ in range(100):
+            if self._notification_data is not None and self._protocol_mode == 5:
+                return True
+            await asyncio.sleep(0.05)
+        return False
 
     @callback
     def _notification_callback(self, _sender: int, data: bytearray) -> None:
@@ -2634,6 +2677,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         For encrypted protocols, data_to_parse is already decrypted.
         """
+        if getattr(self, "_abba_split_ffe0", False):
+            return self._protocols[5], data
+
         if getattr(self, "_is_heatgenie_device", False):
             return self._protocols[8], data
 
@@ -2688,6 +2734,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             getattr(self, "_fdik_probe_active", False) and data[:2] == b"\xaa\x55"
         ):
             self._parse_fdik_status(data)
+            return
+        if getattr(self, "_abba_split_ffe0", False) and data[:2] != b"\xab\xba":
+            return
+        # The AirHeaterBLE app branches to air-conditioner payloads for an
+        # AA77 beacon whose version byte is 0x0A, even on the shared FFE0 GATT.
+        if len(data) >= 5 and data[:3] == b"\xaa\x77\x0a":
             return
         if len(data) < 8:
             # AA77 ACK is 10 bytes - check before discarding
@@ -2888,6 +2940,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self.data.pop(field, None)
         if isinstance(protocol, ProtocolCBFF) and "remain_run_time" not in parsed:
             self.data.pop("remain_run_time", None)
+        if protocol.protocol_mode in (2, 4):
+            for field in ("aa_level_limit", "motherboard_version"):
+                if field not in parsed:
+                    self.data.pop(field, None)
         self.data.update(parsed)
 
         # Beta.34: Keep temperatures in native unit (no F→C conversion for Hcalory)
@@ -3239,8 +3295,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     async def _write_gatt(self, packet: bytes | bytearray) -> None:
         """Write a packet to the appropriate BLE characteristic.
 
-        Preserve no-response writes except for legacy ABBA FFF2 characteristics
-        that advertise only acknowledged writes. Heater status still arrives
+        Preserve no-response writes except for ABBA characteristics that
+        advertise only acknowledged writes. Heater status still arrives
         separately through notifications.
         """
         if self._stopping:
@@ -3281,7 +3337,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 or self._protocol_mode == PROTOCOL_MODE_FDIK
                 or packet == ProtocolFDIK.STATUS_REQUEST
             )
-            and char_uuid.lower() == ABBA_WRITE_UUID.lower()
+            and (
+                char_uuid.lower() == ABBA_WRITE_UUID.lower()
+                or getattr(self, "_abba_split_ffe0", False)
+            )
             and "write" in write_char.properties
             and "write-without-response" not in write_char.properties
         )
@@ -4474,7 +4533,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             mode_ok = bool(await self.async_set_mode(RUNNING_MODE_LEVEL))
         if self._protocol_mode == 5 and not mode_ok:
             return False
-        max_level = ABBA_MAX_LEVEL if self._protocol_mode == 5 else MAX_LEVEL
+        max_level = heater_max_level(self._protocol_mode, self.data)
         return bool(await self.async_set_level(max_level)) and mode_ok
 
     async def async_restore_burnoff_snapshot(self, cycle: Any) -> bool:
@@ -4739,7 +4798,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             )
             return False
 
-        max_level = ABBA_MAX_LEVEL if self._protocol_mode == 5 else MAX_LEVEL
+        max_level = heater_max_level(self._protocol_mode, self.data)
         level = max(1, min(max_level, level))
         if self._protocol_mode == 5:  # ABBA/HeaterCC uses level up/down button commands
             current_level_raw = self.data.get("set_level")
@@ -4978,6 +5037,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
             self._logger.info("Selecting ventilation mode (capability-gated set-mode 3)")
             success = await self._send_command(2, RUNNING_MODE_VENTILATION)
+            if success:
+                await self._refresh_after_control_command()
+            return success
+
+        if mode == AA_MAX_HEAT_MODE and self._protocol_mode in (2, 4):
+            if not self.supports_aa_max_heat or self.data.get("running_state") not in (1, 2, 3):
+                self._logger.info("Max Heat requires a powered-on encrypted AA board with the capability")
+                return False
+            success = await self._send_command(2, AA_MAX_HEAT_MODE)
             if success:
                 await self._refresh_after_control_command()
             return success

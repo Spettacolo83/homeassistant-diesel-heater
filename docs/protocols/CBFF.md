@@ -23,6 +23,11 @@ The integration accepts raw CBFF, encrypted CBFF, and valid FEAA frames. A
 FEAA frame is validated by its header, embedded little-endian total length, and
 checksum; length alone is not a protocol identifier.
 
+AirHeaterBLE 2.2.000 also uses FEAA over FFE0/FFE1 for compatible diesel
+controllers. Its metadata reply (80/03) identifies four- and five-level
+controllers with values 1 and 2 at byte 27. FEAA version 0x0A uses a separate
+air-conditioner payload format and is excluded from heater decoding.
+
 ## Status frame
 
 CBFF status frames are 47 bytes when unencrypted or after decryption.

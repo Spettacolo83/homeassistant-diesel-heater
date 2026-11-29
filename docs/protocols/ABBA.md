@@ -17,6 +17,12 @@ confirmed HeaterCC hardware captures
 The coordinator verifies characteristic direction. A split FFF0 layout with
 FFF1 write and FFF2 notify is DZ06 Neo, not legacy ABBA.
 
+AirHeaterPro and AirHeaterCC 1.2.0 also accept service FFE0 and writer FFE1
+with an independent notification endpoint. The integration tries this path
+when FFE1 is write-only and exactly one characteristic in that service can
+notify. It requires an ABBA status reply to a read-only query before sending
+the clock packet. Combined FFE1 remains on the existing AA-family path.
+
 For legacy ABBA commands on FFF2, a characteristic advertising only `write`
 uses an acknowledged GATT write. Characteristics supporting
 `write-without-response` retain that write type. The same rule applies to the

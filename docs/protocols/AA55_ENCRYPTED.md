@@ -24,6 +24,7 @@ header. Commands remain the normal unencrypted eight-byte AA55 packets.
 | 10 | Level | Controller value, clamped to 1-10 |
 | 11-12 | Supply voltage | Big-endian unsigned value, divided by 10 |
 | 13-14 | Case temperature | Big-endian signed 16-bit value |
+| 17 | Four-level marker | 0xF0 on supported controllers |
 | 19-20 | Device time | Big-endian minutes since midnight |
 | 21-25 | Timer | Big-endian start and duration minutes, then enable flag |
 | 26, 28-30 | Language, tank volume, pump type/RF433, altitude unit | Same settings as encrypted AA66 |
@@ -34,6 +35,11 @@ header. Commands remain the normal unencrypted eight-byte AA55 packets.
 | 37-39 | CO | Presence flag and big-endian ppm value |
 | 40-43 | Part number | Little-endian unsigned value rendered as hexadecimal |
 | 44 | Motherboard version | Controller value |
+
+AirHeaterBLE 2.2.000 limits controllers with the four-level marker to levels
+1–4. Motherboard version 6 (TWX) takes precedence and supports levels 1–5.
+Version 5 exposes Max Heat, selected using command 2 with argument 4 while
+the heater is on.
 
 ## Commands and detection
 
