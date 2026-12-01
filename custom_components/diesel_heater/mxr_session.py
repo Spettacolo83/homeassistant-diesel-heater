@@ -6,7 +6,7 @@ import asyncio
 from contextlib import suppress
 from datetime import datetime
 from struct import pack
-from time import monotonic, time_ns
+from time import time_ns
 
 from bleak import BleakClient
 from bleak.exc import BleakError
@@ -35,7 +35,6 @@ class MXRSession:
         self.pending: dict[tuple[int, int], asyncio.Future[bytes]] = {}
         self.changed = asyncio.Event()
         self.serial = 0
-        self.last_report = 0.0
         self.sequence = 0
         self.authenticated = False
         self.updated = None
@@ -188,7 +187,6 @@ class MXRSession:
             self.tasks.add(task)
             task.add_done_callback(self.tasks.discard)
         if values:
-            self.last_report = monotonic()
             self.serial += 1
             if wire.POWER in values and (values[wire.POWER] is False or self.values.get(wire.POWER) is False):
                 self.values.pop(wire.EXCHANGER, None)
@@ -223,8 +221,7 @@ class MXRSession:
         response = await self.request(wire.QUERY)
         if response != b"\0":
             raise wire.MXRError("The heater rejected its status query")
-        if wire.POWER not in self.values or monotonic() - self.last_report > 90:
-            await self.await_report(wire.POWER, before)
+        await self.await_report(wire.POWER, before)
 
     async def write(self, dp: int, value: int | bool) -> None:
         before = self.serial

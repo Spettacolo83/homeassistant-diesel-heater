@@ -75,6 +75,7 @@ class HeaterPeer:
         self.power = b"\0"
         self.commands = []
         self.report_writes = True
+        self.report_power_on_query = True
         notify, write = wire.CHARACTERISTICS[identity.service]
         self.notify = SimpleNamespace(properties=["notify"])
         self.write = SimpleNamespace(properties=["write-without-response"])
@@ -127,7 +128,10 @@ class HeaterPeer:
             self.emit(1, b"\0", reply=seq)
         elif command == 3:
             self.emit(3, b"\0", reply=seq)
-            self.report()
+            if self.report_power_on_query:
+                self.report()
+            else:
+                self.report(wire.LEVEL, wire.ENUM, b"\x02")
         else:
             record = payload[5:] if command == 0x27 else payload
             value = record[4:] if command == 0x27 else record[3:]
@@ -156,6 +160,11 @@ async def test_production_session_reads_controls_and_reconnects(monkeypatch, ver
     await session.write(wire.LEVEL, 2)
     assert session.values == {wire.POWER: True, wire.SETPOINT: 20, wire.MODE: 0, wire.LEVEL: 2}
     assert peers[0].commands == [0, 1, 3] + [2 if version == 3 else 0x27] * 4
+    peers[0].report_power_on_query = False
+    with pytest.raises(TimeoutError):
+        async with asyncio.timeout(0.05):
+            await session.poll()
+    assert session.values[wire.POWER] is True
     peers[0].report_writes = False
     with pytest.raises(TimeoutError):
         async with asyncio.timeout(0.05):
