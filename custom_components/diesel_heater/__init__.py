@@ -26,6 +26,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN, OLD_DOMAIN
+from .mxr_protocol import MXR_CONFIG
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 from .coordinator import VevorHeaterCoordinator
@@ -358,6 +359,10 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry) -> bool:
     """Set up Diesel Heater from a config entry."""
+    if entry.data.get(MXR_CONFIG) is True:
+        from .mxr import async_setup_entry as async_setup_mxr
+
+        return await async_setup_mxr(hass, entry)
     address: str = entry.data[CONF_ADDRESS].replace("-", ":").upper()
 
     _LOGGER.debug("Setting up Diesel Heater with address: %s", address)
@@ -557,6 +562,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
 
 async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry) -> bool:
     """Unload a config entry."""
+    if entry.data.get(MXR_CONFIG) is True:
+        from .mxr import async_unload_entry as async_unload_mxr
+
+        return await async_unload_mxr(hass, entry)
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         coordinator: VevorHeaterCoordinator = entry.runtime_data
         # Save fuel data before shutdown
@@ -564,3 +573,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry
         await coordinator.async_shutdown()
 
     return unload_ok
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry) -> None:
+    """Remove private Bluetooth credentials when the user removes the heater."""
+    if entry.data.get(MXR_CONFIG) is True:
+        from .mxr import credential_store
+
+        await credential_store(hass, entry.data[CONF_ADDRESS]).async_remove()

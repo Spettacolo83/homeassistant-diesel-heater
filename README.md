@@ -59,7 +59,7 @@ This integration supports **multiple protocols** and has been tested with variou
 
 | Protocol | Apps | Notes |
 |----------|------|-------|
-| AA55 Unencrypted | AirHeaterBLE | Original Vevor protocol |
+| AA55 Unencrypted | AirHeaterBLE, Booyood | Original Vevor protocol |
 | AA55 Encrypted | AirHeaterBLE | XOR encrypted variant |
 | AA66 Unencrypted | AirHeaterBLE | 20-byte variant |
 | AA66 Encrypted | AirHeaterBLE | XOR encrypted; Celsius telemetry, selectable display unit |
@@ -69,6 +69,7 @@ This integration supports **multiple protocols** and has been tested with variou
 | HeatGenie / Boygu | Heat Genie | Register protocol with optional probes and component state bits |
 | Webasto Cronus | ThermoConnect | Record protocol for air and water controllers |
 | Warm Drive / MUDIRO | Warm Drive | Exact `Air Heater` identity; air and water variants |
+| MaXpeedingRods | MaXpeedingRods | [Bluetooth product ID vmdizama](docs/protocols/MaXpeedingRods.md) |
 
 ABBA, CBFF, and Hcalory protocols are used by various heater brands. Warm Drive support is intentionally narrower: it applies only to controllers advertising the exact `Air Heater` identity and using the verified split FFF0 transport. If you own a heater that uses one of these families, please check the [Issues](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues), beta test, and report any problems.
 
@@ -280,6 +281,7 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Webasto Cronus | ThermoConnect Mode, controller-specific temperatures and durations, Continuous Run, and Interlock | Air and water capabilities differ; see the Cronus section below |
 | HeatGenie / Boygu | Baseline, Temperature Unit, optional Intake/Outlet Temperature, and Fuel Pump/Fan/Glow Plug binary sensors | No auto-offset, timer, or controller configuration selects |
 | Warm Drive / MUDIRO | Established air-heater baseline, Motor Speed, and Fire Temperature; water controllers additionally report Hot Water and Water Temperature | Exact `Air Heater` identity and verified split FFF0 transport only; no CO, component-state bits, timer, or time-sync entity |
+| MaXpeedingRods | MaXpeedingRods | [Bluetooth product ID vmdizama](docs/protocols/MaXpeedingRods.md) |
 
 #### Shared Entities
 

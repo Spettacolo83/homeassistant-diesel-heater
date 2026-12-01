@@ -40,6 +40,17 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Vevor Heater select from config entry.
+    from . import mxr_protocol as wire
+
+    if entry.data.get(wire.MXR_CONFIG) is True:
+        from .mxr_entities import MXRSelect
+
+        async_add_entities([
+            MXRSelect(entry.runtime_data, wire.MODE, "mxr_mode", ["smart", "auto"]),
+            MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3", "4", "5"]),
+        ])
+        return
+
 
     Entities are created conditionally based on the detected BLE protocol.
     Mode 0 (unknown) creates all entities as safe fallback.
