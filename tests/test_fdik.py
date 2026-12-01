@@ -49,7 +49,7 @@ def test_captured_status_and_ack_are_distinct():
     assert state["running_step"] == 0
     assert state["cab_temperature"] == 20
     assert state["supply_voltage"] == 12
-    assert protocol.parse(bytearray(ACK)) is None
+    assert protocol.parse(bytearray(ACK))["set_level"] == 3
     assert protocol.parse(bytearray.fromhex("aa55bd00320cfb")) is None
     assert protocol.parse(status_for(255))["running_state"] is None
 
@@ -58,6 +58,7 @@ def setup_transport():
     coordinator = create_mock_coordinator()
     coordinator._address = ADDRESS
     coordinator._protocols[PROTOCOL_MODE_FDIK] = ProtocolFDIK()
+    coordinator._fdik_session_verified = False
     writer = SimpleNamespace(uuid=source.ABBA_WRITE_UUID, properties=["write"])
     notifier = SimpleNamespace(uuid=source.ABBA_NOTIFY_UUID, properties=["notify"])
     service = SimpleNamespace(uuid=source.ABBA_SERVICE_UUID, characteristics=[writer, notifier])
@@ -104,7 +105,7 @@ async def test_discovery_control_entities_and_reconnect():
 
         entry = SimpleNamespace(runtime_data=coordinator)
         for platform, expected in (
-            (sensor, {"Interior Temperature", "Supply Voltage", "Protocol", "Running Step"}),
+            (sensor, {"Interior Temperature", "Supply Voltage", "Protocol", "Running Step", "Running Mode", "Set Level", "Target Temperature", "Last Fault"}),
             (switch, {"Power"}),
             (button, {"Level Up", "Level Down", "Select Level Mode", "Select Temperature Mode"}),
         ):
@@ -152,7 +153,6 @@ async def test_power_is_idempotent_and_never_retries_toggle(states, enabled, exp
         actual_writes.append(bytes(packet))
         if packet == QUERY:
             state = next(replies)
-            coordinator._notification_callback(0, bytearray(ACK))
             if state is not None:
                 coordinator._notification_callback(0, status_for(state))
         else:
@@ -184,16 +184,59 @@ async def test_relative_and_mode_buttons_send_once_without_fake_state():
     assert not await coordinator.async_fdik_control(5, 1)
     client.write_gatt_char.assert_not_awaited()
     coordinator._fdik_session_verified = True
-    for entity in add.call_args.args[0]:
-        await entity.async_press()
+    async def reply(char, packet, *, response):
+        if packet == QUERY:
+            coordinator._notification_callback(0, bytearray(STANDBY))
+        else:
+            coordinator._notification_callback(0, bytearray(ACK))
+
+    client.write_gatt_char.side_effect = reply
+    with patch.object(source.asyncio, "sleep", AsyncMock()):
+        for entity in add.call_args.args[0]:
+            await entity.async_press()
     assert not await coordinator.async_fdik_control(10, 0)
     assert not await coordinator.async_fdik_control(5, 4)
     assert not await coordinator.async_set_level(1)
     assert "running_mode" not in coordinator.data
     assert "set_level" not in coordinator.data
-    assert [call.args[1].hex() for call in client.write_gatt_char.await_args_list] == [
+    assert [call.args[1].hex() for call in client.write_gatt_char.await_args_list if call.args[1] != QUERY] == [
         "aa5503bb02bf",
         "aa5503bb03c0",
         "aa5503bb05c2",
         "aa5503bb06c3",
     ]
+
+
+@pytest.mark.asyncio
+async def test_alternating_status_fault_and_control_echo():
+    coordinator, client, writer, notifier, _ = setup_transport()
+    coordinator._client = client
+    coordinator._active_char_uuid = notifier.uuid
+    coordinator._characteristic = notifier
+    coordinator._abba_write_char = writer
+    coordinator._is_abba_device = True
+
+    def report(kind, first, second, third):
+        body = bytes((0xAA, 0x55, kind, first, second, third))
+        return bytearray(body + bytes((sum(body) & 255,)))
+
+    dd = report(0xDD, 1, 22, 4)
+    replies = iter((dd, STANDBY, dd, dd, status_for(2)))
+
+    async def reply(char, packet, *, response):
+        coordinator._notification_callback(0, bytearray(next(replies) if packet == QUERY else ACK))
+
+    client.write_gatt_char.side_effect = reply
+    assert await coordinator._probe_fdik_status()
+    assert coordinator.data.get("set_level") is None
+    assert await coordinator._send_command(1, 0)
+    assert coordinator.data["fdik_target_temperature"] == 22
+    assert coordinator.data["set_level"] == 4
+    assert coordinator.data["supply_voltage"] == 12
+    assert await coordinator.async_fdik_control(5, 1)
+    assert coordinator.data["set_level"] == 4
+    coordinator._notification_callback(0, report(0xED, 5, 0, 0))
+    assert sensor.FDIKFaultSensor(coordinator).native_value == "E05 - Overheating"
+    assert await coordinator._send_command(1, 0)
+    assert coordinator.data["running_step"] == source.RUNNING_STEP_COOLDOWN
+    assert coordinator.data["supply_voltage"] == 12

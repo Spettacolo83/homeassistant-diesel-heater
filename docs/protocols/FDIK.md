@@ -24,8 +24,7 @@ identifying the controller as FDIK.
 - Level Up and Level Down send the app's relative adjustment commands. Their
   effect depends on the controller's selected heating mode.
 - Select Level Mode and Select Temperature Mode send the app's two mode
-  selection commands. The status reply supplies no level, target temperature,
-  or heating mode readback, so these are buttons.
+  selection commands. Solicited DD reports provide level, Celsius target and heating mode.
 - The status reply provides the running step, interior temperature, and supply
   voltage. Standby, heating, cooldown, and ventilation come from the app's
   state decoder.
@@ -39,5 +38,9 @@ identifying the controller as FDIK.
 | Select Level Mode | AA 55 03 BB 05 C2 |
 | Select Temperature Mode | AA 55 03 BB 06 C3 |
 
-AA55DD can acknowledge a write. Only AA55BD supplies status. The original
-Heater5798 from issue #165 still has no confirmed FDIK status capture.
+[Menno000's follow-up hardware captures and Parking Heater APK receive-handler
+trace](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues/165#issuecomment-7308398947)
+established the alternating BD/DD reports, the immediate DD command echo and
+the ED fault mapping. BD alone is normal during cooldown. The app reports
+room temperature only. The original Heater5798 still has no confirmed FDIK
+capture. See [Menno000's v0.2.0 release](https://github.com/Menno000/fdik_heater/releases/tag/v0.2.0).

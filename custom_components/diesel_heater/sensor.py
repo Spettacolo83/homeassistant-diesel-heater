@@ -66,7 +66,11 @@ async def async_setup_entry(
     ]
 
     if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
-        entities.append(VevorRunningStepSensor(coordinator))
+        entities.extend((
+            VevorRunningStepSensor(coordinator), VevorRunningModeSensor(coordinator),
+            VevorSetLevelSensor(coordinator), FDIKTargetTemperatureSensor(coordinator),
+            FDIKFaultSensor(coordinator),
+        ))
         async_add_entities(entities)
         return
 
@@ -456,6 +460,8 @@ class VevorRunningModeSensor(VevorSensorBase):
     def native_value(self) -> str | None:
         """Return the state."""
         mode = self.coordinator.data.get("running_mode")
+        if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+            return RUNNING_MODE_NAMES.get(mode) if self.coordinator.data.get("set_level") is not None else None
         if mode == AA_MAX_HEAT_MODE and self.coordinator.supports_aa_max_heat is True:
             return AA_MAX_HEAT_NAME
         return RUNNING_MODE_NAMES.get(mode, f"Unknown ({mode})")
@@ -529,6 +535,41 @@ class VevorPumpFrequencySensor(VevorSensorBase):
     def native_value(self) -> float | None:
         """Return the pump frequency in Hz."""
         return self.coordinator.data.get("pump_frequency")
+
+
+class FDIKTargetTemperatureSensor(VevorSensorBase):
+    """Report the controller's Celsius target in temperature mode."""
+
+    _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        super().__init__(coordinator, "fdik_target_temperature", "Target Temperature")
+
+    @property
+    def native_value(self) -> int | None:
+        return self.coordinator.data.get("fdik_target_temperature")
+
+
+class FDIKFaultSensor(VevorSensorBase):
+    """Report the last FDIK fault received from the controller."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _faults = {
+        2: "Voltage", 3: "Glow plug", 4: "Fuel pump", 5: "Overheating",
+        6: "Fan", 8: "Flameout", 9: "Temperature sensor", 10: "Ignition failed",
+    }
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        super().__init__(coordinator, "fdik_fault_code", "Last Fault")
+
+    @property
+    def native_value(self) -> str | None:
+        code = self.coordinator.data.get("fdik_fault_code")
+        if code is None:
+            return None
+        label = self._faults.get(code)
+        return f"E{code:02d} - {label}" if label else f"E{code:02d}"
 
 
 class VevorErrorCodeSensor(VevorSensorBase):

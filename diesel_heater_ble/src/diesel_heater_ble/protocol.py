@@ -1045,10 +1045,23 @@ class ProtocolFDIK(HeaterProtocol):
     }
 
     def parse(self, data: bytearray) -> dict[str, Any] | None:
-        """Decode BD telemetry. DD acknowledgements and ED are not status."""
-        if len(data) != 7 or data[:3] != b"\xaa\x55\xbd":
+        """Decode each checksum-valid partial FDIK report."""
+        if len(data) != 7 or data[:2] != b"\xaa\x55":
             return None
         if sum(data[:-1]) & 0xFF != data[-1]:
+            return None
+        if data[2] == 0xDD:
+            mode, value, level = data[3:6]
+            if mode not in (0, 1) or not 1 <= level <= 6:
+                return None
+            return {
+                "running_mode": RUNNING_MODE_TEMPERATURE if mode else RUNNING_MODE_LEVEL,
+                "set_level": level,
+                "fdik_target_temperature": value if mode else None,
+            }
+        if data[2] == 0xED:
+            return {"fdik_fault_code": data[3]}
+        if data[2] != 0xBD:
             return None
         step = self._STEPS.get(data[3])
         return {

@@ -3379,21 +3379,25 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             and {"write", "write-without-response"}.intersection(write_char.properties)
         )
 
-    async def _probe_fdik_status(self, timeout: float = 2.0) -> bool:
-        """Confirm FDIK from a valid BD reply to its read-only probe."""
+    async def _probe_fdik_status(self, timeout: float = 2.0, *, require_bd: bool = True) -> bool:
+        """Request status. Discovery and power decisions require fresh BD."""
         if not self._has_fdik_transport():
             return False
-        self._notification_data = None
+        require_bd = require_bd or not self._fdik_session_verified
         self._fdik_probe_active = True
         try:
-            await asyncio.wait_for(self._write_gatt(ProtocolFDIK.STATUS_REQUEST), timeout=timeout)
-            for _ in range(int(timeout / 0.05)):
-                if (
-                    self._protocol_mode == PROTOCOL_MODE_FDIK
-                    and self._notification_data is not None
-                ):
-                    return True
-                await asyncio.sleep(0.05)
+            async with asyncio.timeout(timeout):
+                for _ in range(2 if require_bd else 1):
+                    self._notification_data = None
+                    await self._write_gatt(ProtocolFDIK.STATUS_REQUEST)
+                    for _ in range(max(1, int(timeout / 0.05))):
+                        if self._notification_data is not None:
+                            break
+                        await asyncio.sleep(0.05)
+                    if self._notification_data is None:
+                        return False
+                    if not require_bd or self._notification_data[2] == 0xBD:
+                        return True
         except (BleakError, TimeoutError) as err:
             self._logger.debug("FDIK status probe failed: %s", err)
         finally:
@@ -3406,6 +3410,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         parsed = protocol.parse(data)
         if parsed is None:
             return
+        if data[2] != 0xBD:
+            if data[2] == 0xDD and self._fdik_probe_active:
+                # Before the first BD, a DD can prompt another query but cannot identify the heater.
+                self._notification_data = data
+                if self._fdik_session_verified:
+                    self.data.update(parsed)
+            elif data[2] == 0xED and self._fdik_session_verified:
+                self.data.update(parsed)
+                self.async_update_listeners()
+            return
         if self._protocol_mode != PROTOCOL_MODE_FDIK:
             self._logger.info("Confirmed FDIK A5.0 from FFF0 status response")
             self._protocol_mode = PROTOCOL_MODE_FDIK
@@ -3417,6 +3431,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._hcalory_variant = None
                 self._legacy_fff0_candidate = False
                 self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
+        if not self._fdik_session_verified:
+            self.data.update(running_mode=None, set_level=None, fdik_target_temperature=None)
         self._fdik_session_verified = True
         self._heater_uses_fahrenheit = False
         self.data.update(parsed)
@@ -3439,7 +3455,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         try:
             packet = self._protocols[PROTOCOL_MODE_FDIK].build_command(command, argument, 0)
             if command == 1:
-                return await self._probe_fdik_status()
+                return await self._probe_fdik_status(require_bd=False)
             if not self._fdik_session_verified:
                 return False
             if command == 3:
@@ -3458,7 +3474,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
 
         if command != 3:
-            # BD does not report gear, temperature target or selected heat mode.
+            # Give the immediate command echo time to arrive before soliciting status.
+            await asyncio.sleep(0.25)
+            await self._probe_fdik_status(require_bd=False)
             return True
 
         # Poll only for status after a toggle. Repeating the toggle could
