@@ -1,8 +1,6 @@
 """Binary sensor platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
@@ -13,8 +11,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import DOMAIN, ERROR_NONE, RUNNING_MODE_TEMPERATURE, RUNNING_STATE_ON
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -28,6 +29,8 @@ async def async_setup_entry(
     Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        return
     mode = coordinator.protocol_mode
 
     # Core binary sensors (all protocols)

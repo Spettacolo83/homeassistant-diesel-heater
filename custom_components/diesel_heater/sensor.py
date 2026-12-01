@@ -22,6 +22,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import CONF_NEO_CONTROLLER_TYPE, DOMAIN, RUNNING_MODE_MANUAL, RUNNING_STEP_RUNNING
 from .coordinator import VevorHeaterCoordinator
 from .faults import error_name
@@ -50,6 +51,11 @@ async def async_setup_entry(
     Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("sensor", coordinator))
+        return
     mode = coordinator.protocol_mode
 
     # Telemetry shared by the established protocols and ThermoConnect.

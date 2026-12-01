@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import (
     BACKLIGHT_OPTIONS,
     CBFF_LANGUAGE_OPTIONS,
@@ -31,6 +32,8 @@ from .operating_state import reported_running_mode
 
 PARALLEL_UPDATES = 1
 
+PARALLEL_UPDATES = 1
+
 _LOGGER = logging.getLogger(__name__)
 
 
@@ -45,6 +48,11 @@ async def async_setup_entry(
     Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("select", coordinator))
+        return
     mode = coordinator.protocol_mode
 
     if mode == 9:

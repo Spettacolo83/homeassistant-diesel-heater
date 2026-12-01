@@ -436,6 +436,7 @@ PROTOCOL_MODE_NAMES: Final = {
     7: "Hcalory",
     8: "HeatGenie",
     9: "Webasto Cronus",
+    11: "Belief / JP Heater",
 }
 
 # Local per-heater estimate overrides, in litres per hour for each level.

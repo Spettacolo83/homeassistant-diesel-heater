@@ -1,8 +1,6 @@
 """Fan platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 import logging
 import math
 from typing import Any
@@ -16,6 +14,7 @@ from homeassistant.util.percentage import (
 )
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import (
     ABBA_MAX_LEVEL,
     DOMAIN,
@@ -24,6 +23,8 @@ from .const import (
     RUNNING_MODE_LEVEL,
 )
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -39,6 +40,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up Vevor Heater fan from config entry."""
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        return
     if coordinator.protocol_mode != 9 and (
         not coordinator.is_dz06_neo
         or (

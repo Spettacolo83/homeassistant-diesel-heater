@@ -14,6 +14,7 @@ from homeassistant.const import CONF_ADDRESS
 from homeassistant.data_entry_flow import FlowResult, section
 from homeassistant.helpers import selector
 
+from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     ABBA_MAX_LEVEL,
     MAX_LEVEL,
@@ -102,7 +103,8 @@ def _is_likely_heater(discovery_info: BluetoothServiceInfoBleak) -> bool:
     raw_name = discovery_info.name or ""
     name = raw_name.upper()
     return (
-        _is_heatgenie_device(discovery_info)
+        is_blf_name(raw_name)
+        or _is_heatgenie_device(discovery_info)
         or is_abba_named_controller(raw_name)
         or _is_warm_drive_device(discovery_info)
         or hcalory_variant_from_discovery(discovery_info) is not None
@@ -149,6 +151,18 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Confirm discovery."""
         assert self._discovery_info is not None
+        if is_blf_name(self._discovery_info.name):
+            name = self._discovery_info.name
+            if user_input is not None:
+                return self.async_create_entry(
+                    title=f"Belief / JP Heater ({name})",
+                    data={CONF_ADDRESS: self._discovery_info.address, CONF_BLF: True},
+                )
+            self._set_confirm_only()
+            return self.async_show_form(
+                step_id="confirm",
+                description_placeholders={"name": name},
+            )
         default_pin = self._selected_credentials.get(
             CONF_PIN, _default_pin_for_discovery(self._discovery_info)
         )
@@ -204,6 +218,8 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle the user step to pick discovered device."""
         if user_input is not None:
             address = user_input[CONF_ADDRESS]
+            if address == "manual":
+                return await self.async_step_manual()
             await self.async_set_unique_id(address)
             self._abort_if_unique_id_configured()
 
@@ -268,6 +284,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             address: f"{info.name or 'Vevor Heater'} ({address})"
             for address, info in self._discovered_devices.items()
         }
+        devices["manual"] = "Enter a Bluetooth address manually"
 
         return self.async_show_form(
             step_id="user",
@@ -308,6 +325,12 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ):
                     return self.async_abort(reason="already_configured")
 
+                if user_input.get(CONF_BLF) is True:
+                    return self.async_create_entry(
+                        title=f"Belief / JP Heater ({address[-5:].replace(':', '')})",
+                        data={CONF_ADDRESS: address, CONF_BLF: True},
+                    )
+
                 return self.async_create_entry(
                     title=f"Vevor Heater {address[-5:].replace(':', '')}",
                     data={
@@ -321,6 +344,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="manual",
             data_schema=vol.Schema({
                 vol.Required(CONF_ADDRESS, description="Bluetooth MAC Address (e.g., A4:C1:37:24:B8:64)"): str,
+                vol.Optional(CONF_BLF, default=False): bool,
                 vol.Optional(
                     CONF_PIN,
                     default=DEFAULT_PIN
@@ -369,6 +393,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
+        if self.config_entry.data.get(CONF_BLF) is True or mode == BLF_PROTOCOL:
+            return set()
         # An unloaded entry has no validated protocol. Keep recovery credentials
         # editable, but never advertise Cronus model selection without evidence.
         known = type(mode) is int and mode in range(1, 10)

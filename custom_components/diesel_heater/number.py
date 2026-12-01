@@ -9,6 +9,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime, UnitOfVolume
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import (
     ABBA_MAX_LEVEL,
     DOMAIN,
@@ -42,6 +43,11 @@ async def async_setup_entry(
     Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("number", coordinator))
+        return
     mode = coordinator.protocol_mode
 
     if mode == 9:

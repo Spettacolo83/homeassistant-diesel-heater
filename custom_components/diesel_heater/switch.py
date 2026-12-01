@@ -1,8 +1,6 @@
 """Switch platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
@@ -12,8 +10,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import CONF_EXTERNAL_TEMP_SENSOR, DOMAIN, RUNNING_MODE_TEMPERATURE, RUNNING_STATE_ON
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -27,6 +28,11 @@ async def async_setup_entry(
     Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("switch", coordinator))
+        return
     mode = coordinator.protocol_mode
 
     # Core switches (all protocols)

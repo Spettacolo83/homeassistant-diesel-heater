@@ -1,8 +1,6 @@
 """Button platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
@@ -10,8 +8,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import DOMAIN
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -21,6 +22,11 @@ async def async_setup_entry(
 ) -> None:
     """Set up Vevor Heater buttons."""
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("button", coordinator))
+        return
     if coordinator.protocol_mode == 9:
         if coordinator.has_cronus_fuel_estimate:
             async_add_entities([VevorResetFuelLevelButton(coordinator)])
