@@ -237,6 +237,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._is_abba_device = False  # True if using ABBA/HeaterCC protocol
         self._abba_write_char = None  # ABBA devices use separate write characteristic
         self._fdik_probe_active = False
+        self._fdik_poll_reply: int | None = None
         self._fdik_session_verified = False
         self._abba_split_ffe0 = False
         self._is_heatgenie_device = False
@@ -3389,14 +3390,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             async with asyncio.timeout(timeout):
                 for _ in range(2 if require_bd else 1):
                     self._notification_data = None
+                    self._fdik_poll_reply = None
                     await self._write_gatt(ProtocolFDIK.STATUS_REQUEST)
                     for _ in range(max(1, int(timeout / 0.05))):
-                        if self._notification_data is not None:
+                        if self._fdik_poll_reply is not None:
                             break
                         await asyncio.sleep(0.05)
-                    if self._notification_data is None:
+                    if self._fdik_poll_reply is None:
                         return False
-                    if not require_bd or self._notification_data[2] == 0xBD:
+                    if not require_bd or self._fdik_poll_reply == 0xBD:
                         return True
         except (BleakError, TimeoutError) as err:
             self._logger.debug("FDIK status probe failed: %s", err)
@@ -3411,9 +3413,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if parsed is None:
             return
         if data[2] != 0xBD:
-            if data[2] == 0xDD and self._fdik_probe_active:
+            if data[2] == 0xDD and self._fdik_probe_active and self._fdik_poll_reply is None:
                 # Before the first BD, a DD can prompt another query but cannot identify the heater.
-                self._notification_data = data
+                self._fdik_poll_reply = 0xDD
                 if self._fdik_session_verified:
                     self.data.update(parsed)
             elif data[2] == 0xED and self._fdik_session_verified:
@@ -3439,6 +3441,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self.data["connected"] = True
         self._apply_ui_temperature_offset()
         self._notification_data = data
+        if self._fdik_probe_active:
+            self._fdik_poll_reply = 0xBD
 
     async def async_fdik_control(self, command: int, argument: int) -> bool:
         """Send one FDIK control and publish any status received in the transaction."""

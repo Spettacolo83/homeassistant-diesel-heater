@@ -240,3 +240,20 @@ async def test_alternating_status_fault_and_control_echo():
     assert await coordinator._send_command(1, 0)
     assert coordinator.data["running_step"] == source.RUNNING_STEP_COOLDOWN
     assert coordinator.data["supply_voltage"] == 12
+
+
+@pytest.mark.asyncio
+async def test_unrelated_notification_does_not_satisfy_fdik_poll():
+    coordinator, client, writer, notifier, _ = setup_transport()
+    coordinator._client = client
+    coordinator._active_char_uuid = notifier.uuid
+    coordinator._characteristic = notifier
+    coordinator._abba_write_char = writer
+    coordinator._protocol_mode = PROTOCOL_MODE_FDIK
+    coordinator._fdik_session_verified = True
+
+    async def reply(*args, **kwargs):
+        coordinator._notification_data = bytearray.fromhex("abba00000000")
+
+    client.write_gatt_char.side_effect = reply
+    assert not await coordinator._probe_fdik_status(timeout=0.05, require_bd=False)
