@@ -22,15 +22,11 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
-from .faults import error_name
-from .const import (
-    DOMAIN,
-    RUNNING_MODE_NAMES,
-    RUNNING_STEP_NAMES,
-    CONF_NEO_CONTROLLER_TYPE,
-)
-from .temperature import NativeTemperatureMixin
+from .const import CONF_NEO_CONTROLLER_TYPE, DOMAIN, RUNNING_MODE_MANUAL, RUNNING_STEP_RUNNING
 from .coordinator import VevorHeaterCoordinator
+from .faults import error_name
+from .operating_state import reported_running_mode, reported_running_step
+from .temperature import NativeTemperatureMixin
 
 
 try:
@@ -131,6 +127,7 @@ async def async_setup_entry(
 
     if coordinator.is_warm_drive_controller:
         entities.append(VevorMotorSpeedSensor(coordinator))
+    if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller:
         entities.append(VevorPumpFrequencySensor(coordinator))
     if coordinator.is_warm_drive_controller:
         entities.append(
@@ -377,15 +374,12 @@ class VevorHeaterOffsetSensor(VevorSensorBase):
     @property
     def native_value(self) -> int | None:
         """Return the state."""
-        return self.coordinator.data.get("heater_offset", 0)
+        return self.coordinator.data.get("heater_offset")
 
     @property
     def available(self) -> bool:
-        """Return if entity is available."""
-        if not self.coordinator.last_update_success:
-            return False
-        # Hcalory doesn't support temperature offset commands (@Xev, issue #34)
-        return self.coordinator.protocol_mode != 7
+        """Return whether a supported controller has supplied an offset."""
+        return self.coordinator.protocol_mode != 7 and super().available
 
 
 class VevorSupplyVoltageSensor(VevorSensorBase):
@@ -418,22 +412,7 @@ class VevorRunningStepSensor(VevorSensorBase):
     @property
     def native_value(self) -> str | None:
         """Return the state."""
-        if self.coordinator.protocol_mode == 8:
-            raw_state = self.coordinator.data.get("heatgenie_raw_state")
-            return {
-                0: "Resetting",
-                1: "Ignition",
-                2: "Temperature Control",
-                3: "Manual Control",
-                4: "Cooldown",
-                5: "Standby",
-                6: "Error",
-                7: "Manual Fuel Pump",
-                8: "Ventilation",
-                9: "Start/Stop Mode",
-            }.get(raw_state, f"Unknown ({raw_state})")
-        step = self.coordinator.data.get("running_step")
-        return RUNNING_STEP_NAMES.get(step, f"Unknown ({step})")
+        return reported_running_step(self.coordinator)
 
 
 class VevorRunningModeSensor(VevorSensorBase):
@@ -448,8 +427,12 @@ class VevorRunningModeSensor(VevorSensorBase):
     @property
     def native_value(self) -> str | None:
         """Return the state."""
+        if (reported := reported_running_mode(self.coordinator)) is not None:
+            return reported
         mode = self.coordinator.data.get("running_mode")
-        return RUNNING_MODE_NAMES.get(mode, f"Unknown ({mode})")
+        if mode is None or mode == RUNNING_MODE_MANUAL:
+            return None
+        return f"Unknown ({mode})"
 
 
 class VevorSetLevelSensor(VevorSensorBase):
@@ -504,7 +487,7 @@ class VevorMotorSpeedSensor(VevorSensorBase):
 
 
 class VevorPumpFrequencySensor(VevorSensorBase):
-    """Live dosing-pump frequency reported by the Warm Drive status frame."""
+    """Live dosing-pump frequency reported by the DZ06 Neo status frame."""
 
     _attr_icon = "mdi:pump"
     _attr_device_class = SensorDeviceClass.FREQUENCY
@@ -519,7 +502,10 @@ class VevorPumpFrequencySensor(VevorSensorBase):
     @property
     def native_value(self) -> float | None:
         """Return the pump frequency in Hz."""
-        return self.coordinator.data.get("pump_frequency")
+        frequency = self.coordinator.data.get("pump_frequency")
+        if frequency == 0 and self.coordinator.data.get("running_step") == RUNNING_STEP_RUNNING:
+            return None
+        return frequency
 
 
 class VevorErrorCodeSensor(VevorSensorBase):
@@ -811,7 +797,7 @@ class VevorLastRefueledSensor(VevorSensorBase):
     @property
     def available(self) -> bool:
         """Return if entity is available."""
-        return self.coordinator.data.get("last_refueled") is not None
+        return self.native_value is not None
 
 
 class VevorFuelConsumedSinceResetSensor(VevorSensorBase):

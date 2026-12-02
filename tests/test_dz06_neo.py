@@ -21,6 +21,7 @@ from custom_components.diesel_heater.const import (
     RUNNING_STEP_VENTILATION,
 )
 from custom_components.diesel_heater.coordinator import VevorHeaterCoordinator
+from custom_components.diesel_heater.sensor import VevorProtocolSensor, VevorPumpFrequencySensor
 
 from . import conftest  # noqa: F401
 
@@ -1089,7 +1090,7 @@ def test_warm_drive_fuel_falls_back_without_pump_flow() -> None:
         {"pump_frequency": 5.5, "running_step": RUNNING_STEP_RUNNING, "set_level": None}
     )
 
-    assert coordinator._warm_drive_fuel_rate() is None
+    assert coordinator._neo_pump_fuel_rate() is None
     assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.16)
 
 
@@ -1107,3 +1108,49 @@ def test_warm_drive_hourly_rate_uses_pump_frequency() -> None:
 
     assert coordinator.data["hourly_fuel_consumption"] == 0.44
     assert coordinator._fuel_consumed_since_reset == pytest.approx(0.4356)
+
+
+@pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
+@pytest.mark.parametrize(
+    ("frequency_byte", "sensor_frequency", "estimated_litres"),
+    [(0, None, 0.16), (25, 2.5, 0.198)],
+)
+def test_neo_config_and_temperature_status_drive_pump_sensors_and_fuel_totals(
+    name, frequency_byte, sensor_frequency, estimated_litres
+) -> None:
+    coordinator = coordinator_for_layout(True, name=name)
+    coordinator.address = "AA:BB:CC:DD:EE:FF"
+    coordinator._total_fuel_consumed = 0.0
+    coordinator._daily_fuel_consumed = 0.0
+    coordinator._fuel_consumed_since_reset = 0.0
+    config = neo_config_response()
+    config[16] = 1  # 22 mL per 1000 strokes
+    coordinator._notification_callback(FFF2, config)
+    coordinator._notification_callback(FFF2, _warm_drive_status(2, 20, frequency_byte))
+    coordinator._update_fuel_tracking(3600)
+
+    pump = VevorPumpFrequencySensor(coordinator)
+    assert VevorProtocolSensor(coordinator).native_value == "DZ06 Neo"
+    assert coordinator.data["running_mode"] == RUNNING_MODE_TEMPERATURE
+    assert pump.native_value == sensor_frequency
+    assert coordinator.data["hourly_fuel_consumption"] == round(estimated_litres, 2)
+    assert coordinator._total_fuel_consumed == pytest.approx(estimated_litres)
+    assert coordinator._daily_fuel_consumed == pytest.approx(estimated_litres)
+    assert coordinator._fuel_consumed_since_reset == pytest.approx(estimated_litres)
+
+    coordinator._notification_callback(FFF2, _warm_drive_status(2, 20, 0, raw_state=7))
+    coordinator._update_fuel_tracking(3600)
+    assert pump.native_value == 0
+    assert coordinator.data["hourly_fuel_consumption"] == 0
+    assert coordinator._total_fuel_consumed == pytest.approx(estimated_litres)
+
+
+def test_neo_protocol_name_survives_disconnect_after_status() -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._notification_callback(FFF2, _warm_drive_status(2, 20, 25))
+    coordinator._characteristic = None
+
+    assert coordinator.protocol_name == "DZ06 Neo"
+
+    coordinator._protocol_mode = 5
+    assert coordinator.protocol_name == "ABBA (HeaterCC)"
