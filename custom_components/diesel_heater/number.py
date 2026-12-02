@@ -9,6 +9,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime, UnitOfVolume
 
 from . import VevorHeaterConfigEntry
+from .capabilities import controller_capabilities
 from .const import (
     ABBA_MAX_LEVEL,
     DOMAIN,
@@ -39,39 +40,28 @@ async def async_setup_entry(
     """Set up Vevor Heater number entities.
 
     Entities are created conditionally based on the detected BLE protocol.
-    Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
-    mode = coordinator.protocol_mode
+    capabilities = controller_capabilities(coordinator)
 
-    if mode == 9:
-        # ThermoConnect exposes level and setpoint only for air controllers.
-        entities: list[NumberEntity] = []
-        if coordinator.data.get("cronus_controller_type") == "air":
-            entities.extend([
-                VevorHeaterLevelNumber(coordinator),
-                VevorHeaterTemperatureNumber(coordinator),
-            ])
-        if coordinator.has_cronus_fuel_estimate:
-            entities.extend([
-                VevorTankCapacityNumber(coordinator),
-                VevorCurrentFuelLevelNumber(coordinator),
-            ])
-    else:
-        entities = [
-            VevorHeaterTemperatureNumber(coordinator),
+    entities: list[NumberEntity] = []
+    if capabilities["level_number"]:
+        entities.append(VevorHeaterLevelNumber(coordinator))
+    if capabilities["target_temperature"]:
+        entities.append(VevorHeaterTemperatureNumber(coordinator))
+    if capabilities["fuel"]:
+        entities.extend([
             VevorTankCapacityNumber(coordinator),
             VevorCurrentFuelLevelNumber(coordinator),
+        ])
+    if capabilities["burnoff"]:
+        entities.extend([
             VevorBurnoffDurationNumber(coordinator),
             VevorBurnoffAfterCyclesNumber(coordinator),
             VevorBurnoffAfterHoursNumber(coordinator),
-        ]
-        if not coordinator.is_dz06_neo:
-            entities.insert(0, VevorHeaterLevelNumber(coordinator))
-
-        # Offset number (encrypted + CBFF protocols only)
-        if mode in (0, 2, 4, 6) and coordinator.is_dz06_neo is not True:
-            entities.append(VevorHeaterOffsetNumber(coordinator))
+        ])
+    if capabilities["heater_offset"]:
+        entities.append(VevorHeaterOffsetNumber(coordinator))
 
     async_add_entities(entities)
 
@@ -142,9 +132,9 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
             )
 
         # Check if in Temperature mode (RUNNING_MODE_TEMPERATURE = 1)
-        from .const import RUNNING_MODE_TEMPERATURE
+        from .const import RUNNING_MODE_MAX_HEAT, RUNNING_MODE_TEMPERATURE
         running_mode = self.coordinator.data.get("running_mode")
-        if running_mode == RUNNING_MODE_TEMPERATURE:
+        if running_mode in (RUNNING_MODE_TEMPERATURE, RUNNING_MODE_MAX_HEAT):
             return False
 
         return True

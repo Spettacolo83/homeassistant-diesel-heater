@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import VevorHeaterConfigEntry
+from .capabilities import controller_capabilities
 from .const import (
     BACKLIGHT_OPTIONS,
     CBFF_LANGUAGE_OPTIONS,
@@ -17,8 +18,11 @@ from .const import (
     LANGUAGE_OPTIONS,
     PUMP_TYPE_OPTIONS,
     RUNNING_MODE_LEVEL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
     RUNNING_MODE_NAMES,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
@@ -42,42 +46,30 @@ async def async_setup_entry(
     """Set up Vevor Heater select from config entry.
 
     Entities are created conditionally based on the detected BLE protocol.
-    Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
-    mode = coordinator.protocol_mode
+    capabilities = controller_capabilities(coordinator)
 
-    if mode == 9:
+    if capabilities["cronus"]:
         # ThermoConnect makes the four-mode control editable only for air.
         # Water mode is exposed as read-only telemetry instead.
         entities: list[SelectEntity] = (
             [CronusModeSelect(coordinator)]
-            if coordinator.data.get("cronus_controller_type") == "air"
+            if capabilities["cronus_air"]
             else []
         )
     else:
         entities = [VevorHeaterModeSelect(coordinator)]
 
-    # Warm Drive has its own app-defined tank/pump configuration fields.
-    if coordinator.is_warm_drive_controller is True:
-        entities.extend([
-            VevorHeaterPumpTypeSelect(coordinator),
-            VevorHeaterTankVolumeSelect(coordinator),
-        ])
-    elif mode in (0, 4, 6) and coordinator.is_dz06_neo is not True:
-        entities.extend([
-            VevorHeaterLanguageSelect(coordinator),
-            VevorHeaterPumpTypeSelect(coordinator),
-            VevorHeaterTankVolumeSelect(coordinator),
-        ])
-
-    # Backlight select (encrypted + CBFF protocols)
-    if mode in (0, 2, 4, 6) and coordinator.is_dz06_neo is not True:
+    if capabilities["language"]:
+        entities.append(VevorHeaterLanguageSelect(coordinator))
+    if capabilities["pump_type"]:
+        entities.append(VevorHeaterPumpTypeSelect(coordinator))
+    if capabilities["tank_volume"]:
+        entities.append(VevorHeaterTankVolumeSelect(coordinator))
+    if capabilities["backlight"]:
         entities.append(VevorBacklightSelect(coordinator))
-
-    # High Altitude Mode (Hcalory MVP2 only - 3 modes: Disabled, Mode 1, Mode 2)
-    # @Xev: Hcalory needs selector instead of binary switch (issue #34)
-    if mode == 7:
+    if capabilities["hcalory_altitude"]:
         entities.append(VevorHighAltitudeModeSelect(coordinator))
 
     async_add_entities(entities)
@@ -188,6 +180,10 @@ class VevorHeaterModeSelect(SelectEntity):
         ):
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
 
+        if self.coordinator.protocol_mode == 6 and self.coordinator.supports_cbff_max_heat:
+            base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_MAX_HEAT])
+        if self.coordinator.supports_aa_max_heat is True:
+            base_options.append(AA_MAX_HEAT_NAME)
         return base_options
 
     @property
@@ -213,6 +209,9 @@ class VevorHeaterModeSelect(SelectEntity):
         if option not in self._writable_options():
             # Display-only states may appear as options, including after a
             # state transition that removed them from the current list.
+            return
+        if option == AA_MAX_HEAT_NAME:
+            await self.coordinator.async_set_mode(AA_MAX_HEAT_MODE)
             return
         for mode, name in RUNNING_MODE_NAMES.items():
             if name == option:
