@@ -1,17 +1,19 @@
 """Button platform for Vevor Diesel Heater."""
 from __future__ import annotations
 
-PARALLEL_UPDATES = 1
-
 from homeassistant.components.button import ButtonEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
-from .const import DOMAIN
+from .capabilities import controller_capabilities
+from .const import DOMAIN, PROTOCOL_MODE_FDIK, RUNNING_MODE_LEVEL, RUNNING_MODE_TEMPERATURE
 from .coordinator import VevorHeaterCoordinator
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -21,20 +23,60 @@ async def async_setup_entry(
 ) -> None:
     """Set up Vevor Heater buttons."""
     coordinator = entry.runtime_data
-    if coordinator.protocol_mode == 9:
-        if coordinator.has_cronus_fuel_estimate:
-            async_add_entities([VevorResetFuelLevelButton(coordinator)])
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+        async_add_entities([
+            FDIKControlButton(coordinator, "level_up", "Level Up", 5, 1),
+            FDIKControlButton(coordinator, "level_down", "Level Down", 5, -1),
+            FDIKControlButton(coordinator, "level_mode", "Select Level Mode", 2, RUNNING_MODE_LEVEL),
+            FDIKControlButton(
+                coordinator, "temperature_mode", "Select Temperature Mode", 2, RUNNING_MODE_TEMPERATURE
+            ),
+        ])
         return
+    capabilities = controller_capabilities(coordinator)
+    entities: list[ButtonEntity] = []
+    if capabilities["time_sync"]:
+        entities.append(VevorTimeSyncButton(coordinator))
+    if capabilities["fuel"]:
+        entities.append(VevorResetFuelLevelButton(coordinator))
+    if capabilities["burnoff"]:
+        entities.extend([
+            VevorPowerOffNowButton(coordinator),
+            VevorRunBurnoffButton(coordinator),
+        ])
+    if coordinator.supports_fuel_priming is True:
+        entities.extend([
+            VevorFuelPrimingButton(coordinator, start=True),
+            VevorFuelPrimingButton(coordinator, start=False),
+        ])
+    if entities:
+        async_add_entities(entities)
 
-    entities = [
-        VevorResetFuelLevelButton(coordinator),
-        VevorPowerOffNowButton(coordinator),
-        VevorRunBurnoffButton(coordinator),
-    ]
-    if coordinator.supports_time_sync:
-        entities.insert(0, VevorTimeSyncButton(coordinator))
 
-    async_add_entities(entities)
+class FDIKControlButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):
+    """Expose an app button when the selected mode or target cannot be read back."""
+
+    _attr_has_entity_name = True
+
+    def __init__(
+        self, coordinator: VevorHeaterCoordinator, key: str, name: str, command: int, argument: int
+    ) -> None:
+        super().__init__(coordinator)
+        self._attr_name = name
+        self._attr_unique_id = f"{coordinator.address}_fdik_{key}"
+        self._attr_device_info = {
+            "identifiers": {(DOMAIN, coordinator.address)},
+            "name": "FDIK Diesel Heater",
+            "manufacturer": "FDIK",
+            "model": "A5.0 protocol",
+        }
+        self._command = command
+        self._argument = argument
+
+    async def async_press(self) -> None:
+        """Send the corresponding app command once."""
+        if not await self.coordinator.async_fdik_control(self._command, self._argument):
+            raise HomeAssistantError(f"Could not send {self.name} to FDIK heater")
 
 
 class VevorTimeSyncButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):
@@ -165,3 +207,29 @@ class VevorRunBurnoffButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEnt
     async def async_press(self) -> None:
         """Handle the button press."""
         await self.coordinator.async_run_burnoff()
+
+
+class VevorFuelPrimingButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity):
+    """Operate the controller's built-in timed maintenance cycle."""
+
+    _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:fuel"
+
+    def __init__(self, coordinator: VevorHeaterCoordinator, *, start: bool) -> None:
+        """Initialize the press action for this heater."""
+        super().__init__(coordinator)
+        self._start = start
+        self._attr_name = "Prime Fuel Pump" if start else "Stop Fuel Priming"
+        self._attr_unique_id = f"{coordinator.address}_{'start' if start else 'stop'}_fuel_priming"
+        self._attr_device_info = {"identifiers": {(DOMAIN, coordinator.address)}}
+
+    @property
+    def available(self) -> bool:
+        """Only offer actions in the controller's relevant reported state."""
+        return self.coordinator.fuel_priming_ready if self._start else self.coordinator.fuel_priming_mode
+
+    async def async_press(self) -> None:
+        """Request the selected action and surface missing confirmation."""
+        if not await self.coordinator.async_set_fuel_priming(start=self._start):
+            raise HomeAssistantError("The heater did not confirm the requested fuel priming action")

@@ -17,6 +17,7 @@ shared UUIDs require the characteristic directions and a valid status frame.
 | 7 | Hcalory MVP1/MVP2 | Hcalory envelope and status layout | [Hcalory](HCALORY.md) |
 | 8 | HeatGenie / Boygu | `AA` register report with `F2` status type | [HeatGenie](HEATGENIE.md) |
 | 9 | Webasto Cronus | ThermoConnect record protocol | [Cronus](CRONUS.md) |
+| 10 | FDIK A5.0 | Six-byte AA55 commands, seven-byte AA55BD status | [FDIK](FDIK.md) |
 
 Warm Drive is a separately identified split-FFF0 controller profile, documented in [Warm Drive](WARM_DRIVE.md). It is not assigned a generic numeric protocol mode because it is selected by its exact identity and verified transport.
 
@@ -30,6 +31,7 @@ not a claim about every FFF0 device.
 | --- | --- | --- |
 | AA55 / AA66 | FFE0 | FFE1 read/write/notify; frame selects AA55 or AA66 |
 | ABBA legacy | FFF0 | FFF1 notify and FFF2 write; `AB BA` status validates the protocol |
+| FDIK A5.0 | FFF0 | FFF1 notify and FFF2 write; valid AA55BD reply to the FDIK status query |
 | CBFF / Sunster V2.1 | FFF0 | Verified session plus CBFF/FEAA protocol; `AA77` starts encrypted V2.1 handling |
 | Hcalory MVP variants | FFF0 or BD39 | APK-identified variant plus the verified FFF2/FFF1 or BDF7/BDF8 characteristic pair |
 | Warm Drive / MUDIRO | FFF0 | Exact `Air Heater` identity, FFF1 write and FFF2 notify, then the app-defined 5C16/5A25 exchange |

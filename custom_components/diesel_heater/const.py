@@ -1,5 +1,6 @@
 """Constants for the Diesel Heater integration."""
-from typing import Final
+from collections.abc import Mapping
+from typing import Any, Final
 
 # Re-export all protocol constants from the diesel-heater-ble PyPI package.
 # This allows entity files to keep using `from .const import X` unchanged.
@@ -18,6 +19,7 @@ from diesel_heater_ble.const import (  # noqa: F401
     ABBA_CMD_VENTILATION,
     ABBA_ERROR_NAMES,
     ABBA_STATUS_MAP,
+    CBFF_MAX_HEAT_MAINBOARD_TYPES,
     CBFF_RUN_STATE_ON,
     ENCRYPTION_KEY,
     ERROR_NAMES,
@@ -32,8 +34,10 @@ from diesel_heater_ble.const import (  # noqa: F401
     PROTOCOL_HEADER_ABBA,
     PROTOCOL_HEADER_BAAB,
     PROTOCOL_HEADER_CBFF,
+    PROTOCOL_MODE_FDIK,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MANUAL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_NAMES,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
@@ -436,7 +440,25 @@ PROTOCOL_MODE_NAMES: Final = {
     7: "Hcalory",
     8: "HeatGenie",
     9: "Webasto Cronus",
+    PROTOCOL_MODE_FDIK: "FDIK A5.0",
 }
+
+AA_MAX_HEAT_MODE: Final = 4
+AA_MAX_HEAT_NAME: Final = "Max Heat"
+
+
+def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
+    """Return the confirmed level limit of the active heater protocol."""
+    if protocol_mode == 5:
+        return ABBA_MAX_LEVEL
+    if protocol_mode in (2, 4):
+        limit = data.get("aa_level_limit")
+    elif protocol_mode == 6:
+        limit = data.get("cbff_level_limit")
+    else:
+        return MAX_LEVEL
+    return limit if isinstance(limit, int) and limit in (4, 5) else MAX_LEVEL
+
 
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"

@@ -12,7 +12,7 @@
 
 > This is a maintained fork of the original [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), enhanced with HACS 2.0+ compatibility, multi-brand support, and additional improvements.
 
-Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, and Webasto ThermoConnect Cronus controllers.
+Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, Webasto ThermoConnect Cronus, and FDIK A5.0 controllers using the six-byte protocol.
 
 ## Features
 
@@ -67,6 +67,7 @@ This integration supports **multiple protocols** and has been tested with variou
 | CBFF/FEAA | Sunster | Double XOR encryption variant |
 | Hcalory MVP1/MVP2 | Hcalory | Hcalory controller variants, including HBU1S |
 | HeatGenie / Boygu | Heat Genie | Register protocol with optional probes and component state bits |
+| FDIK A5.0 | Parking Heater | [Six-byte AA55 controls and status](docs/protocols/FDIK.md) |
 | Webasto Cronus | ThermoConnect | Record protocol for air and water controllers |
 | Warm Drive / MUDIRO | Warm Drive | Exact `Air Heater` identity; air and water variants |
 | MaXpeedingRods | MaXpeedingRods | [Bluetooth product ID vmdizama](docs/protocols/MaXpeedingRods.md) |
@@ -280,6 +281,7 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Hcalory MVP1/MVP2 | Baseline except Altitude, plus Auto Start/Stop, Temperature Unit, and the three-position High Altitude Mode select | No auto-offset, timer, component bits, or intake/outlet probes |
 | Webasto Cronus | ThermoConnect Mode, controller-specific temperatures and durations, Continuous Run, and Interlock | Air and water capabilities differ; see the Cronus section below |
 | HeatGenie / Boygu | Baseline, Temperature Unit, optional Intake/Outlet Temperature, and Fuel Pump/Fan/Glow Plug binary sensors | No auto-offset, timer, or controller configuration selects |
+| FDIK A5.0 | Power, Level Up/Down, heating mode buttons, interior temperature, voltage, running step and protocol | See [FDIK setup and control details](docs/protocols/FDIK.md) |
 | Warm Drive / MUDIRO | Established air-heater baseline, Motor Speed, and Fire Temperature; water controllers additionally report Hot Water and Water Temperature | Exact `Air Heater` identity and verified split FFF0 transport only; no CO, component-state bits, timer, or time-sync entity |
 | MaXpeedingRods | MaXpeedingRods | [Bluetooth product ID vmdizama](docs/protocols/MaXpeedingRods.md) |
 
@@ -585,7 +587,7 @@ content: |
 
 ## Protocol Details
 
-This integration communicates via Bluetooth LE and supports nine protocol modes across the AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, and ThermoConnect families. See the [protocol reference](docs/protocols/README.md) for the validated transport, frame, and command details.
+This integration communicates via Bluetooth LE and supports ten protocol modes across the AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, ThermoConnect, and FDIK families. See the [protocol reference](docs/protocols/README.md) for the validated transport, frame, and command details.
 
 ### AA55/AA66 Protocol (AirHeaterBLE heaters)
 
