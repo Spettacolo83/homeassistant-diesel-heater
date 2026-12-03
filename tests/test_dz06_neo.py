@@ -59,6 +59,7 @@ def coordinator_for_layout(
     from custom_components.diesel_heater.ble_operation import BleOperationLock
     coordinator._ble_operation_lock = BleOperationLock()
     coordinator._ble_refresh_pending = False
+    coordinator._release_between_polls = False
     coordinator._protocol_mode = 0
     coordinator._ble_device = SimpleNamespace(name=name)
     coordinator._heater_uses_fahrenheit = False

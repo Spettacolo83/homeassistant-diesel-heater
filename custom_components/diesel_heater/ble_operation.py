@@ -44,7 +44,7 @@ async def transaction_context(coordinator, method="control"):
                     await coordinator._prepare_ble_operation(method)
                 yield
             finally:
-                if outer:
+                if outer and method not in ("_async_recover_internally", "maintenance"):
                     await coordinator._finish_ble_operation()
     finally:
         if outer and entered and coordinator._ble_refresh_pending:

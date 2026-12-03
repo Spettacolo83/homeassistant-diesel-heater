@@ -183,6 +183,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             config_entry=config_entry,
         )
 
+        # Options changes reload the entry. Keep the old coordinator's policy
+        # intact until it has finished unloading its own connection.
+        self._release_between_polls = config_entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
         self._ble_release_pending = False
         self._ble_idle_released = False
         self._ble_operation_lock = BleOperationLock()
@@ -1791,7 +1794,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     @property
     def release_between_polls(self) -> bool:
         """Return the per-entry policy independently of Bluetooth discovery."""
-        return self.config_entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
+        return self._release_between_polls
 
     async def _prepare_ble_operation(self, method: str) -> None:
         """Restore a session and confirm protocol-native status before controls."""

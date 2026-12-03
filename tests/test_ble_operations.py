@@ -13,7 +13,6 @@ import pytest
 
 from custom_components.diesel_heater import coordinator as source
 from custom_components.diesel_heater.ble_operation import BleOperationLock, ble_transaction
-from custom_components.diesel_heater.const import CONF_CONNECTION_POLICY, CONNECTION_RELEASE
 from diesel_heater_ble import ProtocolHcalory
 
 from .test_coordinator import create_mock_coordinator
@@ -75,8 +74,7 @@ async def test_heatgenie_second_and_third_poll_use_passive_f2_without_reconnect(
 @pytest.mark.parametrize("release", [False, True])
 async def test_hcalory_authentication_and_notifications_across_polls(release):
     h = heater()
-    if release:
-        h.config_entry.data[CONF_CONNECTION_POLICY] = CONNECTION_RELEASE
+    h._release_between_polls = release
     h._protocols[7] = ProtocolHcalory()
     c = client_for(
         source.HCALORY_MVP2_SERVICE_UUID,
@@ -111,8 +109,7 @@ async def test_hcalory_authentication_and_notifications_across_polls(release):
 @pytest.mark.parametrize("release", [False, True])
 async def test_warm_drive_startup_reads_and_configuration_cache_across_polls(release):
     h = heater()
-    if release:
-        h.config_entry.data[CONF_CONNECTION_POLICY] = CONNECTION_RELEASE
+    h._release_between_polls = release
     h._ble_device.name = "Air Heater"
     c = client_for(
         source.ABBA_SERVICE_UUID,

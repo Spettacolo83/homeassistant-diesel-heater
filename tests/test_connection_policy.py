@@ -16,6 +16,7 @@ def releasing_heater(mode=4):
     h = heater()
     h._protocol_mode = mode
     h.config_entry.data[CONF_CONNECTION_POLICY] = CONNECTION_RELEASE
+    h._release_between_polls = True
     h._stopping = False
     h._ble_release_pending = False
     h._active_char_uuid = "aa66-notify"
@@ -43,6 +44,7 @@ async def test_each_protocol_releases_with_stored_option(mode):
 async def test_default_persistent_for_every_protocol(mode):
     h, c = releasing_heater(mode)
     h.config_entry.data.pop(CONF_CONNECTION_POLICY)
+    h._release_between_polls = False
     await h._finish_ble_operation()
     c.disconnect.assert_not_awaited()
 
@@ -176,7 +178,7 @@ async def test_repeated_cancel_does_not_unlock_before_disconnect_finishes():
 
     async def operation():
         async with transaction_context(h, "maintenance"):
-            pass
+            await h._cleanup_connection()
 
     task = asyncio.create_task(operation())
     await started.wait()
@@ -242,8 +244,12 @@ async def test_options_default_roundtrip_survives_new_coordinator_policy_read():
     assert field.default() == CONNECTION_PERSISTENT
     await flow.async_step_init({CONF_CONNECTION_POLICY: CONNECTION_RELEASE})
     updated = flow.hass.config_entries.async_update_entry.call_args.kwargs["data"]
-    h = heater()
-    h.config_entry.data = updated
+    from custom_components.diesel_heater.coordinator import VevorHeaterCoordinator
+
+    flow.hass.config_entries.async_schedule_reload.assert_called_once()
+    fixture = heater()
+    fixture.config_entry.data = updated
+    h = VevorHeaterCoordinator(fixture.hass, fixture._ble_device, fixture.config_entry)
     h._protocol_mode = 4
     assert h.release_between_polls
     h._protocol_mode = 8
@@ -587,7 +593,7 @@ async def test_recovery_is_not_blocked_by_the_client_it_needs_to_recover():
         # Recovery's body gets a chance to recover the local adapter first.
         h._release_ble_connection.assert_not_awaited()
         assert h._client is client
-    h._release_ble_connection.assert_awaited_once()
+    h._release_ble_connection.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -672,3 +678,35 @@ async def test_first_release_preserves_neo_identity_through_entry_setup_and_unlo
     assert await integration.async_unload_entry(h.hass, entry)
     assert h._stopping
     client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_options_reload_retains_old_client_until_disconnect_is_confirmed():
+    from custom_components.diesel_heater.const import CONNECTION_PERSISTENT
+
+    h, client = releasing_heater()
+    h.config_entry.data[CONF_CONNECTION_POLICY] = CONNECTION_PERSISTENT
+    assert h.release_between_polls
+    client.disconnect = AsyncMock()  # The old client still reports connected.
+
+    with pytest.raises(Exception, match="did not release"):
+        async with transaction_context(h, "maintenance"):
+            await h._cleanup_connection()
+
+    # No blind second attempt in the transaction finalizer, and no client
+    # replacement until cleanup can confirm the old link really closed.
+    client.disconnect.assert_awaited_once()
+    assert h._client is client
+    assert h._ble_release_pending
+
+
+@pytest.mark.asyncio
+async def test_saving_default_policy_does_not_reload_existing_persistent_entry():
+    from custom_components.diesel_heater.const import CONNECTION_PERSISTENT
+
+    from .test_config_flow import TestOptionsFlow
+
+    flow = TestOptionsFlow()._create_flow()
+    flow._config_entry.runtime_data.protocol_mode = 4
+    await flow.async_step_init({CONF_CONNECTION_POLICY: CONNECTION_PERSISTENT})
+    flow.hass.config_entries.async_schedule_reload.assert_not_called()

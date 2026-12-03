@@ -105,6 +105,7 @@ def create_mock_coordinator() -> VevorHeaterCoordinator:
     from custom_components.diesel_heater.ble_operation import BleOperationLock
     coordinator._ble_operation_lock = BleOperationLock()
     coordinator._ble_refresh_pending = False
+    coordinator._release_between_polls = False
 
     # Set up minimum required attributes
     coordinator.hass = hass

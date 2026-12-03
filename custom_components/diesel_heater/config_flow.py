@@ -449,11 +449,15 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                     new_data[key] = value
 
             reload_fields = {
-                CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT, CONF_CONNECTION_POLICY,
+                CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT,
                 CONF_EXTERNAL_TEMP_SENSOR, CONF_CRONUS_HEATER_MODEL,
             }
             reload_needed = any(
                 self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields
+            )
+            reload_needed |= (
+                self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
+                != new_data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
             )
             self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
             if reload_needed:
