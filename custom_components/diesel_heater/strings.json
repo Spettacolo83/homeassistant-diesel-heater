@@ -9,6 +9,7 @@
   },
   "config": {
     "step": {
+      "mxr": {"title": "MaXpeedingRods Bluetooth heater", "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.", "data": {"device_id": "Device ID", "local_key": "Local key", "sec_key": "Secondary key (if issued)"}},
       "confirm": {
         "description": "Do you want to set up {name}?",
         "data": {
@@ -55,10 +56,14 @@
       "already_configured": "Device is already configured"
     },
     "error": {
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
       "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF"
     }
   },
   "options": {
+    "abort": {"mxr_no_options": "This heater has no additional integration settings."},
     "step": {
       "init": {
         "data": {
@@ -138,6 +143,8 @@
   },
   "entity": {
     "sensor": {
+      "mxr_exchanger": {"name": "Heat exchanger temperature"},
+      "mxr_protocol": {"name": "Protocol"},
       "case_temp": {
         "name": "Case Temperature"
       },
@@ -286,6 +293,8 @@
       }
     },
     "select": {
+      "mxr_mode": {"name": "Running mode", "state": {"smart": "Manual", "auto": "Thermostat"}},
+      "mxr_level": {"name": "Heat level"},
       "running_mode": {
         "name": "Running Mode"
       },
