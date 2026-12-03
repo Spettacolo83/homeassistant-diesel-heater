@@ -624,10 +624,23 @@ async def test_neo_control_uses_last_validated_identity_after_an_unexpected_disc
 async def test_normal_poll_cleans_up_failed_release_before_reusing_transport():
     h, client = releasing_heater()
     h._ble_release_pending = True
-    async with transaction_context(h, "_async_update_data"):
+    _, replacement = releasing_heater()
+
+    async def connect():
+        await h._release_ble_connection()
+        h._client = replacement
+
+    async def status(*_):
         client.disconnect.assert_awaited_once()
-        assert h._client is None
-        assert not h._ble_release_pending
+        assert h._client is replacement
+        return True
+
+    h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
+    h._send_command = AsyncMock(side_effect=status)
+    await h._async_update_data()
+    h._ensure_connected_with_timeout.assert_awaited_once()
+    replacement.disconnect.assert_awaited_once()
+    assert h._client is None
 
 
 @pytest.mark.asyncio
@@ -710,3 +723,47 @@ async def test_saving_default_policy_does_not_reload_existing_persistent_entry()
     flow._config_entry.runtime_data.protocol_mode = 4
     await flow.async_step_init({CONF_CONNECTION_POLICY: CONNECTION_PERSISTENT})
     flow.hass.config_entries.async_schedule_reload.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_persistent_disconnect_failure_reaches_poll_recovery_threshold(monkeypatch):
+    from custom_components.diesel_heater import coordinator as source
+
+    h, client = releasing_heater()
+    h._ble_release_pending = True
+    h._internal_recovery_threshold = 2
+    h._last_internal_recovery_at = 0
+    h._async_recover_internally = AsyncMock(return_value=False)
+    h._send_command = AsyncMock()
+    client.disconnect = AsyncMock()
+    connect = AsyncMock()
+    monkeypatch.setattr(source, "establish_connection", connect)
+
+    for count in (1, 2):
+        with pytest.raises(source.UpdateFailed, match="did not release"):
+            await h._async_update_data()
+        assert h._consecutive_failures == count
+        assert client.disconnect.await_count == count
+        assert h._client is client
+
+    await asyncio.sleep(0)
+    h._async_recover_internally.assert_awaited_once()
+    h._send_command.assert_not_awaited()
+    connect.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("already_closed", [False, True])
+async def test_discard_client_when_transport_confirms_link_closed(already_closed):
+    h, client = releasing_heater()
+
+    async def disconnect():
+        client.is_connected = False
+        raise OSError("Backend already discarded the connection")
+
+    client.is_connected = not already_closed
+    client.disconnect.side_effect = disconnect
+    await h._release_ble_connection()
+    assert h._client is None
+    assert not h._ble_release_pending
+    assert client.disconnect.await_count == (not already_closed)

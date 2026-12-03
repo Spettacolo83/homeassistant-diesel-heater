@@ -1800,11 +1800,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Restore a session and confirm protocol-native status before controls."""
         # Recovery may need to reset its local adapter before a failed client
         # can disconnect. Maintenance also owns transport cleanup.
-        if method in ("_async_recover_internally", "maintenance") or self._stopping:
+        if method in ("_async_update_data", "_async_recover_internally", "maintenance") or self._stopping:
             return
         if getattr(self, "_ble_release_pending", False):
             await self._release_ble_connection()
-        if method == "_async_update_data" or not self.release_between_polls:
+        if not self.release_between_polls:
             return
         expected_protocol = self._protocol_mode
         expected_neo = self.is_dz06_neo or (
@@ -1847,7 +1847,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return
             self.update_interval = timedelta(seconds=max(60, normal))
             # The control's follow-up poll can confirm cooldown on this link.
-            if not self._ble_refresh_pending or self._stopping:
+            # A failed disconnect is retried by the next operation, not again
+            # in this operation's finalizer.
+            if not getattr(self, "_ble_release_pending", False) and (
+                not self._ble_refresh_pending or self._stopping
+            ):
                 await self._release_ble_connection(intentional=True)
 
     async def _release_ble_connection(self, *, intentional: bool = False) -> None:
@@ -1870,7 +1874,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             await client.stop_notify(target)
                     except Exception as err:
                         self._logger.debug("Could not stop heater notifications: %s", err)
-                await client.disconnect()
+                if client.is_connected:
+                    try:
+                        await client.disconnect()
+                    except Exception as err:
+                        if client.is_connected:
+                            raise
+                        self._logger.debug("Heater link disconnected despite a cleanup error: %s", err)
                 if client.is_connected:
                     raise UpdateFailed("Heater disconnect did not release the connection")
                 self._reset_ble_session(preserve_clock=intentional)
@@ -1917,8 +1927,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         await self._check_daily_runtime_reset()
         connected_this_update = False
 
-        if not self._client or not self._client.is_connected:
+        if getattr(self, "_ble_release_pending", False) or not self._client or not self._client.is_connected:
             try:
+                # Include pending disconnects in this failure accounting so
+                # a wedged client can still reach adapter recovery.
                 # Outer timeout: bleak's `connect()` has no default and
                 # hangs forever when the kernel BT adapter is wedged. Without
                 # this cap, _async_update_data awaits indefinitely, the
