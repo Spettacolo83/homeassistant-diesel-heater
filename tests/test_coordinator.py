@@ -176,6 +176,7 @@ def create_mock_coordinator() -> VevorHeaterCoordinator:
     # Connection state
     coordinator.update_interval = timedelta(seconds=15)
     coordinator._last_update_time = None
+    coordinator._last_airheaterble_write = None
     coordinator._command_lock = asyncio.Lock()
     coordinator._warm_drive_config_lock = asyncio.Lock()
     coordinator._neo_poll_native = None

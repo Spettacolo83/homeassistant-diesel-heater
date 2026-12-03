@@ -364,6 +364,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._store = Store(hass, 1, f"{DOMAIN}_{ble_device.address}")
         self._last_update_time: float | None = None
         self._command_lock = asyncio.Lock()
+        self._last_airheaterble_write: float | None = None
         self._warm_drive_config_lock = asyncio.Lock()
         self._neo_poll_native: tuple[int, int, int] | None = None
         self._total_fuel_consumed: float = 0.0
@@ -3475,17 +3476,25 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             and "write" in write_char.properties
             and "write-without-response" not in write_char.properties
         )
-        # AirHeaterBLE's Android Zhimi-BLE plugin maps write type 0 to an
-        # acknowledged GATT write. Include the initial FFE1 status probe
-        # because it is sent before the first AA66 report identifies mode 4.
-        if (
+        airheaterble_frame = (
             self._protocol_mode in (0, 4)
             and char_uuid.lower() == CHARACTERISTIC_UUID
             and len(packet) == 8
             and packet[:2] == b"\xaa\x55"
-            and "write" in write_char.properties
-        ):
-            response = True
+        )
+        if airheaterble_frame:
+            # Android write type 0 is acknowledged. The main page sends at most
+            # one command per one-second tick, including status and clock writes.
+            response = "write" in write_char.properties
+            previous_write = self._last_airheaterble_write
+            if self._protocol_mode == 4 and previous_write is not None:
+                delay = previous_write + 1.0 - time.monotonic()
+                if delay > 0:
+                    client = self._client
+                    await asyncio.sleep(delay)
+                    if self._stopping or self._client is not client:
+                        raise BleakError("Heater session ended before the scheduled write")
+            self._last_airheaterble_write = time.monotonic()
         async with asyncio.timeout(20):
             await self._client.write_gatt_char(write_char, packet, response=response)
         self._logger.debug(
