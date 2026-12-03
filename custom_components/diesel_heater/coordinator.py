@@ -52,7 +52,6 @@ from .const import (
     CONF_AUTO_OFFSET_ENABLED,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
-    IDLE_RELEASE_PROTOCOLS,
     CONF_BURNOFF_AFTER_CYCLES,
     CONF_BURNOFF_AFTER_HOURS,
     CONF_BURNOFF_DURATION,
@@ -185,6 +184,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         )
 
         self._ble_release_pending = False
+        self._ble_idle_released = False
         self._ble_operation_lock = BleOperationLock()
         self._ble_refresh_pending = False
         self.address = ble_device.address
@@ -548,7 +548,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     @property
     def is_dz06_neo(self) -> bool:
-        """Return whether the split-FFF0 Sunster Neo transport is active."""
+        """Identify Neo from the active transport or the last intentional session."""
+        if getattr(self, "_ble_idle_released", False):
+            return self._protocol_mode == 0 and self.data.get("neo_raw_state") is not None
         return bool(
             self._is_abba_device
             and self._characteristic
@@ -1788,59 +1790,71 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     @property
     def release_between_polls(self) -> bool:
-        """Never apply the experimental policy to unconfirmed/other protocols."""
-        return (
-            self._protocol_mode in IDLE_RELEASE_PROTOCOLS
-            and self.config_entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
-        )
+        """Return the per-entry policy independently of Bluetooth discovery."""
+        return self.config_entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
 
     async def _prepare_ble_operation(self, method: str) -> None:
-        """Reconnect and read fresh AA66 status before evaluating control guards."""
+        """Restore a session and confirm protocol-native status before controls."""
         if getattr(self, "_ble_release_pending", False):
             await self._release_ble_connection()
         if not self.release_between_polls:
-            if self._protocol_mode in IDLE_RELEASE_PROTOCOLS:
-                self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
             return
         if method in ("_async_update_data", "_async_recover_internally", "maintenance") or self._stopping:
             return
+        expected_protocol = self._protocol_mode
+        expected_neo = self.is_dz06_neo
         await self._ensure_connected_with_timeout()
-        if not await self._send_command(1, 0) or not self.release_between_polls:
+        if expected_protocol == 9 and self._protocol_mode != 9:
             self._time_synced_this_connection = False
-            raise UpdateFailed("AA66 control refused: fresh status was not received")
+            raise UpdateFailed("Heater control refused: Cronus transport was not rediscovered")
+        if expected_protocol == 9:
+            async with asyncio.timeout(60):
+                await self._async_update_cronus_data()
+            status = True
+        else:
+            async with asyncio.timeout(15):
+                status = await self._send_command(1, 0)
+        if not status or self._protocol_mode != expected_protocol or self.is_dz06_neo != expected_neo:
+            self._time_synced_this_connection = False
+            raise UpdateFailed("Heater control refused: fresh status was not received from the same protocol")
 
     async def _finish_ble_operation(self) -> None:
-        """Release only after the outer AA66 operation has completed its writes."""
+        """Release only after the outer operation has completed its writes."""
         if self.release_between_polls:
-            if self.burnoff_active:
-                self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
+            normal = UPDATE_INTERVAL_HCALORY if self._protocol_mode == 7 else UPDATE_INTERVAL
+            if not self._stopping and (
+                self.burnoff_active or self.data.get("running_step") == RUNNING_STEP_COOLDOWN
+            ):
+                self.update_interval = timedelta(seconds=normal)
                 return
-            self.update_interval = timedelta(seconds=max(60, UPDATE_INTERVAL))
-            await self._release_ble_connection()
+            self.update_interval = timedelta(seconds=max(60, normal))
+            await self._release_ble_connection(intentional=True)
 
-    async def _release_ble_connection(self) -> None:
+    async def _release_ble_connection(self, *, intentional: bool = False) -> None:
         """Bound and confirm release; retain a failed client for cleanup retry."""
         client = self._client
         if client is None:
             self._ble_release_pending = False
             return
+        intentional = intentional and client.is_connected
         self._ble_release_pending = True
+        self._ble_idle_released = False
 
         async def disconnect():
             async with asyncio.timeout(10):
+                await self._cancel_pending_ble_handshake()
                 if client.is_connected and self._active_char_uuid:
                     try:
                         async with asyncio.timeout(3):
-                            await client.stop_notify(self._active_char_uuid)
+                            target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
+                            await client.stop_notify(target)
                     except Exception as err:
-                        self._logger.debug("AA66 stop notifications: %s", err)
+                        self._logger.debug("Could not stop heater notifications: %s", err)
                 await client.disconnect()
                 if client.is_connected:
-                    raise UpdateFailed("AA66 disconnect did not release the connection")
-                # No other operation may replace this client while holding our lock.
-                self._client = None
-                self._characteristic = None
-                self._active_char_uuid = None
+                    raise UpdateFailed("Heater disconnect did not release the connection")
+                self._reset_ble_session(preserve_clock=intentional)
+                self._ble_idle_released = intentional
                 self._ble_release_pending = False
 
         cleanup = asyncio.create_task(disconnect())
@@ -2096,13 +2110,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # A new connection must read its own metadata, even after cancelled cleanup.
         self._cbff_metadata_requested = False
 
-
-        if self.release_between_polls and self._client is not None:
-            # A retained, unexpectedly disconnected client is a real reconnect;
-            # intentional idle release sets the handle to None instead.
-            self._time_synced_this_connection = False
-        # Clean up any stale client before attempting new connection
-        await self._cleanup_connection()
+        # Idle release already cleared the per-connection protocol state.
+        if not getattr(self, "_ble_idle_released", False):
+            await self._cleanup_connection()
+        self._ble_idle_released = False
 
         # Exponential backoff: 5s, 10s, 20s, 40s
         current_time = time.time()
@@ -2428,7 +2439,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if "notify" in self._characteristic.properties or "indicate" in self._characteristic.properties:
                 # The same BDF8 UUID can appear under both BD39 and FFE0.
                 notify_target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
-                await self._client.start_notify(notify_target, self._notification_callback)
+                notify_callback = self._notification_callback
+                if self.release_between_polls:
+                    client = self._client
+
+                    def current_session_callback(sender, data):
+                        if self._client is client and not self._ble_release_pending:
+                            self._notification_callback(sender, data)
+
+                    notify_callback = current_session_callback
+                await self._client.start_notify(notify_target, notify_callback)
                 self._logger.debug("Started notifications on %s", self._active_char_uuid)
             else:
                 self._logger.warning("Characteristic does not support notify")
@@ -3146,15 +3166,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _cleanup_connection(self) -> None:
         """Clean up BLE connection properly."""
+        self._ble_idle_released = False
         if self.release_between_polls or getattr(self, "_ble_release_pending", False):
-            await self._release_ble_connection()
+            if self._client is None:
+                await self._cancel_pending_ble_handshake()
+                self._reset_ble_session()
+            else:
+                await self._release_ble_connection()
             return
-        self._legacy_fff0_candidate = False
         try:
-            handshake_task = getattr(self, "_v21_handshake_task", None)
-            if handshake_task is not None and not handshake_task.done():
-                handshake_task.cancel()
-                await asyncio.gather(handshake_task, return_exceptions=True)
+            await self._cancel_pending_ble_handshake()
             if self._client:
                 try:
                     if self._client.is_connected:
@@ -3180,25 +3201,36 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     self._logger.debug("Error during cleanup: %s", err)
 
         finally:
-            # Never retain a partial session when bounded cleanup is cancelled.
-            self._client = None
-            self._characteristic = None
-            self._active_char_uuid = None
-            self._hcalory_auth_response = None
-            self._heatgenie_last_status_at = 0.0
-            self._heatgenie_status_event.clear()
-            # Reset Hcalory MVP2 password state on disconnect
-            if self._protocol and hasattr(self._protocol, 'reset_password_state'):
-                self._protocol.reset_password_state()
-            # Reset V2.1 handshake state on reconnect.
-            self._v21_handshake_sent = False
-            self._v21_handshake_task = None
-            self._v21_handshake_event.clear()
-            self._v21_handshake_authenticated = None
-            self._warm_drive_board_config = None
-            # Keep the V2.1 initial settings write one-shot across reconnects.
+            self._reset_ble_session()
+
+    async def _cancel_pending_ble_handshake(self) -> None:
+        handshake_task = getattr(self, "_v21_handshake_task", None)
+        if handshake_task is not None and not handshake_task.done():
+            handshake_task.cancel()
+            await asyncio.gather(handshake_task, return_exceptions=True)
+
+    def _reset_ble_session(self, *, preserve_clock: bool = False) -> None:
+        """Clear connection-scoped authentication and received frames."""
+        self._legacy_fff0_candidate = False
+        self._notification_data = None
+        # Never retain a partial session when bounded cleanup is cancelled.
+        self._client = None
+        self._characteristic = None
+        self._active_char_uuid = None
+        self._hcalory_auth_response = None
+        self._heatgenie_last_status_at = 0.0
+        self._heatgenie_status_event.clear()
+        # Reset Hcalory MVP2 password state on disconnect
+        if self._protocol and hasattr(self._protocol, 'reset_password_state'):
+            self._protocol.reset_password_state()
+        # Reset V2.1 handshake state on reconnect.
+        self._v21_handshake_sent = False
+        self._v21_handshake_task = None
+        self._v21_handshake_event.clear()
+        self._v21_handshake_authenticated = None
+        self._warm_drive_board_config = None
+        if not preserve_clock:
             self._time_synced_this_connection = False
-            # The Sunster app retains its equivalent first-send guard per device.
 
     async def _async_password_handshake(self, max_retries: int = 3) -> bool:
         """Send password handshake with retry logic (@Xev optimizations, issue #34).
@@ -4082,7 +4114,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._logger.warning("⚠️ MVP2 authentication failed after retries, but continuing anyway")
                 # Continue anyway - some devices might not require it
 
-        require_aa66_status = command == 1 and self.release_between_polls
+        status_mode = self._protocol_mode if command == 1 and self.release_between_polls else 0
 
         # Retry loop for command sending (@Xev: retry on timeout)
         for attempt in range(1, max_retries + 1):
@@ -4133,13 +4165,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 for i in range(iterations):
                     await asyncio.sleep(0.05)
                     if self._notification_data:
-                        if require_aa66_status:
+                        if status_mode in (1, 2, 3, 4):
                             reply = self._notification_data
-                            if (
-                                len(reply) != 48
-                                or _decrypt_data(reply)[:3] != b"\xaa\x66\x00"
-                                or not self.release_between_polls
-                            ):
+                            encrypted = status_mode in (2, 4)
+                            if encrypted and len(reply) == 48:
+                                reply = _decrypt_data(reply)
+                            header = b"\xaa\x55" if status_mode in (1, 2) else b"\xaa\x66"
+                            lengths = (48,) if encrypted else (18, 20) if status_mode == 1 else (20,)
+                            if len(reply) not in lengths or reply[:3] != header + b"\x00":
                                 self._notification_data = None
                                 continue
                         if (

@@ -1,4 +1,4 @@
-"""Experimental AA66-only release policy, exercising full production methods."""
+"""Opt-in release policy, exercising production transaction and session methods."""
 
 import asyncio
 from types import SimpleNamespace
@@ -30,17 +30,18 @@ def releasing_heater(mode=4):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("mode", [0, 1, 2, 3, 5, 6, 7, 8, 9])
-async def test_unsupported_protocol_never_releases_even_with_stored_option(mode):
+@pytest.mark.parametrize("mode", range(10))
+async def test_each_protocol_releases_with_stored_option(mode):
     h, c = releasing_heater(mode)
     await h._finish_ble_operation()
-    c.disconnect.assert_not_awaited()
-    assert h._client is c
+    c.disconnect.assert_awaited_once()
+    assert h._client is None
 
 
 @pytest.mark.asyncio
-async def test_default_persistent_even_for_aa66_encrypted():
-    h, c = releasing_heater()
+@pytest.mark.parametrize("mode", range(10))
+async def test_default_persistent_for_every_protocol(mode):
+    h, c = releasing_heater(mode)
     h.config_entry.data.pop(CONF_CONNECTION_POLICY)
     await h._finish_ble_operation()
     c.disconnect.assert_not_awaited()
@@ -222,7 +223,7 @@ async def test_disconnect_timeout_retains_handle_until_retry_confirms_release():
 async def test_clock_is_preserved_only_for_intentional_release():
     h, _ = releasing_heater()
     h._time_synced_this_connection = True
-    await h._release_ble_connection()
+    await h._release_ble_connection(intentional=True)
     assert h._time_synced_this_connection
     h._handle_connection_failure(Exception("no fresh status"))
     assert not h._time_synced_this_connection
@@ -246,7 +247,7 @@ async def test_options_default_roundtrip_survives_new_coordinator_policy_read():
     h._protocol_mode = 4
     assert h.release_between_polls
     h._protocol_mode = 8
-    assert not h.release_between_polls
+    assert h.release_between_polls
 
 
 @pytest.mark.asyncio
@@ -315,7 +316,7 @@ async def test_actual_connect_preserves_clock_only_after_intentional_idle_releas
     if unexpected_disconnect:
         old.is_connected = False
     else:
-        await h._release_ble_connection()
+        await h._release_ble_connection(intentional=True)
     new = client_for(source.SERVICE_UUID, characteristic(source.CHARACTERISTIC_UUID, "notify", "write"))
     h._send_wake_up_ping = AsyncMock()
     with patch.object(source, "establish_connection", AsyncMock(return_value=new)):
@@ -340,20 +341,185 @@ async def test_active_burnoff_keeps_connection_until_completion():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("command_byte", [0, 2])
-async def test_read_only_probe_requires_aa66_status_frame(command_byte):
+@pytest.mark.parametrize(("mode", "header", "length"), [(1, 0x55, 20), (2, 0x55, 48), (3, 0x66, 20), (4, 0x66, 48)])
+async def test_read_only_probe_requires_aa_status_frame(mode, header, length, command_byte):
     from diesel_heater_ble.protocol import _encrypt_data
 
     from custom_components.diesel_heater import coordinator as source
 
-    h, _ = releasing_heater()
-    h._protocol = h._protocols[4]
+    h, _ = releasing_heater(mode)
+    h._protocol = h._protocols[mode]
     h._characteristic = SimpleNamespace()
     h._build_command_packet = lambda *_: bytearray(b"status")
-    reply = bytearray(48)
-    reply[:3] = bytes((0xAA, 0x66, command_byte))
+    reply = bytearray(length)
+    reply[:3] = bytes((0xAA, header, command_byte))
 
     async def write(_packet):
-        h._notification_data = _encrypt_data(reply)
+        h._notification_data = _encrypt_data(reply) if length == 48 else reply
 
     h._write_gatt = write
     assert await source.VevorHeaterCoordinator._send_command_unlocked(h, 1, 0, timeout=0.1) is (command_byte == 0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", range(1, 10))
+async def test_control_reconnects_checks_native_status_and_releases_for_each_protocol(mode):
+    h, client = releasing_heater(mode)
+    h._client = None
+    order = []
+
+    async def connect():
+        order.append("connect")
+        h._client = client
+
+    async def status(*_):
+        order.append("status")
+        return True
+
+    h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
+    h._send_command = AsyncMock(side_effect=status)
+    h._async_update_cronus_data = AsyncMock(side_effect=status)
+    async with h.ble_operation():
+        order.append("control")
+    assert order == ["connect", "status", "control"]
+    assert h._send_command.await_count == (mode != 9)
+    assert h._async_update_cronus_data.await_count == (mode == 9)
+    client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("warm_drive", [False, True])
+async def test_released_neo_recognizes_same_native_transport_on_next_control(warm_drive):
+    from custom_components.diesel_heater import coordinator as source
+
+    from .test_ble_operations import characteristic
+
+    h, client = releasing_heater(0)
+    h.data["neo_raw_state"] = 0
+    h._ble_device.name = "Air Heater" if warm_drive else "Neo"
+    h._ble_idle_released = True
+    h._client = None
+    assert h.is_dz06_neo
+
+    async def connect():
+        h._ble_idle_released = False
+        h._client = client
+        h._is_abba_device = True
+        h._characteristic = characteristic(source.DZ06_NEO_NOTIFY_UUID, "notify")
+        h._abba_write_char = characteristic(source.DZ06_NEO_WRITE_UUID, "write")
+
+    h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
+    h._send_command = AsyncMock(return_value=True)
+    async with h.ble_operation():
+        assert h.is_dz06_neo
+        assert h.is_warm_drive_controller == warm_drive
+    assert h.is_dz06_neo
+    h._send_command.assert_awaited_once_with(1, 0)
+    client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_idle_release_clears_auth_and_passive_status_for_next_connection():
+    from diesel_heater_ble import ProtocolHcalory
+
+    h, _ = releasing_heater(7)
+    h._protocol = ProtocolHcalory()
+    from unittest.mock import Mock
+
+    h._protocol.reset_password_state = Mock()
+    h._v21_handshake_sent = True
+    h._v21_handshake_authenticated = True
+    h._heatgenie_status_event.set()
+    h._heatgenie_last_status_at = 1.0
+    h._warm_drive_board_config = bytearray(b"previous-session")
+    await h._finish_ble_operation()
+    h._protocol.reset_password_state.assert_called_once()
+    assert not h._heatgenie_status_event.is_set()
+    assert h._heatgenie_last_status_at == 0
+    assert h._v21_handshake_authenticated is None
+    assert not h._v21_handshake_sent
+    assert h._warm_drive_board_config is None
+
+
+@pytest.mark.asyncio
+async def test_keep_link_during_cooldown_and_release_after_standby():
+    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, RUNNING_STEP_STANDBY
+
+    h, client = releasing_heater(5)
+    h.data["running_step"] = RUNNING_STEP_COOLDOWN
+    await h._finish_ble_operation()
+    client.disconnect.assert_not_awaited()
+    h.data["running_step"] = RUNNING_STEP_STANDBY
+    await h._finish_ble_operation()
+    client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_reject_control_when_reconnect_identifies_different_protocol():
+    h, _ = releasing_heater(4)
+    h._ensure_connected_with_timeout = AsyncMock()
+
+    async def status(*_):
+        h._protocol_mode = 6
+        return True
+
+    h._send_command = AsyncMock(side_effect=status)
+    with pytest.raises(Exception, match="same protocol"):
+        async with h.ble_operation():
+            pytest.fail("A control must not reach a different protocol")
+
+
+@pytest.mark.asyncio
+async def test_heatgenie_reconnect_requires_fresh_f2_and_ignores_released_client(monkeypatch):
+    from custom_components.diesel_heater import coordinator as source
+
+    from .test_ble_operations import characteristic, client_for
+
+    h, _ = releasing_heater(8)
+    h._client = None
+    h._ble_device.name = "Boygu"
+    h._protocol = h._protocols[8]
+    h.async_sync_time = AsyncMock(return_value=True)
+    clients = []
+    callbacks = []
+
+    async def connect(*_args, **_kwargs):
+        client = client_for(
+            source.HEATGENIE_SERVICE_UUID,
+            characteristic("heatgenie-notify", "notify"),
+            characteristic("heatgenie-write", "write"),
+        )
+
+        async def disconnect():
+            client.is_connected = False
+
+        client.disconnect.side_effect = disconnect
+        client.stop_notify = AsyncMock()
+        client.start_notify.side_effect = lambda _, callback: callbacks.append(callback)
+        clients.append(client)
+        return client
+
+    def frame(state):
+        data = bytearray(50)
+        data[0], data[1], data[7], data[8] = 0xAA, 9, 0xF2, state
+        data[-2:] = h._protocol.crc16(data[:-2]).to_bytes(2, "big")
+        return data
+
+    async def write(_):
+        # A queued callback from the previous BLE session must not satisfy
+        # the new session's F2 wait, even with a valid frame.
+        if len(callbacks) > 1:
+            callbacks[-2](0, frame(5))
+            assert not h._heatgenie_status_event.is_set()
+        callbacks[-1](0, frame(3))
+
+    monkeypatch.setattr(source, "establish_connection", connect)
+    h._write_gatt = write
+    for _ in range(2):
+        await h._async_update_data()
+        assert h.data["heatgenie_raw_state"] == 3
+        assert h.data["connected"]
+        assert h._client is None
+    assert len(clients) == 2
+    assert all(client.disconnect.await_count == 1 for client in clients)
+    h.async_sync_time.assert_awaited_once()

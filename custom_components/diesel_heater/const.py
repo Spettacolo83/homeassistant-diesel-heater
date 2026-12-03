@@ -441,8 +441,7 @@ PROTOCOL_MODE_NAMES: Final = {
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"
 
-# Per-device idle connection release. Admit protocols after lifecycle validation.
-IDLE_RELEASE_PROTOCOLS: Final = frozenset({4})
+# Per-device idle connection release.
 CONF_CONNECTION_POLICY: Final = "connection_policy"
 CONNECTION_PERSISTENT: Final = "persistent"
 CONNECTION_RELEASE: Final = "release_between_polls"

@@ -20,7 +20,6 @@ from .const import (
     CONF_FUEL_RATES,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
-    IDLE_RELEASE_PROTOCOLS,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -380,9 +379,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             getattr(coordinator, "is_dz06_neo", False) is True
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys: set[str] = set()
-        if known and mode in IDLE_RELEASE_PROTOCOLS:
-            keys.add(CONF_CONNECTION_POLICY)
+        keys = {CONF_CONNECTION_POLICY}
         if neo or not known:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and (not known or mode in (1, 2, 3, 4, 6, 7)):
@@ -452,7 +449,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                     new_data[key] = value
 
             reload_fields = {
-                CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT,
+                CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT, CONF_CONNECTION_POLICY,
                 CONF_EXTERNAL_TEMP_SENSOR, CONF_CRONUS_HEATER_MODEL,
             }
             reload_needed = any(

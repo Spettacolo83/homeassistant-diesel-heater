@@ -83,7 +83,7 @@
           "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
           "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
           "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Persistent is the default. Experimental release between operations frees proxy capacity only for confirmed AA66 Encrypted controllers, with status polls at least 60 seconds apart. Other protocols retain persistent connections."
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during burn-off and cooldown."
         },
         "sections": {
           "fuel_rates": {
@@ -140,7 +140,7 @@
     "connection_policy": {
       "options": {
         "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental AA66 Encrypted only)"
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
