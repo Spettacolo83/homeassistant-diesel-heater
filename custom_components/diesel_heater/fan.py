@@ -15,12 +15,14 @@ from homeassistant.util.percentage import (
 
 from . import VevorHeaterConfigEntry
 from .blf import BLF_PROTOCOL
+from .capabilities import controller_capabilities
 from .const import (
     ABBA_MAX_LEVEL,
     DOMAIN,
     MAX_LEVEL,
     MIN_LEVEL,
     RUNNING_MODE_LEVEL,
+    heater_max_level,
 )
 from .coordinator import VevorHeaterCoordinator
 
@@ -42,13 +44,8 @@ async def async_setup_entry(
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         return
-    if coordinator.protocol_mode != 9 and (
-        not coordinator.is_dz06_neo
-        or (
-            coordinator.is_warm_drive_controller
-            and coordinator.data.get("neo_controller_type") == "air"
-        )
-    ):
+    capabilities = controller_capabilities(coordinator)
+    if capabilities["level_fan"]:
         async_add_entities([VevorHeaterFan(coordinator)])
 
 
@@ -75,15 +72,17 @@ class VevorHeaterFan(FanEntity):
             "model": "Diesel Heater",
         }
         self._attr_unique_id = f"{coordinator.address}_heater_level"
-        if coordinator.protocol_mode == 5:
-            self._attr_speed_count = ABBA_MAX_LEVEL
+        self._attr_speed_count = self.speed_count
+
+    @property
+    def speed_count(self) -> int:
+        """Use controller metadata even when it arrives after initial setup."""
+        return heater_max_level(self.coordinator.protocol_mode, self.coordinator.data)
 
     @property
     def _ordered_levels(self) -> list[str]:
         """Return the controller's app-backed level range."""
-        if self.coordinator.protocol_mode == 5:
-            return ABBA_ORDERED_LEVELS
-        return ORDERED_LEVELS
+        return ORDERED_LEVELS[:self.speed_count]
 
     @property
     def available(self) -> bool:

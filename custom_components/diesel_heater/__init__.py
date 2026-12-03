@@ -25,7 +25,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from .const import DOMAIN, OLD_DOMAIN
+from .capabilities import async_remove_unsupported_entities
+from .const import DOMAIN, OLD_DOMAIN, PROTOCOL_MODE_FDIK
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 from .coordinator import VevorHeaterCoordinator
@@ -93,6 +94,13 @@ PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.SWITCH,
 ]
+
+
+def _platforms_for(coordinator: VevorHeaterCoordinator) -> list[Platform]:
+    """Return platforms with verified capabilities for the controller."""
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+        return [Platform.SENSOR, Platform.SWITCH, Platform.BUTTON]
+    return PLATFORMS
 
 
 async def async_migrate_from_old_domain(hass: HomeAssistant) -> None:
@@ -404,11 +412,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
         ) from err
 
     entry.runtime_data = coordinator
+    platforms = _platforms_for(coordinator)
     try:
-        await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        await hass.config_entries.async_forward_entry_setups(entry, platforms)
+        async_remove_unsupported_entities(hass, entry, coordinator)
     except (Exception, asyncio.CancelledError):
         try:
-            await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+            await hass.config_entries.async_unload_platforms(entry, platforms)
         except Exception:
             _LOGGER.exception("Failed to unload platforms after setup failed")
         finally:
@@ -557,8 +567,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
 
 async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry) -> bool:
     """Unload a config entry."""
-    if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        coordinator: VevorHeaterCoordinator = entry.runtime_data
+    coordinator: VevorHeaterCoordinator = entry.runtime_data
+    if unload_ok := await hass.config_entries.async_unload_platforms(entry, _platforms_for(coordinator)):
         # Save fuel data before shutdown
         await coordinator.async_save_data()
         await coordinator.async_shutdown()
