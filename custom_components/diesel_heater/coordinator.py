@@ -1795,14 +1795,19 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _prepare_ble_operation(self, method: str) -> None:
         """Restore a session and confirm protocol-native status before controls."""
+        # Recovery may need to reset its local adapter before a failed client
+        # can disconnect. Maintenance also owns transport cleanup.
+        if method in ("_async_recover_internally", "maintenance") or self._stopping:
+            return
         if getattr(self, "_ble_release_pending", False):
             await self._release_ble_connection()
-        if not self.release_between_polls:
-            return
-        if method in ("_async_update_data", "_async_recover_internally", "maintenance") or self._stopping:
+        if method == "_async_update_data" or not self.release_between_polls:
             return
         expected_protocol = self._protocol_mode
-        expected_neo = self.is_dz06_neo
+        expected_neo = self.is_dz06_neo or (
+            expected_protocol == 0 and self.data.get("neo_raw_state") is not None
+        )
+        previous_client = self._client
         await self._ensure_connected_with_timeout()
         if expected_protocol == 9 and not self._is_cronus_device:
             self._time_synced_this_connection = False
@@ -1811,6 +1816,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             async with asyncio.timeout(60):
                 await self._async_update_cronus_data()
             status = True
+        elif (
+            expected_protocol == 8
+            and previous_client is not None
+            and previous_client is self._client
+            and self._is_heatgenie_device
+        ):
+            # Reporting was enabled on this link. Wait for the next F2 instead
+            # of resending the enable/status command before a control.
+            self._heatgenie_status_event.clear()
+            status = await self._wait_for_heatgenie_status(10)
         else:
             async with asyncio.timeout(15):
                 status = await self._send_command(1, 0)

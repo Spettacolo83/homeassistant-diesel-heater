@@ -556,3 +556,119 @@ async def test_cronus_preflight_refuses_cached_mode_without_rediscovered_gatt():
             pytest.fail("A cached mode must not authorize writes on a different GATT layout")
     h._async_update_cronus_data.assert_not_awaited()
     client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_retained_heatgenie_link_requires_new_f2_without_resending_reporting_command():
+    h, _ = releasing_heater(8)
+    h._is_heatgenie_device = True
+    h._ensure_connected_with_timeout = AsyncMock()
+    h._send_command = AsyncMock()
+    h._heatgenie_status_event.set()
+
+    async def wait_for_report(timeout):
+        assert timeout == 10
+        assert not h._heatgenie_status_event.is_set()
+        return True
+
+    h._wait_for_heatgenie_status = AsyncMock(side_effect=wait_for_report)
+    async with h.ble_operation():
+        pass
+    h._wait_for_heatgenie_status.assert_awaited_once()
+    h._send_command.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_recovery_is_not_blocked_by_the_client_it_needs_to_recover():
+    h, client = releasing_heater()
+    h._ble_release_pending = True
+    h._release_ble_connection = AsyncMock()
+    async with transaction_context(h, "_async_recover_internally"):
+        # Recovery's body gets a chance to recover the local adapter first.
+        h._release_ble_connection.assert_not_awaited()
+        assert h._client is client
+    h._release_ble_connection.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_neo_control_uses_last_validated_identity_after_an_unexpected_disconnect():
+    from custom_components.diesel_heater import coordinator as source
+
+    from .test_ble_operations import characteristic
+
+    h, client = releasing_heater(0)
+    h.data["neo_raw_state"] = 0
+    h._client = None
+    assert not h.is_dz06_neo
+
+    async def connect():
+        h._client = client
+        h._is_abba_device = True
+        h._characteristic = characteristic(source.DZ06_NEO_NOTIFY_UUID, "notify")
+        h._abba_write_char = characteristic(source.DZ06_NEO_WRITE_UUID, "write")
+
+    h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
+    h._send_command = AsyncMock(return_value=True)
+    async with h.ble_operation():
+        assert h.is_dz06_neo
+    client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_normal_poll_cleans_up_failed_release_before_reusing_transport():
+    h, client = releasing_heater()
+    h._ble_release_pending = True
+    async with transaction_context(h, "_async_update_data"):
+        client.disconnect.assert_awaited_once()
+        assert h._client is None
+        assert not h._ble_release_pending
+
+
+@pytest.mark.asyncio
+async def test_first_release_preserves_neo_identity_through_entry_setup_and_unload(monkeypatch):
+    from unittest.mock import Mock
+
+    from custom_components import diesel_heater as integration
+    from custom_components.diesel_heater import coordinator as source
+
+    from .test_ble_operations import characteristic
+
+    h, client = releasing_heater(0)
+    h._client = None
+    h._stopping = False
+    h._auto_offset_unsub = None
+    entry = h.config_entry
+    entry.data["address"] = "AA:BB:CC:DD:EE:FF"
+
+    async def connect():
+        h._client = client
+        h._is_abba_device = True
+        h._characteristic = characteristic(source.DZ06_NEO_NOTIFY_UUID, "notify")
+        h._abba_write_char = characteristic(source.DZ06_NEO_WRITE_UUID, "write")
+
+    async def status(*_):
+        h.data["neo_raw_state"] = 0
+        return True
+
+    h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
+    h._send_command = AsyncMock(side_effect=status)
+    h.async_load_data = AsyncMock()
+    h.async_config_entry_first_refresh = h._async_update_data
+    h.hass.services.has_service = Mock(return_value=True)
+    h.hass.config_entries.async_forward_entry_setups = AsyncMock()
+    h.hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+
+    monkeypatch.setattr(integration, "_migrate_entity_unique_ids", Mock())
+    monkeypatch.setattr(integration.bluetooth, "async_ble_device_from_address", Mock(return_value=h._ble_device))
+    monkeypatch.setattr(integration, "VevorHeaterCoordinator", Mock(return_value=h))
+
+    assert await integration.async_setup_entry(h.hass, entry)
+    assert entry.runtime_data is h
+    h.hass.config_entries.async_forward_entry_setups.assert_awaited_once()
+    assert h.is_dz06_neo
+    assert h.data["connected"]
+    assert h._client is None
+
+    assert await integration.async_unload_entry(h.hass, entry)
+    assert h._stopping
+    client.disconnect.assert_awaited_once()
