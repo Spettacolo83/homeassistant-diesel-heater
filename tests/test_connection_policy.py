@@ -366,6 +366,7 @@ async def test_read_only_probe_requires_aa_status_frame(mode, header, length, co
 async def test_control_reconnects_checks_native_status_and_releases_for_each_protocol(mode):
     h, client = releasing_heater(mode)
     h._client = None
+    h._is_cronus_device = mode == 9
     order = []
 
     async def connect():
@@ -523,3 +524,35 @@ async def test_heatgenie_reconnect_requires_fresh_f2_and_ignores_released_client
     assert len(clients) == 2
     assert all(client.disconnect.await_count == 1 for client in clients)
     h.async_sync_time.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_control_readback_keeps_same_link_until_cooldown_is_known():
+    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, RUNNING_STEP_STANDBY
+
+    h, client = releasing_heater()
+    h._ble_refresh_pending = True
+    await h._finish_ble_operation()
+    client.disconnect.assert_not_awaited()
+
+    h._ble_refresh_pending = False
+    h.data["running_step"] = RUNNING_STEP_COOLDOWN
+    await h._finish_ble_operation()
+    client.disconnect.assert_not_awaited()
+
+    h.data["running_step"] = RUNNING_STEP_STANDBY
+    await h._finish_ble_operation()
+    client.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_cronus_preflight_refuses_cached_mode_without_rediscovered_gatt():
+    h, client = releasing_heater(9)
+    h._is_cronus_device = False
+    h._ensure_connected_with_timeout = AsyncMock()
+    h._async_update_cronus_data = AsyncMock()
+    with pytest.raises(Exception, match="Cronus transport was not rediscovered"):
+        async with h.ble_operation():
+            pytest.fail("A cached mode must not authorize writes on a different GATT layout")
+    h._async_update_cronus_data.assert_not_awaited()
+    client.disconnect.assert_awaited_once()

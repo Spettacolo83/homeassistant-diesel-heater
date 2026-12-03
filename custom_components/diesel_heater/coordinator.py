@@ -1804,7 +1804,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         expected_protocol = self._protocol_mode
         expected_neo = self.is_dz06_neo
         await self._ensure_connected_with_timeout()
-        if expected_protocol == 9 and self._protocol_mode != 9:
+        if expected_protocol == 9 and not self._is_cronus_device:
             self._time_synced_this_connection = False
             raise UpdateFailed("Heater control refused: Cronus transport was not rediscovered")
         if expected_protocol == 9:
@@ -1828,7 +1828,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self.update_interval = timedelta(seconds=normal)
                 return
             self.update_interval = timedelta(seconds=max(60, normal))
-            await self._release_ble_connection(intentional=True)
+            # The control's follow-up poll can confirm cooldown on this link.
+            if not self._ble_refresh_pending or self._stopping:
+                await self._release_ble_connection(intentional=True)
 
     async def _release_ble_connection(self, *, intentional: bool = False) -> None:
         """Bound and confirm release; retain a failed client for cleanup retry."""
@@ -1922,7 +1924,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         try:
             if getattr(self, "_is_cronus_device", False):
                 try:
-                    return await self._async_update_cronus_data()
+                    # Optional records can each take three seconds to time out.
+                    # Cap the whole short session, including stalled GATT writes.
+                    async with asyncio.timeout(90 if self.release_between_polls else None):
+                        return await self._async_update_cronus_data()
                 except Exception as err:
                     await self._cleanup_connection()
                     self._handle_connection_failure(err)

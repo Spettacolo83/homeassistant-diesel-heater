@@ -12,7 +12,7 @@ Credit to @wlatic for the scheduler and original AA66 Encrypted release implemen
 
 ## Optional idle release
 
-**Bluetooth connection policy** is available on every Diesel Heater entry and defaults to **Persistent**. **Release between polls** disconnects after a complete poll or control operation. The periodic interval is 60 seconds. During burn-off or cooldown, the connection and normal interval are retained.
+**Bluetooth connection policy** is available on every Diesel Heater entry and defaults to **Persistent**. **Release between polls** disconnects after a complete poll or control operation. The periodic interval is 60 seconds. During burn-off or cooldown, the connection and normal interval are retained. A queued control readback stays on the current link so the follow-up can detect cooldown before releasing it.
 
 Every reconnect uses the existing protocol startup and authentication. Controls require a fresh native status before writing. AA55 and AA66, including their encrypted variants, require a status frame. ABBA and CBFF use their respective status requests and response checks. Hcalory reconnects and authenticates where required. HeatGenie re-establishes F2 reporting. Cronus reads a complete record snapshot. DZ06 Neo and Warm Drive rerun their settings and configuration reads.
 
