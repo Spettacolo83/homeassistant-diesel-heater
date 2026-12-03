@@ -1838,7 +1838,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return
         if getattr(self, "_ble_release_pending", False):
             await self._release_ble_connection()
-        if not self.release_between_polls:
+        if not self.release_between_polls or method == "async_control_blf":
             return
         expected_protocol = self._protocol_mode
         expected_neo = self.is_dz06_neo or (
@@ -2004,18 +2004,24 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 snapshot.update(blf_selected_mode=status.mode, blf_preferences=preferences)
             return snapshot
 
+    @ble_transaction
     async def async_control_blf(
         self, *, power: bool | None = None, mode: str | None = None,
         parameter: str | None = None, value: int | None = None,
     ) -> None:
         """Check live state before writing or staging settings for an explicit start."""
         async with self._blf_lock:
-            session = self._blf_session
-            if self._stopping or session is None or not self.data.get("connected"):
+            if self._stopping or not self.data.get("connected"):
                 raise blf.BLFError("BLF heater is unavailable")
 
             try:
-                current = await session.status()
+                async with asyncio.timeout(20):
+                    if self.release_between_polls:
+                        await self._ensure_connected()
+                    session = self._blf_session
+                    if session is None:
+                        raise blf.BLFError("BLF heater is unavailable")
+                    current = await session.status()
             except (BleakError, OSError, TimeoutError):
                 await self._disconnect_blf()
                 raise

@@ -446,8 +446,12 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
-        if mode in (PROTOCOL_MODE_FDIK, BLF_PROTOCOL) or self.config_entry.data.get(CONF_BLF) is True:
-            return set()
+        if (
+            mode in (PROTOCOL_MODE_FDIK, BLF_PROTOCOL)
+            or self.config_entry.data.get(CONF_BLF) is True
+            or self.config_entry.data.get(wire.MXR_CONFIG) is True
+        ):
+            return {CONF_CONNECTION_POLICY}
         # An unloaded entry has no validated protocol. Keep recovery credentials
         # editable, but never advertise Cronus model selection without evidence.
         known = type(mode) is int and mode in range(1, 10)
@@ -488,8 +492,6 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Manage the options."""
-        if self.config_entry.data.get(wire.MXR_CONFIG) is True:
-            return self.async_abort(reason="mxr_no_options")
         applicable = self._applicable_options()
         if user_input is not None:
             user_input = {key: value for key, value in user_input.items() if key in applicable}

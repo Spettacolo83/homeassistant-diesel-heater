@@ -259,3 +259,33 @@ async def test_integration_lifecycle_routes_to_mxr(monkeypatch):
     coordinator.async_shutdown.assert_awaited_once()
     await diesel_heater.async_remove_entry(hass, entry)
     store.async_remove.assert_awaited_once()
+
+
+@pytest.mark.parametrize(("version", "service"), [(3, wire.A201), (4, wire.FD50)])
+async def test_release_reauthenticates_reads_status_and_confirms_control(monkeypatch, version, service):
+    from custom_components.diesel_heater import mxr
+
+    identity = wire.Identity(UUID, version, True, service)
+    peers = [HeaterPeer(identity), HeaterPeer(identity)]
+    monkeypatch.setattr(transport, "establish_connection", AsyncMock(side_effect=peers))
+    device = SimpleNamespace(address=ADDRESS)
+    monkeypatch.setattr(mxr, "make_session", lambda *args: transport.MXRSession(device, identity, KEY))
+    coordinator = object.__new__(mxr.MXRCoordinator)
+    coordinator.hass = None
+    coordinator.address = ADDRESS
+    coordinator.credentials = KEY
+    coordinator.release_between_polls = True
+    coordinator.session = None
+    coordinator._session_lock = asyncio.Lock()
+    coordinator.last_update_success = True
+    coordinator.data = None
+    coordinator.async_update_listeners = lambda: None
+
+    coordinator.data = await coordinator._async_update_data()
+    assert coordinator.data == {wire.POWER: False}
+    assert coordinator.session is None
+    await coordinator.async_write(wire.POWER, True)
+    assert coordinator.data[wire.POWER] is True
+    assert coordinator.session is None
+    assert peers[0].commands == [0, 1, 3]
+    assert peers[1].commands == [0, 1, 3, 2 if version == 3 else 0x27]
