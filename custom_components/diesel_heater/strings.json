@@ -9,6 +9,7 @@
   },
   "config": {
     "step": {
+      "mxr": {"title": "MaXpeedingRods Bluetooth heater", "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.", "data": {"device_id": "Device ID", "local_key": "Local key", "sec_key": "Secondary key (if issued)"}},
       "confirm": {
         "description": "Do you want to set up {name}?",
         "data": {
@@ -38,6 +39,7 @@
       },
       "manual": {
         "data": {
+          "blf": "Belief / JP Heater Bluetooth controller",
           "address": "Bluetooth MAC Address",
           "temperature_offset": "Temperature Offset (°C)",
           "pin": "PIN Code",
@@ -45,6 +47,7 @@
         },
         "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
           "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
           "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
@@ -55,10 +58,14 @@
       "already_configured": "Device is already configured"
     },
     "error": {
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
       "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF"
     }
   },
   "options": {
+    "abort": {"mxr_no_options": "This heater has no additional integration settings."},
     "step": {
       "init": {
         "data": {
@@ -70,7 +77,8 @@
           "external_temp_sensor": "External Temperature Sensor",
           "auto_offset_max": "Max Auto Offset (°C)",
           "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model"
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy"
         },
         "data_description": {
           "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
@@ -81,7 +89,8 @@
           "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
           "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
           "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model."
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval."
         },
         "sections": {
           "fuel_rates": {
@@ -134,10 +143,18 @@
         "celsius": "Force Celsius",
         "fahrenheit": "Force Fahrenheit"
       }
+    },
+    "connection_policy": {
+      "options": {
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
+      }
     }
   },
   "entity": {
     "sensor": {
+      "mxr_exchanger": {"name": "Heat exchanger temperature"},
+      "mxr_protocol": {"name": "Protocol"},
       "case_temp": {
         "name": "Case Temperature"
       },
@@ -286,6 +303,8 @@
       }
     },
     "select": {
+      "mxr_mode": {"name": "Running mode", "state": {"smart": "Manual", "auto": "Thermostat"}},
+      "mxr_level": {"name": "Heat level"},
       "running_mode": {
         "name": "Running Mode"
       },

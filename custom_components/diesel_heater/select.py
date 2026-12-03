@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
 from .const import (
     BACKLIGHT_OPTIONS,
@@ -35,6 +36,8 @@ from .operating_state import reported_running_mode
 
 PARALLEL_UPDATES = 1
 
+PARALLEL_UPDATES = 1
+
 _LOGGER = logging.getLogger(__name__)
 
 
@@ -44,10 +47,27 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Vevor Heater select from config entry.
+    from . import mxr_protocol as wire
+
+    if entry.data.get(wire.MXR_CONFIG) is True:
+        from .mxr_entities import MXRSelect
+
+        async_add_entities([
+            MXRSelect(entry.runtime_data, wire.MODE, "mxr_mode", ["smart", "auto"]),
+            MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3", "4", "5"]),
+        ])
+        return
+
 
     Entities are created conditionally based on the detected BLE protocol.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("select", coordinator))
+        return
+    mode = coordinator.protocol_mode
     capabilities = controller_capabilities(coordinator)
 
     if capabilities["cronus"]:

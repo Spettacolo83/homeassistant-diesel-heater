@@ -14,11 +14,14 @@ from homeassistant.const import CONF_ADDRESS
 from homeassistant.data_entry_flow import FlowResult, section
 from homeassistant.helpers import selector
 
+from . import mxr_protocol as wire
+from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     PROTOCOL_MODE_FDIK,
     heater_max_level,
     CONF_FUEL_RATES,
     CONF_AUTO_OFFSET_MAX,
+    CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -28,6 +31,8 @@ from .const import (
     CONF_PIN,
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
+    CONNECTION_PERSISTENT,
+    CONNECTION_RELEASE,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_CRONUS_HEATER_MODEL,
@@ -99,10 +104,13 @@ HEATER_NAME_PREFIXES = (
 
 def _is_likely_heater(discovery_info: BluetoothServiceInfoBleak) -> bool:
     """Return True if a BLE advertisement has an app-recognized heater name."""
+    if wire.is_tuya_advertisement(discovery_info):
+        return wire.identity_from_advertisement(discovery_info) is not None
     raw_name = discovery_info.name or ""
     name = raw_name.upper()
     return (
-        _is_heatgenie_device(discovery_info)
+        is_blf_name(raw_name)
+        or _is_heatgenie_device(discovery_info)
         or is_abba_named_controller(raw_name)
         or _is_warm_drive_device(discovery_info)
         or hcalory_variant_from_discovery(discovery_info) is not None
@@ -149,6 +157,20 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Confirm discovery."""
         assert self._discovery_info is not None
+        if wire.identity_from_advertisement(self._discovery_info) is not None:
+            return await self.async_step_mxr()
+        if is_blf_name(self._discovery_info.name):
+            name = self._discovery_info.name
+            if user_input is not None:
+                return self.async_create_entry(
+                    title=f"Belief / JP Heater ({name})",
+                    data={CONF_ADDRESS: self._discovery_info.address, CONF_BLF: True},
+                )
+            self._set_confirm_only()
+            return self.async_show_form(
+                step_id="confirm",
+                description_placeholders={"name": name},
+            )
         default_pin = self._selected_credentials.get(
             CONF_PIN, _default_pin_for_discovery(self._discovery_info)
         )
@@ -198,12 +220,59 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             },
         )
 
+    async def async_step_mxr(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        """Set up a positively identified MaXpeedingRods controller over Bluetooth."""
+        from .mxr import CONNECTION_ERRORS, async_enroll
+
+        assert self._discovery_info is not None
+        address = self._discovery_info.address
+        errors = {}
+        if user_input is not None:
+            info = bluetooth.async_last_service_info(self.hass, address)
+            identity = wire.identity_from_advertisement(info)
+            if identity is None:
+                errors["base"] = "mxr_not_in_range"
+            else:
+                supplied = {key: value.strip() for key, value in user_input.items() if value.strip()}
+                if supplied and not {"device_id", "local_key"} <= supplied.keys():
+                    errors["base"] = "mxr_credentials"
+                else:
+                    try:
+                        await async_enroll(self.hass, address, identity, supplied)
+                    except (ValueError, KeyError):
+                        errors["base"] = "mxr_credentials"
+                    except CONNECTION_ERRORS as err:
+                        _LOGGER.debug("MaXpeedingRods Bluetooth setup failed: %s", err)
+                        errors["base"] = "mxr_connect"
+                    else:
+                        return self.async_create_entry(
+                            title=f"MaXpeedingRods Heater {address[-5:].replace(':', '')}",
+                            data={CONF_ADDRESS: address, wire.MXR_CONFIG: True},
+                        )
+
+        if getattr(self, "context", {}).get("source") == config_entries.SOURCE_BLUETOOTH:
+            self._set_confirm_only()
+        password = selector.TextSelector(
+            selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+        )
+        return self.async_show_form(
+            step_id="mxr",
+            data_schema=vol.Schema({
+                vol.Optional("device_id"): str,
+                vol.Optional("local_key"): password,
+                vol.Optional("sec_key"): password,
+            }),
+            errors=errors,
+        )
+
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Handle the user step to pick discovered device."""
         if user_input is not None:
             address = user_input[CONF_ADDRESS]
+            if address == "manual":
+                return await self.async_step_manual()
             await self.async_set_unique_id(address)
             self._abort_if_unique_id_configured()
 
@@ -268,6 +337,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             address: f"{info.name or 'Vevor Heater'} ({address})"
             for address, info in self._discovered_devices.items()
         }
+        devices["manual"] = "Enter a Bluetooth address manually"
 
         return self.async_show_form(
             step_id="user",
@@ -308,6 +378,12 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ):
                     return self.async_abort(reason="already_configured")
 
+                if user_input.get(CONF_BLF) is True:
+                    return self.async_create_entry(
+                        title=f"Belief / JP Heater ({address[-5:].replace(':', '')})",
+                        data={CONF_ADDRESS: address, CONF_BLF: True},
+                    )
+
                 return self.async_create_entry(
                     title=f"Vevor Heater {address[-5:].replace(':', '')}",
                     data={
@@ -321,6 +397,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="manual",
             data_schema=vol.Schema({
                 vol.Required(CONF_ADDRESS, description="Bluetooth MAC Address (e.g., A4:C1:37:24:B8:64)"): str,
+                vol.Optional(CONF_BLF, default=False): bool,
                 vol.Optional(
                     CONF_PIN,
                     default=DEFAULT_PIN
@@ -369,8 +446,12 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
-        if mode == PROTOCOL_MODE_FDIK:
-            return set()
+        if (
+            mode in (PROTOCOL_MODE_FDIK, BLF_PROTOCOL)
+            or self.config_entry.data.get(CONF_BLF) is True
+            or self.config_entry.data.get(wire.MXR_CONFIG) is True
+        ):
+            return {CONF_CONNECTION_POLICY}
         # An unloaded entry has no validated protocol. Keep recovery credentials
         # editable, but never advertise Cronus model selection without evidence.
         known = type(mode) is int and mode in range(1, 10)
@@ -378,7 +459,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             getattr(coordinator, "is_dz06_neo", False) is True
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys: set[str] = set()
+        keys = {CONF_CONNECTION_POLICY}
         if neo or not known:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and (not known or mode in (1, 2, 3, 4, 6, 7)):
@@ -455,6 +536,10 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             reload_needed = any(
                 self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields
             )
+            reload_needed |= (
+                self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
+                != new_data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
+            )
             self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
             if reload_needed:
                 self.hass.config_entries.async_schedule_reload(self.config_entry.entry_id)
@@ -475,6 +560,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         # Build schema - only show auto_offset_max if external sensor is configured
         schema_dict = {
+            vol.Optional(
+                CONF_CONNECTION_POLICY,
+                default=self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[CONNECTION_PERSISTENT, CONNECTION_RELEASE],
+                    translation_key=CONF_CONNECTION_POLICY,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(
                 CONF_PIN,
                 default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)

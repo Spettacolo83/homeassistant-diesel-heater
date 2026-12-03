@@ -441,6 +441,7 @@ PROTOCOL_MODE_NAMES: Final = {
     8: "HeatGenie",
     9: "Webasto Cronus",
     PROTOCOL_MODE_FDIK: "FDIK A5.0",
+    11: "Belief / JP Heater",
 }
 
 AA_MAX_HEAT_MODE: Final = 4
@@ -462,3 +463,8 @@ def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
 
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"
+
+# Per-device idle connection release.
+CONF_CONNECTION_POLICY: Final = "connection_policy"
+CONNECTION_PERSISTENT: Final = "persistent"
+CONNECTION_RELEASE: Final = "release_between_polls"

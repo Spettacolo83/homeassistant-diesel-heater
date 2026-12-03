@@ -2,6 +2,20 @@
   "domain": "diesel_heater",
   "name": "Diesel Heater",
   "bluetooth": [
+    {"connectable": true, "manufacturer_id": 2000, "service_data_uuid": "0000a201-0000-1000-8000-00805f9b34fb"},
+    {"connectable": true, "manufacturer_id": 2000, "service_data_uuid": "0000fd50-0000-1000-8000-00805f9b34fb"},
+    {
+      "connectable": true,
+      "local_name": "204@[Bb][Ll][Ff]"
+    },
+    {
+      "connectable": true,
+      "local_name": "207@[Bb][Ll][Ff]"
+    },
+    {
+      "connectable": true,
+      "local_name": "210@[Bb][Ll][Ff]"
+    },
     {
       "connectable": true,
       "local_name": "CRONUS*"
