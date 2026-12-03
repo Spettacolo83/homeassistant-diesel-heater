@@ -441,6 +441,7 @@ PROTOCOL_MODE_NAMES: Final = {
     8: "HeatGenie",
     9: "Webasto Cronus",
     PROTOCOL_MODE_FDIK: "FDIK A5.0",
+    11: "Belief / JP Heater",
 }
 
 AA_MAX_HEAT_MODE: Final = 4
