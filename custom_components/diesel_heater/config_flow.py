@@ -15,8 +15,8 @@ from homeassistant.data_entry_flow import FlowResult, section
 from homeassistant.helpers import selector
 
 from .const import (
-    ABBA_MAX_LEVEL,
-    MAX_LEVEL,
+    PROTOCOL_MODE_FDIK,
+    heater_max_level,
     CONF_FUEL_RATES,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
@@ -372,6 +372,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
+        if mode == PROTOCOL_MODE_FDIK:
+            return set()
         # An unloaded entry has no validated protocol. Keep recovery credentials
         # editable, but never advertise Cronus model selection without evidence.
         known = type(mode) is int and mode in range(1, 10)
@@ -398,8 +400,9 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
     def _fuel_schema(self) -> vol.Schema:
         """Build only the selected heater's supported level inputs."""
-        mode = getattr(getattr(self.config_entry, "runtime_data", None), "protocol_mode", None)
-        maximum = ABBA_MAX_LEVEL if mode == 5 else MAX_LEVEL
+        coordinator = getattr(self.config_entry, "runtime_data", None)
+        mode = getattr(coordinator, "protocol_mode", 0)
+        maximum = heater_max_level(mode, getattr(coordinator, "data", {}))
         saved = self.config_entry.data.get(CONF_FUEL_RATES)
         return vol.Schema({
             vol.Optional(f"level_{level}", default=fuel_rate_for_level(level, saved)):
