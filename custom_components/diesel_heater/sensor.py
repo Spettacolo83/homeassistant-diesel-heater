@@ -22,7 +22,16 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
-from .const import CONF_NEO_CONTROLLER_TYPE, DOMAIN, RUNNING_MODE_MANUAL, RUNNING_STEP_RUNNING
+from .capabilities import controller_capabilities
+from .const import (
+    DOMAIN,
+    RUNNING_MODE_MANUAL,
+    RUNNING_STEP_RUNNING,
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
+    RUNNING_MODE_NAMES,
+    PROTOCOL_MODE_FDIK,
+)
 from .coordinator import VevorHeaterCoordinator
 from .faults import error_name
 from .operating_state import reported_running_mode, reported_running_step
@@ -47,10 +56,9 @@ async def async_setup_entry(
     """Set up Vevor Heater sensors.
 
     Entities are created conditionally based on the detected BLE protocol.
-    Mode 0 (unknown) creates all entities as safe fallback.
     """
     coordinator = entry.runtime_data
-    mode = coordinator.protocol_mode
+    capabilities = controller_capabilities(coordinator)
 
     # Telemetry shared by the established protocols and ThermoConnect.
     entities: list[VevorSensorBase] = [
@@ -59,10 +67,19 @@ async def async_setup_entry(
         VevorProtocolSensor(coordinator),
     ]
 
-    if mode != 9 or coordinator.data.get("cronus_controller_type") == "air":
+    if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+        entities.extend((
+            VevorRunningStepSensor(coordinator), VevorRunningModeSensor(coordinator),
+            VevorSetLevelSensor(coordinator), FDIKTargetTemperatureSensor(coordinator),
+            FDIKFaultSensor(coordinator),
+        ))
+        async_add_entities(entities)
+        return
+
+    if capabilities["level_telemetry"]:
         entities.append(VevorSetLevelSensor(coordinator))
 
-    if mode != 9:
+    if capabilities["non_cronus"]:
         entities.extend([
             VevorErrorCodeSensor(coordinator),
             VevorRunningStepSensor(coordinator),
@@ -72,12 +89,12 @@ async def async_setup_entry(
             VevorBurnoffHoursSensor(coordinator),
         ])
 
-    if mode != 9 and coordinator.is_dz06_neo is not True:
+    if capabilities["case_temperature"]:
         entities.append(VevorCaseTemperatureSensor(coordinator))
 
     # These are integration-local estimates. Cronus exposes them only after a
     # matching, user-selected model profile supplies the documented fuel curve.
-    if mode != 9 or coordinator.has_cronus_fuel_estimate:
+    if capabilities["fuel"]:
         entities.extend([
             VevorHourlyFuelConsumptionSensor(coordinator),
             VevorDailyFuelConsumedSensor(coordinator),
@@ -91,60 +108,54 @@ async def async_setup_entry(
             VevorFuelConsumedSinceResetSensor(coordinator),
         ])
 
-    if mode == 9:
+    if capabilities["cronus"]:
         entities.extend([
             VevorAuxTemperatureSensor(coordinator, "cronus_external_temperature", "External Temperature"),
             VevorAuxTemperatureSensor(coordinator, "cronus_coolant_temperature", "Coolant Temperature"),
             VevorCronusDurationSensor(coordinator, "cronus_duration", "Configured Run Duration"),
             VevorCronusDurationSensor(coordinator, "cronus_max_duration", "Maximum Run Duration"),
         ])
-        if coordinator.data.get("cronus_controller_type") == "water":
+        if capabilities["cronus_water"]:
             entities.append(VevorCronusModeSensor(coordinator))
-        if coordinator.data.get("cronus_controller_type") == "air":
+        if capabilities["cronus_air"]:
             entities.append(VevorCronusAirPressureSensor(coordinator))
 
     # Altitude sensor (not available for Hcalory - @Xev, issue #34)
-    if mode not in (7, 9):
+    if capabilities["altitude"]:
         entities.append(VevorAltitudeSensor(coordinator))
 
     # Extended sensors (encrypted protocols + CBFF: heater_offset, CO, raw temp)
-    if mode in (0, 2, 4, 6) and coordinator.is_dz06_neo is not True:
+    if capabilities["heater_offset"]:
         entities.extend([
             VevorRawInteriorTemperatureSensor(coordinator),
             VevorHeaterOffsetSensor(coordinator),
-            VevorCOSensor(coordinator),
         ])
+    if capabilities["co_sensor"]:
+        entities.append(VevorCOSensor(coordinator))
 
     # CBFF-only sensors (HW/SW version, remaining run time, temp diff)
-    if mode in (0, 6) and coordinator.is_dz06_neo is not True:
+    if capabilities["cbff"]:
         entities.extend([
             VevorHardwareVersionSensor(coordinator),
             VevorSoftwareVersionSensor(coordinator),
             VevorRemainingRunTimeSensor(coordinator),
-            VevorStartupTempDiffSensor(coordinator),
-            VevorShutdownTempDiffSensor(coordinator),
         ])
 
-    if coordinator.is_warm_drive_controller:
-        entities.append(VevorMotorSpeedSensor(coordinator))
-    if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller:
+    if capabilities["startup_temp_diff"]:
+        entities.append(VevorStartupTempDiffSensor(coordinator))
+    if capabilities["shutdown_temp_diff"]:
+        entities.append(VevorShutdownTempDiffSensor(coordinator))
+    if coordinator.is_dz06_neo is True and not capabilities["warm_drive"]:
         entities.append(VevorPumpFrequencySensor(coordinator))
-    if coordinator.is_warm_drive_controller:
-        entities.append(
-            VevorAuxTemperatureSensor(
-                coordinator, "fire_temperature", "Fire Temperature"
-            )
-        )
 
-    if (
-        coordinator.is_warm_drive_controller
-        and (
-            (
-                coordinator.data.get("neo_controller_type")
-                or entry.data.get(CONF_NEO_CONTROLLER_TYPE)
-            ) == "water"
-        )
-    ):
+    if capabilities["warm_drive"]:
+        entities.extend([
+            VevorMotorSpeedSensor(coordinator),
+            VevorPumpFrequencySensor(coordinator),
+            VevorAuxTemperatureSensor(coordinator, "fire_temperature", "Fire Temperature"),
+        ])
+
+    if capabilities["warm_drive_water"]:
         entities.extend([
             VevorAuxTemperatureSensor(
                 coordinator, "hot_water_temperature", "Hot Water Temperature"
@@ -155,9 +166,9 @@ async def async_setup_entry(
         ])
 
     # A HeatGenie frame omits each probe that the controller marks unsupported.
-    if mode == 8 and coordinator.data.get("intake_temperature") is not None:
+    if capabilities["intake_temperature"]:
         entities.append(VevorAuxTemperatureSensor(coordinator, "intake_temperature", "Intake Temperature"))
-    if mode == 8 and coordinator.data.get("outlet_temperature") is not None:
+    if capabilities["outlet_temperature"]:
         entities.append(VevorAuxTemperatureSensor(coordinator, "outlet_temperature", "Outlet Temperature"))
     async_add_entities(entities)
 
@@ -186,6 +197,13 @@ class VevorSensorBase(CoordinatorEntity[VevorHeaterCoordinator], SensorEntity):
                 "model": "Cronus Smart",
             }
             if coordinator.protocol_mode == 9
+            else {
+                "identifiers": {(DOMAIN, coordinator.address)},
+                "name": "FDIK Diesel Heater",
+                "manufacturer": "FDIK",
+                "model": "A5.0 protocol",
+            }
+            if coordinator.protocol_mode == PROTOCOL_MODE_FDIK
             else {
                 "identifiers": {(DOMAIN, coordinator.address)},
                 "name": "Vevor Diesel Heater",
@@ -427,9 +445,11 @@ class VevorRunningModeSensor(VevorSensorBase):
     @property
     def native_value(self) -> str | None:
         """Return the state."""
+        mode = self.coordinator.data.get("running_mode")
+        if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
+            return RUNNING_MODE_NAMES.get(mode) if self.coordinator.data.get("set_level") is not None else None
         if (reported := reported_running_mode(self.coordinator)) is not None:
             return reported
-        mode = self.coordinator.data.get("running_mode")
         if mode is None or mode == RUNNING_MODE_MANUAL:
             return None
         return f"Unknown ({mode})"
@@ -506,6 +526,41 @@ class VevorPumpFrequencySensor(VevorSensorBase):
         if frequency == 0 and self.coordinator.data.get("running_step") == RUNNING_STEP_RUNNING:
             return None
         return frequency
+
+
+class FDIKTargetTemperatureSensor(VevorSensorBase):
+    """Report the controller's Celsius target in temperature mode."""
+
+    _attr_device_class = SensorDeviceClass.TEMPERATURE
+    _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        super().__init__(coordinator, "fdik_target_temperature", "Target Temperature")
+
+    @property
+    def native_value(self) -> int | None:
+        return self.coordinator.data.get("fdik_target_temperature")
+
+
+class FDIKFaultSensor(VevorSensorBase):
+    """Report the last FDIK fault received from the controller."""
+
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _faults = {
+        2: "Voltage", 3: "Glow plug", 4: "Fuel pump", 5: "Overheating",
+        6: "Fan", 8: "Flameout", 9: "Temperature sensor", 10: "Ignition failed",
+    }
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        super().__init__(coordinator, "fdik_fault_code", "Last Fault")
+
+    @property
+    def native_value(self) -> str | None:
+        code = self.coordinator.data.get("fdik_fault_code")
+        if code is None:
+            return None
+        label = self._faults.get(code)
+        return f"E{code:02d} - {label}" if label else f"E{code:02d}"
 
 
 class VevorErrorCodeSensor(VevorSensorBase):

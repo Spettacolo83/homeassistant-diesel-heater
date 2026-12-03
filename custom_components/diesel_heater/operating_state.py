@@ -4,7 +4,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Final
 
 from .const import (
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
     RUNNING_MODE_LEVEL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_NAMES,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
@@ -55,6 +58,10 @@ def reported_running_mode(coordinator: VevorHeaterCoordinator) -> str | None:
         (protocol == 5 or neo) and step == RUNNING_STEP_VENTILATION
     ):
         return RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION]
+    if protocol == 6 and mode == RUNNING_MODE_MAX_HEAT:
+        return RUNNING_MODE_NAMES[RUNNING_MODE_MAX_HEAT]
+    if mode == AA_MAX_HEAT_MODE and coordinator.supports_aa_max_heat is True:
+        return AA_MAX_HEAT_NAME
     if mode in (RUNNING_MODE_LEVEL, RUNNING_MODE_TEMPERATURE):
         return RUNNING_MODE_NAMES[mode]
     if (

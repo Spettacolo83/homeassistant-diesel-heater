@@ -23,6 +23,11 @@ The integration accepts raw CBFF, encrypted CBFF, and valid FEAA frames. A
 FEAA frame is validated by its header, embedded little-endian total length, and
 checksum; length alone is not a protocol identifier.
 
+AirHeaterBLE 2.2.000 also uses FEAA over FFE0/FFE1 for compatible diesel
+controllers. Its metadata reply (80/03) identifies four- and five-level
+controllers with values 1 and 2 at byte 27. FEAA version 0x0A uses a separate
+air-conditioner payload format and is excluded from heater decoding.
+
 ## Status frame
 
 CBFF status frames are 47 bytes when unencrypted or after decryption.
@@ -31,11 +36,11 @@ CBFF status frames are 47 bytes when unencrypted or after decryption.
 | --- | --- | --- |
 | 0-1 | Header | `CB FF` |
 | 2 | Protocol version | Diagnostic value |
-| 8 | Mainboard type | Ventilation is advertised for `1`, `11`, and `21` |
+| 8 | Mainboard type | Ventilation: `1`, `11`, `21`. Max Heat: `1`, `10` |
 | 10 | Run state | `2`, `5`, and `6` are active; all other observed values are inactive |
-| 11 | Run mode | `1` level, `2` temperature, `3` ventilation |
+| 11 | Run mode | `1` level, `2` temperature, `3` ventilation, `4` Max Heat |
 | 12 | Run parameter | Level or target temperature |
-| 13 | Current gear | Used as level while in temperature mode |
+| 13 | Current gear | Reported operating gear in Temperature and Max Heat |
 | 14 | Running step | Controller step value |
 | 15 | Fault display | Lower six bits are the fault value |
 | 17 | Temperature unit | Low nibble: `0` Celsius, `1` Fahrenheit |
@@ -63,6 +68,7 @@ semantics are:
 | Set temperature | `01`, `01` | `02`, target, `FF FF` |
 | Set level | `01`, `01` | `01`, level, `FF FF` |
 | Select ventilation (heater already on) | `01`, `01` | `03`, remembered fan level or `01`, `FF FF` |
+| Select Max Heat (heater already on) | `01`, `01` | `04`, last reported run parameter, `FF FF` |
 | Set ventilation level | `01`, current power state | `03`, level, `FF FF` |
 | Read settings | `03`, `00` | none |
 | Read metadata | `00`, `03` | none |
@@ -75,6 +81,12 @@ matching the app's mode list. The mode selector sends a change only when the
 heater is already on. Full validated `81/00`–`81/02` replies can carry the
 reported mode; short acknowledgements do not confirm it. Fan-level changes
 retain mode `3` rather than selecting heating.
+
+Sunster 2.2.000 advertises Max Heat as **Plus** on board types `1` and `10`.
+Its V2.1 mode selector preserves the last run parameter when selecting mode
+`4`. Mode `4` reports the operating gear for telemetry and has no separate
+target control. Only a full matching status confirms a change to Max Heat.
+Power commands preserve the reported mode and parameter after entering it.
 
 FEAA settings use the app's `03/01` command and a complete 13-byte settings
 snapshot. A settings change reads current attributes with `03/00`, modifies

@@ -24,6 +24,7 @@ from typing import Any
 
 from .const import (
     ABBA_STATUS_MAP,
+    CBFF_MAX_HEAT_MAINBOARD_TYPES,
     CBFF_RUN_STATE_ON,
     ENCRYPTION_KEY,
     HCALORY_ALTITUDE_TOGGLE_CMD,
@@ -54,6 +55,7 @@ from .const import (
     MIN_TEMP_CELSIUS,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MANUAL,
+    RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_STEP_COOLDOWN,
@@ -63,6 +65,7 @@ from .const import (
     RUNNING_STEP_VENTILATION,
     SUNSTER_V21_KEY,
     PROTOCOL_HEADER_FEAA,
+    PROTOCOL_MODE_FDIK,
 )
 
 # ---------------------------------------------------------------------------
@@ -184,6 +187,7 @@ class HeaterState:
     hardware_version: int | None = None
     software_version: int | None = None
     motherboard_version: int | None = None
+    aa_level_limit: int | None = None
     cbff_mainboard_type: int | None = None
     part_number: str | None = None
 
@@ -390,6 +394,52 @@ class ProtocolAA66(VevorCommandMixin, HeaterProtocol):
         return parsed
 
 
+def _parse_aa_encrypted_settings(data: bytearray, parsed: dict[str, Any]) -> None:
+    """Parse the settings shared by AirHeaterBLE's two encrypted families."""
+    # Byte 31: Automatic Start/Stop flag
+    auto_start_stop = _u8_to_number(data[31])
+    parsed["auto_start_stop"] = auto_start_stop == 1 if auto_start_stop in (0, 1) else None
+    parsed["supports_auto_start_stop"] = (
+        False if auto_start_stop == 255 else True if auto_start_stop in (0, 1) else None
+    )
+
+    # Configuration settings (bytes 26, 28, 29, 30)
+    if len(data) > 26:
+        parsed["language"] = _u8_to_number(data[26])
+        parsed["supports_language"] = data[26] != 255
+
+    if len(data) > 28:
+        parsed["tank_volume"] = _u8_to_number(data[28])
+        parsed["supports_tank_volume"] = data[28] <= 10
+
+    # Byte 29: Pump type / RF433 status (20=off, 21=on)
+    if len(data) > 29:
+        pump_byte = _u8_to_number(data[29])
+        parsed["supports_pump_type"] = pump_byte <= 10
+        if pump_byte == 20:
+            parsed["rf433_enabled"] = False
+            parsed["pump_type"] = None
+        elif pump_byte == 21:
+            parsed["rf433_enabled"] = True
+            parsed["pump_type"] = None
+        else:
+            parsed["pump_type"] = pump_byte
+            parsed["rf433_enabled"] = None
+
+    if len(data) > 30:
+        parsed["altitude_unit"] = _u8_to_number(data[30])
+        parsed["supports_altitude_unit"] = data[30] in (0, 1)
+
+
+def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
+    """Return the AirHeaterBLE level limit for a recognized encrypted AA board."""
+    if motherboard == 6:
+        return 5
+    if len(data) > 17 and data[17] == 0xF0:
+        return 4
+    return None
+
+
 class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
     """AA55 encrypted protocol (mode=2, 48 bytes decrypted).
 
@@ -416,6 +466,8 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         parsed["case_temperature"] = _unsign_to_sign(256 * data[13] + data[14])
         parsed["cab_temperature"] = _unsign_to_sign(256 * data[32] + data[33]) / 10
 
+        _parse_aa_encrypted_settings(data, parsed)
+
         # Byte 34: Temperature offset (signed)
         if len(data) > 34:
             raw = data[34]
@@ -424,10 +476,12 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
+            parsed["supports_backlight"] = data[36] != 255
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
-            if _u8_to_number(data[37]) == 1:
+            parsed["supports_co_sensor"] = _u8_to_number(data[37]) == 1
+            if parsed["supports_co_sensor"]:
                 parsed["co_ppm"] = float(
                     (_u8_to_number(data[38]) << 8) | _u8_to_number(data[39])
                 )
@@ -445,11 +499,12 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
             if part != 0:
                 parsed["part_number"] = format(part, 'x')
 
-        # Byte 44: Motherboard version
-        if len(data) > 44:
-            mb = _u8_to_number(data[44])
-            if mb != 0:
-                parsed["motherboard_version"] = mb
+        # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
+        motherboard = data[44] if len(data) > 44 else 0
+        if motherboard:
+            parsed["motherboard_version"] = motherboard
+        if (limit := _encrypted_aa_level_limit(data, motherboard)) is not None:
+            parsed["aa_level_limit"] = limit
 
         # Bytes 19-20: Device time (minutes from midnight, issue #48)
         if len(data) > 20:
@@ -462,7 +517,10 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         if len(data) > 25:
             timer_start = (data[21] << 8) | data[22]
             timer_duration = (data[23] << 8) | data[24]
-            timer_enabled = bool(data[25])
+            timer_enabled = data[25] == 1
+            # The enable switch and time fields have independent sentinels.
+            # In particular, 0xFFFF duration must not hide a valid enable switch.
+            parsed["supports_timer"] = True if data[25] in (0, 1) else False if data[25] == 255 else None
 
             parsed["timer_start_minutes"] = timer_start
             parsed["timer_duration_minutes"] = timer_duration
@@ -510,6 +568,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
 
         # Byte 27: Temperature unit (0=Celsius, 1=Fahrenheit)
         temp_unit_byte = _u8_to_number(data[27])
+        parsed["supports_temp_unit"] = temp_unit_byte in (0, 1)
         temp_unit = self._temperature_unit_override
         if temp_unit is None:
             temp_unit = temp_unit_byte
@@ -523,31 +582,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         else:
             parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, raw_set_temp))
 
-        # Byte 31: Automatic Start/Stop flag
-        parsed["auto_start_stop"] = (_u8_to_number(data[31]) == 1)
-
-        # Configuration settings (bytes 26, 28, 29, 30)
-        if len(data) > 26:
-            parsed["language"] = _u8_to_number(data[26])
-
-        if len(data) > 28:
-            parsed["tank_volume"] = _u8_to_number(data[28])
-
-        # Byte 29: Pump type / RF433 status (20=off, 21=on)
-        if len(data) > 29:
-            pump_byte = _u8_to_number(data[29])
-            if pump_byte == 20:
-                parsed["rf433_enabled"] = False
-                parsed["pump_type"] = None
-            elif pump_byte == 21:
-                parsed["rf433_enabled"] = True
-                parsed["pump_type"] = None
-            else:
-                parsed["pump_type"] = pump_byte
-                parsed["rf433_enabled"] = None
-
-        if len(data) > 30:
-            parsed["altitude_unit"] = _u8_to_number(data[30])
+        _parse_aa_encrypted_settings(data, parsed)
 
         parsed["supply_voltage"] = (256 * data[11] + data[12]) / 10
         parsed["case_temperature"] = _unsign_to_sign(256 * data[13] + data[14])
@@ -561,10 +596,12 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
+            parsed["supports_backlight"] = data[36] != 255
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
-            if _u8_to_number(data[37]) == 1:
+            parsed["supports_co_sensor"] = _u8_to_number(data[37]) == 1
+            if parsed["supports_co_sensor"]:
                 parsed["co_ppm"] = float(
                     (_u8_to_number(data[38]) << 8) | _u8_to_number(data[39])
                 )
@@ -582,11 +619,12 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
             if part != 0:
                 parsed["part_number"] = format(part, 'x')
 
-        # Byte 44: Motherboard version
-        if len(data) > 44:
-            mb = _u8_to_number(data[44])
-            if mb != 0:
-                parsed["motherboard_version"] = mb
+        # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
+        motherboard = data[44] if len(data) > 44 else 0
+        if motherboard:
+            parsed["motherboard_version"] = motherboard
+        if (limit := _encrypted_aa_level_limit(data, motherboard)) is not None:
+            parsed["aa_level_limit"] = limit
 
         # Bytes 19-20: Device time (minutes from midnight, issue #48)
         if len(data) > 20:
@@ -599,7 +637,10 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         if len(data) > 25:
             timer_start = (data[21] << 8) | data[22]
             timer_duration = (data[23] << 8) | data[24]
-            timer_enabled = bool(data[25])
+            timer_enabled = data[25] == 1
+            # The enable switch and time fields have independent sentinels.
+            # In particular, 0xFFFF duration must not hide a valid enable switch.
+            parsed["supports_timer"] = True if data[25] in (0, 1) else False if data[25] == 255 else None
 
             parsed["timer_start_minutes"] = timer_start
             parsed["timer_duration_minutes"] = timer_duration
@@ -797,12 +838,18 @@ class ProtocolHeatGenie(HeaterProtocol):
     _COMMAND_ACK = 0x41
     _STATUS_TYPE = 0xF2
     _COMMAND_BUTTON = 0x61
+    _COMMAND_MANUAL_PUMP = 0x62
     _COMMAND_AUTO_UPDATE = 0x65
     _COMMAND_SHORT_PARAMETER = 0x66
     _BUTTON_ON = 1
     _BUTTON_OFF = 2
     _BUTTON_SWITCH_TEMP_TO_CELSIUS = 8
     _BUTTON_SWITCH_TEMP_TO_FAHRENHEIT = 10
+    _BUTTON_PUMP_ON = 11
+    _BUTTON_PUMP_OFF = 12
+    PRIMING_SECONDS = 20
+    STANDBY_STATE = 5
+    PRIMING_STATE = 7
     _REGISTER_AREA = 2
     _SHORT_RUN_MODE = 0
     _SHORT_TARGET_TEMP = 1
@@ -862,6 +909,14 @@ class ProtocolHeatGenie(HeaterProtocol):
     def _button_frame(self, button: int) -> bytearray:
         """Build a button frame with the app's per-command acknowledgement nonce."""
         return self._frame(self._COMMAND_BUTTON, button, randrange(255), 0)
+
+    def build_fuel_priming_setup(self) -> bytearray:
+        """Enter manual pump mode with the app's default controller-side cutoff."""
+        return self._frame(self._COMMAND_MANUAL_PUMP, self.PRIMING_SECONDS, randrange(255), 0)
+
+    def build_fuel_priming_button(self, *, start: bool) -> bytearray:
+        """Start or stop the timed pumping phase after entering manual pump mode."""
+        return self._button_frame(self._BUTTON_PUMP_ON if start else self._BUTTON_PUMP_OFF)
 
     def build_command(self, command: int, argument: int, passkey: int) -> bytearray:
         """Translate standard integration commands to verified app frames."""
@@ -941,6 +996,9 @@ class ProtocolHeatGenie(HeaterProtocol):
             "running_state": int(state in (1, 2, 3)),
             "running_step": running_step,
             "heatgenie_raw_state": state,
+            "heatgenie_priming_remaining": (
+                int.from_bytes(registers[12:14], "little") if state == self.PRIMING_STATE else None
+            ),
             "running_mode": running_mode,
             "heatgenie_last_button": registers[34],
             "heatgenie_last_button_nonce": registers[35],
@@ -962,13 +1020,76 @@ class ProtocolHeatGenie(HeaterProtocol):
         parsed["intake_temperature"] = (
             intake_temperature / 10 if intake_temperature != self._UNSUPPORTED_TEMPERATURE else None
         )
+        parsed["supports_intake_temperature"] = parsed["intake_temperature"] is not None
 
         outlet_temperature = int.from_bytes(registers[18:20], "little", signed=True)
         parsed["outlet_temperature"] = (
             outlet_temperature / 10 if outlet_temperature != self._UNSUPPORTED_TEMPERATURE else None
         )
+        parsed["supports_outlet_temperature"] = parsed["outlet_temperature"] is not None
 
         return parsed
+
+
+class ProtocolFDIK(HeaterProtocol):
+    """FDIK A5.0 six-byte AA55 status and app controls."""
+
+    protocol_mode = PROTOCOL_MODE_FDIK
+    name = "FDIK A5.0"
+    STATUS_REQUEST = bytes.fromhex("aa 55 02 cc 00 cd")
+    _STEPS = {
+        0x00: RUNNING_STEP_STANDBY,
+        0x01: RUNNING_STEP_RUNNING,
+        0x02: RUNNING_STEP_COOLDOWN,
+        0x04: RUNNING_STEP_VENTILATION,
+    }
+
+    def parse(self, data: bytearray) -> dict[str, Any] | None:
+        """Decode each checksum-valid partial FDIK report."""
+        if len(data) != 7 or data[:2] != b"\xaa\x55":
+            return None
+        if sum(data[:-1]) & 0xFF != data[-1]:
+            return None
+        if data[2] == 0xDD:
+            mode, value, level = data[3:6]
+            if mode not in (0, 1) or not 1 <= level <= 6:
+                return None
+            return {
+                "running_mode": RUNNING_MODE_TEMPERATURE if mode else RUNNING_MODE_LEVEL,
+                "set_level": level,
+                "fdik_target_temperature": value if mode else None,
+            }
+        if data[2] == 0xED:
+            return {"fdik_fault_code": data[3]}
+        if data[2] != 0xBD:
+            return None
+        step = self._STEPS.get(data[3])
+        return {
+            "running_step": step,
+            "cab_temperature": data[4] - 30,
+            "supply_voltage": data[5],
+            "running_state": int(data[3] in (1, 4)) if step is not None else None,
+            "temp_unit": 0,
+        }
+
+    def build_command(self, command: int, argument: int, passkey: int) -> bytearray:
+        """Build a documented FDIK command. There is no passkey field."""
+        if command == 1 and argument == 0:
+            return bytearray(self.STATUS_REQUEST)
+
+        button = {
+            (3, 0): 1,  # Both directions use the same power toggle.
+            (3, 1): 1,
+            (5, 1): 2,  # Relative adjustment to the current mode.
+            (5, -1): 3,
+            (2, RUNNING_MODE_LEVEL): 5,
+            (2, RUNNING_MODE_TEMPERATURE): 6,
+        }.get((command, argument))
+        if button is None:
+            raise ValueError("Unsupported FDIK A5.0 command")
+        packet = bytearray((0xAA, 0x55, 0x03, 0xBB, button))
+        packet.append(sum(packet) & 0xFF)
+        return packet
 
 
 class ProtocolABBA(HeaterProtocol):
@@ -1174,6 +1295,7 @@ class ProtocolCBFF(HeaterProtocol):
     FEAA_MODE_LEVEL: int = 1
     FEAA_MODE_TEMPERATURE: int = 2
     FEAA_MODE_VENTILATION: int = 3
+    FEAA_MODE_MAX_HEAT: int = 4
 
     # Defaults when no state is known yet
     _DEFAULT_MODE: int = 1   # level
@@ -1187,6 +1309,7 @@ class ProtocolCBFF(HeaterProtocol):
         # a single command sets both, so we need to remember the last values)
         self._last_mode: int = self._DEFAULT_MODE
         self._last_param: int = self._DEFAULT_PARAM
+        self._last_run_param: int | None = None
         self._v21_settings: bytes | None = None
         self._mainboard_type: int | None = None
         self._last_power_on: bool | None = None
@@ -1288,7 +1411,7 @@ class ProtocolCBFF(HeaterProtocol):
             power = int(bool(self._last_power_on)) if mode == 3 else 1
             packet = self._build_feaa(cmd_1=0x01, cmd_2=power, payload=payload)
 
-        # Set mode (cmd 2): argument=1 for level, argument=2 for temperature
+        # Set mode (cmd 2): 1=Level, 2=Temperature, 3=Ventilation, 4=Max Heat
         # @Xev (issue #45): use last known param for the target mode
         elif command == 2:
             if argument == 3:
@@ -1298,6 +1421,16 @@ class ProtocolCBFF(HeaterProtocol):
                     raise ValueError("CBFF ventilation selection requires a supported, powered-on controller")
                 param = self._last_fan_level or 1
                 payload = bytes([3, param, 0xFF, 0xFF])
+            elif argument == self.FEAA_MODE_MAX_HEAT:
+                if (
+                    self._mainboard_type not in CBFF_MAX_HEAT_MAINBOARD_TYPES
+                    or not self._last_power_on
+                    or self._last_run_param is None
+                ):
+                    raise ValueError("CBFF Max Heat selection requires a supported, powered-on controller")
+                # The app changes only the mode for Max Heat and keeps the
+                # raw run parameter from the last validated status.
+                payload = bytes([self.FEAA_MODE_MAX_HEAT, self._last_run_param, 0xFF, 0xFF])
             elif argument == 1:
                 # Switch to level mode — use last_param if we were in level, else default 5
                 param = self._last_param if self._last_mode == self.FEAA_MODE_LEVEL else self._DEFAULT_PARAM
@@ -1366,7 +1499,7 @@ class ProtocolCBFF(HeaterProtocol):
 
         return packet
 
-    def _update_last_state(self, parsed: dict[str, Any]) -> None:
+    def _update_last_state(self, parsed: dict[str, Any], run_param: int) -> None:
         """Update _last_mode/_last_param from parsed heater status.
 
         This allows power on/off and mode switch commands to use the
@@ -1375,7 +1508,12 @@ class ProtocolCBFF(HeaterProtocol):
         self._mainboard_type = parsed.get("cbff_mainboard_type")
         self._last_power_on = bool(parsed["running_state"])
         mode = parsed.get("running_mode")
-        if mode == RUNNING_MODE_LEVEL:
+        if mode != RUNNING_MODE_MANUAL:
+            self._last_run_param = run_param
+        if mode == RUNNING_MODE_MAX_HEAT:
+            self._last_mode = self.FEAA_MODE_MAX_HEAT
+            self._last_param = run_param
+        elif mode == RUNNING_MODE_LEVEL:
             self._last_mode = self.FEAA_MODE_LEVEL
             level = parsed.get("set_level")
             if level is not None:
@@ -1407,7 +1545,7 @@ class ProtocolCBFF(HeaterProtocol):
                 return None
             if envelope is not data:
                 parsed["_cbff_decrypted"] = True
-            self._update_last_state(parsed)
+            self._update_last_state(parsed, envelope[12])
             self._remember_v21_settings(envelope)
             return parsed
 
@@ -1416,7 +1554,7 @@ class ProtocolCBFF(HeaterProtocol):
         decoded_status = False
         parsed = self._parse_cbff_fields(data)
         if raw_status and not self._is_data_suspect(parsed):
-            self._update_last_state(parsed)
+            self._update_last_state(parsed, data[12])
             self._remember_v21_settings(data)
             return parsed
 
@@ -1427,7 +1565,7 @@ class ProtocolCBFF(HeaterProtocol):
             parsed_dec = self._parse_cbff_fields(decrypted)
             if decoded_status and not self._is_data_suspect(parsed_dec):
                 parsed_dec["_cbff_decrypted"] = True
-                self._update_last_state(parsed_dec)
+                self._update_last_state(parsed_dec, decrypted[12])
                 self._remember_v21_settings(decrypted)
                 return parsed_dec
 
@@ -1528,15 +1666,28 @@ class ProtocolCBFF(HeaterProtocol):
         )
 
     def reports_ventilation(self, data: bytearray) -> bool:
-        """Require telemetry from this reply, not the previous mode or a bare ACK."""
+        """Return whether this reply contains a ventilation status."""
+        return self.reports_run_mode(data, self.FEAA_MODE_VENTILATION)
+
+    def reports_run_mode(self, data: bytearray, mode: int) -> bool:
+        """Require valid telemetry reporting the requested wire mode."""
         packet = self._decode_feaa_packet(data)
         if packet is not None:
-            return len(packet) >= 46 and packet[11] == 3
+            return (
+                len(packet) >= 46
+                and (packet[6:8] == bytes((0x80, 0)) or self._is_feaa_run_reply(packet))
+                and packet[11] == mode
+                and not self._is_data_suspect(self._parse_cbff_fields(packet))
+            )
+        candidates = [data]
         if self._device_sn:
-            decrypted = self._decrypt_cbff(data, self._device_sn)
-            if self._is_status_packet(decrypted) and not self._is_data_suspect(self._parse_cbff_fields(decrypted)):
-                return decrypted[11] == 3
-        return self._is_status_packet(data) and data[11] == 3
+            candidates.append(self._decrypt_cbff(data, self._device_sn))
+        return any(
+            self._is_status_packet(candidate)
+            and candidate[11] == mode
+            and not self._is_data_suspect(self._parse_cbff_fields(candidate))
+            for candidate in candidates
+        )
 
     def _decode_feaa_packet(self, data: bytearray) -> bytearray | None:
         """Return a validated raw FEAA packet from raw or encrypted input."""
@@ -1563,7 +1714,11 @@ class ProtocolCBFF(HeaterProtocol):
         packet = self._decode_feaa_packet(data)
         if packet is None or len(packet) < 25 or packet[6:8] != bytes((0x80, 0x03)):
             return None
-        return {"cbff_language_mask": int.from_bytes(packet[16:18], "little")}
+        metadata = {"cbff_language_mask": int.from_bytes(packet[16:18], "little")}
+        if len(packet) >= 29 and packet[27] in (1, 2):
+            # AirHeaterBLE uses these max_gear enumerators for four/five levels.
+            metadata["cbff_level_limit"] = packet[27] + 3
+        return metadata
 
     def parse_settings_response(self, data: bytearray) -> dict[str, Any] | None:
         """Refresh settings from the full attribute replies handled by the app."""
@@ -1582,7 +1737,9 @@ class ProtocolCBFF(HeaterProtocol):
         keys = (
             "language", "heater_offset", "tank_volume", "pump_type", "rf433_enabled",
             "backlight", "startup_temp_diff", "shutdown_temp_diff", "wifi_enabled",
-            "auto_start_stop", "temp_unit", "altitude_unit",
+            "auto_start_stop", "temp_unit", "altitude_unit", "supports_auto_start_stop",
+            "supports_language", "supports_tank_volume", "supports_pump_type", "supports_backlight",
+            "supports_startup_temp_diff", "supports_shutdown_temp_diff",
         )
         return {key: parsed[key] for key in keys}
 
@@ -1664,7 +1821,9 @@ class ProtocolCBFF(HeaterProtocol):
             return False
 
         header = (_u8_to_number(data[0]) << 8) | _u8_to_number(data[1])
-        if header != PROTOCOL_HEADER_FEAA:
+        # AirHeaterBLE uses the same FEAA header for air conditioners, but
+        # protocol version 0x0A has a different payload layout.
+        if header != PROTOCOL_HEADER_FEAA or data[2] == 0x0A:
             return False
 
         packet_length = _u8_to_number(data[4]) | (_u8_to_number(data[5]) << 8)
@@ -1739,7 +1898,7 @@ class ProtocolCBFF(HeaterProtocol):
         # Byte 14: run_step
         parsed["running_step"] = _u8_to_number(data[14])
 
-        # Byte 11: run_mode (1=Level, 2=Temperature, 3=Ventilation)
+        # Byte 11: run_mode (1=Level, 2=Temperature, 3=Ventilation, 4=Max Heat)
         run_mode = _u8_to_number(data[11])
         if run_mode == 1:
             parsed["running_mode"] = RUNNING_MODE_LEVEL
@@ -1747,6 +1906,8 @@ class ProtocolCBFF(HeaterProtocol):
             parsed["running_mode"] = RUNNING_MODE_TEMPERATURE
         elif run_mode == 3:
             parsed["running_mode"] = RUNNING_MODE_VENTILATION
+        elif run_mode == 4:
+            parsed["running_mode"] = RUNNING_MODE_MAX_HEAT
         else:
             parsed["running_mode"] = RUNNING_MODE_MANUAL
 
@@ -1758,6 +1919,12 @@ class ProtocolCBFF(HeaterProtocol):
             parsed["set_temp"] = run_param
             # Byte 13: now_gear (current gear in temp mode)
             parsed["set_level"] = max(1, min(10, _u8_to_number(data[13])))
+        elif parsed["running_mode"] == RUNNING_MODE_MAX_HEAT:
+            # Max Heat has no adjustable target. Keep the current gear for
+            # telemetry and fuel estimation when the controller reports it.
+            parsed["set_temp"] = None
+            gear = _u8_to_number(data[13])
+            parsed["set_level"] = gear if 1 <= gear <= 10 else None
         else:
             parsed["set_temp"] = run_param
 
@@ -1799,6 +1966,7 @@ class ProtocolCBFF(HeaterProtocol):
         # Bytes 27-28: CO sensor (uint16 LE, /10)
         co_ppm = (data[27] | (data[28] << 8)) / 10.0
         parsed["co_ppm"] = co_ppm if co_ppm < 6553 else None
+        parsed["supports_co_sensor"] = co_ppm < 6553
 
         # Byte 34: temp_comp (int8)
         temp_comp = data[34]
@@ -1806,16 +1974,19 @@ class ProtocolCBFF(HeaterProtocol):
 
         # Byte 35: language
         lang = _u8_to_number(data[35])
+        parsed["supports_language"] = lang != 255
         if lang != 255:
             parsed["language"] = lang
 
         # Byte 36: tank volume index
         tank = _u8_to_number(data[36])
+        parsed["supports_tank_volume"] = tank != 255
         if tank != 255:
             parsed["tank_volume"] = tank
 
         # Byte 37: pump_model / RF433
         pump = _u8_to_number(data[37])
+        parsed["supports_pump_type"] = pump not in (20, 21, 255)
         if pump != 255:
             if pump == 20:
                 parsed["rf433_enabled"] = False
@@ -1842,16 +2013,19 @@ class ProtocolCBFF(HeaterProtocol):
 
         # Byte 38: back_light (255=not available)
         backlight = _u8_to_number(data[38])
+        parsed["supports_backlight"] = backlight != 255
         if backlight != 255:
             parsed["backlight"] = backlight
 
         # Byte 39: startup_temp_difference (255=not available)
         startup_diff = _u8_to_number(data[39])
+        parsed["supports_startup_temp_diff"] = startup_diff != 255
         if startup_diff != 255:
             parsed["startup_temp_diff"] = startup_diff
 
         # Byte 40: shutdown_temp_difference (255=not available)
         shutdown_diff = _u8_to_number(data[40])
+        parsed["supports_shutdown_temp_diff"] = shutdown_diff != 255
         if shutdown_diff != 255:
             parsed["shutdown_temp_diff"] = shutdown_diff
 
@@ -1862,8 +2036,11 @@ class ProtocolCBFF(HeaterProtocol):
 
         # Byte 42: auto start/stop (255=not supported)
         auto_start_stop = _u8_to_number(data[42])
-        if auto_start_stop != 255:
-            parsed["auto_start_stop"] = (auto_start_stop == 1)
+        parsed["supports_auto_start_stop"] = (
+            False if auto_start_stop == 255 else True if auto_start_stop in (0, 1) else None
+        )
+        if auto_start_stop in (0, 1):
+            parsed["auto_start_stop"] = auto_start_stop == 1
 
         # Byte 43: heater_mode
         parsed["heater_mode"] = _u8_to_number(data[43])
@@ -1986,6 +2163,9 @@ class ProtocolHcalory(HeaterProtocol):
             return None
 
         parsed: dict[str, Any] = {"connected": True}
+        # Hcalory 3.3.1 q2/h.D reads this word; the app checks the model
+        # before interpreting it as a CO reading.
+        parsed["hcalory_co_ppm_raw"] = int.from_bytes(data[12:14], "big")
 
         try:
             # Import MVP2 constants
