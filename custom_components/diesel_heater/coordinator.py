@@ -4207,7 +4207,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 reply = _decrypt_data(reply)
                             header = b"\xaa\x55" if status_mode in (1, 2) else b"\xaa\x66"
                             lengths = (48,) if encrypted else (18, 20) if status_mode == 1 else (20,)
-                            if len(reply) not in lengths or reply[:3] != header + b"\x00":
+                            # Some controllers echo the status request opcode
+                            # (1); others report it with opcode 0.
+                            if len(reply) not in lengths or reply[:2] != header or reply[2] not in (0, 1):
                                 self._notification_data = None
                                 continue
                         if (

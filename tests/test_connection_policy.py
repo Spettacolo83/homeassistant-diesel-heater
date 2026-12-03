@@ -346,7 +346,7 @@ async def test_active_burnoff_keeps_connection_until_completion():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("command_byte", [0, 2])
+@pytest.mark.parametrize("command_byte", [0, 1, 2, 10])
 @pytest.mark.parametrize(("mode", "header", "length"), [(1, 0x55, 20), (2, 0x55, 48), (3, 0x66, 20), (4, 0x66, 48)])
 async def test_read_only_probe_requires_aa_status_frame(mode, header, length, command_byte):
     from diesel_heater_ble.protocol import _encrypt_data
@@ -364,7 +364,7 @@ async def test_read_only_probe_requires_aa_status_frame(mode, header, length, co
         h._notification_data = _encrypt_data(reply) if length == 48 else reply
 
     h._write_gatt = write
-    assert await source.VevorHeaterCoordinator._send_command_unlocked(h, 1, 0, timeout=0.1) is (command_byte == 0)
+    assert await source.VevorHeaterCoordinator._send_command_unlocked(h, 1, 0, timeout=0.1) is (command_byte in (0, 1))
 
 
 @pytest.mark.asyncio
