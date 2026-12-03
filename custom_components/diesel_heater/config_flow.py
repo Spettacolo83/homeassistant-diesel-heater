@@ -19,6 +19,8 @@ from .const import (
     MAX_LEVEL,
     CONF_FUEL_RATES,
     CONF_AUTO_OFFSET_MAX,
+    CONF_CONNECTION_POLICY,
+    IDLE_RELEASE_PROTOCOLS,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -28,6 +30,8 @@ from .const import (
     CONF_PIN,
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
+    CONNECTION_PERSISTENT,
+    CONNECTION_RELEASE,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_CRONUS_HEATER_MODEL,
@@ -377,6 +381,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
         keys: set[str] = set()
+        if known and mode in IDLE_RELEASE_PROTOCOLS:
+            keys.add(CONF_CONNECTION_POLICY)
         if neo or not known:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and (not known or mode in (1, 2, 3, 4, 6, 7)):
@@ -472,6 +478,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         # Build schema - only show auto_offset_max if external sensor is configured
         schema_dict = {
+            vol.Optional(
+                CONF_CONNECTION_POLICY,
+                default=self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[CONNECTION_PERSISTENT, CONNECTION_RELEASE],
+                    translation_key=CONF_CONNECTION_POLICY,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(
                 CONF_PIN,
                 default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)

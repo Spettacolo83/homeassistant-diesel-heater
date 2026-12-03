@@ -51,6 +51,8 @@ from .const import (
     CHARACTERISTIC_UUID_ALT,
     CONF_AUTO_OFFSET_ENABLED,
     CONF_AUTO_OFFSET_MAX,
+    CONF_CONNECTION_POLICY,
+    IDLE_RELEASE_PROTOCOLS,
     CONF_BURNOFF_AFTER_CYCLES,
     CONF_BURNOFF_AFTER_HOURS,
     CONF_BURNOFF_DURATION,
@@ -66,6 +68,7 @@ from .const import (
     CONF_TEMPERATURE_OFFSET,
     CRONUS_NOTIFY_UUID,
     CRONUS_WRITE_UUID,
+    CONNECTION_RELEASE,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_BURNOFF_AFTER_CYCLES,
     DEFAULT_BURNOFF_AFTER_HOURS,
@@ -181,6 +184,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             config_entry=config_entry,
         )
 
+        self._ble_release_pending = False
         self._ble_operation_lock = BleOperationLock()
         self._ble_refresh_pending = False
         self.address = ble_device.address
@@ -1620,6 +1624,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Handle connection failure with stale data tolerance."""
         self._last_update_time = None
         self._consecutive_failures += 1
+        if self.release_between_polls:
+            self._time_synced_this_connection = False
 
         if self._consecutive_failures <= self._max_stale_cycles:
             # Keep last valid values and stay "connected" during tolerance window
@@ -1779,6 +1785,80 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return 0.0
         interval = self.update_interval
         return min(max(0.0, now - previous), interval.total_seconds()) if interval else 0.0
+
+    @property
+    def release_between_polls(self) -> bool:
+        """Never apply the experimental policy to unconfirmed/other protocols."""
+        return (
+            self._protocol_mode in IDLE_RELEASE_PROTOCOLS
+            and self.config_entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
+        )
+
+    async def _prepare_ble_operation(self, method: str) -> None:
+        """Reconnect and read fresh AA66 status before evaluating control guards."""
+        if getattr(self, "_ble_release_pending", False):
+            await self._release_ble_connection()
+        if not self.release_between_polls:
+            if self._protocol_mode in IDLE_RELEASE_PROTOCOLS:
+                self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
+            return
+        if method in ("_async_update_data", "_async_recover_internally", "maintenance") or self._stopping:
+            return
+        await self._ensure_connected_with_timeout()
+        if not await self._send_command(1, 0) or not self.release_between_polls:
+            self._time_synced_this_connection = False
+            raise UpdateFailed("AA66 control refused: fresh status was not received")
+
+    async def _finish_ble_operation(self) -> None:
+        """Release only after the outer AA66 operation has completed its writes."""
+        if self.release_between_polls:
+            if self.burnoff_active:
+                self.update_interval = timedelta(seconds=UPDATE_INTERVAL)
+                return
+            self.update_interval = timedelta(seconds=max(60, UPDATE_INTERVAL))
+            await self._release_ble_connection()
+
+    async def _release_ble_connection(self) -> None:
+        """Bound and confirm release; retain a failed client for cleanup retry."""
+        client = self._client
+        if client is None:
+            self._ble_release_pending = False
+            return
+        self._ble_release_pending = True
+
+        async def disconnect():
+            async with asyncio.timeout(10):
+                if client.is_connected and self._active_char_uuid:
+                    try:
+                        async with asyncio.timeout(3):
+                            await client.stop_notify(self._active_char_uuid)
+                    except Exception as err:
+                        self._logger.debug("AA66 stop notifications: %s", err)
+                await client.disconnect()
+                if client.is_connected:
+                    raise UpdateFailed("AA66 disconnect did not release the connection")
+                # No other operation may replace this client while holding our lock.
+                self._client = None
+                self._characteristic = None
+                self._active_char_uuid = None
+                self._ble_release_pending = False
+
+        cleanup = asyncio.create_task(disconnect())
+        cancelled = False
+        while not cleanup.done():
+            try:
+                await asyncio.shield(cleanup)
+            except asyncio.CancelledError:
+                cancelled = True
+            except Exception:
+                break
+        try:
+            cleanup.result()
+        except BaseException:
+            self._time_synced_this_connection = False
+            raise
+        if cancelled:
+            raise asyncio.CancelledError
 
     def ble_operation(self):
         """Group ordered writes on a single heater."""
@@ -2006,6 +2086,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Ensure BLE connection is established with exponential backoff."""
         if self._stopping:
             raise UpdateFailed("Heater integration is unloading")
+        if getattr(self, "_ble_release_pending", False):
+            await self._release_ble_connection()
         # Check if already connected
         if self._client and self._client.is_connected:
             self._connection_attempts = 0  # Reset on successful connection
@@ -2014,6 +2096,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # A new connection must read its own metadata, even after cancelled cleanup.
         self._cbff_metadata_requested = False
 
+
+        if self.release_between_polls and self._client is not None:
+            # A retained, unexpectedly disconnected client is a real reconnect;
+            # intentional idle release sets the handle to None instead.
+            self._time_synced_this_connection = False
         # Clean up any stale client before attempting new connection
         await self._cleanup_connection()
 
@@ -3059,6 +3146,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _cleanup_connection(self) -> None:
         """Clean up BLE connection properly."""
+        if self.release_between_polls or getattr(self, "_ble_release_pending", False):
+            await self._release_ble_connection()
+            return
         self._legacy_fff0_candidate = False
         try:
             handshake_task = getattr(self, "_v21_handshake_task", None)
@@ -3992,6 +4082,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._logger.warning("⚠️ MVP2 authentication failed after retries, but continuing anyway")
                 # Continue anyway - some devices might not require it
 
+        require_aa66_status = command == 1 and self.release_between_polls
+
         # Retry loop for command sending (@Xev: retry on timeout)
         for attempt in range(1, max_retries + 1):
             if (
@@ -4041,6 +4133,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 for i in range(iterations):
                     await asyncio.sleep(0.05)
                     if self._notification_data:
+                        if require_aa66_status:
+                            reply = self._notification_data
+                            if (
+                                len(reply) != 48
+                                or _decrypt_data(reply)[:3] != b"\xaa\x66\x00"
+                                or not self.release_between_polls
+                            ):
+                                self._notification_data = None
+                                continue
                         if (
                             self._protocol_mode == 5 and command in (0, 1, 3)
                             and (len(self._notification_data) < 21
@@ -5349,5 +5450,5 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._auto_offset_unsub()
             self._auto_offset_unsub = None
 
-        async with self.ble_operation():
+        async with transaction_context(self, "maintenance"):
             await self._cleanup_connection()

@@ -23,7 +23,7 @@ def flow(mode, neo=False, data=None):
     (1, COMMON | OFFSET | {"pin"}),
     (2, COMMON | OFFSET | {"pin"}),
     (3, COMMON | OFFSET | {"pin"}),
-    (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
+    (4, COMMON | OFFSET | {"pin", "force_temp_unit", "connection_policy"}),
     (5, COMMON | {"force_temp_unit"}),
     (6, COMMON | OFFSET | {"pin", "force_temp_unit"}),
     (7, COMMON | {"pin", "force_temp_unit"}),
