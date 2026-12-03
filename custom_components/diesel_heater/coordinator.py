@@ -30,6 +30,7 @@ from homeassistant.util import dt as dt_util
 
 from homeassistant.helpers.event import async_track_state_change_event
 
+from . import blf
 from .ble_operation import BleOperationLock, ble_transaction, transaction_context
 from .burnoff import BurnoffController, BurnoffPhase
 from .temperature import convert_native_temperature
@@ -197,6 +198,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._logger = _HeaterLoggerAdapter(
             _LOGGER, {"heater_id": ble_device.address[-5:]}
         )
+        self._blf_candidate = config_entry.data.get(blf.CONF_BLF) is True or blf.is_blf_name(
+            self._advertised_heater_name()
+        )
+        self._blf_session: blf.Session | None = None
+        self._blf_identity: blf.Identity | None = None
+        self._blf_lock = asyncio.Lock()
         self._client: BleakClient | None = None
         self._characteristic = None
         self._active_char_uuid: str | None = None  # Track which UUID variant is active
@@ -1818,11 +1825,143 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if not self._stopping:
             await super().async_request_refresh()
 
+    async def _connect_blf(self) -> None:
+        """Bind the exact BLF GATT pair before any protocol traffic."""
+        client = self._client
+        assert client is not None
+        service = client.services.get_service(blf.SERVICE)
+        notify = service.get_characteristic(blf.NOTIFY) if service else None
+        write = service.get_characteristic(blf.WRITE) if service else None
+        if notify is None or "notify" not in notify.properties or write is None or not (
+            {"write", "write-without-response"} & set(write.properties)
+        ):
+            raise blf.BLFError("BLF FFF0 service is missing its notify/write pair")
+
+        async def write_frame(packet: bytes) -> None:
+            if self._client is not client or not client.is_connected or self._stopping:
+                raise blf.BLFError("BLF connection is unavailable")
+            await client.write_gatt_char(write, packet, response="write" in write.properties)
+
+        session = blf.Session(write_frame)
+        self._characteristic = notify
+        self._active_char_uuid = notify.uuid
+        await client.start_notify(notify.uuid, session.receive)
+        identity = await session.identify()
+        if self._blf_identity is not None and identity.product != self._blf_identity.product:
+            raise blf.BLFError("BLF product identity changed on reconnect")
+        self._blf_identity = identity
+        self._blf_session = session
+        self._protocol_mode = blf.BLF_PROTOCOL
+        self._logger.debug("BLF identity verified: product %s (%s)", identity.product, identity.profile)
+
+    async def _async_update_blf(self) -> dict[str, Any]:
+        """Publish only a complete snapshot from the current BLF session."""
+        async with self._blf_lock:
+            try:
+                async with asyncio.timeout(20):
+                    await self._ensure_connected()
+                    session = self._blf_session
+                    if session is None:
+                        raise blf.BLFError("BLF session was lost")
+                    status = await session.status()
+            except (Exception, asyncio.CancelledError) as err:
+                await self._cleanup_connection()
+                self.data["connected"] = False
+                if isinstance(err, asyncio.CancelledError):
+                    raise
+                detail = str(err) or type(err).__name__
+                raise UpdateFailed(f"BLF status failed: {detail}") from err
+            snapshot = {**self.data, "connected": True, "blf_status": status}
+            if status.mode in status.modes:
+                preferences = dict(snapshot.get("blf_preferences", {}))
+                for key in blf.parameters_for(status, status.mode):
+                    if (setting := getattr(status, key)) is not None:
+                        preferences[status.mode, key] = setting
+                snapshot.update(blf_selected_mode=status.mode, blf_preferences=preferences)
+            return snapshot
+
+    async def async_control_blf(
+        self, *, power: bool | None = None, mode: str | None = None,
+        parameter: str | None = None, value: int | None = None,
+    ) -> None:
+        """Check live state before writing or staging settings for an explicit start."""
+        async with self._blf_lock:
+            session = self._blf_session
+            if self._stopping or session is None or not self.data.get("connected"):
+                raise blf.BLFError("BLF heater is unavailable")
+
+            try:
+                current = await session.status()
+            except (BleakError, OSError, TimeoutError):
+                await self._disconnect_blf()
+                raise
+            selected = self.data.get("blf_selected_mode")
+            if selected not in current.modes:
+                selected = next(iter(current.modes), None)
+            requested = mode or (current.mode if current.power else selected)
+            if power is False:
+                confirmed = await self._send_blf_control(session, current, blf.STANDBY)
+                self.async_set_updated_data({**self.data, "blf_status": confirmed})
+                return
+            if current.power is None or current.mode == blf.PRIMING:
+                raise blf.BLFError("Current BLF operating mode does not allow remote control")
+            if power is True and current.power:
+                return
+            if power is True and current.identity.profile == blf.Profile.CR14:
+                raise blf.BLFError("CR14 must be started at the control panel")
+            if requested not in current.modes:
+                raise blf.BLFError("Selected operating mode is unsupported")
+
+            preferences = dict(self.data.get("blf_preferences", {}))
+            if parameter is not None:
+                if value is None or parameter not in blf.parameters_for(current, requested):
+                    raise blf.BLFError("Parameter is unsupported in the selected mode")
+                preferences[requested, parameter] = value
+
+            parameters = {}
+            for key, argument in blf.parameters_for(current, requested).items():
+                if (
+                    (parameter == key or requested != current.mode)
+                    and (setting := preferences.get((requested, key))) is not None
+                ):
+                    parameters[argument] = setting
+
+            if current.power is False and power is not True:
+                # Validate staged values against the same profile as a live write.
+                current.command(requested, **parameters)
+                confirmed = current
+            else:
+                confirmed = await self._send_blf_control(session, current, requested, **parameters)
+                for key in blf.parameters_for(confirmed, requested):
+                    if (setting := getattr(confirmed, key)) is not None:
+                        preferences[requested, key] = setting
+
+            self.async_set_updated_data({
+                **self.data, "blf_status": confirmed, "blf_selected_mode": requested,
+                "blf_preferences": preferences,
+            })
+
+    async def _disconnect_blf(self) -> None:
+        """Require a fresh connection and status after losing a reply."""
+        await self._cleanup_connection()
+        self.async_set_updated_data({**self.data, "connected": False})
+
+    async def _send_blf_control(
+        self, session: blf.Session, current: blf.Status, mode: str, **parameters: int,
+    ) -> blf.Status:
+        try:
+            return await session.control(current, mode, **parameters)
+        except (BleakError, OSError, TimeoutError):
+            await self._disconnect_blf()
+            raise
+
     @ble_transaction
     async def _async_update_data(self) -> dict[str, Any]:
         """Update data from the heater."""
         if self._stopping:
             raise UpdateFailed("Heater integration is unloading")
+        if getattr(self, "_blf_candidate", False):
+            return await self._async_update_blf()
         # Check for daily reset FIRST, even if heater is offline
         # This ensures the daily counters reset at midnight regardless of connection status
         await self._check_daily_reset()
@@ -2086,6 +2225,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 # Services might not be cached, disconnect and let next attempt retry
                 await self._cleanup_connection()
                 raise BleakError("No services available")
+
+            if getattr(self, "_blf_candidate", False):
+                await self._connect_blf()
+                self._connection_attempts = 0
+                return
 
             # Get characteristic - try Vevor UUIDs first, then ABBA, then Hcalory
             self._characteristic = None
@@ -3193,6 +3337,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         finally:
             # Never retain a partial session when bounded cleanup is cancelled.
+            self._blf_session = None
             self._client = None
             self._characteristic = None
             self._active_char_uuid = None
@@ -3992,6 +4137,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     @ble_transaction
     async def _send_command(self, command: int, argument: int, timeout: float = 5.0, max_retries: int = 1) -> bool:
         """Serialize protocol-specific commands."""
+        if getattr(self, "_blf_candidate", False):
+            # The raw-command service must never use another heater's command IDs.
+            return False
         if self._protocol_mode == 7:
             async with self._hcalory_lock():
                 return await self._send_command_unlocked(command, argument, timeout, max_retries)
@@ -4296,7 +4444,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             - Retry 2-3 times if no response
             - Android app completes commands in ~1.5s total
         """
-        if self._stopping:
+        if self._stopping or getattr(self, "_blf_candidate", False):
             return False
         # Optimize timeout and retries for Hcalory (@Xev: 5s too slow)
         if self._protocol_mode == 7:
@@ -5743,5 +5891,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._auto_offset_unsub()
             self._auto_offset_unsub = None
 
+        if getattr(self, "_blf_candidate", False):
+            async with self._blf_lock:
+                await self._cleanup_connection()
         async with self.ble_operation():
             await self._cleanup_connection()

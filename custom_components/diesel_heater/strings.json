@@ -38,6 +38,7 @@
       },
       "manual": {
         "data": {
+          "blf": "Belief / JP Heater Bluetooth controller",
           "address": "Bluetooth MAC Address",
           "temperature_offset": "Temperature Offset (°C)",
           "pin": "PIN Code",
@@ -45,6 +46,7 @@
         },
         "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
           "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
           "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."

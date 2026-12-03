@@ -70,6 +70,7 @@ This integration supports **multiple protocols** and has been tested with variou
 | FDIK A5.0 | Parking Heater | [Six-byte AA55 controls and status](docs/protocols/FDIK.md) |
 | Webasto Cronus | ThermoConnect | Record protocol for air and water controllers |
 | Warm Drive / MUDIRO | Warm Drive | Exact `Air Heater` identity; air and water variants |
+| Belief / JP Heater | Belief parking heater | [Diesel air, coolant and combi profiles](docs/protocols/Belief-JP.md) |
 
 ABBA, CBFF, and Hcalory protocols are used by various heater brands. Warm Drive support is intentionally narrower: it applies only to controllers advertising the exact `Air Heater` identity and using the verified split FFF0 transport. If you own a heater that uses one of these families, please check the [Issues](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues), beta test, and report any problems.
 

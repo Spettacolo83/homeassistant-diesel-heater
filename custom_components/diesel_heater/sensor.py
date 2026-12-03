@@ -22,6 +22,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
 from .const import (
     DOMAIN,
@@ -58,6 +59,11 @@ async def async_setup_entry(
     Entities are created conditionally based on the detected BLE protocol.
     """
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        from .blf_entities import entities_for
+
+        async_add_entities(entities_for("sensor", coordinator))
+        return
     capabilities = controller_capabilities(coordinator)
 
     # Telemetry shared by the established protocols and ThermoConnect.

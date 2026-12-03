@@ -4,6 +4,18 @@
   "bluetooth": [
     {
       "connectable": true,
+      "local_name": "204@[Bb][Ll][Ff]"
+    },
+    {
+      "connectable": true,
+      "local_name": "207@[Bb][Ll][Ff]"
+    },
+    {
+      "connectable": true,
+      "local_name": "210@[Bb][Ll][Ff]"
+    },
+    {
+      "connectable": true,
       "local_name": "CRONUS*"
     },
     {

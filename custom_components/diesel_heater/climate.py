@@ -18,6 +18,7 @@ from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
 from homeassistant.exceptions import HomeAssistantError
 
 from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
@@ -52,6 +53,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up Vevor Heater climate from config entry."""
     coordinator = entry.runtime_data
+    if coordinator.protocol_mode == BLF_PROTOCOL:
+        return
     async_add_entities([VevorHeaterClimate(coordinator, entry)])
 
 
