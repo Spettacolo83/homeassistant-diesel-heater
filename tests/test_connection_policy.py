@@ -449,16 +449,14 @@ async def test_idle_release_clears_auth_and_passive_status_for_next_connection()
 
 
 @pytest.mark.asyncio
-async def test_keep_link_during_cooldown_and_release_after_standby():
-    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, RUNNING_STEP_STANDBY
+async def test_release_during_cooldown_retains_normal_poll_interval():
+    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, UPDATE_INTERVAL
 
     h, client = releasing_heater(5)
     h.data["running_step"] = RUNNING_STEP_COOLDOWN
     await h._finish_ble_operation()
-    client.disconnect.assert_not_awaited()
-    h.data["running_step"] = RUNNING_STEP_STANDBY
-    await h._finish_ble_operation()
     client.disconnect.assert_awaited_once()
+    assert h.update_interval.total_seconds() == UPDATE_INTERVAL
 
 
 @pytest.mark.asyncio
@@ -533,8 +531,8 @@ async def test_heatgenie_reconnect_requires_fresh_f2_and_ignores_released_client
 
 
 @pytest.mark.asyncio
-async def test_control_readback_keeps_same_link_until_cooldown_is_known():
-    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, RUNNING_STEP_STANDBY
+async def test_control_readback_keeps_same_link_until_first_cooldown_read():
+    from custom_components.diesel_heater.const import RUNNING_STEP_COOLDOWN, UPDATE_INTERVAL
 
     h, client = releasing_heater()
     h._ble_refresh_pending = True
@@ -544,11 +542,8 @@ async def test_control_readback_keeps_same_link_until_cooldown_is_known():
     h._ble_refresh_pending = False
     h.data["running_step"] = RUNNING_STEP_COOLDOWN
     await h._finish_ble_operation()
-    client.disconnect.assert_not_awaited()
-
-    h.data["running_step"] = RUNNING_STEP_STANDBY
-    await h._finish_ble_operation()
     client.disconnect.assert_awaited_once()
+    assert h.update_interval.total_seconds() == UPDATE_INTERVAL
 
 
 @pytest.mark.asyncio

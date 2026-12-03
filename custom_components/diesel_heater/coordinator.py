@@ -1840,12 +1840,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Release only after the outer operation has completed its writes."""
         if self.release_between_polls:
             normal = UPDATE_INTERVAL_HCALORY if self._protocol_mode == 7 else UPDATE_INTERVAL
-            if not self._stopping and (
-                self.burnoff_active or self.data.get("running_step") == RUNNING_STEP_COOLDOWN
-            ):
+            if not self._stopping and self.burnoff_active:
                 self.update_interval = timedelta(seconds=normal)
                 return
-            self.update_interval = timedelta(seconds=max(60, normal))
+            cooling = self.data.get("running_step") == RUNNING_STEP_COOLDOWN
+            self.update_interval = timedelta(seconds=normal if cooling else max(60, normal))
             # The control's follow-up poll can confirm cooldown on this link.
             # A failed disconnect is retried by the next operation, not again
             # in this operation's finalizer.
