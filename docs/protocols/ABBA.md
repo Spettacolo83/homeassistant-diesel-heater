@@ -133,16 +133,21 @@ captured controller the new value often appears only in the second status reply
 after a step (about 1–2 s). Sending all steps back to back can therefore
 overshoot or stop early.
 
-The integration sends one step at a time:
+The integration sends one step at a time and confirms each one before the next:
 
 1. Make sure the controller reports Level mode (byte 5); switch with `AC` if needed.
-2. Read status again, because the controller picks the level itself after a mode change.
-3. Send one A2 or A3 step, wait about 0.7 s and request status, up to two times,
-   until byte 6 changes.
-4. Repeat from the newly reported value until it matches the request.
+2. Read a fresh status reply. It must report Level mode; its byte 6 is the
+   starting level. A cached level is never used, because the controller picks
+   the level itself after a mode change.
+3. Send one A2 or A3 step. The step counts as confirmed only when a reply
+   reports Level mode in byte 5 and the expected level in byte 6.
+4. If the step's own reply still shows the old level, wait about 0.7 s and read
+   status again, up to two times.
+5. If the step is still unconfirmed, stop and log a warning. Sending another
+   step could overshoot if the controller applies the first one late. This
+   also ends a request at a controller limit below the requested level.
 
-It sends at most the distance plus three steps, then stops and logs a warning.
-A request equal to the reported value sends nothing. Controller level counts can
+A request equal to the reported level sends nothing. Controller level counts can
 vary; documentation must not claim a universal six-level ABBA range.
 
 ## Mode changes

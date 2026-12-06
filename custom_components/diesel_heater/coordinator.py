@@ -45,7 +45,6 @@ from .const import (
     ABBA_NOTIFY_UUID,
     ABBA_SERVICE_UUID,
     ABBA_STATUS_MAP,
-    ABBA_STEP_MARGIN,
     ABBA_STEP_SETTLE_SECONDS,
     ABBA_STEP_STATUS_POLLS,
     ABBA_TEMPERATURE_RANGE_C,
@@ -4899,20 +4898,36 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Request one ABBA status reply instead of assuming a value."""
         return await self._send_command(1, 0)
 
-    async def _async_wait_for_abba_change(self, key: str, previous: int) -> int | None:
-        """Re-read status until ``key`` differs from ``previous`` or polls run out.
+    async def _async_read_abba_level(self) -> int | None:
+        """Return the level from a fresh status reply that reports Level mode."""
+        if not await self._async_read_abba_status():
+            return None
+        if self.data.get("running_mode") != RUNNING_MODE_LEVEL:
+            return None
+        return self._abba_reported_int("set_level")
 
-        AirHeaterCC controllers often report a new setpoint only in the second
-        status reply after a step, so one reply is not enough to decide.
+    def _abba_reports_level(self, expected: int) -> bool:
+        """Whether the last status reply shows Level mode at ``expected``."""
+        return (
+            self.data.get("running_mode") == RUNNING_MODE_LEVEL
+            and self._abba_reported_int("set_level") == expected
+        )
+
+    async def _async_confirm_abba_level(self, expected: int) -> bool:
+        """Confirm one A2/A3 step from status bytes 5 and 6.
+
+        The step's own reply often still shows the old level, so the status is
+        read again a limited number of times. A step that stays unconfirmed
+        ends the request: sending another step could overshoot if the
+        controller applies the first one late.
         """
-        reported = self._abba_reported_int(key)
+        if self._abba_reports_level(expected):
+            return True
         for _ in range(ABBA_STEP_STATUS_POLLS):
-            if reported is not None and reported != previous:
-                return reported
             await asyncio.sleep(ABBA_STEP_SETTLE_SECONDS)
-            await self._async_read_abba_status()
-            reported = self._abba_reported_int(key)
-        return reported
+            if await self._async_read_abba_level() == expected:
+                return True
+        return False
 
     async def _async_ensure_abba_mode(self, mode: int) -> bool:
         """Select Level or Temperature mode with AC/AD and confirm it from status."""
@@ -4931,50 +4946,44 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
         # The controller picks the new setpoint itself (Temperature -> Level
         # chooses a level, Level -> Temperature restores the last target).
-        # Read it again instead of assuming one.
+        # Give it time before the caller reads that setpoint.
         await asyncio.sleep(ABBA_STEP_SETTLE_SECONDS)
-        await self._async_read_abba_status()
         return True
 
-    async def _async_step_abba_setpoint(self, key: str, target: int) -> bool:
-        """Move an ABBA setpoint with A2/A3 steps, confirming each from status.
+    async def _async_step_abba_level(self, target: int) -> bool:
+        """Move the ABBA level with A2/A3, confirming every step before the next.
 
-        Sends at most ``distance + ABBA_STEP_MARGIN`` steps, then stops with a
-        warning, so a controller that ignores steps or sits at its own limit
-        cannot cause an endless loop.
+        The starting level comes from a fresh Level-mode status reply, never
+        from cached data. The request stops at the first step that the
+        controller does not confirm, for example at its own level limit.
         """
-        current = self._abba_reported_int(key)
-        if current is None and await self._async_read_abba_status():
-            current = self._abba_reported_int(key)
-        if current is None:
-            self._logger.warning("ABBA: cannot step %s without a reported value", key)
-            return False
-        if current == target:
-            self._logger.info("ABBA: %s already %d, no step sent", key, target)
-            return True
-
-        max_steps = abs(target - current) + ABBA_STEP_MARGIN
-        self._logger.info(
-            "ABBA: stepping %s %d -> %d (at most %d steps)", key, current, target, max_steps
-        )
         try:
-            for _ in range(max_steps):
+            current = await self._async_read_abba_level()
+            if current is None:
+                self._logger.warning(
+                    "ABBA: no fresh Level-mode status (mode %s, level %s); no step sent",
+                    self.data.get("running_mode"), self.data.get("set_level"),
+                )
+                return False
+            if current == target:
+                self._logger.info("ABBA: level already %d, no step sent", target)
+                return True
+
+            self._logger.info("ABBA: stepping level %d -> %d", current, target)
+            while current != target:
                 direction = 1 if target > current else -1
+                expected = current + direction
                 if not await self._send_command(5, direction):
-                    self._logger.warning("ABBA: %s step %+d was not acknowledged", key, direction)
+                    self._logger.warning("ABBA: level step %+d was not acknowledged", direction)
                     return False
-                reported = await self._async_wait_for_abba_change(key, current)
-                if reported is None:
-                    self._logger.warning("ABBA: %s missing from status after step", key)
+                if not await self._async_confirm_abba_level(expected):
+                    self._logger.warning(
+                        "ABBA: level step to %d not confirmed (mode %s, level %s); stopping",
+                        expected, self.data.get("running_mode"), self.data.get("set_level"),
+                    )
                     return False
-                current = reported
-                if current == target:
-                    return True
-            self._logger.warning(
-                "ABBA: %s did not reach %d after %d steps; controller reports %d",
-                key, target, max_steps, current,
-            )
-            return False
+                current = expected
+            return True
         finally:
             await self.async_request_refresh()
 
@@ -5039,7 +5048,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if not await self._async_ensure_abba_mode(RUNNING_MODE_LEVEL):
                 self._logger.warning("❌ SET LEVEL FAILED: Level mode not confirmed")
                 return False
-            success = await self._async_step_abba_setpoint("set_level", level)
+            success = await self._async_step_abba_level(level)
             if success:
                 self._logger.info("✅ SET LEVEL SUCCESS: level=%d", level)
             else:

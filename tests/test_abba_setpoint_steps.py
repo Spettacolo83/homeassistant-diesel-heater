@@ -2,7 +2,8 @@
 
 AirHeaterCC has no absolute level write. Each A2/A3 step changes the active
 setpoint by one, and the controller often reports the new value only in the
-second status reply after the step.
+second status reply after the step. Every step must be confirmed from a
+Level-mode reply before the next one is sent.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 from custom_components.diesel_heater.const import (
-    ABBA_STEP_MARGIN,
+    ABBA_STEP_STATUS_POLLS,
     MAX_LEVEL,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_TEMPERATURE,
@@ -38,6 +39,7 @@ class FakeAbbaHeater:
         lag: int = 0,
         maximum: int = 6,
         responsive: bool = True,
+        ack_steps: bool = True,
         level_after_mode_change: int = 3,
     ) -> None:
         self.coordinator = coordinator
@@ -46,6 +48,7 @@ class FakeAbbaHeater:
         self.lag = lag
         self.maximum = maximum
         self.responsive = responsive
+        self.ack_steps = ack_steps
         self.level_after_mode_change = level_after_mode_change
         self.pending = 0
         self.commands: list[tuple[int, int]] = []
@@ -64,6 +67,8 @@ class FakeAbbaHeater:
 
     async def send(self, command: int, argument: int) -> bool:
         self.commands.append((command, argument))
+        if command == 5 and not self.ack_steps:
+            return False
         if command == 2:
             self.coordinator.data["running_mode"] = argument
             self.actual = self.reported = self.level_after_mode_change
@@ -78,6 +83,9 @@ class FakeAbbaHeater:
         return [cmd for cmd in self.commands if cmd[0] == 5]
 
 
+READ = (1, 0)
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("start", "target", "direction"), [(3, 6, 1), (6, 4, -1), (1, 6, 1), (6, 1, -1)])
 async def test_level_reaches_target_with_one_step_per_level(start, target, direction):
@@ -87,32 +95,59 @@ async def test_level_reaches_target_with_one_step_per_level(start, target, direc
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(target) is True
 
-    assert heater.steps == [(5, direction)] * abs(target - start)
+    assert heater.commands == [READ] + [(5, direction)] * abs(target - start)
     assert coordinator.data["set_level"] == target
     coordinator.async_request_refresh.assert_awaited_once()
 
 
 @pytest.mark.asyncio
-async def test_level_waits_for_delayed_status_instead_of_overshooting():
-    """A value that appears only in the second reply must not trigger extra steps."""
+async def test_level_starts_from_fresh_status_not_cached_level():
+    """A stale cached level must not decide the step count."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=4)
+    coordinator.data["set_level"] = 2  # stale cache
+
+    with patch(SLEEP, AsyncMock()):
+        assert await coordinator.async_set_level(5) is True
+
+    assert heater.commands == [READ, (5, 1)]
+
+
+@pytest.mark.asyncio
+async def test_level_rereads_old_reply_before_next_step():
+    """A step that shows up only in the second reply is re-read, not followed by another step."""
     coordinator = create_mock_coordinator()
     heater = FakeAbbaHeater(coordinator, level=3, lag=1)
 
     with patch(SLEEP, AsyncMock()) as sleep_mock:
         assert await coordinator.async_set_level(5) is True
 
-    assert heater.commands == [(5, 1), (1, 0), (5, 1), (1, 0)]
+    assert heater.commands == [READ, (5, 1), READ, (5, 1), READ]
     assert sleep_mock.await_count == 2
 
 
 @pytest.mark.asyncio
-async def test_level_already_reported_sends_nothing():
+async def test_level_stops_when_late_step_stays_unconfirmed():
+    """No second A2/A3 while the first step is still unconfirmed."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=3, lag=ABBA_STEP_STATUS_POLLS + 1)
+
+    with patch(SLEEP, AsyncMock()):
+        assert await coordinator.async_set_level(6) is False
+
+    assert heater.commands == [READ, (5, 1)] + [READ] * ABBA_STEP_STATUS_POLLS
+    assert any("not confirmed" in str(c.args[0]) for c in coordinator._logger.warning.call_args_list)
+    coordinator.async_request_refresh.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_level_already_reported_sends_no_step():
     coordinator = create_mock_coordinator()
     heater = FakeAbbaHeater(coordinator, level=4)
 
     assert await coordinator.async_set_level(4) is True
 
-    assert heater.commands == []
+    assert heater.commands == [READ]
 
 
 @pytest.mark.asyncio
@@ -127,42 +162,60 @@ async def test_level_request_is_clamped_to_six():
 
 
 @pytest.mark.asyncio
-async def test_level_stops_at_controller_limit_after_margin():
-    """A controller that tops out early gets distance + margin steps, no more."""
+async def test_level_stops_at_controller_limit():
+    """A controller that tops out early ends the request at the first unconfirmed step."""
     coordinator = create_mock_coordinator()
     heater = FakeAbbaHeater(coordinator, level=3, maximum=4)
 
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(6) is False
 
-    assert len(heater.steps) == 3 + ABBA_STEP_MARGIN
+    assert heater.steps == [(5, 1), (5, 1)]
     assert coordinator.data["set_level"] == 4
 
 
 @pytest.mark.asyncio
-async def test_level_gives_up_when_controller_ignores_steps():
+async def test_level_stops_when_controller_ignores_step():
     coordinator = create_mock_coordinator()
     heater = FakeAbbaHeater(coordinator, level=3, responsive=False)
 
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(5) is False
 
-    assert len(heater.steps) == 2 + ABBA_STEP_MARGIN
+    assert heater.steps == [(5, 1)]
     assert coordinator.data["set_level"] == 3
-    assert any("did not reach" in str(c.args[0]) for c in coordinator._logger.warning.call_args_list)
-    coordinator.async_request_refresh.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_level_stops_when_reply_leaves_level_mode():
+    """Byte 5 must still report Level mode for a step to count."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=3)
+    original_send = heater.send
+
+    async def send(command, argument):
+        result = await original_send(command, argument)
+        if command == 5:
+            coordinator.data["running_mode"] = RUNNING_MODE_TEMPERATURE
+        return result
+
+    coordinator._send_command = AsyncMock(side_effect=send)
+
+    with patch(SLEEP, AsyncMock()):
+        assert await coordinator.async_set_level(5) is False
+
+    assert heater.steps == [(5, 1)]
 
 
 @pytest.mark.asyncio
 async def test_level_stops_when_step_is_not_acknowledged():
     coordinator = create_mock_coordinator()
-    FakeAbbaHeater(coordinator, level=3)
-    coordinator._send_command = AsyncMock(return_value=False)
+    heater = FakeAbbaHeater(coordinator, level=3, ack_steps=False)
 
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(6) is False
 
-    coordinator._send_command.assert_awaited_once_with(5, 1)
+    assert heater.commands == [READ, (5, 1)]
 
 
 @pytest.mark.asyncio
@@ -181,6 +234,17 @@ async def test_level_without_reported_value_sends_no_step():
 
 
 @pytest.mark.asyncio
+async def test_level_without_fresh_status_sends_no_step():
+    coordinator = create_mock_coordinator()
+    FakeAbbaHeater(coordinator, level=3)
+    coordinator._send_command = AsyncMock(return_value=False)
+
+    assert await coordinator.async_set_level(5) is False
+
+    coordinator._send_command.assert_awaited_once_with(1, 0)
+
+
+@pytest.mark.asyncio
 async def test_level_switches_to_level_mode_and_rereads_before_stepping():
     """Temperature -> Level lets the controller pick a level; it is read, not assumed."""
     coordinator = create_mock_coordinator()
@@ -191,7 +255,7 @@ async def test_level_switches_to_level_mode_and_rereads_before_stepping():
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(5) is True
 
-    assert heater.commands == [(2, RUNNING_MODE_LEVEL), (1, 0), (5, 1), (5, 1)]
+    assert heater.commands == [(2, RUNNING_MODE_LEVEL), READ, (5, 1), (5, 1)]
     assert coordinator.data["running_mode"] == RUNNING_MODE_LEVEL
 
 
