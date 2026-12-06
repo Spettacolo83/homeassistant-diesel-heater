@@ -4898,20 +4898,30 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Request one ABBA status reply instead of assuming a value."""
         return await self._send_command(1, 0)
 
+    @staticmethod
+    def _abba_level_from_frame(frame: bytes | bytearray | None) -> int | None:
+        """Return byte 6 of a received CC status frame that reports Level mode.
+
+        Reads the frame itself, not ``self.data``: a fault reply (byte 5 =
+        0xFF) keeps the previous mode and level in ``self.data``, so cached
+        values could otherwise pass for fresh feedback.
+        """
+        if frame is None or len(frame) < 21 or bytes(frame[:4]) != b"\xab\xba\x11\xcc":
+            return None
+        if frame[5] != 0x00:  # 0x00 Level, 0x01 Temperature, 0xFF fault
+            return None
+        return frame[6]
+
+    def _abba_frame_for_log(self) -> str:
+        """Hex of the last received frame, for warnings."""
+        frame = self._notification_data
+        return frame.hex() if isinstance(frame, (bytes, bytearray)) else "none"
+
     async def _async_read_abba_level(self) -> int | None:
-        """Return the level from a fresh status reply that reports Level mode."""
+        """Request status and return the level only from a valid Level-mode reply."""
         if not await self._async_read_abba_status():
             return None
-        if self.data.get("running_mode") != RUNNING_MODE_LEVEL:
-            return None
-        return self._abba_reported_int("set_level")
-
-    def _abba_reports_level(self, expected: int) -> bool:
-        """Whether the last status reply shows Level mode at ``expected``."""
-        return (
-            self.data.get("running_mode") == RUNNING_MODE_LEVEL
-            and self._abba_reported_int("set_level") == expected
-        )
+        return self._abba_level_from_frame(self._notification_data)
 
     async def _async_confirm_abba_level(self, expected: int) -> bool:
         """Confirm one A2/A3 step from status bytes 5 and 6.
@@ -4921,7 +4931,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         ends the request: sending another step could overshoot if the
         controller applies the first one late.
         """
-        if self._abba_reports_level(expected):
+        if self._abba_level_from_frame(self._notification_data) == expected:
             return True
         for _ in range(ABBA_STEP_STATUS_POLLS):
             await asyncio.sleep(ABBA_STEP_SETTLE_SECONDS)
@@ -4961,8 +4971,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             current = await self._async_read_abba_level()
             if current is None:
                 self._logger.warning(
-                    "ABBA: no fresh Level-mode status (mode %s, level %s); no step sent",
-                    self.data.get("running_mode"), self.data.get("set_level"),
+                    "ABBA: no valid Level-mode status reply (%s); no step sent",
+                    self._abba_frame_for_log(),
                 )
                 return False
             if current == target:
@@ -4978,8 +4988,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     return False
                 if not await self._async_confirm_abba_level(expected):
                     self._logger.warning(
-                        "ABBA: level step to %d not confirmed (mode %s, level %s); stopping",
-                        expected, self.data.get("running_mode"), self.data.get("set_level"),
+                        "ABBA: level step to %d not confirmed (last reply %s); stopping",
+                        expected, self._abba_frame_for_log(),
                     )
                     return False
                 current = expected

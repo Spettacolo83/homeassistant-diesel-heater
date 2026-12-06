@@ -23,11 +23,26 @@ from tests.test_coordinator import create_mock_coordinator
 SLEEP = "custom_components.diesel_heater.coordinator.asyncio.sleep"
 
 
+def cc_frame(mode_byte: int, value: int) -> bytearray:
+    """AB BA 11 CC status reply, running, with the given mode byte and byte 6."""
+    frame = bytearray.fromhex("abba11cc01") + bytes((mode_byte, value))
+    frame += bytes.fromhex("05000c002400d2000000000000")
+    frame.append(sum(frame) & 0xFF)
+    assert len(frame) == 21
+    return frame
+
+
+FAULT = 0xFF
+
+
 class FakeAbbaHeater:
     """Stand-in for ``_send_command`` on an ABBA controller.
 
-    Every write is followed by one status reply (``needs_post_status``). A step
-    becomes visible ``lag`` replies after the step's own reply.
+    Every write is followed by one status reply (``needs_post_status``), stored
+    as the received frame in ``_notification_data``. A step becomes visible
+    ``lag`` replies after the step's own reply. From reply number
+    ``fault_from_reply`` on, the controller answers with fault frames
+    (byte 5 = 0xFF), which leave ``self.data`` unchanged like the parser does.
     """
 
     def __init__(
@@ -41,6 +56,7 @@ class FakeAbbaHeater:
         responsive: bool = True,
         ack_steps: bool = True,
         level_after_mode_change: int = 3,
+        fault_from_reply: int | None = None,
     ) -> None:
         self.coordinator = coordinator
         self.actual = level
@@ -51,6 +67,8 @@ class FakeAbbaHeater:
         self.ack_steps = ack_steps
         self.level_after_mode_change = level_after_mode_change
         self.pending = 0
+        self.replies = 0
+        self.fault_from_reply = fault_from_reply
         self.commands: list[tuple[int, int]] = []
         coordinator._protocol_mode = 5
         coordinator.data["running_mode"] = mode
@@ -63,6 +81,15 @@ class FakeAbbaHeater:
             self.pending -= 1
         if not self.pending:
             self.reported = self.actual
+        reply = self.replies
+        self.replies += 1
+        if self.fault_from_reply is not None and reply >= self.fault_from_reply:
+            self.coordinator._notification_data = cc_frame(FAULT, 0x03)
+            return
+        mode = self.coordinator.data["running_mode"]
+        self.coordinator._notification_data = cc_frame(
+            0x00 if mode == RUNNING_MODE_LEVEL else 0x01, self.reported
+        )
         self.coordinator.data["set_level"] = self.reported
 
     async def send(self, command: int, argument: int) -> bool:
@@ -195,8 +222,8 @@ async def test_level_stops_when_reply_leaves_level_mode():
 
     async def send(command, argument):
         result = await original_send(command, argument)
-        if command == 5:
-            coordinator.data["running_mode"] = RUNNING_MODE_TEMPERATURE
+        if heater.steps:
+            coordinator._notification_data = cc_frame(0x01, 4)  # Temperature mode, 4 °C
         return result
 
     coordinator._send_command = AsyncMock(side_effect=send)
@@ -205,6 +232,56 @@ async def test_level_stops_when_reply_leaves_level_mode():
         assert await coordinator.async_set_level(5) is False
 
     assert heater.steps == [(5, 1)]
+
+
+@pytest.mark.asyncio
+async def test_fault_reply_does_not_pass_cached_level_as_start():
+    """A cached Level-mode value followed by a fault reply must not start stepping."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=3, fault_from_reply=0)
+
+    assert await coordinator.async_set_level(5) is False
+
+    assert heater.commands == [READ]
+    assert coordinator.data["running_mode"] == RUNNING_MODE_LEVEL  # cache still looks valid
+    assert coordinator.data["set_level"] == 3
+
+
+@pytest.mark.asyncio
+async def test_fault_reply_after_step_stops_without_another_step():
+    """Fault replies after a step cannot confirm it, even if the cache would."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=3, fault_from_reply=1)
+    original_send = heater.send
+
+    async def send(command, argument):
+        result = await original_send(command, argument)
+        if heater.steps:
+            coordinator.data["set_level"] = 4  # cache shows the expected level
+        return result
+
+    coordinator._send_command = AsyncMock(side_effect=send)
+
+    with patch(SLEEP, AsyncMock()):
+        assert await coordinator.async_set_level(6) is False
+
+    assert heater.commands == [READ, (5, 1)] + [READ] * ABBA_STEP_STATUS_POLLS
+
+
+@pytest.mark.asyncio
+async def test_status_reply_without_cc_header_is_not_used():
+    coordinator = create_mock_coordinator()
+    FakeAbbaHeater(coordinator, level=3)
+
+    async def send(command, argument):
+        coordinator._notification_data = bytearray.fromhex("abba24ec0f2a0400")  # clock record
+        return True
+
+    coordinator._send_command = AsyncMock(side_effect=send)
+
+    assert await coordinator.async_set_level(5) is False
+
+    coordinator._send_command.assert_awaited_once_with(1, 0)
 
 
 @pytest.mark.asyncio

@@ -5518,6 +5518,13 @@ class TestBurnoffOnShutdown:
                 coordinator.data["running_mode"] = argument
             elif command == 5:
                 coordinator.data["set_level"] += argument
+            frame = bytearray.fromhex("abba11cc01") + bytes((
+                0x00 if coordinator.data["running_mode"] == RUNNING_MODE_LEVEL else 0x01,
+                coordinator.data["set_level"],
+            ))
+            frame += bytes(13)
+            frame.append(sum(frame) & 0xFF)
+            coordinator._notification_data = frame
             return True
 
         coordinator._send_command = AsyncMock(side_effect=heater)

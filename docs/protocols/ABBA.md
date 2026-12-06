@@ -136,11 +136,13 @@ overshoot or stop early.
 The integration sends one step at a time and confirms each one before the next:
 
 1. Make sure the controller reports Level mode (byte 5); switch with `AC` if needed.
-2. Read a fresh status reply. It must report Level mode; its byte 6 is the
-   starting level. A cached level is never used, because the controller picks
-   the level itself after a mode change.
-3. Send one A2 or A3 step. The step counts as confirmed only when a reply
-   reports Level mode in byte 5 and the expected level in byte 6.
+2. Read a fresh status reply. Its byte 6 is the starting level only if the
+   received `AB BA 11 CC` frame reports Level mode (byte 5 = `00`). A cached
+   level is never used: the controller picks the level itself after a mode
+   change, and a fault reply (byte 5 = `FF`) leaves the previously parsed mode
+   and level in place.
+3. Send one A2 or A3 step. The step counts as confirmed only when a received
+   `AB BA 11 CC` frame reports `00` in byte 5 and the expected level in byte 6.
 4. If the step's own reply still shows the old level, wait about 0.7 s and read
    status again, up to two times.
 5. If the step is still unconfirmed, stop and log a warning. Sending another
