@@ -170,3 +170,56 @@ async def test_aa66_ffe1_write_with_response(mode, characteristic, properties, r
     await coordinator._write_gatt(status_query)
 
     coordinator._client.write_gatt_char.assert_awaited_once_with(char, status_query, response=response)
+
+
+@pytest.mark.parametrize("command,argument", [(255, 0), (5, 0)])
+async def test_abba_invalid_command_never_reaches_gatt(command, argument):
+    heater = create_mock_coordinator()
+    heater._protocol_mode = 5
+    heater._protocol = heater._protocols[5]
+    heater._client = SimpleNamespace(is_connected=True, write_gatt_char=AsyncMock())
+    heater._characteristic = SimpleNamespace(uuid=source.ABBA_NOTIFY_UUID, properties=["notify"])
+
+    assert not await heater._send_command(command, argument)
+    heater._client.write_gatt_char.assert_not_awaited()
+
+
+@pytest.mark.parametrize("fahrenheit,requested,encoded", [
+    (False, -2, 0), (False, 42, 40), (True, 29, 32), (True, 108, 104),
+])
+async def test_abba_temperature_preserves_native_range(fahrenheit, requested, encoded):
+    heater = create_mock_coordinator()
+    heater._protocol_mode = 5
+    heater._heater_uses_fahrenheit = fahrenheit
+    heater._send_command = AsyncMock(return_value=True)
+    heater.async_request_refresh = AsyncMock()
+
+    await heater.async_set_temperature(requested)
+
+    heater._send_command.assert_awaited_once_with(4, encoded)
+
+
+async def test_abba_delayed_level_confirmation_uses_only_read_retries():
+    heater = create_mock_coordinator()
+    heater._protocol_mode = 5
+    heater._protocol = heater._protocols[5]
+    heater._is_abba_device = True
+    heater._abba_write_char = SimpleNamespace(uuid=source.ABBA_WRITE_UUID, properties=["write"])
+    heater._characteristic = SimpleNamespace(uuid=source.ABBA_NOTIFY_UUID, properties=["notify"])
+    heater.async_request_refresh = AsyncMock()
+    levels = iter((3, 3, 4, 5))
+    opcodes = []
+
+    async def write(_char, packet, *, response):
+        opcodes.append(packet[3:5].hex())
+        if packet[3] == 0xCC:
+            reply = bytearray.fromhex("abba11cc01000405000c002400d20000000000004e")
+            reply[6] = next(levels)
+            reply[-1] = sum(reply[:-1]) & 255
+            heater._notification_callback(0, reply)
+
+    heater._client = SimpleNamespace(is_connected=True, write_gatt_char=AsyncMock(side_effect=write))
+    with patch.object(source.asyncio, "sleep", AsyncMock()):
+        assert await heater.async_set_level(5)
+    assert opcodes == ["cc00", "bba2", "cc00", "cc00", "bba2", "cc00"]
+    assert heater.data["set_level"] == 5

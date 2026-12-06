@@ -1065,10 +1065,10 @@ class TestProtocolABBA:
         assert result["running_step"] == 6  # RUNNING_STEP_VENTILATION
 
     def test_parse_level_mode(self):
-        data = _make_abba_data(mode_byte=0x00, gear_byte=7)
+        data = _make_abba_data(mode_byte=0x00, gear_byte=6)
         result = self.proto.parse(data)
         assert result["running_mode"] == 1  # RUNNING_MODE_LEVEL
-        assert result["set_level"] == 7
+        assert result["set_level"] == 6
         assert result["error_code"] == 0
 
     def test_parse_temperature_mode(self):
@@ -1215,10 +1215,17 @@ class TestProtocolABBA:
         expected = sum(pkt[:-1]) & 0xFF
         assert pkt[-1] == expected
 
-    def test_build_command_unknown_falls_back_to_status(self):
-        """Unknown command falls back to status request."""
-        pkt = self.proto.build_command(255, 0, 1234)
-        assert pkt[3] == 0xCC  # Same as status
+    @pytest.mark.parametrize("command,argument", [(255, 0), (5, 0)])
+    def test_build_command_rejects_unsupported_writes(self, command, argument):
+        with pytest.raises(ValueError):
+            self.proto.build_command(command, argument, 1234)
+
+    @pytest.mark.parametrize("level,expected", [(0, None), (1, 1), (6, 6), (7, None), (255, None)])
+    def test_level_report_respects_supported_range(self, level, expected):
+        report = bytearray.fromhex("abba11cc01000405000c002400d20000000000004e")
+        report[6] = level
+        report[-1] = sum(report[:-1]) & 255
+        assert self.proto.parse(report)["set_level"] == expected
 
     def test_is_heater_protocol(self):
         assert isinstance(self.proto, HeaterProtocol)

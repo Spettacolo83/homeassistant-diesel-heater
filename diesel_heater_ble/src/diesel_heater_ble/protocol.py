@@ -1153,7 +1153,7 @@ class ProtocolABBA(HeaterProtocol):
         if "running_mode" in parsed:
             gear_byte = _u8_to_number(data[6])
             if parsed["running_mode"] == RUNNING_MODE_LEVEL:
-                parsed["set_level"] = max(1, min(10, gear_byte))
+                parsed["set_level"] = gear_byte if 1 <= gear_byte <= 6 else None
             else:
                 parsed["set_temp"] = gear_byte
 
@@ -1219,7 +1219,7 @@ class ProtocolABBA(HeaterProtocol):
                 return self._build_abba("baab04bba20000")  # Level up
             elif argument < 0:
                 return self._build_abba("baab04bba30000")  # Level down
-            return self._build_abba("baab04cc000000")
+            raise ValueError("ABBA level step must be nonzero")
         elif command == 2:
             if argument == 2:
                 return self._build_abba("baab04bbad0000")  # Const temp mode
@@ -1247,8 +1247,7 @@ class ProtocolABBA(HeaterProtocol):
             # Ventilation command (direct) - 0xA4
             return self._build_abba("baab04bba40000")
         else:
-            # Unknown command — send status request as fallback
-            return self._build_abba("baab04cc000000")
+            raise ValueError(f"Unsupported ABBA command: {command}")
 
     @staticmethod
     def _build_abba(cmd_hex: str) -> bytearray:

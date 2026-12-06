@@ -98,10 +98,17 @@ Commands consist of the command bytes below followed by their additive checksum.
 | Temperature to level | `BA AB 04 BB AC 00 00` | Transition from temperature mode |
 | Ventilation | `BA AB 04 BB A4 00 00` | Works from standby/off on confirmed hardware |
 
-Level is not set with a single absolute packet. The integration compares the
-reported level with the requested level and sends the required number of A2 or
-A3 steps. Controller level counts can vary; documentation must not claim a
-universal six-level ABBA range.
+Level changes start with a new CC status read. Home Assistant sends one A2
+or A3 step, waits for CC readback, and only sends the next step when byte 6
+confirms the expected level. AirHeaterPro 1.2.0's `app-service.pretty.js`
+lines 6384–6388 and 6575–6580 show the button write and 500 ms delay before
+the CC query. Hardware in [issue #203](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues/203)
+sometimes needs a second status request. Only reads are retried. An invalid
+level, mode change, or unconfirmed step stops the sequence. The current
+integration exposes levels 1–6 and treats other level bytes as unavailable.
+
+Unsupported commands and a zero relative step are rejected without sending
+a packet.
 
 ## Detection
 
@@ -115,8 +122,12 @@ layout with an FFE0 service and a combined FFE1 characteristic is unchanged.
 ## Target units and toggle controls
 
 The `DB` target command is `BA AB 04 DB target 00 unit checksum`, where unit is
-0 for Celsius and 1 for Fahrenheit. The received target is retained in that
-native unit. Auto Start/Stop uses the app's `A6` toggle; Home Assistant checks
+0 for Celsius and 1 for Fahrenheit. AirHeaterCC 1.1.0
+`__UNI__21E5B0E/www/app-service.js:17171–17180` builds that packet in its
+Auto Start/Stop screen; the main screen's plus/minus actions at lines
+7848–7853 use A3/A2. Home Assistant accepts targets from 0–40°C
+(32–104°F) and retains the native unit. Auto Start/Stop uses the app's
+`A6` toggle; Home Assistant checks
 the current state before issuing a desired-state switch action.
 
 ## CY-5004 mode-change limitation

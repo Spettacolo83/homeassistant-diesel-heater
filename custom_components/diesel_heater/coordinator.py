@@ -4412,7 +4412,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     await asyncio.sleep(0.05)
                     if self._notification_data:
                         if (
-                            self._protocol_mode == 5 and command in (0, 1, 3)
+                            self._protocol_mode == 5 and command in (0, 1, 3, 5)
                             and (len(self._notification_data) < 21
                                  or self._notification_data[:4] != b"\xab\xba\x11\xcc")
                         ):
@@ -4941,40 +4941,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         max_level = heater_max_level(self._protocol_mode, self.data)
         level = max(1, min(max_level, level))
-        if self._protocol_mode == 5:  # ABBA/HeaterCC uses level up/down button commands
-            current_level_raw = self.data.get("set_level")
-            try:
-                current_level = max(1, min(ABBA_MAX_LEVEL, int(current_level_raw)))
-            except (TypeError, ValueError):
-                self._logger.warning("ABBA: Cannot set level without current set_level")
-                return False
-
-            diff = level - current_level
-            if diff == 0:
-                self._logger.info("ABBA: Level already %d, skipping command", level)
-                return True
-
-            step_arg = 1 if diff > 0 else -1
-            steps = abs(diff)
-            self._logger.info(
-                "SET LEVEL REQUEST: level=%d, current=%d, protocol=5 (cmd=5, steps=%d)",
-                level, current_level, steps
-            )
-
-            success = True
-            for index in range(steps):
-                success = await self._send_command(5, step_arg)
-                if not success:
-                    break
-                if index < steps - 1:
-                    await asyncio.sleep(0.1)
-
-            if success:
-                await self.async_request_refresh()
-                self._logger.info("✅ SET LEVEL SUCCESS: level=%d", level)
-            else:
-                self._logger.warning("❌ SET LEVEL FAILED: level=%d", level)
-            return success
+        if self._protocol_mode == 5:
+            return await self._set_abba_level(level)
 
         # CBFF and Hcalory use SEPARATE commands: cmd 5 for level, cmd 4 for temperature
         # AAXX protocols use SAME command (cmd 4) for both level and temperature
@@ -4998,6 +4966,48 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         else:
             self._logger.warning("❌ SET LEVEL FAILED: level=%d", level)
         return success
+
+    def _abba_level_reply(self) -> int | None:
+        """Use the current CC report, never a retained gear from a different mode."""
+        reply = self._notification_data
+        if (
+            reply is not None and len(reply) >= 21
+            and reply[:4] == b"\xab\xba\x11\xcc"
+            and reply[4] in ABBA_STATUS_MAP and reply[5] == 0
+            and 1 <= reply[6] <= ABBA_MAX_LEVEL
+        ):
+            return reply[6]
+        return None
+
+    async def _set_abba_level(self, target: int) -> bool:
+        """Confirm every relative step before issuing another one."""
+        if not await self._send_command(1, 0) or (level := self._abba_level_reply()) is None:
+            self._logger.warning("ABBA: No fresh level-mode status before setting level")
+            return False
+        step = 1 if target > level else -1
+        for _ in range(abs(target - level)):
+            expected = level + step
+            if not await self._send_command(5, step):
+                self._logger.warning("ABBA: Level step did not return status")
+                return False
+            reported = self._abba_level_reply()
+            # AirHeaterPro asks for status 500 ms after a button write. Some
+            # controllers only report the new level on a subsequent poll.
+            for _ in range(2):
+                if reported != level:
+                    break
+                await asyncio.sleep(0.5)
+                if not await self._send_command(1, 0):
+                    break
+                reported = self._abba_level_reply()
+            if reported != expected:
+                self._logger.warning(
+                    "ABBA: Level step to %d unconfirmed (reported %s)", expected, reported
+                )
+                return False
+            level = reported
+        await self.async_request_refresh()
+        return True
 
     @ble_transaction
     async def async_set_temperature(self, temperature: float) -> None:
@@ -5068,10 +5078,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             )
             unit_str = "°C"
         elif self._heater_uses_fahrenheit:
-            minimum, maximum = (32, 104) if self._protocol_mode == 7 else (46, 97)
+            minimum, maximum = (32, 104) if self._protocol_mode in (5, 7) else (46, 97)
             temperature = max(minimum, min(maximum, temperature))
             unit_str = "°F"
-        elif self._protocol_mode == 7:
+        elif self._protocol_mode in (5, 7):
             temperature = max(0, min(40, temperature))
             unit_str = "°C"
         else:

@@ -989,10 +989,10 @@ class TestProtocolABBA:
         assert result["running_step"] == 6  # RUNNING_STEP_VENTILATION
 
     def test_parse_level_mode(self):
-        data = _make_abba_data(mode_byte=0x00, gear_byte=7)
+        data = _make_abba_data(mode_byte=0x00, gear_byte=6)
         result = self.proto.parse(data)
         assert result["running_mode"] == 1  # RUNNING_MODE_LEVEL
-        assert result["set_level"] == 7
+        assert result["set_level"] == 6
         assert result["error_code"] == 0
 
     def test_parse_temperature_mode(self):
@@ -1070,12 +1070,12 @@ class TestProtocolABBA:
     def test_parse_complete_level_status_frame(self):
         """A level-mode ABBA reply exposes every HeaterCC status field."""
         result = self.proto.parse(bytearray.fromhex(
-            "ab ba 11 cc 01 00 07 00 01 0c 00 2e 02 bc 00 01 04 d2 00 00 00"
+            "ab ba 11 cc 01 00 06 00 01 0c 00 2e 02 bc 00 01 04 d2 00 00 00"
         ))
 
         assert result == {
             "connected": True, "running_state": 1, "running_step": 3,
-            "error_code": 0, "running_mode": 1, "set_level": 7,
+            "error_code": 0, "running_mode": 1, "set_level": 6,
             "auto_start_stop": True, "supply_voltage": 12.0, "temp_unit": 0,
             "cab_temperature": 16.0, "cab_temperature_raw": 16.0,
             "case_temperature": 700.0, "altitude_unit": 0,
@@ -1203,22 +1203,22 @@ class TestProtocolABBA:
         expected = sum(pkt[:-1]) & 0xFF
         assert pkt[-1] == expected
 
-    def test_build_command_unknown_falls_back_to_status(self):
-        """Unknown command falls back to status request."""
-        pkt = self.proto.build_command(255, 0, 1234)
-        assert pkt[3] == 0xCC  # Same as status
+    @pytest.mark.parametrize("command,argument", [(255, 0), (5, 0)])
+    def test_build_command_rejects_unsupported_writes(self, command, argument):
+        with pytest.raises(ValueError):
+            self.proto.build_command(command, argument, 1234)
 
     def test_build_command_complete_heatercc_packet_matrix(self):
         """Every supported HeaterCC action emits its complete BAAB packet."""
         expected_packets = {
             (1, 0): "baab04cc00000035", (3, 0): "baab04bba10000c5",
             (4, 25): "baab04db1900005d", (5, 1): "baab04bba20000c6",
-            (5, -1): "baab04bba30000c7", (5, 0): "baab04cc00000035",
+            (5, -1): "baab04bba30000c7",
             (2, 1): "baab04bbac0000d0", (2, 2): "baab04bbad0000d1",
             (2, 3): "baab04bba40000c8", (15, 0): "baab04bba70000cb",
             (15, 1): "baab04bba80000cc", (19, 0): "baab04bba90000cd",
             (19, 1): "baab04bbaa0000ce", (99, 0): "baab04bba50000c9",
-            (101, 0): "baab04bba40000c8", (255, 0): "baab04cc00000035",
+            (101, 0): "baab04bba40000c8",
         }
 
         for (command, argument), expected in expected_packets.items():

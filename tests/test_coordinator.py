@@ -1631,70 +1631,40 @@ class TestAsyncCommands:
         assert call_args[0][0] == 4
         assert call_args[0][1] == 7
 
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_steps_up(self):
-        """ABBA level changes use repeated level-up button commands."""
+    @pytest.mark.parametrize(
+        "target,replies,writes,result",
+        [
+            (6, [3, 3, 4, 5, 6], [1, 5, 1, 5, 5], True),
+            (4, [6, 5, 4], [1, 5, 5], True),
+            (10, [5, 6], [1, 5], True),
+            (4, [0], [1], False),
+            (4, [10], [1], False),
+            (4, [3, 3, 3, 3], [1, 5, 1, 1], False),
+            (4, [2, 4], [1, 5], False),
+        ],
+    )
+    async def test_async_set_level_abba_confirms_each_step(self, target, replies, writes, result):
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 3
-        coordinator._send_command = AsyncMock(return_value=True)
         coordinator.async_request_refresh = AsyncMock()
+        levels = iter(replies)
 
-        with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()) as sleep_mock:
-            await coordinator.async_set_level(6)
+        async def send(command, argument):
+            reply = bytearray.fromhex("abba11cc01000405000c002400d20000000000004e")
+            reply[6] = next(levels)
+            reply[-1] = sum(reply[:-1]) & 255
+            coordinator._notification_data = reply
+            return True
 
-        assert coordinator._send_command.call_args_list == [call(5, 1), call(5, 1), call(5, 1)]
-        assert sleep_mock.await_count == 2
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_steps_down(self):
-        """ABBA level changes use repeated level-down button commands."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 6
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()) as sleep_mock:
-            await coordinator.async_set_level(4)
-
-        assert coordinator._send_command.call_args_list == [call(5, -1), call(5, -1)]
-        assert sleep_mock.await_count == 1
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_clamps_to_six_steps(self):
-        """ABBA never requests levels above the app-backed sixth step."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 3
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
+        coordinator._send_command = AsyncMock(side_effect=send)
         with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()):
-            await coordinator.async_set_level(MAX_LEVEL)
+            assert await coordinator.async_set_level(target) is result
 
-        assert coordinator._send_command.call_args_list == [
-            call(5, 1),
-            call(5, 1),
-            call(5, 1),
-        ]
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_skips_when_current_level_unknown(self):
-        """ABBA level changes require a known current level."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = None
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        await coordinator.async_set_level(4)
-
-        coordinator._send_command.assert_not_called()
-        coordinator.async_request_refresh.assert_not_called()
+        assert [args.args[0] for args in coordinator._send_command.await_args_list] == writes
+        for args in coordinator._send_command.await_args_list:
+            if args.args[0] == 5:
+                assert args.args[1] == (1 if target > replies[0] else -1)
+        assert coordinator.async_request_refresh.await_count == int(result)
 
     @pytest.mark.asyncio
     async def test_async_set_temperature(self):
@@ -5574,7 +5544,19 @@ class TestBurnoffOnShutdown:
         coordinator._protocol_mode = 5
         _set_heating(coordinator)
         coordinator.data["set_level"] = 6
-        coordinator._send_command = AsyncMock(return_value=True)
+        level = 6
+
+        async def send(command, argument):
+            nonlocal level
+            if command == 5:
+                level += argument
+            reply = bytearray.fromhex("abba11cc01000405000c002400d20000000000004e")
+            reply[6] = level
+            reply[-1] = sum(reply[:-1]) & 255
+            coordinator._notification_data = reply
+            return True
+
+        coordinator._send_command = AsyncMock(side_effect=send)
         coordinator._notification_data = bytearray((0xAB, 0xBA, 0x11, 0xCC, 1))
         coordinator._send_command_unlocked = AsyncMock(return_value=True)
         coordinator._burnoff.cycle.phase = BurnoffPhase.RUNNING
