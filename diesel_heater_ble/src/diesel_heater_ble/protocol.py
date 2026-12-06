@@ -1215,11 +1215,13 @@ class ProtocolABBA(HeaterProtocol):
             temp_hex = format(argument, '02x')
             return self._build_abba(f"baab04db{temp_hex}00{int(self._uses_fahrenheit):02x}")
         elif command == 5:
+            # A2/A3 step the active setpoint: the level in Level mode, the
+            # target temperature in Temperature mode.
             if argument > 0:
-                return self._build_abba("baab04bba20000")  # Level up
+                return self._build_abba("baab04bba20000")  # Step up
             elif argument < 0:
-                return self._build_abba("baab04bba30000")  # Level down
-            return self._build_abba("baab04cc000000")
+                return self._build_abba("baab04bba30000")  # Step down
+            raise ValueError("ABBA step command needs a direction (+1 or -1)")
         elif command == 2:
             if argument == 2:
                 return self._build_abba("baab04bbad0000")  # Const temp mode
@@ -1246,9 +1248,9 @@ class ProtocolABBA(HeaterProtocol):
         elif command == 101:
             # Ventilation command (direct) - 0xA4
             return self._build_abba("baab04bba40000")
-        else:
-            # Unknown command — send status request as fallback
-            return self._build_abba("baab04cc000000")
+        # Never substitute another packet: a silent status request would
+        # make an unsupported write look successful.
+        raise ValueError(f"Unsupported ABBA command: {command}")
 
     @staticmethod
     def _build_abba(cmd_hex: str) -> bytearray:
