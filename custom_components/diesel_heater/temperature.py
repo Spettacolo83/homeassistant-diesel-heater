@@ -12,7 +12,7 @@ def temperature_bounds(coordinator):
         low, high = (8 if low is None else low), (36 if high is None else high)
     elif mode == 9:
         low, high = 5, 35
-    elif mode == 7:
+    elif mode in (5, 7):
         low, high = 0, 40
     elif mode == 8:
         low, high = 10, 40

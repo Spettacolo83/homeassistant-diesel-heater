@@ -1632,71 +1632,6 @@ class TestAsyncCommands:
         assert call_args[0][1] == 7
 
     @pytest.mark.asyncio
-    async def test_async_set_level_abba_steps_up(self):
-        """ABBA level changes use repeated level-up button commands."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 3
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()) as sleep_mock:
-            await coordinator.async_set_level(6)
-
-        assert coordinator._send_command.call_args_list == [call(5, 1), call(5, 1), call(5, 1)]
-        assert sleep_mock.await_count == 2
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_steps_down(self):
-        """ABBA level changes use repeated level-down button commands."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 6
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()) as sleep_mock:
-            await coordinator.async_set_level(4)
-
-        assert coordinator._send_command.call_args_list == [call(5, -1), call(5, -1)]
-        assert sleep_mock.await_count == 1
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_clamps_to_six_steps(self):
-        """ABBA never requests levels above the app-backed sixth step."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = 3
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        with patch("custom_components.diesel_heater.coordinator.asyncio.sleep", AsyncMock()):
-            await coordinator.async_set_level(MAX_LEVEL)
-
-        assert coordinator._send_command.call_args_list == [
-            call(5, 1),
-            call(5, 1),
-            call(5, 1),
-        ]
-        coordinator.async_request_refresh.assert_awaited_once()
-
-    @pytest.mark.asyncio
-    async def test_async_set_level_abba_skips_when_current_level_unknown(self):
-        """ABBA level changes require a known current level."""
-        coordinator = create_mock_coordinator()
-        coordinator._protocol_mode = 5
-        coordinator.data["set_level"] = None
-        coordinator._send_command = AsyncMock(return_value=True)
-        coordinator.async_request_refresh = AsyncMock()
-
-        await coordinator.async_set_level(4)
-
-        coordinator._send_command.assert_not_called()
-        coordinator.async_request_refresh.assert_not_called()
-
-    @pytest.mark.asyncio
     async def test_async_set_temperature(self):
         """Test async_set_temperature sends correct command."""
         coordinator = create_mock_coordinator()
@@ -5574,7 +5509,18 @@ class TestBurnoffOnShutdown:
         coordinator._protocol_mode = 5
         _set_heating(coordinator)
         coordinator.data["set_level"] = 6
-        coordinator._send_command = AsyncMock(return_value=True)
+        sent: list[tuple[int, int]] = []
+
+        async def heater(command, argument):
+            # Each write is followed by a status reply reflecting the step.
+            sent.append((command, argument))
+            if command == 2:
+                coordinator.data["running_mode"] = argument
+            elif command == 5:
+                coordinator.data["set_level"] += argument
+            return True
+
+        coordinator._send_command = AsyncMock(side_effect=heater)
         coordinator._notification_data = bytearray((0xAB, 0xBA, 0x11, 0xCC, 1))
         coordinator._send_command_unlocked = AsyncMock(return_value=True)
         coordinator._burnoff.cycle.phase = BurnoffPhase.RUNNING

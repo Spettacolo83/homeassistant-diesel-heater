@@ -42,10 +42,13 @@ from .hcalory import (
 )
 from .const import (
     AA_MAX_HEAT_MODE,
-    ABBA_MAX_LEVEL,
     ABBA_NOTIFY_UUID,
     ABBA_SERVICE_UUID,
     ABBA_STATUS_MAP,
+    ABBA_STEP_MARGIN,
+    ABBA_STEP_SETTLE_SECONDS,
+    ABBA_STEP_STATUS_POLLS,
+    ABBA_TEMPERATURE_RANGE_C,
     ABBA_WRITE_UUID,
     AUTO_OFFSET_THRESHOLD,
     AUTO_OFFSET_THROTTLE_SECONDS,
@@ -4885,6 +4888,96 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         await self._power_off()
 
+    def _abba_reported_int(self, key: str) -> int | None:
+        """Return an integer setpoint the ABBA controller last reported."""
+        value = self.data.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        return int(value)
+
+    async def _async_read_abba_status(self) -> bool:
+        """Request one ABBA status reply instead of assuming a value."""
+        return await self._send_command(1, 0)
+
+    async def _async_wait_for_abba_change(self, key: str, previous: int) -> int | None:
+        """Re-read status until ``key`` differs from ``previous`` or polls run out.
+
+        AirHeaterCC controllers often report a new setpoint only in the second
+        status reply after a step, so one reply is not enough to decide.
+        """
+        reported = self._abba_reported_int(key)
+        for _ in range(ABBA_STEP_STATUS_POLLS):
+            if reported is not None and reported != previous:
+                return reported
+            await asyncio.sleep(ABBA_STEP_SETTLE_SECONDS)
+            await self._async_read_abba_status()
+            reported = self._abba_reported_int(key)
+        return reported
+
+    async def _async_ensure_abba_mode(self, mode: int) -> bool:
+        """Select Level or Temperature mode with AC/AD and confirm it from status."""
+        if self.data.get("running_mode") == mode:
+            return True
+        self._logger.info(
+            "ABBA: switching running mode %s -> %d", self.data.get("running_mode"), mode
+        )
+        # _send_command() accepts an ABBA mode write only once status byte 5
+        # reports the requested mode.
+        if not await self._send_command(2, mode):
+            self._logger.warning(
+                "ABBA: controller did not confirm running mode %d (reports %s)",
+                mode, self.data.get("running_mode"),
+            )
+            return False
+        # The controller picks the new setpoint itself (Temperature -> Level
+        # chooses a level, Level -> Temperature restores the last target).
+        # Read it again instead of assuming one.
+        await asyncio.sleep(ABBA_STEP_SETTLE_SECONDS)
+        await self._async_read_abba_status()
+        return True
+
+    async def _async_step_abba_setpoint(self, key: str, target: int) -> bool:
+        """Move an ABBA setpoint with A2/A3 steps, confirming each from status.
+
+        Sends at most ``distance + ABBA_STEP_MARGIN`` steps, then stops with a
+        warning, so a controller that ignores steps or sits at its own limit
+        cannot cause an endless loop.
+        """
+        current = self._abba_reported_int(key)
+        if current is None and await self._async_read_abba_status():
+            current = self._abba_reported_int(key)
+        if current is None:
+            self._logger.warning("ABBA: cannot step %s without a reported value", key)
+            return False
+        if current == target:
+            self._logger.info("ABBA: %s already %d, no step sent", key, target)
+            return True
+
+        max_steps = abs(target - current) + ABBA_STEP_MARGIN
+        self._logger.info(
+            "ABBA: stepping %s %d -> %d (at most %d steps)", key, current, target, max_steps
+        )
+        try:
+            for _ in range(max_steps):
+                direction = 1 if target > current else -1
+                if not await self._send_command(5, direction):
+                    self._logger.warning("ABBA: %s step %+d was not acknowledged", key, direction)
+                    return False
+                reported = await self._async_wait_for_abba_change(key, current)
+                if reported is None:
+                    self._logger.warning("ABBA: %s missing from status after step", key)
+                    return False
+                current = reported
+                if current == target:
+                    return True
+            self._logger.warning(
+                "ABBA: %s did not reach %d after %d steps; controller reports %d",
+                key, target, max_steps, current,
+            )
+            return False
+        finally:
+            await self.async_request_refresh()
+
     @ble_transaction
     async def async_set_level(self, level: int) -> None:
         """Set heater level (1-10).
@@ -4941,36 +5034,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         max_level = heater_max_level(self._protocol_mode, self.data)
         level = max(1, min(max_level, level))
-        if self._protocol_mode == 5:  # ABBA/HeaterCC uses level up/down button commands
-            current_level_raw = self.data.get("set_level")
-            try:
-                current_level = max(1, min(ABBA_MAX_LEVEL, int(current_level_raw)))
-            except (TypeError, ValueError):
-                self._logger.warning("ABBA: Cannot set level without current set_level")
+        if self._protocol_mode == 5:  # ABBA/HeaterCC has only relative A2/A3 steps
+            self._logger.info("SET LEVEL REQUEST: level=%d, protocol=5", level)
+            if not await self._async_ensure_abba_mode(RUNNING_MODE_LEVEL):
+                self._logger.warning("❌ SET LEVEL FAILED: Level mode not confirmed")
                 return False
-
-            diff = level - current_level
-            if diff == 0:
-                self._logger.info("ABBA: Level already %d, skipping command", level)
-                return True
-
-            step_arg = 1 if diff > 0 else -1
-            steps = abs(diff)
-            self._logger.info(
-                "SET LEVEL REQUEST: level=%d, current=%d, protocol=5 (cmd=5, steps=%d)",
-                level, current_level, steps
-            )
-
-            success = True
-            for index in range(steps):
-                success = await self._send_command(5, step_arg)
-                if not success:
-                    break
-                if index < steps - 1:
-                    await asyncio.sleep(0.1)
-
+            success = await self._async_step_abba_setpoint("set_level", level)
             if success:
-                await self.async_request_refresh()
                 self._logger.info("✅ SET LEVEL SUCCESS: level=%d", level)
             else:
                 self._logger.warning("❌ SET LEVEL FAILED: level=%d", level)
@@ -5068,9 +5138,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             )
             unit_str = "°C"
         elif self._heater_uses_fahrenheit:
-            minimum, maximum = (32, 104) if self._protocol_mode == 7 else (46, 97)
+            minimum, maximum = (32, 104) if self._protocol_mode in (5, 7) else (46, 97)
             temperature = max(minimum, min(maximum, temperature))
             unit_str = "°F"
+        elif self._protocol_mode == 5:
+            minimum, maximum = ABBA_TEMPERATURE_RANGE_C
+            temperature = max(minimum, min(maximum, temperature))
+            unit_str = "°C"
         elif self._protocol_mode == 7:
             temperature = max(0, min(40, temperature))
             unit_str = "°C"
@@ -5094,6 +5168,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return await self._async_set_dz06_neo_control(
                 run_type, command_temp, altitude
             )
+        if (
+            self._protocol_mode == 5
+            and self.data.get("running_mode") == RUNNING_MODE_TEMPERATURE
+            and self._abba_reported_int("set_temp") == command_temp
+        ):
+            self._logger.info("ABBA: target already %d%s, no command sent", command_temp, unit_str)
+            return True
         success = await self._send_command(4, command_temp)
 
         if success:
