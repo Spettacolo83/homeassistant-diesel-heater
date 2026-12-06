@@ -83,7 +83,8 @@ ABBA_MAX_LEVEL: Final = 6
 # AirHeaterCC has no absolute level write: each A2/A3 step must be confirmed
 # from a status reply. A new setpoint often appears only in the second reply
 # (about 1-2 s), so each step waits and re-reads before sending the next one.
-ABBA_TEMPERATURE_RANGE_C: Final = (0, 40)
+# Confirmed on a Vevor/AirHeaterCC controller: a 4 °C target is reported as 5 °C.
+ABBA_TEMPERATURE_RANGE_C: Final = (5, 40)
 ABBA_STEP_MARGIN: Final = 3  # Extra steps allowed beyond the distance
 ABBA_STEP_SETTLE_SECONDS: Final = 0.7  # Wait before re-reading status
 ABBA_STEP_STATUS_POLLS: Final = 2  # Status re-reads per step

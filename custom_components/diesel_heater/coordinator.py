@@ -5138,7 +5138,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             )
             unit_str = "°C"
         elif self._heater_uses_fahrenheit:
-            minimum, maximum = (32, 104) if self._protocol_mode in (5, 7) else (46, 97)
+            if self._protocol_mode == 5:
+                minimum, maximum = (round(value * 9 / 5 + 32) for value in ABBA_TEMPERATURE_RANGE_C)
+            else:
+                minimum, maximum = (32, 104) if self._protocol_mode == 7 else (46, 97)
             temperature = max(minimum, min(maximum, temperature))
             unit_str = "°F"
         elif self._protocol_mode == 5:

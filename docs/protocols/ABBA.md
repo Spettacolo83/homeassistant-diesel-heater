@@ -157,10 +157,10 @@ The integration never assumes the new setpoint and reads it from status.
 
 ## Target temperature range
 
-In Temperature mode the captured controller accepts targets from 0 to 40 °C
-(32–104 °F when the controller uses Fahrenheit). The integration clamps to that
-range before sending `DB`, and sends nothing when the reported target already
-matches.
+In Temperature mode the captured controller accepts targets from 5 to 40 °C: a
+`DB` write of 4 °C is reported back as 5 °C. The integration clamps to 5–40 °C
+(41–104 °F when the controller uses Fahrenheit) before sending `DB`, and sends
+nothing when the reported target already matches.
 
 ## Detection
 

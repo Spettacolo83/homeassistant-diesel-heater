@@ -165,10 +165,10 @@ def test_temperature_entities_follow_later_native_unit_change():
     number = VevorHeaterTemperatureNumber(coordinator)
     climate = VevorHeaterClimate(coordinator, coordinator.config_entry)
     assert sensor.native_unit_of_measurement == "°C"
-    assert (number.native_min_value, number.native_max_value) == (0, 40)
+    assert (number.native_min_value, number.native_max_value) == (5, 40)
     coordinator._parse_response(abba_status())
     assert sensor.native_unit_of_measurement == climate.temperature_unit == number.native_unit_of_measurement == "°F"
-    assert (number.native_min_value, number.native_max_value) == (32, 104)
+    assert (number.native_min_value, number.native_max_value) == (41, 104)
 
 
 @pytest.mark.asyncio

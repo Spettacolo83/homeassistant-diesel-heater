@@ -211,8 +211,8 @@ async def test_level_is_not_stepped_when_mode_change_is_not_confirmed():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize(("requested", "sent"), [(45, 40), (40, 40), (0, 0), (-5, 0), (21, 21)])
-async def test_abba_target_temperature_uses_zero_to_forty_celsius(requested, sent):
+@pytest.mark.parametrize(("requested", "sent"), [(45, 40), (40, 40), (5, 5), (4, 5), (0, 5), (21, 21)])
+async def test_abba_target_temperature_uses_five_to_forty_celsius(requested, sent):
     coordinator = create_mock_coordinator()
     coordinator._protocol_mode = 5
     coordinator.data["running_mode"] = RUNNING_MODE_TEMPERATURE
