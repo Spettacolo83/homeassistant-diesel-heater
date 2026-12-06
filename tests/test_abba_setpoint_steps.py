@@ -269,6 +269,46 @@ async def test_fault_reply_after_step_stops_without_another_step():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("reported", [0, 7, 255])
+async def test_out_of_range_starting_level_sends_no_step(reported):
+    """A Level-mode reply outside 1..6 must not be used to calculate a step."""
+    coordinator = create_mock_coordinator()
+    FakeAbbaHeater(coordinator, level=3)
+
+    async def send(command, argument):
+        coordinator._notification_data = cc_frame(0x00, reported)
+        return True
+
+    coordinator._send_command = AsyncMock(side_effect=send)
+
+    assert await coordinator.async_set_level(5) is False
+
+    coordinator._send_command.assert_awaited_once_with(1, 0)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reported", [0, 255])
+async def test_out_of_range_reply_after_step_stops_without_another_step(reported):
+    """An out-of-range level never confirms a step."""
+    coordinator = create_mock_coordinator()
+    heater = FakeAbbaHeater(coordinator, level=3)
+    original_send = heater.send
+
+    async def send(command, argument):
+        result = await original_send(command, argument)
+        if heater.steps:
+            coordinator._notification_data = cc_frame(0x00, reported)
+        return result
+
+    coordinator._send_command = AsyncMock(side_effect=send)
+
+    with patch(SLEEP, AsyncMock()):
+        assert await coordinator.async_set_level(6) is False
+
+    assert heater.steps == [(5, 1)]
+
+
+@pytest.mark.asyncio
 async def test_status_reply_without_cc_header_is_not_used():
     coordinator = create_mock_coordinator()
     FakeAbbaHeater(coordinator, level=3)

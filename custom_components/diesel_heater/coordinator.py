@@ -42,6 +42,7 @@ from .hcalory import (
 )
 from .const import (
     AA_MAX_HEAT_MODE,
+    ABBA_MAX_LEVEL,
     ABBA_NOTIFY_UUID,
     ABBA_SERVICE_UUID,
     ABBA_STATUS_MAP,
@@ -4904,13 +4905,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         Reads the frame itself, not ``self.data``: a fault reply (byte 5 =
         0xFF) keeps the previous mode and level in ``self.data``, so cached
-        values could otherwise pass for fresh feedback.
+        values could otherwise pass for fresh feedback. A level outside
+        1..ABBA_MAX_LEVEL (for example 0 while the heater is off, or 255) is
+        not used to calculate or confirm a step.
         """
         if frame is None or len(frame) < 21 or bytes(frame[:4]) != b"\xab\xba\x11\xcc":
             return None
         if frame[5] != 0x00:  # 0x00 Level, 0x01 Temperature, 0xFF fault
             return None
-        return frame[6]
+        level = frame[6]
+        return level if 1 <= level <= ABBA_MAX_LEVEL else None
 
     def _abba_frame_for_log(self) -> str:
         """Hex of the last received frame, for warnings."""

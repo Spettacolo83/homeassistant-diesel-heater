@@ -141,6 +141,8 @@ The integration sends one step at a time and confirms each one before the next:
    level is never used: the controller picks the level itself after a mode
    change, and a fault reply (byte 5 = `FF`) leaves the previously parsed mode
    and level in place.
+   Byte 6 must also be a supported level (1–6); a reply with 0, as sent while
+   the heater is off, or 255 ends the request without a step.
 3. Send one A2 or A3 step. The step counts as confirmed only when a received
    `AB BA 11 CC` frame reports `00` in byte 5 and the expected level in byte 6.
 4. If the step's own reply still shows the old level, wait about 0.7 s and read
