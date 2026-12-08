@@ -106,6 +106,8 @@ class MXRCoordinator(DataUpdateCoordinator):
                     session = await self._ensure_session()
                     await session.poll()
                     values = dict(session.values)
+                    if self.release_between_polls:
+                        values = {**(self.data or {}), **values}
             except asyncio.CancelledError:
                 await self._disconnect()
                 raise
@@ -143,14 +145,17 @@ class MXRCoordinator(DataUpdateCoordinator):
                 async with asyncio.timeout(27):
                     session = await self._ensure_session()
                     if self.release_between_polls:
-                        await session.poll()
+                        required_dp = {wire.SETPOINT: wire.UNIT, wire.LEVEL: wire.MODE}.get(dp)
+                        await session.poll(required_dp=required_dp)
+                        self.data = {**(self.data or {}), **session.values}
+                        self.async_update_listeners()
                     if dp == wire.SETPOINT and session.values.get(wire.UNIT, 0) != 0:
                         raise HomeAssistantError("The heater must report Celsius before setting temperature")
                     if dp == wire.LEVEL and session.values.get(wire.MODE) != 0:
                         raise HomeAssistantError("Select Manual mode before setting the heat level")
                     await session.write(dp, value)
                     if self.release_between_polls:
-                        self.data = dict(session.values)
+                        self.data = {**(self.data or {}), **session.values}
                         self.async_update_listeners()
             except (*CONNECTION_ERRORS, ValueError) as err:
                 raise HomeAssistantError("The heater did not confirm the requested setting") from err
