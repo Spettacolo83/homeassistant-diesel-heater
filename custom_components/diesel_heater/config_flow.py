@@ -14,6 +14,7 @@ from homeassistant.const import CONF_ADDRESS
 from homeassistant.data_entry_flow import FlowResult, section
 from homeassistant.helpers import selector
 
+from . import mxr_protocol as wire
 from .const import (
     PROTOCOL_MODE_FDIK,
     heater_max_level,
@@ -99,6 +100,8 @@ HEATER_NAME_PREFIXES = (
 
 def _is_likely_heater(discovery_info: BluetoothServiceInfoBleak) -> bool:
     """Return True if a BLE advertisement has an app-recognized heater name."""
+    if wire.is_tuya_advertisement(discovery_info):
+        return wire.identity_from_advertisement(discovery_info) is not None
     raw_name = discovery_info.name or ""
     name = raw_name.upper()
     return (
@@ -149,6 +152,8 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     ) -> FlowResult:
         """Confirm discovery."""
         assert self._discovery_info is not None
+        if wire.identity_from_advertisement(self._discovery_info) is not None:
+            return await self.async_step_mxr()
         default_pin = self._selected_credentials.get(
             CONF_PIN, _default_pin_for_discovery(self._discovery_info)
         )
@@ -196,6 +201,51 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 "name": f"Vevor Heater {self._discovery_info.address[-5:].replace(':', '')}"
             },
+        )
+
+    async def async_step_mxr(self, user_input: dict[str, Any] | None = None) -> FlowResult:
+        """Set up a positively identified MaXpeedingRods controller over Bluetooth."""
+        from .mxr import CONNECTION_ERRORS, async_enroll
+
+        assert self._discovery_info is not None
+        address = self._discovery_info.address
+        errors = {}
+        if user_input is not None:
+            info = bluetooth.async_last_service_info(self.hass, address)
+            identity = wire.identity_from_advertisement(info)
+            if identity is None:
+                errors["base"] = "mxr_not_in_range"
+            else:
+                supplied = {key: value.strip() for key, value in user_input.items() if value.strip()}
+                if supplied and not {"device_id", "local_key"} <= supplied.keys():
+                    errors["base"] = "mxr_credentials"
+                else:
+                    try:
+                        await async_enroll(self.hass, address, identity, supplied)
+                    except (ValueError, KeyError):
+                        errors["base"] = "mxr_credentials"
+                    except CONNECTION_ERRORS as err:
+                        _LOGGER.debug("MaXpeedingRods Bluetooth setup failed: %s", err)
+                        errors["base"] = "mxr_connect"
+                    else:
+                        return self.async_create_entry(
+                            title=f"MaXpeedingRods Heater {address[-5:].replace(':', '')}",
+                            data={CONF_ADDRESS: address, wire.MXR_CONFIG: True},
+                        )
+
+        if getattr(self, "context", {}).get("source") == config_entries.SOURCE_BLUETOOTH:
+            self._set_confirm_only()
+        password = selector.TextSelector(
+            selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+        )
+        return self.async_show_form(
+            step_id="mxr",
+            data_schema=vol.Schema({
+                vol.Optional("device_id"): str,
+                vol.Optional("local_key"): password,
+                vol.Optional("sec_key"): password,
+            }),
+            errors=errors,
         )
 
     async def async_step_user(
@@ -411,6 +461,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Manage the options."""
+        if self.config_entry.data.get(wire.MXR_CONFIG) is True:
+            return self.async_abort(reason="mxr_no_options")
         applicable = self._applicable_options()
         if user_input is not None:
             user_input = {key: value for key, value in user_input.items() if key in applicable}
