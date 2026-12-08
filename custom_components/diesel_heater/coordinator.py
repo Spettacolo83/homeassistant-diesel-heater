@@ -45,6 +45,7 @@ from .const import (
     AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
     ABBA_NOTIFY_UUID,
+    HCALORY_MVP1_MAX_LEVEL,
     ABBA_SERVICE_UUID,
     ABBA_STATUS_MAP,
     ABBA_STEP_SETTLE_SECONDS,
@@ -118,6 +119,7 @@ from .const import (
     PROTOCOL_MODE_FDIK,
     RUNNING_STEP_COOLDOWN,
     RUNNING_STEP_SELF_TEST,
+    RUNNING_STEP_IGNITION,
     RUNNING_STEP_RUNNING,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
@@ -3060,7 +3062,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if parsed is None:
             return
 
-        if protocol.protocol_mode == 7:
+        if isinstance(protocol, ProtocolHcalory):
+            parsed["hcalory_mvp1"] = not protocol._is_mvp2
             variant = getattr(self, "_hcalory_variant", None)
             co_ppm = parsed.pop("hcalory_co_ppm_raw", None)
             # Hcalory 3.3.1 h8/a.q exposes the DPID03 CO word only on these
@@ -5149,6 +5152,51 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         finally:
             await self.async_request_refresh()
 
+    async def _read_hcalory_mvp1_level(self, protocol: ProtocolHcalory) -> int | None:
+        """Use a validated DPID03 level report from the current command."""
+        if not await self._send_command(1, 0) or self._protocol is not protocol or protocol._is_mvp2:
+            return None
+        frame = self._notification_data
+        if frame is None or (status := protocol.parse(frame)) is None:
+            return None
+        if (
+            status.get("running_mode") != RUNNING_MODE_LEVEL
+            or status.get("running_step") not in (RUNNING_STEP_IGNITION, RUNNING_STEP_RUNNING)
+            or status.get("running_state") != 1
+        ):
+            return None
+        level = frame[22]
+        return level if 1 <= level <= HCALORY_MVP1_MAX_LEVEL else None
+
+    async def _set_hcalory_mvp1_level(self, protocol: ProtocolHcalory, target: int) -> bool:
+        """Step the MVP1 level with 0E04 and confirm each write before proceeding."""
+        target = min(target, HCALORY_MVP1_MAX_LEVEL)
+        current = await self._read_hcalory_mvp1_level(protocol)
+        if current is None:
+            self._logger.warning("Hcalory MVP1: No fresh active Level-mode status")
+            return False
+        step = 1 if target > current else -1
+        # Hcalory 3.3.1 q2/h.w and q2/h.t send 0E04 with 03 and 04.
+        packet = protocol._build_hcalory_cmd(0x0E04, bytes(8) + bytes((3 if step > 0 else 4,)))
+        try:
+            for _ in range(abs(target - current)):
+                await self._write_gatt(packet)
+                expected = current + step
+                for _ in range(3):
+                    await asyncio.sleep(0.6)
+                    reported = await self._read_hcalory_mvp1_level(protocol)
+                    if reported != current:
+                        break
+                if reported != expected:
+                    self._logger.warning("Hcalory MVP1: Level %d not confirmed", expected)
+                    return False
+                current = expected
+        except (BleakError, OSError, TimeoutError) as err:
+            self._logger.warning("Hcalory MVP1: Level write failed: %s", err)
+            return False
+        await self._refresh_after_control_command()
+        return True
+
     @ble_transaction
     async def async_set_level(self, level: int) -> None:
         """Set heater level (1-10).
@@ -5216,6 +5264,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             else:
                 self._logger.warning("❌ SET LEVEL FAILED: level=%d", level)
             return success
+
+        protocol = self._protocol
+        if self._protocol_mode == 7 and isinstance(protocol, ProtocolHcalory) and not protocol._is_mvp2:
+            return await self._set_hcalory_mvp1_level(protocol, level)
 
         # CBFF and Hcalory use SEPARATE commands: cmd 5 for level, cmd 4 for temperature
         # AAXX protocols use SAME command (cmd 4) for both level and temperature

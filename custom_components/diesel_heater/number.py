@@ -13,6 +13,7 @@ from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
 from .const import (
     ABBA_MAX_LEVEL,
+    heater_max_level,
     DOMAIN,
     MAX_BURNOFF_AFTER_CYCLES,
     MAX_BURNOFF_AFTER_HOURS,
@@ -114,6 +115,12 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
             self._attr_native_max_value = 4
         elif coordinator.protocol_mode == 5:
             self._attr_native_max_value = ABBA_MAX_LEVEL
+
+    @property
+    def native_max_value(self) -> float:
+        if self.coordinator.protocol_mode == 7:
+            return heater_max_level(7, self.coordinator.data)
+        return self._attr_native_max_value
 
     @property
     def available(self) -> bool:
