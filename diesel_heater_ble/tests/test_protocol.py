@@ -1215,10 +1215,59 @@ class TestProtocolABBA:
         expected = sum(pkt[:-1]) & 0xFF
         assert pkt[-1] == expected
 
-    def test_build_command_unknown_falls_back_to_status(self):
-        """Unknown command falls back to status request."""
-        pkt = self.proto.build_command(255, 0, 1234)
-        assert pkt[3] == 0xCC  # Same as status
+    @pytest.mark.parametrize(("command", "argument"), [(255, 0), (0, 0), (9, 1), (5, 0)])
+    def test_build_command_unsupported_is_rejected(self, command, argument):
+        """Unsupported commands raise instead of silently sending a status request."""
+        with pytest.raises(ValueError):
+            self.proto.build_command(command, argument, 1234)
+
+    @pytest.mark.parametrize(
+        ("command", "argument", "expected"),
+        [
+            (1, 0, "baab04cc00000035"),  # Status request
+            (5, 1, "baab04bba20000c6"),  # Setpoint +1
+            (5, -1, "baab04bba30000c7"),  # Setpoint -1
+            (2, 2, "baab04bbad0000d1"),  # Switch to Temperature mode
+            (2, 1, "baab04bbac0000d0"),  # Switch to Level mode
+            (10, 0x0F2A0400, "baab05ea0f2a040091"),  # Clock 15:42:04, Sunday
+        ],
+    )
+    def test_build_command_matches_airheatercc_capture(self, command, argument, expected):
+        """Packets match AirHeaterCC captures byte for byte, checksum included."""
+        pkt = self.proto.build_command(command, argument, 1234)
+        assert pkt.hex() == expected
+        assert pkt[-1] == sum(pkt[:-1]) & 0xFF
+
+    @pytest.mark.parametrize(
+        ("frame", "expected"),
+        [
+            # Off, Level mode, 13 V
+            (
+                "abba11cc00000000000d002900160000000000008e",
+                {"running_state": 0, "running_mode": 1, "set_level": 1, "supply_voltage": 13.0,
+                 "cab_temperature": 11.0, "case_temperature": 22.0},
+            ),
+            # Running in Level mode at level 4
+            (
+                "abba11cc01000405000c002400d20000000000004e",
+                {"running_state": 1, "running_mode": 1, "set_level": 4, "supply_voltage": 12.0,
+                 "cab_temperature": 6.0, "case_temperature": 210.0},
+            ),
+            # Running in Temperature mode with a 15 °C target
+            (
+                "abba11cc01010f05000c002500e20000000000006b",
+                {"running_state": 1, "running_mode": 2, "set_temp": 15, "supply_voltage": 12.0,
+                 "cab_temperature": 7.0, "case_temperature": 226.0},
+            ),
+        ],
+    )
+    def test_parse_airheatercc_capture(self, frame, expected):
+        """Status replies captured from a Vevor heater with AirHeaterCC."""
+        data = bytearray.fromhex(frame)
+        assert data[-1] == sum(data[:-1]) & 0xFF
+        result = self.proto.parse(data)
+        assert {key: result[key] for key in expected} == expected
+        assert ("set_temp" in result) is ("set_temp" in expected)
 
     def test_is_heater_protocol(self):
         assert isinstance(self.proto, HeaterProtocol)

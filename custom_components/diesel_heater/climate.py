@@ -52,6 +52,14 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Vevor Heater climate from config entry."""
+    from . import mxr_protocol as wire
+
+    if entry.data.get(wire.MXR_CONFIG) is True:
+        from .mxr_entities import MXRClimate
+
+        async_add_entities([MXRClimate(entry.runtime_data)])
+        return
+
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         return

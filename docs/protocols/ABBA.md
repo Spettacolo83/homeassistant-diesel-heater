@@ -90,18 +90,86 @@ Commands consist of the command bytes below followed by their additive checksum.
 | Action | Bytes before checksum | Evidence-backed behavior |
 | --- | --- | --- |
 | Status request | `BA AB 04 CC 00 00 00` | Request current status |
+| Set clock | `BA AB 05 EA HH MM SS WD` | Local time; `WD` is the JavaScript weekday (`0` = Sunday) |
 | Heat toggle | `BA AB 04 BB A1 00 00` | One toggle for start and controlled cooldown |
 | Set temperature | `BA AB 04 DB TT 00 00` | `TT` is target temperature |
-| Increase level | `BA AB 04 BB A2 00 00` | One relative level step up |
-| Decrease level | `BA AB 04 BB A3 00 00` | One relative level step down |
+| Increase setpoint | `BA AB 04 BB A2 00 00` | One step up: level in Level mode, 1 °C in Temperature mode |
+| Decrease setpoint | `BA AB 04 BB A3 00 00` | One step down: level in Level mode, 1 °C in Temperature mode |
 | Level to temperature | `BA AB 04 BB AD 00 00` | Transition from level mode |
 | Temperature to level | `BA AB 04 BB AC 00 00` | Transition from temperature mode |
 | Ventilation | `BA AB 04 BB A4 00 00` | Works from standby/off on confirmed hardware |
 
-Level is not set with a single absolute packet. The integration compares the
-reported level with the requested level and sends the required number of A2 or
-A3 steps. Controller level counts can vary; documentation must not claim a
-universal six-level ABBA range.
+Commands the builder does not know raise `ValueError`, and nothing is written.
+Earlier versions substituted the status request, so an unsupported level, mode
+or clock write looked successful while the controller only reported status.
+
+### Captured packets
+
+Captured from a Vevor heater with AirHeaterCC (iPhone BLE capture, effect
+confirmed on the controller display). The last byte is the additive checksum.
+
+| Packet | Meaning |
+| --- | --- |
+| `baab04cc00000035` | Status request (the app sends it about once per second) |
+| `baab05ea0f2a040091` | Clock 15:42:04, Sunday (the app repeats it about every 2 s) |
+| `baab04bba20000c6` | Setpoint +1 |
+| `baab04bba30000c7` | Setpoint −1 |
+| `baab04bbad0000d1` | Level to Temperature mode |
+| `baab04bbac0000d0` | Temperature to Level mode |
+
+Status replies from the same controller:
+
+| Reply | State |
+| --- | --- |
+| `abba11cc00000000000d002900160000000000008e` | Off, Level mode, 13 V, cabin 11 °C |
+| `abba11cc01000405000c002400d20000000000004e` | Running, Level mode, level 4 |
+| `abba11cc01010f05000c002500e20000000000006b` | Running, Temperature mode, target 15 °C |
+
+## Setpoint steps
+
+Level is not set with a single absolute packet. A2/A3 change the active
+setpoint by one; the controller limits the value at its own bounds. On the
+captured controller the new value often appears only in the second status reply
+after a step (about 1–2 s). Sending all steps back to back can therefore
+overshoot or stop early.
+
+The integration sends one step at a time and confirms each one before the next:
+
+1. Make sure the controller reports Level mode (byte 5); switch with `AC` if needed.
+2. Read a fresh status reply. Its byte 6 is the starting level only if the
+   received `AB BA 11 CC` frame reports Level mode (byte 5 = `00`). A cached
+   level is never used: the controller picks the level itself after a mode
+   change, and a fault reply (byte 5 = `FF`) leaves the previously parsed mode
+   and level in place.
+   Byte 6 must also be a supported level (1–6); a reply with 0, as sent while
+   the heater is off, or 255 ends the request without a step.
+3. Send one A2 or A3 step. The step counts as confirmed only when a received
+   `AB BA 11 CC` frame reports `00` in byte 5 and the expected level in byte 6.
+4. If the step's own reply still shows the old level, wait about 0.7 s and read
+   status again, up to two times.
+5. If the step is still unconfirmed, stop and log a warning. Sending another
+   step could overshoot if the controller applies the first one late. This
+   also ends a request at a controller limit below the requested level.
+
+A request equal to the reported level sends nothing. Controller level counts can
+vary; documentation must not claim a universal six-level ABBA range.
+
+## Mode changes
+
+`AD` (Level to Temperature) and `AC` (Temperature to Level) are transitions. On
+the captured controller:
+
+- Temperature to Level: the controller chooses the level itself (observed 5 to 3).
+- Level to Temperature: the controller restores the last used target temperature.
+
+The integration never assumes the new setpoint and reads it from status.
+
+## Target temperature range
+
+In Temperature mode the captured controller accepts targets from 5 to 40 °C: a
+`DB` write of 4 °C is reported back as 5 °C. The integration clamps to 5–40 °C
+(41–104 °F when the controller uses Fahrenheit) before sending `DB`, and sends
+nothing when the reported target already matches.
 
 ## Detection
 
