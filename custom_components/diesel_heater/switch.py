@@ -40,7 +40,6 @@ async def async_setup_entry(
 
         async_add_entities(entities_for("switch", coordinator))
         return
-    mode = coordinator.protocol_mode
     capabilities = controller_capabilities(coordinator)
 
     # Core switches (all protocols)

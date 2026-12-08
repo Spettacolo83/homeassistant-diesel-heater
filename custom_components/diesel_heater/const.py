@@ -80,6 +80,15 @@ ABBA_WRITE_UUID: Final = "0000fff2-0000-1000-8000-00805f9b34fb"
 # AirHeaterCC exposes ABBA power as six relative steps. The controller itself
 # owns the limit; Home Assistant must not advertise the generic 1-10 range.
 ABBA_MAX_LEVEL: Final = 6
+HCALORY_MVP1_MAX_LEVEL: Final = 6
+# AirHeaterCC has no absolute level write: each A2/A3 step must be confirmed
+# from a Level-mode status reply before the next one is sent. A new level often
+# appears only in the second reply (about 1-2 s), so an unconfirmed step is
+# re-read a limited number of times and then the request stops.
+# Confirmed on a Vevor/AirHeaterCC controller: a 4 °C target is reported as 5 °C.
+ABBA_TEMPERATURE_RANGE_C: Final = (5, 40)
+ABBA_STEP_SETTLE_SECONDS: Final = 0.7  # Wait before re-reading status
+ABBA_STEP_STATUS_POLLS: Final = 2  # Fresh status reads before a step counts as unconfirmed
 
 # Sunster Neo DZ06 split-FFF0 transport.  Unlike legacy ABBA devices,
 # FFF1 is write-capable and FFF2 is notify-capable.
@@ -452,6 +461,8 @@ def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
     """Return the confirmed level limit of the active heater protocol."""
     if protocol_mode == 5:
         return ABBA_MAX_LEVEL
+    if protocol_mode == 7 and data.get("hcalory_mvp1") is True:
+        return HCALORY_MVP1_MAX_LEVEL
     if protocol_mode in (2, 4):
         limit = data.get("aa_level_limit")
     elif protocol_mode == 6:

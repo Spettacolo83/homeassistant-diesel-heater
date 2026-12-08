@@ -72,7 +72,6 @@ async def async_setup_entry(
 
         async_add_entities(entities_for("sensor", coordinator))
         return
-    mode = coordinator.protocol_mode
     capabilities = controller_capabilities(coordinator)
 
     # Telemetry shared by the established protocols and ThermoConnect.
