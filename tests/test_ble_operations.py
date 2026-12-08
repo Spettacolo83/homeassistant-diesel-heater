@@ -71,8 +71,10 @@ async def test_heatgenie_second_and_third_poll_use_passive_f2_without_reconnect(
 
 
 @pytest.mark.asyncio
-async def test_hcalory_authentication_and_notifications_survive_multiple_polls():
+@pytest.mark.parametrize("release", [False, True])
+async def test_hcalory_authentication_and_notifications_across_polls(release):
     h = heater()
+    h._release_between_polls = release
     h._protocols[7] = ProtocolHcalory()
     c = client_for(
         source.HCALORY_MVP2_SERVICE_UUID,
@@ -82,19 +84,32 @@ async def test_hcalory_authentication_and_notifications_survive_multiple_polls()
     h._async_password_handshake = AsyncMock(return_value=True)
     h._send_wake_up_ping = AsyncMock()
     h._send_command = AsyncMock(return_value=True)
-    with patch.object(source, "establish_connection", AsyncMock(return_value=c)) as connect:
+    c.stop_notify = AsyncMock()
+
+    async def disconnect():
+        c.is_connected = False
+
+    async def establish(*args, **kwargs):
+        c.is_connected = True
+        return c
+
+    c.disconnect.side_effect = disconnect
+    with patch.object(source, "establish_connection", AsyncMock(side_effect=establish)) as connect:
         for _ in range(3):
             await h._async_update_data()
-    connect.assert_awaited_once()
-    h._async_password_handshake.assert_awaited_once()
-    c.start_notify.assert_awaited_once()
-    c.disconnect.assert_not_awaited()
-    assert h._client is c
+    sessions = 3 if release else 1
+    assert connect.await_count == sessions
+    assert h._async_password_handshake.await_count == sessions
+    assert c.start_notify.await_count == sessions
+    assert c.disconnect.await_count == (3 if release else 0)
+    assert h._client is (None if release else c)
 
 
 @pytest.mark.asyncio
-async def test_warm_drive_startup_reads_and_configuration_cache_survive_polls():
+@pytest.mark.parametrize("release", [False, True])
+async def test_warm_drive_startup_reads_and_configuration_cache_across_polls(release):
     h = heater()
+    h._release_between_polls = release
     h._ble_device.name = "Air Heater"
     c = client_for(
         source.ABBA_SERVICE_UUID,
@@ -111,15 +126,26 @@ async def test_warm_drive_startup_reads_and_configuration_cache_survive_polls():
     h._send_dz06_neo_configuration = AsyncMock(side_effect=read_config)
     h._send_dz06_neo_board_info = AsyncMock()
     h._send_command = AsyncMock(return_value=True)
-    with patch.object(source, "establish_connection", AsyncMock(return_value=c)) as connect:
+    c.stop_notify = AsyncMock()
+
+    async def disconnect():
+        c.is_connected = False
+
+    async def establish(*args, **kwargs):
+        c.is_connected = True
+        return c
+
+    c.disconnect.side_effect = disconnect
+    with patch.object(source, "establish_connection", AsyncMock(side_effect=establish)) as connect:
         for _ in range(3):
             await h._async_update_data()
-    connect.assert_awaited_once()
-    h._send_dz06_neo_run_settings.assert_awaited_once()
-    h._send_dz06_neo_configuration.assert_awaited_once()
-    assert h._warm_drive_board_config is config
-    c.disconnect.assert_not_awaited()
-    assert h._client is c
+    sessions = 3 if release else 1
+    assert connect.await_count == sessions
+    assert h._send_dz06_neo_run_settings.await_count == sessions
+    assert h._send_dz06_neo_configuration.await_count == sessions
+    assert h._warm_drive_board_config is (None if release else config)
+    assert c.disconnect.await_count == (3 if release else 0)
+    assert h._client is (None if release else c)
 
 
 @pytest.mark.asyncio

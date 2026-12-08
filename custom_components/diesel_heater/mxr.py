@@ -15,6 +15,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from . import mxr_protocol as wire
+from .const import CONF_CONNECTION_POLICY, CONNECTION_RELEASE
 from .mxr_session import MXRSession
 
 _LOGGER = logging.getLogger(__name__)
@@ -76,12 +77,13 @@ class MXRCoordinator(DataUpdateCoordinator):
     """Own the persistent heater session, with no replay of failed controls."""
 
     def __init__(self, hass, entry, credentials: wire.Credentials) -> None:
+        self.release_between_polls = entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
         super().__init__(
             hass,
             _LOGGER,
             config_entry=entry,
             name="MaXpeedingRods",
-            update_interval=timedelta(seconds=30),
+            update_interval=timedelta(seconds=60 if self.release_between_polls else 30),
         )
         self.address = entry.data[CONF_ADDRESS]
         self.credentials = credentials
@@ -101,41 +103,68 @@ class MXRCoordinator(DataUpdateCoordinator):
         async with self._session_lock:
             try:
                 async with asyncio.timeout(27):
-                    if not self.connected:
-                        await self._disconnect()
-                        session = self.session = make_session(self.hass, self.address, self.credentials)
-                        await session.connect()
-                        session.updated = lambda: self._received(session)
-                    else:
-                        session = self.session
-                    assert session is not None
+                    session = await self._ensure_session()
                     await session.poll()
-                    return dict(session.values)
+                    values = dict(session.values)
+                    if self.release_between_polls:
+                        values = {**(self.data or {}), **values}
             except asyncio.CancelledError:
                 await self._disconnect()
                 raise
             except CONNECTION_ERRORS as err:
                 await self._disconnect()
                 raise UpdateFailed(str(err)) from err
+            if self.release_between_polls:
+                try:
+                    await self._disconnect()
+                except CONNECTION_ERRORS as err:
+                    raise UpdateFailed(str(err)) from err
+            return values
+
+    async def _ensure_session(self) -> MXRSession:
+        if self.connected:
+            assert self.session is not None
+            return self.session
+        await self._disconnect()
+        session = self.session = make_session(self.hass, self.address, self.credentials)
+        await session.connect()
+        if not self.release_between_polls:
+            session.updated = lambda: self._received(session)
+        return session
 
     async def _disconnect(self) -> None:
-        session, self.session = self.session, None
-        if session is not None:
-            await session.close()
+        if self.session is not None:
+            await self.session.close(confirm=self.release_between_polls)
+            self.session = None
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:
-            session = self.session
-            if session is None or not session.connected or not self.last_update_success:
+            if not self.last_update_success or (not self.release_between_polls and not self.connected):
                 raise HomeAssistantError("The heater's Bluetooth session is unavailable")
-            if dp == wire.SETPOINT and session.values.get(wire.UNIT, 0) != 0:
-                raise HomeAssistantError("The heater must report Celsius before setting temperature")
-            if dp == wire.LEVEL and session.values.get(wire.MODE) != 0:
-                raise HomeAssistantError("Select Manual mode before setting the heat level")
             try:
-                await session.write(dp, value)
+                async with asyncio.timeout(27):
+                    session = await self._ensure_session()
+                    if self.release_between_polls:
+                        required_dp = {wire.SETPOINT: wire.UNIT, wire.LEVEL: wire.MODE}.get(dp)
+                        await session.poll(required_dp=required_dp)
+                        self.data = {**(self.data or {}), **session.values}
+                        self.async_update_listeners()
+                    if dp == wire.SETPOINT and session.values.get(wire.UNIT, 0) != 0:
+                        raise HomeAssistantError("The heater must report Celsius before setting temperature")
+                    if dp == wire.LEVEL and session.values.get(wire.MODE) != 0:
+                        raise HomeAssistantError("Select Manual mode before setting the heat level")
+                    await session.write(dp, value)
+                    if self.release_between_polls:
+                        self.data = {**(self.data or {}), **session.values}
+                        self.async_update_listeners()
             except (*CONNECTION_ERRORS, ValueError) as err:
                 raise HomeAssistantError("The heater did not confirm the requested setting") from err
+            finally:
+                if self.release_between_polls:
+                    try:
+                        await self._disconnect()
+                    except CONNECTION_ERRORS as err:
+                        raise HomeAssistantError("The heater Bluetooth connection did not close") from err
 
     async def async_shutdown(self) -> None:
         await super().async_shutdown()
