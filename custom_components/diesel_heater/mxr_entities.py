@@ -33,7 +33,7 @@ class MXREntity(CoordinatorEntity[MXRCoordinator]):
 
     @property
     def available(self):
-        return super().available and self.coordinator.connected
+        return super().available and (self.coordinator.release_between_polls or self.coordinator.connected)
 
 
 class MXRClimate(MXREntity, ClimateEntity):

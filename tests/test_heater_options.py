@@ -35,7 +35,7 @@ async def test_detected_family_options(mode, expected):
     form = await f.async_step_init()
     if mode != 9:
         expected = expected | {"fuel_rates"}
-    assert {k.schema for k in form["data_schema"].schema} == expected
+    assert {k.schema for k in form["data_schema"].schema} == expected | {"connection_policy"}
 
 
 @pytest.mark.asyncio
@@ -44,7 +44,7 @@ async def test_detected_family_options(mode, expected):
 async def test_split_transport_has_only_neo_password_and_presets(mode, controller_type):
     f = flow(mode, neo=True, data={"neo_controller_type": controller_type})
     form = await f.async_step_init()
-    assert {k.schema for k in form["data_schema"].schema} == COMMON | {"neo_password"}
+    assert {k.schema for k in form["data_schema"].schema} == COMMON | {"neo_password", "connection_policy"}
 
 
 @pytest.mark.asyncio
@@ -73,11 +73,11 @@ async def test_unloaded_entry_keeps_recovery_credentials_without_cronus_guess():
 async def test_saved_warm_drive_identity_recovers_password_without_coordinator():
     f = flow(None, data={"neo_controller_type": "water"})
     form = await f.async_step_init()
-    assert {k.schema for k in form["data_schema"].schema} == COMMON | {"neo_password"}
+    assert {k.schema for k in form["data_schema"].schema} == COMMON | {"neo_password", "connection_policy"}
 
 
 @pytest.mark.asyncio
 async def test_validated_protocol_overrides_stale_stored_identity():
     f = flow(9, data={"neo_controller_type": "air"})
     form = await f.async_step_init()
-    assert {k.schema for k in form["data_schema"].schema} == {"cronus_heater_model"}
+    assert {k.schema for k in form["data_schema"].schema} == {"cronus_heater_model", "connection_policy"}
