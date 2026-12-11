@@ -1667,6 +1667,21 @@ class ProtocolCBFF(HeaterProtocol):
             for candidate in candidates
         )
 
+    def reports_powered_off(self, data: bytearray) -> bool:
+        """Recognize a Sunster V2.1 status report with the controller off."""
+        packet = self._decode_feaa_packet(data)
+        # Sunster 2.2.000 maps run_state 1 to Off, except in ventilation.
+        # State 5 is armed Standby and must still accept a shutdown request.
+        return (
+            packet is not None
+            and len(packet) >= 46
+            and packet[6:8] == bytes((0x80, 0))
+            and packet[10] == 1
+            and packet[11] in (self.FEAA_MODE_LEVEL, self.FEAA_MODE_TEMPERATURE)
+            and packet[14] == 0
+            and not self._is_data_suspect(self._parse_cbff_fields(packet))
+        )
+
     def reports_ventilation(self, data: bytearray) -> bool:
         """Return whether this reply contains a ventilation status."""
         return self.reports_run_mode(data, self.FEAA_MODE_VENTILATION)

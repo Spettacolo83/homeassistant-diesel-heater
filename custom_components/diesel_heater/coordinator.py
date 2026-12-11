@@ -815,6 +815,22 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._cronus_records[name] = bytes(self._cronus_pending_data)
         return True
 
+    async def _confirm_cronus_standby(self) -> bool:
+        """Confirm that both Cronus state records explicitly report Off."""
+        if self.data.get("cronus_state") != 6 or self.data.get("cronus_state_real") != 6:
+            return False
+        prefix = self.data.get("cronus_controller_type")
+        if prefix not in ("air", "water"):
+            return False
+        # ThermoConnect 3.4.0 d9/f.java's power action treats state 6 as Off.
+        # Its UI can still show active or pending based on state_real.
+        async with self._cronus_transaction_lock:
+            for suffix in ("state", "state_real"):
+                name = f"{prefix}_{suffix}"
+                if not await self._async_read_cronus_record(name) or self._cronus_records.get(name) != b"\x06":
+                    return False
+        return True
+
     @ble_transaction
     async def _async_write_cronus_record(self, name: str, payload: bytes) -> bool:
         """Write one documented ThermoConnect record and wait for its matching ack."""
@@ -5092,35 +5108,87 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._burnoff.ha_power_off = True
             return await self._send_command_unlocked(3, int(enabled))
 
+    async def _confirm_aa_standby(self) -> bool:
+        """Use a new AirHeaterBLE status frame to confirm an already-off heater."""
+        mode = self._protocol_mode
+        if (
+            mode not in (1, 2, 3, 4)
+            or self.data.get("running_state") != 0
+            or self.data.get("running_step") != RUNNING_STEP_STANDBY
+            or not await self._send_command(1, 0)
+            or self._protocol_mode != mode
+        ):
+            return False
+        reply = self._notification_data
+        if reply is None:
+            return False
+        # AirHeaterBLE 2.2.000 Jc dispatches plain and XOR AA55/AA66.
+        # Kc/Yc read power from byte 3 and the running step from byte 5.
+        encrypted = mode in (2, 4)
+        lengths = {1: (18, 20), 2: (48,), 3: (20,), 4: (48,)}
+        if len(reply) not in lengths[mode]:
+            return False
+        status = _decrypt_data(reply) if encrypted else reply
+        header = b"\xaa\x55" if mode in (1, 2) else b"\xaa\x66"
+        return (
+            status[:2] == header
+            and status[2] in (0, 1)
+            and status[3] == 0
+            and status[5] == RUNNING_STEP_STANDBY
+        )
+
+    async def _confirm_native_standby(self) -> bool:
+        """Check precisely defined native idle states before sending Off."""
+        if self.data.get("running_state") != 0 or self.data.get("running_step") != RUNNING_STEP_STANDBY:
+            return False
+        mode = self._protocol_mode
+        neo = self.is_dz06_neo
+        if mode == 8:
+            # HeatGenie 1.1.1 reports idle in F2 register 0; button ACKs
+            # can signal the event too, but never advance the F2 timestamp.
+            previous = self._heatgenie_last_status_at
+            self._heatgenie_status_event.clear()
+            return (
+                await self._wait_for_heatgenie_status(3)
+                and self._heatgenie_last_status_at > previous
+                and self.data.get("heatgenie_raw_state") == 0
+            )
+        if not neo and mode not in (6, 7):
+            return False
+        if not await self._send_command(1, 0) or self._protocol_mode != mode:
+            return False
+        reply = self._notification_data
+        if reply is None:
+            return False
+        if neo:
+            # Neo/Warm Drive: distinguish raw idle from cooldown and
+            # firmware-dependent states that share the UI's Standby label.
+            return len(reply) == 39 and reply[:2] == bytes((0x5A, 0x25)) and reply[3] == 0
+        if mode == 6:
+            return isinstance(self._protocol, ProtocolCBFF) and self._protocol.reports_powered_off(reply)
+        # Hcalory 3.3.1 q2/h.D: DPID03, status and step must both be zero.
+        return (
+            len(reply) >= 38
+            and reply[8] == 0x03
+            and reply[20] == 0
+            and sum(reply[8:-1]) & 0xFF == reply[-1]
+        )
+
     @ble_transaction
     async def _power_off(self) -> bool:
         """Send the real power-off command and return its result."""
         if self.fuel_priming_mode:
             return await self.async_set_fuel_priming(start=False)
+        if await self._confirm_native_standby():
+            return True
         if self.is_dz06_neo:
             self._burnoff.ha_power_off = True
             success = await self._send_dz06_neo_power(False)
         elif self._protocol_mode == 5:
             success = await self._set_abba_power(False)
         else:
-            if (
-                self._protocol_mode == 4
-                and self.data.get("running_state") == 0
-                and self.data.get("running_step") == RUNNING_STEP_STANDBY
-                and await self._send_command(1, 0)
-            ):
-                # Confirm on the wire. Cached Standby can outlive a physical
-                # start, and a setting echo cannot confirm the heater is off.
-                reply = self._notification_data
-                if reply is not None and len(reply) == 48:
-                    status = _decrypt_data(reply)
-                    if (
-                        status[:2] == b"\xaa\x66"
-                        and status[2] in (0, 1)
-                        and status[3] == 0
-                        and status[5] == RUNNING_STEP_STANDBY
-                    ):
-                        return True
+            if await self._confirm_aa_standby():
+                return True
             self._burnoff.ha_power_off = True
             success = await self._send_command(3, 0)
 
@@ -5226,6 +5294,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self.async_fdik_control(3, 0)
             return
         if self._protocol_mode == 9:
+            if await self._confirm_cronus_standby():
+                return
             if await self._async_write_cronus_record("power", bytes((1, 0))):
                 await self.async_request_refresh()
             return

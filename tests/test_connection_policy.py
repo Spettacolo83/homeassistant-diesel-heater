@@ -774,6 +774,7 @@ async def test_discard_client_when_transport_confirms_link_closed(already_closed
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("release", [False, True])
+@pytest.mark.parametrize(("mode", "length"), [(1, 18), (1, 20), (2, 48), (3, 20), (4, 48)])
 @pytest.mark.parametrize(
     ("reply_state", "reply_step", "opcode", "responds", "send_off"),
     [
@@ -784,8 +785,8 @@ async def test_discard_client_when_transport_confirms_link_closed(already_closed
         (0, 0, 1, False, True),
     ],
 )
-async def test_aa66_only_skips_off_after_fresh_standby(
-    release, reply_state, reply_step, opcode, responds, send_off
+async def test_aa_only_skips_off_after_fresh_standby(
+    release, mode, length, reply_state, reply_step, opcode, responds, send_off
 ):
     from unittest.mock import call
 
@@ -796,12 +797,14 @@ async def test_aa66_only_skips_off_after_fresh_standby(
     h.data.update(running_state=0, running_step=0)
     h._prepare_ble_operation = AsyncMock()
     h._refresh_after_control_command = AsyncMock()
-    frame = bytearray(48)
-    frame[:6] = bytes((0xAA, 0x66, opcode, reply_state, 0, reply_step))
+    h._protocol_mode = mode
+    frame = bytearray(length)
+    frame[:6] = bytes((0xAA, 0x55 if mode in (1, 2) else 0x66, opcode, reply_state, 0, reply_step))
+    reply = _encrypt_data(frame) if mode in (2, 4) else frame
 
     async def send(command, argument):
         if command == 1:
-            h._notification_data = _encrypt_data(frame) if responds else None
+            h._notification_data = reply if responds else None
             return responds
         return True
 
@@ -813,6 +816,130 @@ async def test_aa66_only_skips_off_after_fresh_standby(
     assert h._send_command.await_args_list == expected
     assert h._burnoff.ha_power_off is send_off
     assert h._refresh_after_control_command.await_count == int(send_off)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("release", [False, True])
+@pytest.mark.parametrize("mode", [0, 7, 8])
+@pytest.mark.parametrize("state", ["standby", "active", "ambiguous", "missing"])
+async def test_native_only_skips_off_after_fresh_standby(release, mode, state):
+    h, _ = releasing_heater(mode)
+    h._release_between_polls = release
+    h._ble_idle_released = mode == 0
+    h.data.update(running_state=0, running_step=0, neo_raw_state=0)
+    h._prepare_ble_operation = AsyncMock()
+    h._refresh_after_control_command = AsyncMock()
+    h._send_dz06_neo_power = AsyncMock(return_value=True)
+    raw_state = {"standby": 0, "active": 3, "ambiguous": 5, "missing": 0}[state]
+    if mode == 0:
+        reply = bytearray(39)
+        reply[:2] = bytes((0x5A, 0x25))
+        reply[3] = raw_state
+    else:
+        reply = bytearray(38)
+        reply[8] = 3
+        reply[20] = {"standby": 0, "active": 0x85, "ambiguous": 0xF0, "missing": 0}[state]
+        reply[-1] = sum(reply[8:-1]) & 255
+
+    async def send(command, argument):
+        if command == 1:
+            h._notification_data = None if state == "missing" else reply
+            return state != "missing"
+        return True
+
+    async def wait_for_report(timeout):
+        if state == "missing":
+            # An ACK can signal the event without supplying fresh F2 telemetry.
+            return True
+        h._heatgenie_last_status_at += 1
+        h.data["heatgenie_raw_state"] = raw_state
+        return True
+
+    h._heatgenie_last_status_at = 1
+    h._heatgenie_status_event = asyncio.Event()
+    h._wait_for_heatgenie_status = AsyncMock(side_effect=wait_for_report)
+    h._send_command = AsyncMock(side_effect=send)
+
+    assert await h._power_off()
+    sent_off = state != "standby"
+    if mode == 0:
+        assert h._send_dz06_neo_power.await_count == int(sent_off)
+    else:
+        assert ((3, 0) in [item.args for item in h._send_command.await_args_list]) is sent_off
+    assert h._burnoff.ha_power_off is sent_off
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("encrypted", [False, True])
+@pytest.mark.parametrize(
+    ("state", "mode", "step", "opcode", "confirmed"),
+    [
+        (1, 1, 0, 0x80, True),
+        (1, 2, 0, 0x80, True),
+        (1, 3, 0, 0x80, False),
+        (5, 1, 0, 0x80, False),
+        (3, 1, 4, 0x80, False),
+        (1, 1, 0, 0x81, False),
+        (1, 1, 0, 0, False),
+    ],
+)
+async def test_cbff_off_requires_fresh_powered_off_status(encrypted, state, mode, step, opcode, confirmed):
+    from diesel_heater_ble import ProtocolCBFF
+
+    from .test_cbff_ventilation_clock import status
+
+    h, _ = releasing_heater(6)
+    h.data.update(running_state=0, running_step=0)
+    h._prepare_ble_operation = AsyncMock()
+    h._refresh_after_control_command = AsyncMock()
+    protocol = h._protocol = ProtocolCBFF()
+    serial = "E466E5BC086D"
+    protocol.set_device_sn(serial)
+    payload = status(mode=mode, power=state)[8:-1]
+    payload[6] = step
+    reply = protocol._build_feaa(opcode, 0, payload) if opcode else None
+    if encrypted and reply is not None:
+        reply = protocol._encrypt_cbff(reply, serial)
+
+    async def send(command, argument):
+        if command == 1:
+            h._notification_data = reply
+            return reply is not None
+        return True
+
+    h._send_command = AsyncMock(side_effect=send)
+    assert await h._power_off()
+    assert [item.args for item in h._send_command.await_args_list] == (
+        [(1, 0)] if confirmed else [(1, 0), (3, 0)]
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("prefix", ["air", "water"])
+@pytest.mark.parametrize(
+    ("state", "actual", "confirmed"), [(6, 6, True), (6, 5, False), (5, 6, False), (6, None, False)]
+)
+async def test_cronus_off_requires_fresh_requested_and_actual_off(prefix, state, actual, confirmed):
+    h, _ = releasing_heater(9)
+    h.data.update(cronus_state=6, cronus_state_real=6, cronus_controller_type=prefix)
+    h._prepare_ble_operation = AsyncMock()
+    h._cronus_transaction_lock = asyncio.Lock()
+    h._cronus_records = {f"{prefix}_state_real": bytes((6,))}
+    h._async_write_cronus_record = AsyncMock(return_value=True)
+
+    async def read(name):
+        value = state if name == f"{prefix}_state" else actual
+        if value is None:
+            return False
+        h._cronus_records[name] = bytes((value,))
+        return True
+
+    h._async_read_cronus_record = AsyncMock(side_effect=read)
+    h.async_request_refresh = AsyncMock()
+    await h.async_turn_off()
+    assert h._async_write_cronus_record.await_count == int(not confirmed)
+    if not confirmed:
+        h._async_write_cronus_record.assert_awaited_once_with("power", bytes((1, 0)))
 
 
 @pytest.mark.asyncio
@@ -854,3 +981,15 @@ async def test_aa66_clock_requires_status_readback(opcode, confirmed):
     await h._confirm_aa66_clock()
     assert (h._aa66_clock_confirmation is None) is confirmed
     h.async_sync_time.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", [1, 2, 3, 4, 6, 7, 8])
+@pytest.mark.parametrize("step", [0, 3, 4])
+async def test_armed_or_running_heater_never_uses_standby_shortcut(mode, step):
+    h, _ = releasing_heater(mode)
+    h.data.update(running_state=1, running_step=step)
+    h._send_command = AsyncMock()
+    assert not await h._confirm_aa_standby()
+    assert not await h._confirm_native_standby()
+    h._send_command.assert_not_awaited()
