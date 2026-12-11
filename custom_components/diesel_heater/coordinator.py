@@ -292,6 +292,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._heatgenie_pending_button: tuple[int, int] | None = None
         self._heatgenie_acknowledged_button: tuple[int, int] | None = None
         self._time_synced_this_connection = False
+        self._aa66_clock_confirmation: tuple[int, bool] | None = None
         self._time_synced_this_session = False
         self._is_hcalory_device = False  # True if using Hcalory MVP1/MVP2 protocol
         self._hcalory_mvp2_device = False  # Dedicated BD39 or split BDF7/BDF8 transport
@@ -1905,7 +1906,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         async def disconnect():
             async with asyncio.timeout(10):
                 await self._cancel_pending_ble_handshake()
-                if client.is_connected and self._active_char_uuid:
+                # AirHeaterBLE closes an AA66 link directly. Disconnect also
+                # clears this client's notification subscriptions.
+                direct_aa66_release = intentional and self._protocol_mode == 4
+                if client.is_connected and self._active_char_uuid and not direct_aa66_release:
                     try:
                         async with asyncio.timeout(3):
                             target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
@@ -2235,7 +2239,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 # attempting any optional protocol-specific initialization.
                 # Sunster FEAA uses a distinct 03/01 settings packet, never
                 # the AA55-style command 10 time sync.
-                if (
+                if self._protocol_mode == 4 and getattr(self, "_aa66_clock_confirmation", None) is not None:
+                    await self._confirm_aa66_clock()
+                elif (
                     connected_this_update
                     and self._protocol_mode == 6
                     and not self._time_synced_this_session
@@ -2257,7 +2263,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         self._logger.debug("Auto-syncing time after initial status...")
                         if await self.async_sync_time():
                             self._time_synced_this_connection = True
-                            self._logger.info("Auto time sync completed")
+                            if getattr(self, "_aa66_clock_confirmation", None) is None:
+                                self._logger.info("Auto time sync completed")
                     except Exception as sync_err:
                         self._logger.debug("Auto time sync failed (non-critical): %s", sync_err)
 
@@ -2323,7 +2330,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._cbff_metadata_requested = False
 
         # Idle release already cleared the per-connection protocol state.
-        if not getattr(self, "_ble_idle_released", False):
+        idle_reconnect = getattr(self, "_ble_idle_released", False)
+        if not idle_reconnect:
             await self._cleanup_connection()
         self._ble_idle_released = False
 
@@ -2736,7 +2744,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         await self._probe_fdik_status()
             else:
                 await asyncio.sleep(0.3)
-                if self._protocol_mode != 6:
+                # The next poll or control preflight sends a validated
+                # status request. A known AA66 link needs only that request.
+                known_aa66_reconnect = (
+                    idle_reconnect
+                    and self._protocol_mode == 4
+                    and self._active_char_uuid.lower() == CHARACTERISTIC_UUID
+                    and not self._is_hcalory_device
+                )
+                if self._protocol_mode != 6 and not known_aa66_reconnect:
                     await self._send_wake_up_ping()
                     # A shared legacy FFF0 advertisement is not final identity.
                     # Try the native Hcalory read first; only an unanswered
@@ -3525,6 +3541,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._warm_drive_board_config = None
         if not preserve_clock:
             self._time_synced_this_connection = False
+            self._aa66_clock_confirmation = None
 
     async def _async_password_handshake(self, max_retries: int = 3) -> bool:
         """Send password handshake with retry logic (@Xev optimizations, issue #34).
@@ -5086,6 +5103,24 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         elif self._protocol_mode == 5:
             success = await self._set_abba_power(False)
         else:
+            if (
+                self._protocol_mode == 4
+                and self.data.get("running_state") == 0
+                and self.data.get("running_step") == RUNNING_STEP_STANDBY
+                and await self._send_command(1, 0)
+            ):
+                # Confirm on the wire. Cached Standby can outlive a physical
+                # start, and a setting echo cannot confirm the heater is off.
+                reply = self._notification_data
+                if reply is not None and len(reply) == 48:
+                    status = _decrypt_data(reply)
+                    if (
+                        status[:2] == b"\xaa\x66"
+                        and status[2] in (0, 1)
+                        and status[3] == 0
+                        and status[5] == RUNNING_STEP_STANDBY
+                    ):
+                        return True
             self._burnoff.ha_power_off = True
             success = await self._send_command(3, 0)
 
@@ -5790,6 +5825,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
 
         now = dt_util.now()
+        verify_aa66 = self._protocol_mode == 4 and self.release_between_polls
         if self.is_dz06_neo:
             # Reissue Warm Drive timestamped startup reads on an explicit sync.
             success = await self._send_dz06_neo_run_settings()
@@ -5855,7 +5891,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._logger.info("Syncing heater time to %02d:%02d (value=%d)", now.hour, now.minute, time_value)
             success = await self._send_command(10, time_value)
 
-        if success:
+        if success and verify_aa66:
+            self._aa66_clock_confirmation = (time_value, True)
+            self._logger.info("AA66 clock write acknowledged; waiting for the next status reply")
+        elif success:
             self._logger.info(
                 "HeatGenie clock write sent; controller clock was not read back"
                 if self._protocol_mode == 8 else "Time sync successful"
@@ -5864,6 +5903,38 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._logger.warning("❌ Time sync failed")
 
         return success
+
+    async def _confirm_aa66_clock(self) -> None:
+        """Check the AA66 clock setting on the next status and retry once."""
+        pending = self._aa66_clock_confirmation
+        reply = self._notification_data
+        if pending is None or reply is None or len(reply) != 48:
+            return
+        status = _decrypt_data(reply)
+        if status[:2] != b"\xaa\x66" or status[2] not in (0, 1):
+            return
+        expected, allow_retry = pending
+        # AirHeaterBLE decodes sttime from bytes 19 and 20, big-endian.
+        reported = int.from_bytes(status[19:21], "big")
+        self._aa66_clock_confirmation = None
+        if reported == expected:
+            self._logger.info("AA66 clock setting confirmed by a status reply")
+            return
+        if allow_retry:
+            self._logger.warning(
+                "AA66 status reported clock setting %d instead of %d; retrying once",
+                reported, expected,
+            )
+            try:
+                if await self.async_sync_time() and self._aa66_clock_confirmation is not None:
+                    self._aa66_clock_confirmation = (self._aa66_clock_confirmation[0], False)
+            except Exception as err:
+                self._logger.warning("AA66 clock retry failed: %s", err)
+        else:
+            self._logger.warning(
+                "AA66 clock setting did not hold after retry (reported %d, expected %d)",
+                reported, expected,
+            )
 
     @ble_transaction
     async def async_set_heater_offset(self, offset: int) -> None:

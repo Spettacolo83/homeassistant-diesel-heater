@@ -36,6 +36,10 @@ async def test_each_protocol_releases_with_stored_option(mode):
     h, c = releasing_heater(mode)
     await h._finish_ble_operation()
     c.disconnect.assert_awaited_once()
+    if mode == 4:
+        c.stop_notify.assert_not_awaited()
+    else:
+        c.stop_notify.assert_awaited_once()
     assert h._client is None
 
 
@@ -60,7 +64,7 @@ async def test_idle_release_retains_validated_status_and_clock():
     assert h.data == before
     assert h._time_synced_this_connection
     assert h.update_interval.total_seconds() == 60
-    c.stop_notify.assert_awaited_once()
+    c.stop_notify.assert_not_awaited()
     c.disconnect.assert_awaited_once()
 
 
@@ -330,6 +334,10 @@ async def test_actual_connect_preserves_clock_only_after_intentional_idle_releas
     assert h._time_synced_this_connection is not unexpected_disconnect
     assert h._client is new
     new.start_notify.assert_awaited_once()
+    if unexpected_disconnect:
+        h._send_wake_up_ping.assert_awaited_once()
+    else:
+        h._send_wake_up_ping.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -762,3 +770,87 @@ async def test_discard_client_when_transport_confirms_link_closed(already_closed
     assert h._client is None
     assert not h._ble_release_pending
     assert client.disconnect.await_count == (not already_closed)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("release", [False, True])
+@pytest.mark.parametrize(
+    ("reply_state", "reply_step", "opcode", "responds", "send_off"),
+    [
+        (0, 0, 1, True, False),
+        (1, 3, 1, True, True),
+        (0, 4, 1, True, True),
+        (0, 0, 10, True, True),
+        (0, 0, 1, False, True),
+    ],
+)
+async def test_aa66_only_skips_off_after_fresh_standby(
+    release, reply_state, reply_step, opcode, responds, send_off
+):
+    from unittest.mock import call
+
+    from diesel_heater_ble.protocol import _encrypt_data
+
+    h, _ = releasing_heater()
+    h._release_between_polls = release
+    h.data.update(running_state=0, running_step=0)
+    h._prepare_ble_operation = AsyncMock()
+    h._refresh_after_control_command = AsyncMock()
+    frame = bytearray(48)
+    frame[:6] = bytes((0xAA, 0x66, opcode, reply_state, 0, reply_step))
+
+    async def send(command, argument):
+        if command == 1:
+            h._notification_data = _encrypt_data(frame) if responds else None
+            return responds
+        return True
+
+    h._send_command = AsyncMock(side_effect=send)
+    assert await h._power_off()
+    expected = [call(1, 0)]
+    if send_off:
+        expected.append(call(3, 0))
+    assert h._send_command.await_args_list == expected
+    assert h._burnoff.ha_power_off is send_off
+    assert h._refresh_after_control_command.await_count == int(send_off)
+
+
+@pytest.mark.asyncio
+async def test_aa66_clock_retries_one_reverted_setting():
+    from diesel_heater_ble.protocol import _encrypt_data
+
+    h, _ = releasing_heater()
+    h._aa66_clock_confirmation = (570, True)
+    frame = bytearray(48)
+    frame[:3] = b"\xaa\x66\x01"
+    frame[19:21] = (1047).to_bytes(2, "big")
+    h._notification_data = _encrypt_data(frame)
+
+    async def sync():
+        h._aa66_clock_confirmation = (571, True)
+        return True
+
+    h.async_sync_time = AsyncMock(side_effect=sync)
+    await h._confirm_aa66_clock()
+    assert h._aa66_clock_confirmation == (571, False)
+    await h._confirm_aa66_clock()
+    assert h._aa66_clock_confirmation is None
+    await h._confirm_aa66_clock()
+    h.async_sync_time.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("opcode", "confirmed"), [(10, False), (1, True)])
+async def test_aa66_clock_requires_status_readback(opcode, confirmed):
+    from diesel_heater_ble.protocol import _encrypt_data
+
+    h, _ = releasing_heater()
+    h._aa66_clock_confirmation = (570, True)
+    frame = bytearray(48)
+    frame[:3] = bytes((0xAA, 0x66, opcode))
+    frame[19:21] = (570).to_bytes(2, "big")
+    h._notification_data = _encrypt_data(frame)
+    h.async_sync_time = AsyncMock()
+    await h._confirm_aa66_clock()
+    assert (h._aa66_clock_confirmation is None) is confirmed
+    h.async_sync_time.assert_not_awaited()
