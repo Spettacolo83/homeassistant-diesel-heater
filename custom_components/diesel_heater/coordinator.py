@@ -2079,6 +2079,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     self._logger.debug(
                         "FEAA fresh-session recovery failed: %s", err
                     )
+            if status and self.is_dz06_neo and self.data.get("neo_controller_type") != "water":
+                await self._read_neo_poll_metadata()
             if status:
                 self.data["connected"] = True
                 # Reset failure counter and save valid data on success
@@ -2520,6 +2522,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 await self._cleanup_connection()
                 raise BleakError("Could not find heater characteristic")
 
+            if self.is_dz06_neo:
+                self._neo_receive_buffer = bytearray()
+                self._neo_receive_at = 0.0
+                mtu = getattr(self._client, "mtu_size", None)
+                if isinstance(mtu, int):
+                    self._logger.debug("Neo negotiated ATT MTU %d; fragmented replies are reassembled", mtu)
+
             # Start notifications on the discovered characteristic
             if "notify" in self._characteristic.properties or "indicate" in self._characteristic.properties:
                 # The same BDF8 UUID can appear under both BD39 and FFE0.
@@ -2548,16 +2557,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     # Continue anyway - will retry in _send_command if needed
 
             if self.is_dz06_neo:
-                # Warm Drive sends timestamped run settings, then configuration,
-                # followed by board information for its air/water controllers.
-                if not await self._send_dz06_neo_run_settings():
+                if not await self._initialize_neo_reads():
                     await self._cleanup_connection()
-                    raise BleakError("DZ06 Neo startup settings read failed")
-                if not await self._send_dz06_neo_configuration():
-                    await self._cleanup_connection()
-                    raise BleakError("DZ06 Neo configuration read failed")
-                if self.is_warm_drive_controller:
-                    await self._send_dz06_neo_board_info()
+                    raise BleakError("DZ06 Neo startup reads failed")
                 # Both successful startup reads carry the current local timestamp.
                 self._time_synced_this_connection = True
             elif self._protocol_mode == PROTOCOL_MODE_FDIK:
@@ -2648,7 +2650,47 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         return False
 
     @callback
-    def _notification_callback(self, _sender: int, data: bytearray) -> None:
+    def _notification_callback(self, sender: int, data: bytearray) -> None:
+        """Assemble native Neo replies independently of the negotiated ATT MTU."""
+        if self._stopping:
+            return
+        if not self.is_dz06_neo:
+            self._handle_notification_frame(sender, data)
+            return
+        now = time.monotonic()
+        buffered = getattr(self, "_neo_receive_buffer", bytearray())
+        if now - getattr(self, "_neo_receive_at", 0) > 5:
+            buffered = bytearray()
+        lengths = {0xA5: 8, 0x5A: 39, 0x5C: 24, 0x5D: 21}
+        # A complete new notification supersedes a lost fragment.
+        if (buffered and len(data) >= 2 and data[0] in lengths
+                and len(data) == lengths[data[0]] == data[1] + 2
+                and len(buffered) + len(data) != (buffered[1] + 2 if len(buffered) > 1 else 0)):
+            buffered.clear()
+        buffered.extend(data)
+        self._neo_receive_at = now
+        while buffered:
+            expected = lengths.get(buffered[0])
+            if expected is None:
+                del buffered[0]
+                continue
+            if len(buffered) < 2:
+                break
+            # A5 settings and 5D board replies may carry trailing fields.
+            if buffered[0] in (0xA5, 0x5D) and buffered[1] + 2 >= expected:
+                expected = buffered[1] + 2
+            if buffered[1] != expected - 2:
+                del buffered[0]
+                continue
+            if len(buffered) < expected:
+                break
+            frame = bytearray(buffered[:expected])
+            del buffered[:expected]
+            self._handle_notification_frame(sender, frame)
+        self._neo_receive_buffer = buffered
+
+    @callback
+    def _handle_notification_frame(self, _sender: int, data: bytearray) -> None:
         """Handle notification from heater."""
         if self._stopping:
             return
@@ -2742,7 +2784,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 self.data[key] = self._dz06_neo_display_temperature(celsius)
             if len(data) == 39 and data[:2] == bytearray((0x5A, 0x25)):
                 # Both APKs read live pump frequency from byte 16 in tenths of Hz.
+                self._neo_poll_reply = bytearray(data)
                 self.data["pump_frequency"] = data[16] / 10.0
+                self._logger.debug(
+                    "Neo 5A25 state=%d mode=%d rpm=%d pump_raw=%d pump_type=%s rate_lph=%s",
+                    data[3], data[34], int.from_bytes(data[7:9], "big"), data[16],
+                    self.data.get("pump_type"), self._neo_pump_fuel_rate(),
+                )
                 if not self.is_warm_drive_controller:
                     self._handle_legacy_dz06_neo_status(data)
                     return
@@ -3312,6 +3360,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _cleanup_connection(self) -> None:
         """Clean up BLE connection properly."""
+        self._neo_receive_buffer = bytearray()
+        self._neo_receive_at = 0.0
         self._fdik_session_verified = False
         self._legacy_fff0_candidate = False
         try:
@@ -3581,6 +3631,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             and "write" in write_char.properties
             and "write-without-response" not in write_char.properties
         )
+        if self.is_dz06_neo:
+            response = "write" in write_char.properties
         # AirHeaterBLE's Android Zhimi-BLE plugin maps write type 0 to an
         # acknowledged GATT write. Include the initial FFE1 status probe
         # because it is sent before the first AA66 report identifies mode 4.
@@ -4041,6 +4093,26 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._notification_data = None
         return False
 
+    async def _initialize_neo_reads(self) -> bool:
+        """Read configuration before runtime settings, as both native apps do."""
+        if self.data.get("neo_controller_type") == "water":
+            if not await self._send_dz06_neo_run_settings():
+                return False
+            if not await self._send_dz06_neo_configuration():
+                return False
+            await self._send_dz06_neo_board_info()
+            return True
+        # Both BlueSearchActivity implementations read 5C configuration
+        # before entering WindMachineActivity and requesting FF settings.
+        if not await self._send_dz06_neo_configuration():
+            return False
+        if not await self._send_dz06_neo_run_settings():
+            return False
+        # WindMachineActivity requests status before its first board read.
+        if self.data.get("neo_controller_type") == "water":
+            await self._send_dz06_neo_board_info()
+        return True
+
     async def _send_dz06_neo_run_settings(self) -> bool:
         """Read Neo startup settings using the app's 0xFF command."""
         now = dt_util.now()
@@ -4094,6 +4166,26 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if self._neo_config_received:
                 return True
         return False
+
+    async def _read_neo_poll_metadata(self) -> None:
+        """Follow Sunster Neo's status/configuration/board-info polling order."""
+        status_reply = self._notification_data
+        try:
+            # Keep the app's one-second spacing even if an optional reply is lost.
+            loop = asyncio.get_running_loop()
+            start = loop.time()
+            for offset, read in enumerate(
+                (self._send_dz06_neo_configuration, self._send_dz06_neo_board_info), 1
+            ):
+                await asyncio.sleep(max(0.0, start + offset - loop.time()))
+                try:
+                    async with asyncio.timeout(1.0):
+                        await read()
+                except (BleakError, OSError, TimeoutError) as err:
+                    self._logger.debug("Neo poll metadata read failed: %s", err)
+        finally:
+            # Metadata ACKs must not replace the status used by controls.
+            self._notification_data = status_reply
 
     async def _send_dz06_neo_board_info(self) -> None:
         """Read the unit metadata through Warm Drive's 0x5D command."""
@@ -4486,6 +4578,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 if settings is None:
                     return False
                 packet = self._neo_packet(0x00, *settings)
+                self._neo_poll_reply = None
                 self._notification_data = None
                 try:
                     await self._write_gatt(packet)
@@ -4495,6 +4588,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 deadline = time.monotonic() + timeout
                 while time.monotonic() < deadline:
                     await asyncio.sleep(0.1)
+                    if self._neo_poll_reply is not None:
+                        self._notification_data = self._neo_poll_reply
                     if (
                         self._notification_data
                         and len(self._notification_data) == 39

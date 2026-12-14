@@ -116,7 +116,8 @@ async def test_warm_drive_startup_reads_and_configuration_cache_survive_polls():
             await h._async_update_data()
     connect.assert_awaited_once()
     h._send_dz06_neo_run_settings.assert_awaited_once()
-    h._send_dz06_neo_configuration.assert_awaited_once()
+    assert h._send_dz06_neo_configuration.await_count == 4
+    assert h._send_dz06_neo_board_info.await_count == 3
     assert h._warm_drive_board_config is config
     c.disconnect.assert_not_awaited()
     assert h._client is c
