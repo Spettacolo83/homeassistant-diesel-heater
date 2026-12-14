@@ -5,7 +5,7 @@ manual MAC entry, and options flow.
 """
 from __future__ import annotations
 
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -56,6 +56,15 @@ def _make_ble_discovery(
     info.service_uuids = service_uuids if service_uuids is not None else [SERVICE_UUID]
     info.manufacturer_data = manufacturer_data or {}
     return info
+
+
+
+VALIDATE_CREDENTIALS = VevorHeaterConfigFlow._validate_credentials
+
+@pytest.fixture(autouse=True)
+def successful_connection_probe(monkeypatch):
+    monkeypatch.setattr(VevorHeaterConfigFlow, "_validate_credentials", AsyncMock(return_value=True))
+
 
 
 class TestHcaloryAdvertisementClassification:
@@ -785,6 +794,8 @@ class TestOptionsFlow:
             CONF_ADDRESS: MOCK_ADDRESS,
             CONF_PIN: DEFAULT_PIN,
         }
+        entry.runtime_data.protocol_mode = 4
+        entry.runtime_data.is_dz06_neo = False
         flow._config_entry = entry
         return flow
 
@@ -817,7 +828,8 @@ class TestOptionsFlow:
             k.schema for k in result["data_schema"].schema.keys()
             if hasattr(k, "schema")
         }
-        assert CONF_PIN in schema_keys
+        assert "connection_settings" in schema_keys
+        assert CONF_PIN not in schema_keys
 
     async def test_schema_has_preset_fields(self):
         flow = self._create_flow()
@@ -971,3 +983,83 @@ class TestOptionsFlow:
         assert new_data[CONF_ADDRESS] == MOCK_ADDRESS
         assert new_data[CONF_BURNOFF_ENABLED] is False
         assert new_data[CONF_BURNOFF_DURATION] == 15
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("name", "credential"),
+    [("BYD-9342", CONF_PIN), ("Air Heater", CONF_NEO_PASSWORD)],
+)
+async def test_discovery_only_offers_its_protocol_credential(name, credential):
+    flow = VevorHeaterConfigFlow()
+    flow._discovery_info = MagicMock(name=name)
+    flow._discovery_info.name = name
+    flow._discovery_info.manufacturer_data = {}
+    flow._discovery_info.service_data = {}
+    flow._discovery_info.service_uuids = []
+    flow._discovery_info.address = MOCK_ADDRESS
+    result = await flow.async_step_confirm()
+    assert not result["data_schema"].schema
+    flow._validate_credentials = AsyncMock(return_value=False)
+    retry = await flow.async_step_confirm({})
+    assert {str(key) for key in retry["data_schema"].schema} == {credential}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("status", [True, False])
+async def test_credential_probe_requires_native_reply_and_always_disconnects(status):
+    from types import SimpleNamespace
+
+    flow = VevorHeaterConfigFlow()
+    flow.hass = MagicMock()
+    device = SimpleNamespace(address=MOCK_ADDRESS)
+    coordinator = MagicMock()
+    coordinator._ensure_connected_with_timeout = AsyncMock()
+    coordinator._send_command = AsyncMock(return_value=status)
+    coordinator.async_shutdown = AsyncMock()
+    with (
+        patch(
+            "custom_components.diesel_heater.config_flow.bluetooth.async_ble_device_from_address",
+            return_value=device,
+        ),
+        patch("custom_components.diesel_heater.config_flow.config_entries.ConfigEntry"),
+        patch("custom_components.diesel_heater.coordinator.VevorHeaterCoordinator", return_value=coordinator),
+    ):
+        assert await VALIDATE_CREDENTIALS(flow, {CONF_ADDRESS: MOCK_ADDRESS}) is status
+    coordinator._send_command.assert_awaited_once_with(1, 0)
+    coordinator.async_shutdown.assert_awaited_once()
+    assert coordinator._configuration_probe is True
+
+
+@pytest.mark.asyncio
+async def test_connection_section_saves_only_applicable_credentials():
+    flow = VevorHeaterOptionsFlowHandler()
+    flow._config_entry = MagicMock()
+    flow._config_entry.data = {CONF_ADDRESS: MOCK_ADDRESS, CONF_PIN: DEFAULT_PIN}
+    flow._config_entry.runtime_data.protocol_mode = 4
+    flow._config_entry.runtime_data.is_dz06_neo = False
+    await flow.async_step_init({"connection_settings": {CONF_PIN: 4321, CONF_NEO_PASSWORD: 12345678}})
+    data = flow.hass.config_entries.async_update_entry.call_args.kwargs["data"]
+    assert data[CONF_PIN] == 4321
+    assert CONF_NEO_PASSWORD not in data
+
+
+@pytest.mark.asyncio
+async def test_credential_probe_cleans_up_failed_connection():
+    from types import SimpleNamespace
+
+    flow = VevorHeaterConfigFlow()
+    flow.hass = MagicMock()
+    coordinator = MagicMock()
+    coordinator._ensure_connected_with_timeout = AsyncMock(side_effect=TimeoutError)
+    coordinator._send_command = AsyncMock()
+    coordinator.async_shutdown = AsyncMock()
+    with (
+        patch("custom_components.diesel_heater.config_flow.bluetooth.async_ble_device_from_address",
+              return_value=SimpleNamespace(address=MOCK_ADDRESS)),
+        patch("custom_components.diesel_heater.config_flow.config_entries.ConfigEntry"),
+        patch("custom_components.diesel_heater.coordinator.VevorHeaterCoordinator", return_value=coordinator),
+    ):
+        assert not await VALIDATE_CREDENTIALS(flow, {CONF_ADDRESS: MOCK_ADDRESS})
+    coordinator._send_command.assert_not_awaited()
+    coordinator.async_shutdown.assert_awaited_once()
