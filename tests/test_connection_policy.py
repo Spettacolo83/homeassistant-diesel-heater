@@ -243,10 +243,18 @@ async def test_options_default_roundtrip_survives_new_coordinator_policy_read():
 
     flow = TestOptionsFlow()._create_flow()
     flow._config_entry.runtime_data.protocol_mode = 4
-    form = await flow.async_step_init()
-    field = next(k for k in form["data_schema"].schema if k.schema == CONF_CONNECTION_POLICY)
+    from unittest.mock import patch
+    from custom_components.diesel_heater import config_flow
+
+    with patch.object(config_flow, "section", side_effect=lambda schema, options: schema):
+        form = await flow.async_step_init()
+    connection = next(
+        value for key, value in form["data_schema"].schema.items()
+        if key.schema == "connection_settings"
+    )
+    field = next(k for k in connection.schema if k.schema == CONF_CONNECTION_POLICY)
     assert field.default() == CONNECTION_PERSISTENT
-    await flow.async_step_init({CONF_CONNECTION_POLICY: CONNECTION_RELEASE})
+    await flow.async_step_init({"connection_settings": {CONF_CONNECTION_POLICY: CONNECTION_RELEASE}})
     updated = flow.hass.config_entries.async_update_entry.call_args.kwargs["data"]
     from custom_components.diesel_heater.coordinator import VevorHeaterCoordinator
 

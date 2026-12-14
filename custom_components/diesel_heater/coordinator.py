@@ -561,6 +561,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     def _remember_warm_drive_identity(self) -> None:
         """Persist an identified Warm Drive type for later nameless reconnects."""
+        if getattr(self, "_configuration_probe", False):
+            return
         controller_type = self.data.get("neo_controller_type")
         if controller_type not in ("air", "water"):
             return
@@ -4720,7 +4722,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._logger.warning("⚠️ MVP2 authentication failed after retries, but continuing anyway")
                 # Continue anyway - some devices might not require it
 
-        status_mode = self._protocol_mode if command == 1 and self.release_between_polls else 0
+        status_mode = self._protocol_mode if command == 1 and (
+            self.release_between_polls or getattr(self, "_configuration_probe", False)
+        ) else 0
 
         # Retry loop for command sending (@Xev: retry on timeout)
         for attempt in range(1, max_retries + 1):
