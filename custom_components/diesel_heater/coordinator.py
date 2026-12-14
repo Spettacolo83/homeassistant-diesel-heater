@@ -552,6 +552,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     def _remember_warm_drive_identity(self) -> None:
         """Persist an identified Warm Drive type for later nameless reconnects."""
+        if getattr(self, "_configuration_probe", False):
+            return
         controller_type = self.data.get("neo_controller_type")
         if controller_type not in ("air", "water"):
             return
@@ -4565,6 +4567,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 for i in range(iterations):
                     await asyncio.sleep(0.05)
                     if self._notification_data:
+                        if (getattr(self, "_configuration_probe", False)
+                            and command == 1 and self._protocol_mode in (1, 2, 3, 4)):
+                            status_mode = self._protocol_mode
+                            reply = self._notification_data
+                            encrypted = status_mode in (2, 4)
+                            if encrypted and len(reply) == 48:
+                                reply = _decrypt_data(reply)
+                            header = b"\xaa\x55" if status_mode in (1, 2) else b"\xaa\x66"
+                            lengths = (48,) if encrypted else (18, 20) if status_mode == 1 else (20,)
+                            # Some controllers echo the status request opcode
+                            # (1); others report it with opcode 0.
+                            if len(reply) not in lengths or reply[:2] != header or reply[2] not in (0, 1):
+                                self._notification_data = None
+                                continue
                         if (
                             self._protocol_mode == 5 and command in (0, 1, 3)
                             and (len(self._notification_data) < 21

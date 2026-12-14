@@ -416,6 +416,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
             f"Waiting for a validated heater status (startup budget {initial_timeout:g}s)"
         ) from err
 
+    # Keep protocol-specific options gated while a future setup is retrying.
+    # This value comes only from the validated coordinator, never the entry title.
+    if (
+        entry.data.get("validated_protocol_mode") != coordinator.protocol_mode
+        or entry.data.get("validated_neo_transport") != coordinator.is_dz06_neo
+    ):
+        hass.config_entries.async_update_entry(
+            entry, data={
+                **entry.data,
+                "validated_protocol_mode": coordinator.protocol_mode,
+                "validated_neo_transport": coordinator.is_dz06_neo,
+            }
+        )
     entry.runtime_data = coordinator
     platforms = _platforms_for(coordinator)
     try:
