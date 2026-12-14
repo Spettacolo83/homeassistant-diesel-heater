@@ -472,8 +472,10 @@ async def test_startup_run_settings_requires_an_a5_response(monkeypatch: pytest.
             FFF2, bytearray.fromhex("5c16")
         )
     )
-    clock = iter((0, 11))
-    fake_time = SimpleNamespace(monotonic=lambda: next(clock, 11.0))
+    from itertools import count
+
+    clock = count(0, 11)
+    fake_time = SimpleNamespace(monotonic=lambda: next(clock))
     monkeypatch.setattr(coordinator_module, "time", fake_time)
     assert await coordinator._send_dz06_neo_run_settings() is False
 
@@ -531,9 +533,11 @@ async def test_temperature_requires_matching_5a25_target() -> None:
     response[:2] = b"Z%"
     response[15] = 29
     coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
-    clock = iter((0, 4))
+    from itertools import count
+
+    clock = count(0, 4)
     monkeypatch = pytest.MonkeyPatch()
-    fake_time = SimpleNamespace(monotonic=lambda: next(clock, 4.0))
+    fake_time = SimpleNamespace(monotonic=lambda: next(clock))
     monkeypatch.setattr(coordinator_module, "time", fake_time)
     try:
         await coordinator.async_set_temperature(30)
@@ -1155,3 +1159,206 @@ def test_neo_protocol_name_survives_disconnect_after_status() -> None:
 
     coordinator._protocol_mode = 5
     assert coordinator.protocol_name == "ABBA (HeaterCC)"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("configuration_ok", [False, True])
+@pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
+async def test_neo_poll_reads_metadata_in_apk_order_and_preserves_status(configuration_ok, name):
+    coordinator = coordinator_for_layout(True, name=name)
+    status = bytearray((0x5A, 0x25)) + bytearray(37)
+    coordinator._notification_data = status
+    calls = []
+
+    async def config():
+        calls.append("config")
+        coordinator._notification_data = neo_config_response()
+        return configuration_ok
+
+    async def board():
+        calls.append("board")
+        coordinator._notification_data = bytearray((0x5D, 19)) + bytearray(19)
+
+    coordinator._send_dz06_neo_configuration = AsyncMock(side_effect=config)
+    coordinator._send_dz06_neo_board_info = AsyncMock(side_effect=board)
+    await coordinator._read_neo_poll_metadata()
+    assert calls == ["config", "board"]
+    assert coordinator._notification_data is status
+
+
+@pytest.mark.asyncio
+async def test_neo_poll_metadata_cancellation_preserves_status():
+    coordinator = coordinator_for_layout(True)
+    status = bytearray((0x5A, 0x25)) + bytearray(37)
+    coordinator._notification_data = status
+    coordinator._send_dz06_neo_configuration = AsyncMock(side_effect=asyncio.CancelledError)
+    coordinator._send_dz06_neo_board_info = AsyncMock()
+    with pytest.raises(asyncio.CancelledError):
+        await coordinator._read_neo_poll_metadata()
+    assert coordinator._notification_data is status
+    coordinator._send_dz06_neo_board_info.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("warm_drive", [False, True])
+@pytest.mark.parametrize("failed_read", [None, "config", "settings"])
+async def test_native_startup_read_order_and_failure(warm_drive, failed_read):
+    coordinator = coordinator_for_layout(True)
+    from unittest.mock import PropertyMock, patch
+
+    calls = []
+
+    async def config():
+        calls.append("config")
+        return failed_read != "config"
+
+    async def settings():
+        calls.append("settings")
+        return failed_read != "settings"
+
+    async def board():
+        calls.append("board")
+
+    coordinator._send_dz06_neo_configuration = AsyncMock(side_effect=config)
+    coordinator._send_dz06_neo_run_settings = AsyncMock(side_effect=settings)
+    coordinator._send_dz06_neo_board_info = AsyncMock(side_effect=board)
+    with patch.object(
+        type(coordinator), "is_warm_drive_controller", new_callable=PropertyMock, return_value=warm_drive
+    ):
+        assert await coordinator._initialize_neo_reads() is (failed_read is None)
+    expected = ["config", "settings"]
+    if failed_read is not None:
+        expected = expected[:expected.index(failed_read) + 1]
+    assert calls == expected
+
+
+@pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
+@pytest.mark.parametrize("cut", range(1, 39))
+def test_native_status_fragmentation_preserves_pump_byte(name, cut):
+    coordinator = coordinator_for_layout(True, name=name)
+    frame = _warm_drive_status(2, 20, 25)
+    coordinator._notification_callback(FFF2, frame[:cut])
+    assert coordinator.data.get("pump_frequency") is None
+    coordinator._notification_callback(FFF2, frame[cut:])
+    assert coordinator.data["pump_frequency"] == 2.5
+    assert coordinator._notification_data == frame
+
+
+def test_native_coalesced_replies_keep_status_and_configuration_separate():
+    coordinator = coordinator_for_layout(True)
+    config = neo_config_response()
+    config[16] = 1
+    frame = _warm_drive_status(2, 20, 25)
+    coordinator._notification_callback(FFF2, config + frame)
+    assert coordinator.data["pump_type"] == 1
+    assert coordinator.data["pump_frequency"] == 2.5
+    assert not coordinator._neo_receive_buffer
+
+
+def test_native_fragment_timeout_discards_previous_session_data(monkeypatch):
+    coordinator = coordinator_for_layout(True)
+    frame = _warm_drive_status(2, 20, 25)
+    clock = SimpleNamespace(monotonic=lambda: 10.0)
+    monkeypatch.setattr(coordinator_module, "time", clock)
+    coordinator._notification_callback(FFF2, frame[:20])
+    clock.monotonic = lambda: 16.0
+    coordinator._notification_callback(FFF2, frame)
+    assert coordinator.data["pump_frequency"] == 2.5
+    assert not coordinator._neo_receive_buffer
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("properties,acknowledged", [
+    (["write"], True),
+    (["write", "write-without-response"], True),
+    (["write-without-response"], False),
+])
+@pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
+async def test_native_writes_use_apk_acknowledgements_when_supported(properties, acknowledged, name):
+    coordinator = coordinator_for_layout(True, name=name)
+    coordinator._is_hcalory_device = False
+    coordinator._abba_write_char.properties = properties
+    coordinator._client = SimpleNamespace(write_gatt_char=AsyncMock())
+    packet = coordinator._neo_packet(0, 2, 20, 1500)
+    await coordinator._write_gatt(packet)
+    coordinator._client.write_gatt_char.assert_awaited_once_with(
+        coordinator._abba_write_char, packet, response=acknowledged
+    )
+
+
+def test_neo_extended_metadata_does_not_swallow_following_status():
+    h = coordinator_for_layout(True, name="Air Heater")
+    board = bytearray(23)
+    board[:2] = (0x5D, 21)
+    board[17] = 2
+    h._notification_callback(FFF2, board[:20])
+    h._notification_callback(FFF2, board[20:] + _warm_drive_status(2, 20, 25))
+    assert h._heater_uses_fahrenheit
+    assert h.data["pump_frequency"] == 2.5
+
+
+@pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
+def test_neo_fragmented_temperature_fuel_recovers_after_zero(name):
+    h = coordinator_for_layout(True, name=name)
+    config = neo_config_response()
+    config[16] = 1
+    h._notification_callback(FFF2, config)
+    for rpm, fire, pump, rate in [(1863, 8, 0, None), (3165, 34, 0, None), (4000, 180, 25, 0.198)]:
+        frame = _warm_drive_status(2, 20, pump)
+        frame[7:9] = rpm.to_bytes(2, "big")
+        frame[18:20] = fire.to_bytes(2, "big")
+        h._notification_callback(FFF2, frame[:20])
+        h._notification_callback(FFF2, frame[20:])
+        assert h.data["pump_frequency"] == pump / 10
+        assert h._neo_pump_fuel_rate() == pytest.approx(rate)
+
+
+@pytest.mark.asyncio
+async def test_neo_status_followed_by_metadata_confirms_only_current_poll():
+    h = coordinator_for_layout(True, name="Air Heater")
+    h._client = SimpleNamespace(is_connected=True)
+    h._neo_status_poll_settings = lambda: (2, 20, 0)
+    status = _warm_drive_status(2, 20, 25)
+    replies = iter([status + neo_config_response(), neo_config_response()])
+
+    async def write(_packet):
+        h._notification_callback(FFF2, next(replies))
+
+    h._write_gatt = write
+    assert await h._send_command_unlocked(1, 0, timeout=0.3)
+    assert h._notification_data == status
+    assert not await h._send_command_unlocked(1, 0, timeout=0.2)
+
+
+@pytest.mark.parametrize("cut", [1, 12, 20, 38])
+def test_neo_dropped_fragment_does_not_corrupt_next_complete_status(cut):
+    h = coordinator_for_layout(True, name="Air Heater")
+    h._notification_callback(FFF2, _warm_drive_status(2, 20, 0)[:cut])
+    fresh = _warm_drive_status(2, 20, 33)
+    h._notification_callback(FFF2, fresh)
+    assert h.data["pump_frequency"] == 3.3
+    assert h._notification_data == fresh
+
+
+@pytest.mark.asyncio
+async def test_neo_missing_config_reply_still_reads_board():
+    h = coordinator_for_layout(True, name="Air Heater")
+    status = _warm_drive_status(2, 20, 25)
+    h._notification_data = status
+    h._send_dz06_neo_configuration = asyncio.Event().wait
+    h._send_dz06_neo_board_info = AsyncMock()
+    async with asyncio.timeout(4):
+        await h._read_neo_poll_metadata()
+    h._send_dz06_neo_board_info.assert_awaited_once()
+    assert h._notification_data is status
+
+
+@pytest.mark.asyncio
+async def test_known_water_startup_keeps_existing_read_order():
+    h = coordinator_for_layout(True)
+    h.data["neo_controller_type"] = "water"
+    calls = []
+    for read in ("run_settings", "configuration", "board_info"):
+        setattr(h, "_send_dz06_neo_" + read, AsyncMock(side_effect=lambda key=read: calls.append(key) or True))
+    assert await h._initialize_neo_reads()
+    assert calls == ["run_settings", "configuration", "board_info"]

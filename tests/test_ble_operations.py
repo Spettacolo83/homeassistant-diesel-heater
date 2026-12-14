@@ -142,7 +142,8 @@ async def test_warm_drive_startup_reads_and_configuration_cache_across_polls(rel
     sessions = 3 if release else 1
     assert connect.await_count == sessions
     assert h._send_dz06_neo_run_settings.await_count == sessions
-    assert h._send_dz06_neo_configuration.await_count == sessions
+    assert h._send_dz06_neo_configuration.await_count == sessions + 3
+    assert h._send_dz06_neo_board_info.await_count == 3
     assert h._warm_drive_board_config is (None if release else config)
     assert c.disconnect.await_count == (3 if release else 0)
     assert h._client is (None if release else c)

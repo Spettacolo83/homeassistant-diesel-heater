@@ -682,6 +682,12 @@ async def test_first_release_preserves_neo_identity_through_entry_setup_and_unlo
 
     h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
     h._send_command = AsyncMock(side_effect=status)
+    async def metadata():
+        assert h._client is client and client.is_connected
+        return True
+
+    h._send_dz06_neo_configuration = AsyncMock(side_effect=metadata)
+    h._send_dz06_neo_board_info = AsyncMock(side_effect=metadata)
     h.async_load_data = AsyncMock()
     h.async_config_entry_first_refresh = h._async_update_data
     h.hass.services.has_service = Mock(return_value=True)
@@ -693,6 +699,10 @@ async def test_first_release_preserves_neo_identity_through_entry_setup_and_unlo
     monkeypatch.setattr(integration, "VevorHeaterCoordinator", Mock(return_value=h))
 
     assert await integration.async_setup_entry(h.hass, entry)
+    h._send_dz06_neo_configuration.assert_awaited_once()
+    h._send_dz06_neo_board_info.assert_awaited_once()
+    assert h._neo_receive_buffer == bytearray()
+    assert h._neo_poll_reply is None
     assert entry.runtime_data is h
     h.hass.config_entries.async_forward_entry_setups.assert_awaited_once()
     assert h.is_dz06_neo
