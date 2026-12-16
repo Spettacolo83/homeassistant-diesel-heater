@@ -41,6 +41,7 @@ from .hcalory import (
     uses_extended_error_codes,
     uses_mvp2_commands,
 )
+from .ble_cleanup import CleanupBleakClient, disconnect_client
 from .const import (
     AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
@@ -1917,31 +1918,32 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if client is None:
             self._ble_release_pending = False
             return
+        confirm_release = self.release_between_polls or getattr(self, "_ble_release_pending", False)
         intentional = intentional and client.is_connected
         self._ble_release_pending = True
         self._ble_idle_released = False
 
         async def disconnect():
             async with asyncio.timeout(10):
-                await self._cancel_pending_ble_handshake()
-                # AirHeaterBLE closes an AA66 link directly. Disconnect also
-                # clears this client's notification subscriptions.
-                direct_aa66_release = intentional and self._protocol_mode == 4
-                if client.is_connected and self._active_char_uuid and not direct_aa66_release:
+                try:
+                    await self._cancel_pending_ble_handshake()
+                    # AirHeaterBLE closes an AA66 link directly. Disconnect also
+                    # clears this client's notification subscriptions.
+                    direct_aa66_release = intentional and self._protocol_mode == 4
+                    if client.is_connected and self._active_char_uuid and not direct_aa66_release:
+                        try:
+                            async with asyncio.timeout(3):
+                                target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
+                                await client.stop_notify(target)
+                        except Exception as err:
+                            self._logger.debug("Could not stop heater notifications: %s", err)
+                finally:
                     try:
-                        async with asyncio.timeout(3):
-                            target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
-                            await client.stop_notify(target)
-                    except Exception as err:
-                        self._logger.debug("Could not stop heater notifications: %s", err)
-                if client.is_connected:
-                    try:
-                        await client.disconnect()
-                    except Exception as err:
+                        await disconnect_client(client)
+                    except Exception:
                         if client.is_connected:
                             raise
-                        self._logger.debug("Heater link disconnected despite a cleanup error: %s", err)
-                if client.is_connected:
+                if confirm_release and client.is_connected:
                     raise UpdateFailed("Heater disconnect did not release the connection")
                 self._reset_ble_session(preserve_clock=intentional)
                 self._ble_idle_released = intentional
@@ -2385,7 +2387,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Establish connection with limited retries to avoid log spam
             # bleak_retry_connector will handle internal retries
             self._client = await establish_connection(
-                BleakClient,
+                CleanupBleakClient,
                 self._ble_device,
                 self._ble_device.address,
                 max_attempts=3,  # Limit internal retries
@@ -3539,43 +3541,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # so we don't overwrite it here. It shows what the heater reports.
 
     async def _cleanup_connection(self) -> None:
-        """Clean up BLE connection properly."""
+        """Use the same bounded, cancellation-safe teardown for both policies."""
         self._ble_idle_released = False
-        if self.release_between_polls or getattr(self, "_ble_release_pending", False):
-            if self._client is None:
-                await self._cancel_pending_ble_handshake()
-                self._reset_ble_session()
-            else:
-                await self._release_ble_connection()
-            return
-        try:
+        if self._client is None:
             await self._cancel_pending_ble_handshake()
-            if self._client:
-                try:
-                    if self._client.is_connected:
-                        if self._characteristic and self._active_char_uuid and (
-                            "notify" in self._characteristic.properties
-                            or "indicate" in self._characteristic.properties
-                        ):
-                            try:
-                                notify_target = (
-                                    self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
-                                )
-                                async with asyncio.timeout(3):
-                                    await self._client.stop_notify(notify_target)
-                                self._logger.debug("Stopped notifications on %s", self._active_char_uuid)
-                            except Exception as err:
-                                self._logger.debug("Could not stop notifications: %s", err)
-
-                        # Disconnect
-                        async with asyncio.timeout(5):
-                            await self._client.disconnect()
-                        self._logger.debug("Disconnected from heater")
-                except Exception as err:
-                    self._logger.debug("Error during cleanup: %s", err)
-
-        finally:
             self._reset_ble_session()
+            return
+        await self._release_ble_connection()
 
     async def _cancel_pending_ble_handshake(self) -> None:
         handshake_task = getattr(self, "_v21_handshake_task", None)

@@ -787,7 +787,7 @@ async def test_discard_client_when_transport_confirms_link_closed(already_closed
     await h._release_ble_connection()
     assert h._client is None
     assert not h._ble_release_pending
-    assert client.disconnect.await_count == (not already_closed)
+    assert client.disconnect.await_count == 1
 
 
 @pytest.mark.asyncio

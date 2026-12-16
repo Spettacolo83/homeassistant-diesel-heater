@@ -3323,7 +3323,7 @@ class TestBLEConnectionCleanup:
         coordinator = create_mock_coordinator()
         mock_client = MagicMock()
         mock_client.is_connected = True
-        mock_client.disconnect = AsyncMock()
+        mock_client.disconnect = AsyncMock(side_effect=lambda: setattr(mock_client, "is_connected", False))
         mock_client.stop_notify = AsyncMock()
         coordinator._client = mock_client
         coordinator._characteristic = MagicMock()
@@ -3350,10 +3350,11 @@ class TestBLEConnectionCleanup:
         coordinator._characteristic = None
         coordinator._active_char_uuid = None
 
-        await coordinator._cleanup_connection()
+        with pytest.raises(Exception, match="Disconnect failed"):
+            await coordinator._cleanup_connection()
 
-        # Should still clean up
-        assert coordinator._client is None
+        # Retain ownership so the failed disconnect can be retried.
+        assert coordinator._client is mock_client
 
     @pytest.mark.asyncio
     async def test_cleanup_connection_handles_stop_notify_error(self):
@@ -3361,7 +3362,7 @@ class TestBLEConnectionCleanup:
         coordinator = create_mock_coordinator()
         mock_client = MagicMock()
         mock_client.is_connected = True
-        mock_client.disconnect = AsyncMock()
+        mock_client.disconnect = AsyncMock(side_effect=lambda: setattr(mock_client, "is_connected", False))
         mock_client.stop_notify = AsyncMock(side_effect=Exception("Stop notify failed"))
         coordinator._client = mock_client
         coordinator._characteristic = MagicMock()
