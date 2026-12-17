@@ -457,6 +457,7 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator(protocol_mode=0)
         coordinator.is_dz06_neo = True
         coordinator.is_warm_drive_controller = True
+        coordinator.data["neo_pump_frequency_observed"] = True
         async_add_entities = MagicMock()
 
         await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
@@ -476,6 +477,7 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator(protocol_mode=0)
         coordinator.is_dz06_neo = True
         coordinator.is_warm_drive_controller = False
+        coordinator.data["neo_pump_frequency_observed"] = True
         async_add_entities = MagicMock()
 
         await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
@@ -1575,3 +1577,43 @@ def test_reported_zero_offset_remains_available():
     sensor = VevorHeaterOffsetSensor(coordinator)
     assert sensor.native_value == 0
     assert sensor.available
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["air", "water", "legacy"])
+async def test_neo_pump_sensor_waits_for_observed_telemetry_and_is_added_once(kind):
+    coordinator = create_mock_coordinator(protocol_mode=0)
+    coordinator.is_dz06_neo = True
+    coordinator.is_warm_drive_controller = kind != "legacy"
+    coordinator.data["neo_controller_type"] = kind
+    coordinator.data["pump_frequency"] = 0.0
+    coordinator.config_entry.data = {}
+    entry = MagicMock(runtime_data=coordinator)
+    add = MagicMock()
+    await async_setup_entry(MagicMock(), entry, add)
+    assert not any(isinstance(e, VevorPumpFrequencySensor) for e in add.call_args.args[0])
+    listener = coordinator.async_add_listener.call_args.args[0]
+    listener()
+    assert add.call_count == 1
+    coordinator.data["neo_pump_frequency_observed"] = True
+    coordinator.data["pump_frequency"] = 2.5
+    listener()
+    assert add.call_count == 2
+    assert isinstance(add.call_args.args[0][0], VevorPumpFrequencySensor)
+    coordinator.data["pump_frequency"] = 0.0
+    listener()
+    listener()
+    assert add.call_count == 2
+    entry.async_on_unload.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_mudiro_pump_sensor_restores_from_confirmed_support_while_idle():
+    coordinator = create_mock_coordinator(protocol_mode=0)
+    coordinator.is_dz06_neo = True
+    coordinator.is_warm_drive_controller = True
+    coordinator.config_entry.data = {"neo_pump_frequency_observed": True}
+    coordinator.data["pump_frequency"] = 0.0
+    add = MagicMock()
+    await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), add)
+    assert any(isinstance(e, VevorPumpFrequencySensor) for e in add.call_args.args[0])

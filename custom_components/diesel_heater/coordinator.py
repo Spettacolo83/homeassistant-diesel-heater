@@ -569,6 +569,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             data={**self.config_entry.data, CONF_NEO_CONTROLLER_TYPE: controller_type},
         )
 
+    def _remember_neo_pump_frequency(self) -> None:
+        """Retain observed telemetry support; zero alone cannot disprove it."""
+        self.data["neo_pump_frequency_observed"] = True
+        entry = getattr(self, "config_entry", None)
+        if entry is None or entry.data.get("neo_pump_frequency_observed") is True:
+            return
+        if getattr(self, "_configuration_probe", False):
+            return
+        config_entries = getattr(getattr(self, "hass", None), "config_entries", None)
+        if config_entries is not None:
+            config_entries.async_update_entry(
+                entry, data={**entry.data, "neo_pump_frequency_observed": True},
+            )
+
     @property
     def is_warm_drive_controller(self) -> bool:
         """Return whether the controller identifies itself as Warm Drive."""
@@ -1361,6 +1375,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             level, getattr(entry, "data", {}).get(CONF_FUEL_RATES)
         )
 
+    def _fuel_tracking_level(self) -> int | None:
+        """Do not mistake a remembered Neo manual level for live temperature output."""
+        if self.is_dz06_neo and self.data.get("neo_run_type") == 2:
+            # Both apps report the temperature target in this mode, not a live
+            # power level. Without pump telemetry retain the existing minimum
+            # fallback rather than reuse an unrelated earlier manual setting.
+            return None
+        return self.data.get("set_level")
+
     def _calculate_fuel_consumption(self, elapsed_seconds: float) -> float:
         """Calculate fuel consumed based on power level and elapsed time.
 
@@ -1386,7 +1409,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if neo_pump_rate is not None:
             return neo_pump_rate * elapsed_seconds / 3600.0
 
-        power_level = self.data.get("set_level")
+        power_level = self._fuel_tracking_level()
 
         # Issue #47: Hcalory doesn't report power level in Temperature mode
         # Estimate it based on temperature difference
@@ -1429,7 +1452,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         elif neo_pump_rate is not None:
             hourly_consumption = neo_pump_rate if self._is_running_for_tracking() else 0.0
         else:
-            power_level = self.data.get("set_level")
+            power_level = self._fuel_tracking_level()
 
             # Issue #47: Estimate power level for Hcalory in Temperature mode
             if power_level is None or power_level == 1:
@@ -1452,6 +1475,23 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if hourly_consumption > 0:
                 hourly_consumption = self._level_fuel_rate(power_level)
 
+        if self.is_dz06_neo:
+            level = self._fuel_tracking_level()
+            basis = (
+                "not_running" if not self._is_running_for_tracking()
+                else "pump_frequency" if neo_pump_rate is not None
+                else "reported_level_table" if level is not None
+                else "minimum_level_table_fallback"
+            )
+            self._logger.debug(
+                "Neo fuel basis=%s raw_state=%s run_type=%s pump_hz=%s pump_type=%s "
+                "flow_ml_per_1000=%s cached_level=%s usable_level=%s rate_lph=%.6f "
+                "elapsed_s=%.3f interval_litres=%.8f",
+                basis, self.data.get("neo_raw_state"), self.data.get("neo_run_type"),
+                self.data.get("pump_frequency"), self.data.get("pump_type"),
+                WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type")),
+                self.data.get("set_level"), level, hourly_consumption, elapsed_seconds, fuel_consumed,
+            )
         # Update data dictionary
         self.data["hourly_fuel_consumption"] = round(hourly_consumption, 2)
         self.data["daily_fuel_consumed"] = round(self._daily_fuel_consumed, 2)
@@ -2660,19 +2700,29 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return
         now = time.monotonic()
         buffered = getattr(self, "_neo_receive_buffer", bytearray())
-        if now - getattr(self, "_neo_receive_at", 0) > 5:
+        age = now - getattr(self, "_neo_receive_at", 0)
+        self._logger.debug(
+            "Neo RX chunk bytes=%d buffered_before=%d age_ms=%.0f",
+            len(data), len(buffered), age * 1000,
+        )
+        if age > 5:
+            if buffered:
+                self._logger.debug("Neo RX discarded %d expired fragment bytes", len(buffered))
             buffered = bytearray()
         lengths = {0xA5: 8, 0x5A: 39, 0x5C: 24, 0x5D: 21}
         # A complete new notification supersedes a lost fragment.
         if (buffered and len(data) >= 2 and data[0] in lengths
                 and len(data) == lengths[data[0]] == data[1] + 2
                 and len(buffered) + len(data) != (buffered[1] + 2 if len(buffered) > 1 else 0)):
+            self._logger.debug("Neo RX replaced %d incomplete bytes with a full frame", len(buffered))
             buffered.clear()
         buffered.extend(data)
         self._neo_receive_at = now
+        discarded = 0
         while buffered:
             expected = lengths.get(buffered[0])
             if expected is None:
+                discarded += 1
                 del buffered[0]
                 continue
             if len(buffered) < 2:
@@ -2681,6 +2731,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if buffered[0] in (0xA5, 0x5D) and buffered[1] + 2 >= expected:
                 expected = buffered[1] + 2
             if buffered[1] != expected - 2:
+                discarded += 1
                 del buffered[0]
                 continue
             if len(buffered) < expected:
@@ -2688,6 +2739,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             frame = bytearray(buffered[:expected])
             del buffered[:expected]
             self._handle_notification_frame(sender, frame)
+        if discarded or buffered:
+            self._logger.debug(
+                "Neo RX assembly discarded=%d buffered_after=%d", discarded, len(buffered),
+            )
         self._neo_receive_buffer = buffered
 
     @callback
@@ -2698,6 +2753,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self.is_dz06_neo:
             if len(data) < 4 or data[1] != len(data) - 2 or data[0] not in (0xA5, 0x5A, 0x5C, 0x5D):
                 return
+            # Raw fragments may contain parts of the configuration password.
+            # Dump only complete runtime status, never configuration/board bytes.
+            self._logger.debug(
+                "Neo RX frame opcode=0x%02x bytes=%d status_hex=%s",
+                data[0], len(data), data.hex() if data[0] == 0x5A else "<metadata omitted>",
+            )
             self._notification_data = bytearray(data)
             # WindMachineActivity.readSetData() sends 29 0D FF during startup.
             # Its A5 response provides the initial run type, target, and altitude
@@ -2749,6 +2810,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     )
                 # Both APKs read the pump flow index from byte 16 of 5C16.
                 self.data["pump_type"] = data[16]
+                self._logger.debug(
+                    "Neo pump config minimum_raw=%d maximum_raw=%d fan_min_rpm=%d "
+                    "fan_max_rpm=%d pump_flow_index=%d",
+                    data[6], data[7], int.from_bytes(data[8:10], "big"),
+                    int.from_bytes(data[10:12], "big"), data[16],
+                )
                 if self.is_warm_drive_controller:
                     self._warm_drive_board_config = bytearray(data)
                     self.data.update(
@@ -2784,9 +2851,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 celsius = round((value - 32) * 5 / 9) if previous_fahrenheit else value
                                 self.data[key] = self._dz06_neo_display_temperature(celsius)
             if len(data) == 39 and data[:2] == bytearray((0x5A, 0x25)):
-                # Both APKs read live pump frequency from byte 16 in tenths of Hz.
+                # Both APKs read the raw pump field from byte 16. The tenths-Hz
+                # scale was confirmed on Warm Drive hardware (PR #170).
                 self._neo_poll_reply = bytearray(data)
                 self.data["pump_frequency"] = data[16] / 10.0
+                if data[16] > 0:
+                    self._remember_neo_pump_frequency()
                 self._logger.debug(
                     "Neo 5A25 state=%d mode=%d rpm=%d pump_raw=%d pump_type=%s rate_lph=%s",
                     data[3], data[34], int.from_bytes(data[7:9], "big"), data[16],
@@ -3635,6 +3705,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             and "write" in write_char.properties
         ):
             response = True
+        if self.is_dz06_neo:
+            self._logger.debug(
+                "Neo TX char=%s response=%s bytes=%d packet=%s",
+                char_uuid, response, len(packet), self._packet_for_log(packet),
+            )
         async with asyncio.timeout(20):
             await self._client.write_gatt_char(write_char, packet, response=response)
         self._logger.debug(
@@ -4086,6 +4161,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     async def _initialize_neo_reads(self) -> bool:
         """Read configuration before runtime settings, as both native apps do."""
+        self._logger.debug(
+            "Neo startup controller_type=%s writer=%s notifier=%s",
+            self.data.get("neo_controller_type"),
+            getattr(self._abba_write_char, "uuid", None),
+            getattr(self._characteristic, "uuid", None),
+        )
         if self.data.get("neo_controller_type") == "water":
             if not await self._send_dz06_neo_run_settings():
                 return False
@@ -4171,7 +4252,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 await asyncio.sleep(max(0.0, start + offset - loop.time()))
                 try:
                     async with asyncio.timeout(1.0):
+                        self._logger.debug(
+                            "Neo metadata read start: %s",
+                            "configuration" if offset == 1 else "board_info",
+                        )
                         await read()
+                        self._logger.debug(
+                            "Neo metadata read finished: %s",
+                            "configuration" if offset == 1 else "board_info",
+                        )
                 except (BleakError, OSError, TimeoutError) as err:
                     self._logger.debug("Neo poll metadata read failed: %s", err)
         finally:

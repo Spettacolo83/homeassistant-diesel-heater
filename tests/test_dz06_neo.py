@@ -1361,3 +1361,128 @@ async def test_known_water_startup_keeps_existing_read_order():
         setattr(h, "_send_dz06_neo_" + read, AsyncMock(side_effect=lambda key=read: calls.append(key) or True))
     assert await h._initialize_neo_reads()
     assert calls == ["run_settings", "configuration", "board_info"]
+
+
+@pytest.mark.parametrize("previous_level", [3, 10])
+def test_neo_temperature_fallback_does_not_reuse_previous_manual_level(previous_level):
+    h = coordinator_for_layout(True, name="Air Heater")
+    h._total_fuel_consumed = 0.0
+    h._daily_fuel_consumed = 0.0
+    h._fuel_consumed_since_reset = 0.0
+    h._update_fuel_remaining = MagicMock()
+    h._notification_callback(FFF2, neo_config_response())
+    h._notification_callback(FFF2, _warm_drive_status(1, 8 + (previous_level - 1) * 3, 0))
+    assert h.data["set_level"] == previous_level
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 0))
+    # The cached manual level remains available for controls, but it is not
+    # a measurement of the burn rate in Temperature mode.
+    assert h.data["set_level"] == previous_level
+    assert h._calculate_fuel_consumption(3600) == pytest.approx(0.16)
+    h._update_fuel_tracking(3600)
+    assert h.data["hourly_fuel_consumption"] == 0.16
+    assert h._total_fuel_consumed == pytest.approx(0.16)
+    # A later real pump report must immediately take precedence.
+    config = neo_config_response()
+    config[16] = 1
+    h._notification_callback(FFF2, config)
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 25))
+    assert h._calculate_fuel_consumption(3600) == pytest.approx(0.198)
+    # Returning to Level mode uses the newly reported level again.
+    h._notification_callback(FFF2, _warm_drive_status(1, 14, 0))
+    assert h._calculate_fuel_consumption(3600) == pytest.approx(h._level_fuel_rate(3))
+
+
+
+def _debug_messages(h):
+    return [call.args[0] % call.args[1:] for call in h._logger.debug.call_args_list]
+
+
+def test_neo_debug_status_fuel_and_fragment_logs_exclude_password():
+    h = coordinator_for_layout(True)
+    h._total_fuel_consumed = h._daily_fuel_consumed = h._fuel_consumed_since_reset = 0.0
+    h._update_fuel_remaining = MagicMock()
+    config = neo_config_response()
+    config[16] = 1
+    config[17:21] = bytes.fromhex("12345678")
+    h._notification_callback(FFF2, config[:20])
+    h._notification_callback(FFF2, config[20:])
+    frame = _warm_drive_status(2, 30, 0)
+    h._notification_callback(FFF2, frame[:20])
+    h._notification_callback(FFF2, frame[20:])
+    h._update_fuel_tracking(60)
+    messages = "\n".join(_debug_messages(h))
+    assert frame.hex() in messages
+    assert "Neo RX chunk bytes=20" in messages
+    assert "minimum_level_table_fallback" in messages
+    assert "flow_ml_per_1000=22" in messages
+    assert "12345678" not in messages
+    assert config.hex() not in messages
+    h._logger.debug.reset_mock()
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 25))
+    h._update_fuel_tracking(60)
+    assert "basis=pump_frequency" in "\n".join(_debug_messages(h))
+
+
+@pytest.mark.asyncio
+async def test_neo_tx_debug_redacts_password_without_altering_write():
+    h = coordinator_for_layout(True)
+    h._is_hcalory_device = False
+    h._hcalory_write_char = None
+    h._client = SimpleNamespace(write_gatt_char=AsyncMock())
+    packet = bytearray.fromhex("290d5c006add114d123456780141c8")
+    await h._write_gatt(packet)
+    assert h._client.write_gatt_char.await_args.args[1] == packet
+    messages = "\n".join(_debug_messages(h))
+    assert "Neo TX" in messages
+    assert "12345678" not in messages
+    assert "290d5c006add114d000000000141c8" in messages
+
+
+@pytest.mark.parametrize("raw_frequency", range(256))
+def test_neo_complete_receive_pipeline_preserves_every_pump_byte(raw_frequency):
+    """Both Neo APK versions read byte16; assembly must not mask its value."""
+    h = coordinator_for_layout(True, name="Air Heater")
+    config = neo_config_response()
+    config[16] = 1
+    h._notification_callback(FFF2, config)
+    frame = _warm_drive_status(2, 30, raw_frequency)
+    frame[7:9] = (4492).to_bytes(2, "big")
+    frame[18:20] = (180).to_bytes(2, "big")
+    h._notification_callback(FFF2, frame[:20])
+    h._notification_callback(FFF2, frame[20:])
+    # A following metadata packet must not overwrite runtime telemetry.
+    h._notification_callback(FFF2, config)
+    assert h.data["motor_speed"] == 4492
+    assert h.data["fire_temperature"] == 180
+    assert h.data["pump_frequency"] == raw_frequency / 10
+
+
+
+def test_neo_positive_pump_evidence_survives_zero_and_persists_without_losing_options():
+    h = coordinator_for_layout(True)
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 0))
+    assert h.data.get("neo_pump_frequency_observed") is not True
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 25))
+    assert h.data["neo_pump_frequency_observed"] is True
+    h._notification_callback(FFF2, _warm_drive_status(2, 30, 0, raw_state=0))
+    assert h.data["neo_pump_frequency_observed"] is True
+    h.config_entry.data = {"neo_controller_type": "air", "fuel_rates": {"1": 0.12}}
+    def update_entry(entry, *, data):
+        entry.data = data
+    update = MagicMock(side_effect=update_entry)
+    h.hass = SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update))
+    h._remember_neo_pump_frequency()
+    h._remember_neo_pump_frequency()
+    update.assert_called_once()
+    assert h.config_entry.data == {
+        "neo_controller_type": "air", "fuel_rates": {"1": 0.12},
+        "neo_pump_frequency_observed": True,
+    }
+
+
+def test_neo_configuration_probe_does_not_persist_pump_evidence():
+    h = coordinator_for_layout(True)
+    h._configuration_probe = True
+    h.hass = MagicMock()
+    h._remember_neo_pump_frequency()
+    h.hass.config_entries.async_update_entry.assert_not_called()

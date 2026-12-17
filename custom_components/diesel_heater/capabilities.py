@@ -62,7 +62,7 @@ _ENTITY_CAPABILITIES = {
         "intake_temperature": "intake_temperature",
         "outlet_temperature": "outlet_temperature",
         "motor_speed": "warm_drive",
-        "pump_frequency": "warm_drive",
+        "pump_frequency": "pump_frequency",
         "fire_temperature": "warm_drive",
         "hot_water_temperature": "warm_drive_water",
         "water_temperature": "warm_drive_water",
@@ -185,6 +185,14 @@ def controller_capabilities(coordinator: VevorHeaterCoordinator) -> dict[str, bo
         "temp_unit": data.get("supports_temp_unit") if aa66 else abba or cbff or hcalory or heatgenie,
         "time_sync": not cronus and coordinator.supports_time_sync is True,
         "timer": data.get("supports_timer") if aa_encrypted else False,
+        "pump_frequency": (
+            True if (
+                data.get("neo_pump_frequency_observed") is True
+                or getattr(getattr(coordinator, "config_entry", None), "data", {}).get(
+                    "neo_pump_frequency_observed"
+                ) is True
+            ) else None
+        ) if neo else False,
         "warm_drive": warm_drive,
         "warm_drive_water": warm_water,
     }
