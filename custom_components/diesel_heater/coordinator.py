@@ -41,6 +41,7 @@ from .hcalory import (
     uses_extended_error_codes,
     uses_mvp2_commands,
 )
+from .ble_cleanup import CleanupBleakClient, disconnect_client, finish_cleanup
 from .const import (
     AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
@@ -2222,7 +2223,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Establish connection with limited retries to avoid log spam
             # bleak_retry_connector will handle internal retries
             self._client = await establish_connection(
-                BleakClient,
+                CleanupBleakClient,
                 self._ble_device,
                 self._ble_device.address,
                 max_attempts=3,  # Limit internal retries
@@ -3359,41 +3360,28 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # so we don't overwrite it here. It shows what the heater reports.
 
     async def _cleanup_connection(self) -> None:
-        """Clean up BLE connection properly."""
-        self._neo_receive_buffer = bytearray()
-        self._neo_receive_at = 0.0
-        self._fdik_session_verified = False
-        self._legacy_fff0_candidate = False
-        try:
-            handshake_task = getattr(self, "_v21_handshake_task", None)
-            if handshake_task is not None and not handshake_task.done():
-                handshake_task.cancel()
-                await asyncio.gather(handshake_task, return_exceptions=True)
-            if self._client:
-                try:
-                    if self._client.is_connected:
-                        if self._characteristic and self._active_char_uuid and (
-                            "notify" in self._characteristic.properties
-                            or "indicate" in self._characteristic.properties
-                        ):
-                            try:
-                                notify_target = (
-                                    self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
-                                )
-                                async with asyncio.timeout(3):
-                                    await self._client.stop_notify(notify_target)
-                                self._logger.debug("Stopped notifications on %s", self._active_char_uuid)
-                            except Exception as err:
-                                self._logger.debug("Could not stop notifications: %s", err)
-
-                        # Disconnect
-                        async with asyncio.timeout(5):
-                            await self._client.disconnect()
-                        self._logger.debug("Disconnected from heater")
-                except Exception as err:
-                    self._logger.debug("Error during cleanup: %s", err)
-
-        finally:
+        """Finish client teardown before forgetting its owned resources."""
+        async def cleanup():
+            client = self._client
+            try:
+                handshake_task = getattr(self, "_v21_handshake_task", None)
+                if handshake_task is not None and not handshake_task.done():
+                    handshake_task.cancel()
+                    await asyncio.gather(handshake_task, return_exceptions=True)
+                if client is not None and client.is_connected and self._active_char_uuid:
+                    try:
+                        async with asyncio.timeout(3):
+                            target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid
+                            await client.stop_notify(target)
+                    except Exception as err:
+                        self._logger.debug("Could not stop notifications: %s", err)
+            finally:
+                if client is not None:
+                    await disconnect_client(client)
+            self._neo_receive_buffer = bytearray()
+            self._neo_receive_at = 0.0
+            self._fdik_session_verified = False
+            self._legacy_fff0_candidate = False
             # Never retain a partial session when bounded cleanup is cancelled.
             self._blf_session = None
             self._client = None
@@ -3414,6 +3402,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Keep the V2.1 initial settings write one-shot across reconnects.
             self._time_synced_this_connection = False
             # The Sunster app retains its equivalent first-send guard per device.
+
+        await finish_cleanup(cleanup())
 
     async def _async_password_handshake(self, max_retries: int = 3) -> bool:
         """Send password handshake with retry logic (@Xev optimizations, issue #34).
@@ -3511,6 +3501,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # All retries exhausted
         self._logger.error("❌ MVP2 password handshake failed after %d attempts", max_retries)
         return False
+
 
     def _queue_v21_handshake(self, protocol: HeaterProtocol) -> None:
         """Queue the required Sunster V2.1 handshake once per connection."""
