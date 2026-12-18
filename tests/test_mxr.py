@@ -6,7 +6,9 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
+from homeassistant.exceptions import HomeAssistantError
 
+from custom_components.diesel_heater import mxr
 from custom_components.diesel_heater import mxr_protocol as wire
 from custom_components.diesel_heater import mxr_session as transport
 from custom_components.diesel_heater.config_flow import VevorHeaterConfigFlow, _is_likely_heater
@@ -76,6 +78,7 @@ class HeaterPeer:
         self.commands = []
         self.report_writes = True
         self.report_power_on_query = True
+        self.delayed_query_report = None
         notify, write = wire.CHARACTERISTICS[identity.service]
         self.notify = SimpleNamespace(properties=["notify"])
         self.write = SimpleNamespace(properties=["write-without-response"])
@@ -132,6 +135,8 @@ class HeaterPeer:
                 self.report()
             else:
                 self.report(wire.LEVEL, wire.ENUM, b"\x02")
+            if self.delayed_query_report is not None:
+                asyncio.get_running_loop().call_soon(self.report, *self.delayed_query_report)
         else:
             record = payload[5:] if command == 0x27 else payload
             value = record[4:] if command == 0x27 else record[3:]
@@ -259,3 +264,69 @@ async def test_integration_lifecycle_routes_to_mxr(monkeypatch):
     coordinator.async_shutdown.assert_awaited_once()
     await diesel_heater.async_remove_entry(hass, entry)
     store.async_remove.assert_awaited_once()
+
+
+def release_coordinator(monkeypatch, version, service):
+    identity = wire.Identity(UUID, version, True, service)
+    peers = [HeaterPeer(identity), HeaterPeer(identity)]
+    monkeypatch.setattr(transport, "establish_connection", AsyncMock(side_effect=peers))
+    device = SimpleNamespace(address=ADDRESS)
+    monkeypatch.setattr(mxr, "make_session", lambda *args: transport.MXRSession(device, identity, KEY))
+    coordinator = object.__new__(mxr.MXRCoordinator)
+    coordinator.hass = None
+    coordinator.address = ADDRESS
+    coordinator.credentials = KEY
+    coordinator.release_between_polls = True
+    coordinator.session = None
+    coordinator._session_lock = asyncio.Lock()
+    coordinator.last_update_success = True
+    coordinator.data = None
+    coordinator.async_update_listeners = lambda: None
+
+    return coordinator, peers
+
+
+@pytest.mark.parametrize(("version", "service"), [(3, wire.A201), (4, wire.FD50)])
+async def test_release_reauthenticates_reads_status_and_confirms_control(monkeypatch, version, service):
+    coordinator, peers = release_coordinator(monkeypatch, version, service)
+    coordinator.data = await coordinator._async_update_data()
+    assert coordinator.data == {wire.POWER: False}
+    assert coordinator.session is None
+    await coordinator.async_write(wire.POWER, True)
+    assert coordinator.data[wire.POWER] is True
+    assert coordinator.session is None
+    assert peers[0].commands == [0, 1, 3]
+    assert peers[1].commands == [0, 1, 3, 2 if version == 3 else 0x27]
+
+
+@pytest.mark.parametrize(("version", "service"), [(3, wire.A201), (4, wire.FD50)])
+@pytest.mark.parametrize(("dp", "guard", "target"), [(wire.SETPOINT, wire.UNIT, 20), (wire.LEVEL, wire.MODE, 2)])
+@pytest.mark.parametrize("fresh", [None, 0, 1])
+async def test_release_requires_fresh_control_feedback(monkeypatch, version, service, dp, guard, target, fresh):
+    coordinator, peers = release_coordinator(monkeypatch, version, service)
+    saved = {wire.POWER: True, wire.MODE: 0, wire.UNIT: 0, wire.SETPOINT: 22, wire.EXCHANGER: 160}
+    coordinator.data = saved
+    coordinator.data = await coordinator._async_update_data()
+    assert coordinator.data == {**saved, wire.POWER: False}
+
+    if fresh is not None:
+        peers[1].delayed_query_report = (guard, wire.ENUM, bytes((fresh,)))
+    if fresh == 0:
+        await coordinator.async_write(dp, target)
+        assert peers[1].commands == [0, 1, 3, 2 if version == 3 else 0x27]
+        assert coordinator.data[dp] == target
+    else:
+        if fresh is None:
+            await_report = transport.MXRSession.await_report
+
+            async def bounded_report(session, datapoint, after, value=None):
+                async with asyncio.timeout(0.05):
+                    await await_report(session, datapoint, after, value)
+
+            monkeypatch.setattr(transport.MXRSession, "await_report", bounded_report)
+        with pytest.raises(HomeAssistantError):
+            await coordinator.async_write(dp, target)
+        assert peers[1].commands == [0, 1, 3]
+    assert coordinator.session is None
+    assert coordinator.data[wire.EXCHANGER] == 160
+    assert coordinator.data[guard] == (fresh if fresh is not None else saved[guard])

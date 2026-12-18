@@ -111,7 +111,7 @@ class MXRSession:
         await self.send(self.next_sequence(), wire.PAIR, self.credentials.pair_payload, key=None, flag=0)
         await asyncio.sleep(2)
 
-    async def close(self) -> None:
+    async def close(self, *, confirm: bool = False) -> None:
         self.authenticated = False
         self.updated = None
         pending_tasks = list(self.tasks)
@@ -119,11 +119,14 @@ class MXRSession:
             task.cancel()
         if pending_tasks:
             await asyncio.gather(*pending_tasks, return_exceptions=True)
-        client, self.client = self.client, None
+        client = self.client
         if client and client.is_connected:
             with suppress(BleakError, OSError, TimeoutError):
                 async with asyncio.timeout(5):
                     await client.disconnect()
+        if confirm and client and client.is_connected:
+            raise wire.MXRError("The heater Bluetooth connection did not close")
+        self.client = None
 
     def receive(self, _characteristic, data: bytes) -> None:
         if (envelope := self.frames.feed(data)) is None:
@@ -216,12 +219,14 @@ class MXRSession:
                 self.changed.clear()
                 await self.changed.wait()
 
-    async def poll(self) -> None:
+    async def poll(self, *, required_dp: int | None = None) -> None:
         before = self.serial
         response = await self.request(wire.QUERY)
         if response != b"\0":
             raise wire.MXRError("The heater rejected its status query")
         await self.await_report(wire.POWER, before)
+        if required_dp is not None:
+            await self.await_report(required_dp, before)
 
     async def write(self, dp: int, value: int | bool) -> None:
         before = self.serial

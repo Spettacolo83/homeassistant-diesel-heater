@@ -257,3 +257,36 @@ async def test_unrelated_notification_does_not_satisfy_fdik_poll():
 
     client.write_gatt_char.side_effect = reply
     assert not await coordinator._probe_fdik_status(timeout=0.05, require_bd=False)
+
+
+async def test_release_rediscovers_fdik_and_requires_fresh_bd():
+    coordinator, client, writer, _, advertisement = setup_transport()
+    coordinator._release_between_polls = True
+    coordinator._ble_release_pending = False
+
+    async def connect(*args, **kwargs):
+        client.is_connected = True
+        return client
+
+    async def disconnect():
+        client.is_connected = False
+
+    async def reply(char, packet, *, response):
+        assert char is writer
+        assert packet == QUERY
+        callback = client.start_notify.await_args.args[1]
+        callback(0, bytearray(ACK))
+        callback(0, bytearray(STANDBY))
+
+    client.disconnect.side_effect = disconnect
+    client.write_gatt_char.side_effect = reply
+    with (
+        patch.object(source, "establish_connection", AsyncMock(side_effect=connect)),
+        patch.object(source.bluetooth, "async_last_service_info", return_value=advertisement),
+    ):
+        for _ in range(2):
+            status = await coordinator._async_update_data()
+            assert status["connected"] and status["supply_voltage"] == 12
+            assert coordinator._client is None
+            assert not coordinator._fdik_session_verified
+    assert client.start_notify.await_count == 2
