@@ -55,6 +55,9 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Vevor Heater sensors.
+
+    Entities are created conditionally based on the detected BLE protocol.
+    """
     from . import mxr_protocol as wire
 
     if entry.data.get(wire.MXR_CONFIG) is True:
@@ -63,9 +66,6 @@ async def async_setup_entry(
         async_add_entities([MXRExchanger(entry.runtime_data), MXRProtocol(entry.runtime_data)])
         return
 
-
-    Entities are created conditionally based on the detected BLE protocol.
-    """
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         from .blf_entities import entities_for
