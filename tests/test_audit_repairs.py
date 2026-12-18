@@ -434,7 +434,8 @@ async def test_warm_drive_profile_has_only_its_supported_config_controls():
         fire_temperature=100,
     )
     coordinator.hass = MagicMock()
-    entry = SimpleNamespace(runtime_data=coordinator, data={})
+    coordinator.async_add_listener = MagicMock(return_value=lambda: None)
+    entry = SimpleNamespace(runtime_data=coordinator, data={}, async_on_unload=MagicMock())
     names = []
     for module in (sensor, number, select, switch):
         entities = []
