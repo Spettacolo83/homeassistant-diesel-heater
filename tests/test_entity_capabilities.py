@@ -34,7 +34,7 @@ async def test_aa66_reports_drive_entity_creation_in_level_mode(auto, co_present
     coordinator.data.update(ProtocolAA66Encrypted().parse(frame))
     coordinator.data["connected"] = True
     coordinator.data["running_mode"] = 1
-    entry = SimpleNamespace(runtime_data=coordinator)
+    entry = SimpleNamespace(runtime_data=coordinator, data={})
     collected = []
     for platform in (binary_sensor, select, sensor, switch):
         await platform.async_setup_entry(coordinator.hass, entry, collected.extend)
@@ -155,7 +155,9 @@ async def test_hcalory_co_registration_matches_app_model_and_report(variant, raw
     coordinator._parse_response(frame)
 
     entities = []
-    await sensor.async_setup_entry(coordinator.hass, SimpleNamespace(runtime_data=coordinator), entities.extend)
+    await sensor.async_setup_entry(
+        coordinator.hass, SimpleNamespace(runtime_data=coordinator, data={}), entities.extend
+    )
     co = [entity for entity in entities if isinstance(entity, sensor.VevorCOSensor)]
     if expected is None:
         assert not co
@@ -172,3 +174,36 @@ def test_timer_enable_is_independent_of_duration(protocol, enable, expected):
     report = protocol.parse(frame)
     assert report["supports_timer"] is expected
     assert report["timer_enabled"] is (enable == 1)
+
+
+@pytest.mark.parametrize("kind", ["air", "water", "legacy"])
+@pytest.mark.parametrize("observed,persisted", [(False, False), (True, False), (False, True)])
+def test_neo_pump_capability_keeps_unknown_registry_entries_and_confirmed_idle_support(
+    kind, observed, persisted
+):
+    coordinator = SimpleNamespace(
+        protocol_mode=0, is_dz06_neo=True, is_warm_drive_controller=kind != "legacy",
+        data={}, config_entry=SimpleNamespace(data={}), hass=MagicMock(),
+        address="AA:BB:CC:DD:EE:FF", supports_time_sync=True, has_cronus_fuel_estimate=False,
+    )
+    coordinator.data.update(
+        connected=True, neo_controller_type=kind,
+        neo_pump_frequency_observed=observed, pump_frequency=0.0,
+    )
+    coordinator.config_entry.data = {"neo_pump_frequency_observed": persisted}
+    expected = True if observed or persisted else None
+    assert controller_capabilities(coordinator)["pump_frequency"] is expected
+    entity = SimpleNamespace(
+        entity_id="sensor.pump_frequency", domain="sensor", platform="diesel_heater",
+        unique_id=f"{coordinator.address}_pump_frequency",
+    )
+    registry = MagicMock()
+    path = "custom_components.diesel_heater.capabilities.er"
+    with (
+        patch(f"{path}.async_get", return_value=registry),
+        patch(f"{path}.async_entries_for_config_entry", return_value=[entity]),
+    ):
+        async_remove_unsupported_entities(
+            coordinator.hass, SimpleNamespace(entry_id="heater"), coordinator
+        )
+    registry.async_remove.assert_not_called()

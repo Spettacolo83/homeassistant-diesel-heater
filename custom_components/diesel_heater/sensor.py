@@ -55,6 +55,9 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Vevor Heater sensors.
+
+    Entities are created conditionally based on the detected BLE protocol.
+    """
     from . import mxr_protocol as wire
 
     if entry.data.get(wire.MXR_CONFIG) is True:
@@ -63,9 +66,6 @@ async def async_setup_entry(
         async_add_entities([MXRExchanger(entry.runtime_data), MXRProtocol(entry.runtime_data)])
         return
 
-
-    Entities are created conditionally based on the detected BLE protocol.
-    """
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         from .blf_entities import entities_for
@@ -159,13 +159,9 @@ async def async_setup_entry(
         entities.append(VevorStartupTempDiffSensor(coordinator))
     if capabilities["shutdown_temp_diff"]:
         entities.append(VevorShutdownTempDiffSensor(coordinator))
-    if coordinator.is_dz06_neo is True and not capabilities["warm_drive"]:
-        entities.append(VevorPumpFrequencySensor(coordinator))
-
     if capabilities["warm_drive"]:
         entities.extend([
             VevorMotorSpeedSensor(coordinator),
-            VevorPumpFrequencySensor(coordinator),
             VevorAuxTemperatureSensor(coordinator, "fire_temperature", "Fire Temperature"),
         ])
 
@@ -184,6 +180,19 @@ async def async_setup_entry(
         entities.append(VevorAuxTemperatureSensor(coordinator, "intake_temperature", "Intake Temperature"))
     if capabilities["outlet_temperature"]:
         entities.append(VevorAuxTemperatureSensor(coordinator, "outlet_temperature", "Outlet Temperature"))
+    pump_added = capabilities["pump_frequency"] is True
+    if pump_added:
+        entities.append(VevorPumpFrequencySensor(coordinator))
+
+    if coordinator.is_dz06_neo is True:
+        @callback
+        def add_observed_pump_sensor() -> None:
+            nonlocal pump_added
+            if not pump_added and controller_capabilities(coordinator)["pump_frequency"] is True:
+                pump_added = True
+                async_add_entities([VevorPumpFrequencySensor(coordinator)])
+
+        entry.async_on_unload(coordinator.async_add_listener(add_observed_pump_sensor))
     async_add_entities(entities)
 
 
