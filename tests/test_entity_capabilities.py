@@ -34,7 +34,7 @@ async def test_aa66_reports_drive_entity_creation_in_level_mode(auto, co_present
     coordinator.data.update(ProtocolAA66Encrypted().parse(frame))
     coordinator.data["connected"] = True
     coordinator.data["running_mode"] = 1
-    entry = SimpleNamespace(runtime_data=coordinator)
+    entry = SimpleNamespace(runtime_data=coordinator, data={})
     collected = []
     for platform in (binary_sensor, select, sensor, switch):
         await platform.async_setup_entry(coordinator.hass, entry, collected.extend)
@@ -155,7 +155,9 @@ async def test_hcalory_co_registration_matches_app_model_and_report(variant, raw
     coordinator._parse_response(frame)
 
     entities = []
-    await sensor.async_setup_entry(coordinator.hass, SimpleNamespace(runtime_data=coordinator), entities.extend)
+    await sensor.async_setup_entry(
+        coordinator.hass, SimpleNamespace(runtime_data=coordinator, data={}), entities.extend
+    )
     co = [entity for entity in entities if isinstance(entity, sensor.VevorCOSensor)]
     if expected is None:
         assert not co

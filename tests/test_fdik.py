@@ -103,7 +103,7 @@ async def test_discovery_control_entities_and_reconnect():
         assert not coordinator.supports_time_sync
         assert len(_platforms_for(coordinator)) == 3
 
-        entry = SimpleNamespace(runtime_data=coordinator)
+        entry = SimpleNamespace(runtime_data=coordinator, data={})
         for platform, expected in (
             (sensor, {"Interior Temperature", "Supply Voltage", "Protocol", "Running Step", "Running Mode", "Set Level", "Target Temperature", "Last Fault"}),
             (switch, {"Power"}),
@@ -178,7 +178,7 @@ async def test_relative_and_mode_buttons_send_once_without_fake_state():
     coordinator.data.pop("running_mode")
     coordinator.data.pop("set_level", None)
     add = Mock()
-    await button.async_setup_entry(coordinator.hass, SimpleNamespace(runtime_data=coordinator), add)
+    await button.async_setup_entry(coordinator.hass, SimpleNamespace(runtime_data=coordinator, data={}), add)
     # The established protocol is insufficient until this BLE session verifies it.
     coordinator._fdik_session_verified = False
     assert not await coordinator.async_fdik_control(5, 1)

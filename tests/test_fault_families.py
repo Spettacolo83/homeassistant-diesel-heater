@@ -266,7 +266,7 @@ async def test_cronus_keeps_interlock_and_does_not_create_aa55_fault_entities(ki
     c = create_mock_coordinator(9)
     c.data["cronus_controller_type"] = kind
     added = []
-    entry = SimpleNamespace(runtime_data=c)
+    entry = SimpleNamespace(runtime_data=c, data={})
     await setup_sensors(None, entry, added.extend)
     await setup_binary(None, entry, added.extend)
     assert not any(isinstance(e, (VevorErrorCodeSensor, VevorHeaterProblemSensor)) for e in added)
