@@ -26,6 +26,7 @@ from .const import (
     CONF_FUEL_RATES,
     CONF_HCALORY_VARIANT,
     CONF_NEO_CONTROLLER_TYPE,
+    CONF_NEO_FAN_RPM_FUEL,
     CONF_NEO_PASSWORD,
     CONF_PIN,
     CONF_PRESET_AWAY_TEMP,
@@ -35,6 +36,7 @@ from .const import (
     DEFAULT_CRONUS_HEATER_MODEL,
     DEFAULT_FORCE_TEMP_UNIT,
     DEFAULT_HCALORY_PIN,
+    DEFAULT_NEO_FAN_RPM_FUEL,
     DEFAULT_NEO_PASSWORD,
     DEFAULT_PIN,
     DEFAULT_PRESET_AWAY_TEMP,
@@ -510,6 +512,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             keys.add(CONF_FORCE_TEMP_UNIT)
         if known and not neo and mode != 9:
             keys.add(CONF_FUEL_RATES)
+        if neo:
+            keys.add(CONF_NEO_FAN_RPM_FUEL)
         return keys
 
     def _fuel_schema(self) -> vol.Schema:
@@ -538,6 +542,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 key: value for key, value in connection_values.items()
                 if key in {CONF_PIN, CONF_NEO_PASSWORD}
             })
+            if CONF_NEO_FAN_RPM_FUEL in applicable:
+                fuel_values = user_input.pop(CONF_FUEL_RATES, {})
+                if isinstance(fuel_values, dict) and CONF_NEO_FAN_RPM_FUEL in fuel_values:
+                    user_input[CONF_NEO_FAN_RPM_FUEL] = bool(
+                        fuel_values[CONF_NEO_FAN_RPM_FUEL]
+                    )
+                else:
+                    user_input[CONF_NEO_FAN_RPM_FUEL] = self.config_entry.data.get(
+                        CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
+                    )
             user_input = {key: value for key, value in user_input.items() if key in applicable}
             if CONF_FUEL_RATES in user_input:
                 try:
@@ -692,7 +706,19 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 vol.Schema(connection_schema), {"collapsed": True}
             )
 
-        if CONF_FUEL_RATES in applicable:
+        if CONF_NEO_FAN_RPM_FUEL in applicable:
+            schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(
+                vol.Schema({
+                    vol.Optional(
+                        CONF_NEO_FAN_RPM_FUEL,
+                        default=self.config_entry.data.get(
+                            CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
+                        ),
+                    ): bool,
+                }),
+                {"collapsed": True},
+            )
+        elif CONF_FUEL_RATES in applicable:
             schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(
                 self._fuel_schema(), {"collapsed": True}
             )
