@@ -173,7 +173,14 @@ Full control over your heater including temperature, level, and mode selection:
 - Brief disconnections won't affect your automations
 - If unavailable persists, check the issues above
 
-**2. Enable Debug Logging**
+**2. Automatic Bluetooth recovery**
+> After repeated failed polls, the integration can reset the local USB or built-in adapter that actually served the heater, or restart the matching ESPHome proxy when that proxy exposes a unique restart button.
+- Leave **Automatically recover Bluetooth connection** on unless a reset would interrupt other devices you cannot spare
+- A proxy restart can briefly disconnect the proxy's other Bluetooth devices
+- Turn the option off in the heater's Bluetooth settings if you want to keep recovery manual
+- The **Bluetooth connection source** sensor shows which adapter or proxy last connected
+
+**3. Enable Debug Logging**
 > Add this to your `configuration.yaml` to see detailed connection logs:
 ```yaml
 logger:
@@ -294,6 +301,8 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Switch | `switch.diesel_heater_power` | Simple ON/OFF control |
 | Number | `number.diesel_heater_tank_capacity` | Set tank capacity for fuel estimation *(Config)* |
 | Sensor | Interior Temperature, Supply Voltage, Protocol | Controller telemetry and detected protocol |
+| Sensor | Signal Strength | Last advertisement RSSI, adapter or proxy, and last-seen time *(Diagnostic, disabled by default)* |
+| Sensor | Bluetooth connection source | Adapter or ESPHome proxy used by the last established heater connection *(Diagnostic)* |
 | Binary Sensor | Active, Connected | Heater activity and BLE connection *(Diagnostic)* |
 
 #### Established Air-Heater Entities (AA55, AA66, ABBA, CBFF, Hcalory, HeatGenie, Warm Drive)

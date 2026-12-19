@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from datetime import timedelta
 from secrets import token_hex
 
@@ -87,6 +88,11 @@ class MXRCoordinator(DataUpdateCoordinator):
         self.credentials = credentials
         self.session: MXRSession | None = None
         self._session_lock = asyncio.Lock()
+        self._recovery_connection_source: str | None = None
+        self._consecutive_failures = 0
+        self._last_internal_recovery_at = 0.0
+        self._internal_recovery_threshold = 2
+        self._internal_recovery_cooldown_s = 60.0
 
     @property
     def connected(self) -> bool:
@@ -105,18 +111,51 @@ class MXRCoordinator(DataUpdateCoordinator):
                         await self._disconnect()
                         session = self.session = make_session(self.hass, self.address, self.credentials)
                         await session.connect()
+                        from .adapter_recovery import connection_source
+
+                        self._recovery_connection_source = connection_source(session.client)
                         session.updated = lambda: self._received(session)
                     else:
                         session = self.session
                     assert session is not None
                     await session.poll()
+                    self._consecutive_failures = 0
                     return dict(session.values)
             except asyncio.CancelledError:
                 await self._disconnect()
                 raise
             except CONNECTION_ERRORS as err:
                 await self._disconnect()
+                self._consecutive_failures += 1
+                self._schedule_recovery()
                 raise UpdateFailed(str(err)) from err
+
+    def _schedule_recovery(self) -> None:
+        from .const import CONF_ADAPTER_RECOVERY
+
+        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+            return
+        if self._consecutive_failures < self._internal_recovery_threshold:
+            return
+        if time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s:
+            return
+        self._last_internal_recovery_at = time.time()
+        self.hass.async_create_task(self._async_recover_internally())
+
+    async def _async_recover_internally(self) -> bool:
+        from .adapter_recovery import recover_recorded_source
+        from .const import CONF_ADAPTER_RECOVERY
+
+        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+            return False
+        return await recover_recorded_source(
+            self.hass,
+            _LOGGER,
+            self.address,
+            self._recovery_connection_source,
+            self._consecutive_failures,
+            self._disconnect,
+        )
 
     async def _disconnect(self) -> None:
         session, self.session = self.session, None
