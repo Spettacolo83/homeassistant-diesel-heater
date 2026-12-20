@@ -16,6 +16,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from . import mxr_protocol as wire
+from .ble_cleanup import finish_cleanup
 from .mxr_session import MXRSession
 
 _LOGGER = logging.getLogger(__name__)
@@ -218,18 +219,27 @@ async def async_setup_entry(hass, entry) -> bool:
     except (KeyError, ValueError, TypeError) as err:
         raise ConfigEntryNotReady("Missing or invalid MaXpeedingRods pairing data") from err
     coordinator = MXRCoordinator(hass, entry, credentials)
+    forwarding_started = False
     try:
         await coordinator.async_config_entry_first_refresh()
         entry.runtime_data = coordinator
+        forwarding_started = True
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     except (Exception, asyncio.CancelledError):
-        try:
-            await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-        except Exception:
-            _LOGGER.exception("Failed to unload MaXpeedingRods platforms after setup failed")
-        await coordinator.async_shutdown()
-        if getattr(entry, "runtime_data", None) is coordinator:
-            del entry.runtime_data
+        async def rollback():
+            try:
+                if forwarding_started:
+                    await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+            except Exception:
+                _LOGGER.exception("Failed to unload MaXpeedingRods platforms after setup failed")
+            finally:
+                try:
+                    await coordinator.async_shutdown()
+                finally:
+                    if getattr(entry, "runtime_data", None) is coordinator:
+                        del entry.runtime_data
+
+        await finish_cleanup(rollback())
         raise
     return True
 
