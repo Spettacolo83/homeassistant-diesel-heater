@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from datetime import timedelta
 from secrets import token_hex
 
@@ -89,6 +90,13 @@ class MXRCoordinator(DataUpdateCoordinator):
         self.credentials = credentials
         self.session: MXRSession | None = None
         self._session_lock = asyncio.Lock()
+        self._recovery_connection_source: str | None = None
+        self._consecutive_failures = 0
+        self._stopping = False
+        self._recovery_task: asyncio.Task | None = None
+        self._last_internal_recovery_at = 0.0
+        self._internal_recovery_threshold = 2
+        self._internal_recovery_cooldown_s = 60.0
 
     @property
     def connected(self) -> bool:
@@ -101,10 +109,13 @@ class MXRCoordinator(DataUpdateCoordinator):
 
     async def _async_update_data(self) -> dict[int, int | bool]:
         async with self._session_lock:
+            if self._stopping:
+                raise UpdateFailed("The heater integration is unloading")
             try:
                 async with asyncio.timeout(27):
                     session = await self._ensure_session()
                     await session.poll()
+                    self._consecutive_failures = 0
                     values = dict(session.values)
                     if self.release_between_polls:
                         values = {**(self.data or {}), **values}
@@ -113,6 +124,8 @@ class MXRCoordinator(DataUpdateCoordinator):
                 raise
             except CONNECTION_ERRORS as err:
                 await self._cleanup_failed_session()
+                self._consecutive_failures += 1
+                self._schedule_recovery()
                 raise UpdateFailed(str(err)) from err
             if self.release_between_polls:
                 try:
@@ -128,9 +141,47 @@ class MXRCoordinator(DataUpdateCoordinator):
         await self._disconnect()
         session = self.session = make_session(self.hass, self.address, self.credentials)
         await session.connect()
+        from .adapter_recovery import connection_source
+
+        self._recovery_connection_source = connection_source(session.client)
         if not self.release_between_polls:
             session.updated = lambda: self._received(session)
         return session
+
+    def _schedule_recovery(self) -> None:
+        from .const import CONF_ADAPTER_RECOVERY
+
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+            return
+        if self._recovery_task is not None and not self._recovery_task.done():
+            return
+        if self._consecutive_failures < self._internal_recovery_threshold:
+            return
+        if time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s:
+            return
+        self._last_internal_recovery_at = time.time()
+        self._recovery_task = self.hass.async_create_task(self._async_recover_internally())
+
+    async def _async_recover_internally(self) -> bool:
+        from .adapter_recovery import recover_recorded_source
+        from .const import CONF_ADAPTER_RECOVERY
+
+        async with self._session_lock:
+            # A poll/control or unload can win the lock before this queued task.
+            if (
+                self._stopping
+                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True)
+                or self._consecutive_failures < self._internal_recovery_threshold
+            ):
+                return False
+            return await recover_recorded_source(
+                self.hass,
+                _LOGGER,
+                self.address,
+                self._recovery_connection_source,
+                self._consecutive_failures,
+                self._cleanup_failed_session,
+            )
 
     async def _disconnect(self) -> None:
         session = self.session
@@ -150,7 +201,11 @@ class MXRCoordinator(DataUpdateCoordinator):
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:
-            if not self.last_update_success or (not self.release_between_polls and not self.connected):
+            if (
+                self._stopping
+                or not self.last_update_success
+                or (not self.release_between_polls and not self.connected)
+            ):
                 raise HomeAssistantError("The heater's Bluetooth session is unavailable")
             try:
                 async with asyncio.timeout(27):
@@ -178,6 +233,12 @@ class MXRCoordinator(DataUpdateCoordinator):
                         raise HomeAssistantError("The heater Bluetooth connection did not close") from err
 
     async def async_shutdown(self) -> None:
+        self._stopping = True
+        recovery = self._recovery_task
+        if recovery is not None and not recovery.done():
+            recovery.cancel()
+            await asyncio.gather(recovery, return_exceptions=True)
+        self._recovery_task = None
         await super().async_shutdown()
         async with self._session_lock:
             await self._disconnect()

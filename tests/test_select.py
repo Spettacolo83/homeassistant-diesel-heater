@@ -276,7 +276,7 @@ class TestVevorHeaterLanguageSelect:
     def test_current_option_german(self):
         """Test current_option returns German."""
         coordinator = create_mock_coordinator()
-        coordinator.data["language"] = 2  # German
+        coordinator.data["language"] = 4  # German
         select = VevorHeaterLanguageSelect(coordinator)
 
         assert select.current_option == "German"
@@ -284,7 +284,7 @@ class TestVevorHeaterLanguageSelect:
     def test_current_option_russian(self):
         """Test current_option returns Russian."""
         coordinator = create_mock_coordinator()
-        coordinator.data["language"] = 4  # Russian
+        coordinator.data["language"] = 2  # Russian
         select = VevorHeaterLanguageSelect(coordinator)
 
         assert select.current_option == "Russian"
@@ -345,7 +345,7 @@ class TestVevorHeaterLanguageSelect:
 
         await select.async_select_option("German")
 
-        coordinator.async_set_language.assert_called_once_with(2)
+        coordinator.async_set_language.assert_called_once_with(4)
 
     @pytest.mark.asyncio
     async def test_async_select_option_unknown(self):

@@ -13,6 +13,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import mxr_protocol as wire
 from .const import DOMAIN
 from .mxr import MXRCoordinator
+from .signal_strength import SignalStrengthSensorMixin
 
 
 class MXREntity(CoordinatorEntity[MXRCoordinator]):
@@ -135,3 +136,10 @@ class MXRProtocol(MXREntity, SensorEntity):
 
     def __init__(self, coordinator: MXRCoordinator) -> None:
         super().__init__(coordinator, "mxr_protocol")
+
+
+class MXRSignalStrength(SignalStrengthSensorMixin, MXREntity, SensorEntity):
+    """Report the last advertisement signal strength for a MaXpeedingRods heater."""
+
+    def __init__(self, coordinator: MXRCoordinator) -> None:
+        super().__init__(coordinator, "signal_strength")

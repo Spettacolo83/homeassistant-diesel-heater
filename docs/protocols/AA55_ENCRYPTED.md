@@ -27,7 +27,7 @@ header. Commands remain the normal unencrypted eight-byte AA55 packets.
 | 17 | Four-level marker | 0xF0 on supported controllers |
 | 19-20 | Device time | Big-endian minutes since midnight |
 | 21-25 | Timer | Big-endian start and duration minutes, then enable flag |
-| 26, 28-30 | Language, tank volume, pump type/RF433, altitude unit | Same settings as encrypted AA66 |
+| 26, 28-30 | Language, tank volume, pump type/RF433, altitude unit | Same settings as encrypted AA66: language `0` English, `1` Chinese, `2` Russian, `3` Silent, `4` German, `5` Turkish, `6` Korean |
 | 31 | Automatic start/stop | `0` off, `1` on, `255` unsupported |
 | 32-33 | Cabin temperature | Big-endian signed value, divided by 10 |
 | 34 | Heater offset | Signed 8-bit value |

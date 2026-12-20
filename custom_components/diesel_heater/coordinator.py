@@ -31,6 +31,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.helpers.event import async_track_state_change_event
 
 from . import blf
+from .adapter_recovery import connection_source, recover_recorded_source
 from .ble_operation import BleOperationLock, ble_transaction, transaction_context
 from .burnoff import BurnoffController, BurnoffPhase
 from .temperature import convert_native_temperature
@@ -58,6 +59,7 @@ from .const import (
     CBFF_MAX_HEAT_MAINBOARD_TYPES,
     CHARACTERISTIC_UUID,
     CHARACTERISTIC_UUID_ALT,
+    CONF_ADAPTER_RECOVERY,
     CONF_AUTO_OFFSET_ENABLED,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
@@ -218,6 +220,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._blf_identity: blf.Identity | None = None
         self._blf_lock = asyncio.Lock()
         self._client: BleakClient | None = None
+        self._recovery_connection_source: str | None = None
         self._characteristic = None
         self._active_char_uuid: str | None = None  # Track which UUID variant is active
         self._notification_data: bytearray | None = None
@@ -1765,6 +1768,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         `_internal_recovery_cooldown_s`. The cooldown prevents a tight loop
         if the kernel reset itself doesn't bring the device back.
         """
+        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+            return False
         if self._consecutive_failures < self._internal_recovery_threshold:
             return False
         if time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s:
@@ -1774,112 +1779,32 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def _resolve_local_hci_for_heater(
         self, adapters: dict
     ) -> tuple[int, str] | None:
-        """Return (hci_idx, mac) of the LOCAL adapter serving this heater, if any.
+        """Resolve only the adapter recorded from the actual BLE connection."""
+        from .adapter_recovery import resolve_local_hci
 
-        If HA last saw this heater via a local HCI adapter, return that one.
-        If the last-seen scanner is remote (ESPHome proxy) or unknown, return
-        None — auto-recovery MUST NOT touch unrelated local adapters just to
-        chase a remote-advertised device (issue #104).
-        """
-        try:
-            info = bluetooth.async_last_service_info(
-                self.hass, self.address, connectable=True
-            )
-        except Exception as err:  # pragma: no cover - defensive
-            self._logger.debug("async_last_service_info failed: %s", err)
-            return None
-        if info is None or not getattr(info, "source", None):
-            return None
-
-        source = info.source.upper()
-        for name, details in adapters.items():
-            if not name.startswith("hci"):
-                continue
-            adapter_mac = (details.get("address") or "").upper()
-            if adapter_mac and adapter_mac == source:
-                try:
-                    return int(name[3:]), adapter_mac
-                except ValueError:
-                    return None
-        return None
+        return resolve_local_hci(
+            adapters, getattr(self, "_recovery_connection_source", None)
+        )
 
     @ble_transaction
     async def _async_recover_internally(self) -> bool:
-        """Reset the one local BT adapter serving this heater, then drop our
-        stale BLE client. Returns True iff that adapter reported recovery.
+        """Recover the recorded local adapter or ESPHome proxy when enabled.
 
-        Scope is intentionally narrow (one adapter, not all `hci*`): a single
-        heater's stall must not reset unrelated BLE integrations' adapters
-        (sensors, locks, trackers). See issue #104. When the heater's
-        last-seen scanner is a remote ESPHome Bluetooth proxy, or when we
-        cannot determine the adapter at all, we skip the kernel reset and
-        only clean up our own BleakClient.
+        Scope stays limited to the source that actually served this heater
+        (issue #104). A proxy restart requires a unique matching ESPHome
+        device and a unique enabled restart button. Recent advertisements
+        distinguish a present heater from a device that has simply lost power.
         """
-        if self._stopping:
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
             return False
-        try:
-            from bluetooth_adapters import get_adapters as _get_adapters
-            from bluetooth_auto_recovery import recover_adapter
-        except ImportError as err:
-            self._logger.warning(
-                "bluetooth_auto_recovery unavailable; cannot auto-recover BT: %s",
-                err,
-            )
-            return False
-
-        try:
-            adapters_mgr = _get_adapters()
-            await adapters_mgr.refresh()
-            adapters = adapters_mgr.adapters
-        except Exception as err:  # pragma: no cover - defensive
-            self._logger.warning(
-                "Could not enumerate Bluetooth adapters for auto-recovery: %s", err
-            )
-            return False
-
-        target = self._resolve_local_hci_for_heater(adapters)
-        if target is None:
-            self._logger.info(
-                "Skipping kernel BT recovery for %s: no local HCI adapter is "
-                "serving it (likely remote proxy or no recent advertisement)",
-                self.address,
-            )
-            await self._cleanup_connection()
-            return False
-
-        hci_idx, mac = target
-        self._logger.info(
-            "⚡ Auto-recovering BT adapter hci%d (mac=%s) after %d consecutive "
-            "failures on heater %s",
-            hci_idx,
-            mac,
-            self._consecutive_failures,
+        return await recover_recorded_source(
+            self.hass,
+            self._logger,
             self.address,
+            getattr(self, "_recovery_connection_source", None),
+            self._consecutive_failures,
+            self._cleanup_connection,
         )
-        recovered = False
-        try:
-            recovered = bool(await recover_adapter(hci_idx, mac, True))
-        except Exception as err:
-            self._logger.exception(
-                "Adapter recovery raised for hci%d (%s): %s", hci_idx, mac, err
-            )
-
-        # Drop our stale BleakClient so the next poll opens a fresh connection
-        # against the just-reset HCI stack.
-        await self._cleanup_connection()
-
-        if recovered:
-            self.hass.bus.async_fire(
-                f"{DOMAIN}_bluetooth_recovered",
-                {
-                    "source": "coordinator_auto_recovery",
-                    "address": self.address,
-                    "adapter": f"hci{hci_idx}",
-                    "adapter_mac": mac,
-                    "consecutive_failures": self._consecutive_failures,
-                },
-            )
-        return recovered
 
     def _tracking_elapsed(self) -> float:
         now = time.monotonic()
@@ -2432,6 +2357,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._ble_device.address,
                 max_attempts=3,  # Limit internal retries
             )
+            self._recovery_connection_source = connection_source(self._client)
 
             # Verify services are available
             if not self._client.services:
@@ -6205,7 +6131,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Set voice notification language (cmd 14).
 
         Args:
-            language: Language code (0=Chinese, 1=English, 2=Russian, etc.)
+            language: Language code for the active family mapping
         """
         self._logger.info("🗣️ Setting language to %d (cmd 14)", language)
         success = await self._send_command(14, language)

@@ -10,7 +10,8 @@ import pytest
 from custom_components import diesel_heater
 from custom_components.diesel_heater import mxr_protocol as wire
 from custom_components.diesel_heater import select, sensor
-from custom_components.diesel_heater.mxr_entities import MXRExchanger, MXRProtocol, MXRSelect
+from custom_components.diesel_heater.connection_source_sensor import ConnectionSourceSensor
+from custom_components.diesel_heater.mxr_entities import MXRExchanger, MXRProtocol, MXRSelect, MXRSignalStrength
 
 
 @pytest.mark.asyncio
@@ -27,7 +28,7 @@ async def test_mxr_platform_setup_without_generic_protocol_mode(platform, transp
     await platform.async_setup_entry(MagicMock(), entry, add)
     add.assert_called_once()
     entities = add.call_args.args[0]
-    assert len(entities) == 2
+    assert len(entities) == (2 if platform is select else 4)
     assert all(entity.coordinator is coordinator for entity in entities)
     if platform is select:
         assert all(isinstance(entity, MXRSelect) for entity in entities)
@@ -36,7 +37,7 @@ async def test_mxr_platform_setup_without_generic_protocol_mode(platform, transp
             ["smart", "auto"], ["1", "2", "3", "4", "5"],
         ]
     else:
-        assert [type(entity) for entity in entities] == [MXRExchanger, MXRProtocol]
+        assert [type(entity) for entity in entities] == [MXRExchanger, MXRProtocol, MXRSignalStrength, ConnectionSourceSensor]
         assert entities[1].native_value == "Tuya BLE"
 
 

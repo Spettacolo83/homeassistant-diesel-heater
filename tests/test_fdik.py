@@ -105,7 +105,11 @@ async def test_discovery_control_entities_and_reconnect():
 
         entry = SimpleNamespace(runtime_data=coordinator, data={})
         for platform, expected in (
-            (sensor, {"Interior Temperature", "Supply Voltage", "Protocol", "Running Step", "Running Mode", "Set Level", "Target Temperature", "Last Fault"}),
+            (sensor, {
+                "Interior Temperature", "Supply Voltage", "Protocol", "Signal Strength",
+                "Bluetooth connection source",
+                "Running Step", "Running Mode", "Set Level", "Target Temperature", "Last Fault",
+            }),
             (switch, {"Power"}),
             (button, {"Level Up", "Level Down", "Select Level Mode", "Select Temperature Mode"}),
         ):

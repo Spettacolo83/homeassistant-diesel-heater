@@ -19,6 +19,7 @@ from homeassistant.helpers import selector
 from . import mxr_protocol as wire
 from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
+    CONF_ADAPTER_RECOVERY,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
@@ -489,7 +490,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or self.config_entry.data.get(CONF_BLF) is True
             or self.config_entry.data.get(wire.MXR_CONFIG) is True
         ):
-            return {CONF_CONNECTION_POLICY}
+            return {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
         # Use a retained validated identity when setup is temporarily unavailable.
         # Stored credential defaults alone do not identify a heater family.
         known = type(mode) is int and mode in range(1, 10)
@@ -498,7 +499,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or (coordinator is None and self.config_entry.data.get("validated_neo_transport") is True)
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys = {CONF_CONNECTION_POLICY}
+        keys = {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
         if neo:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and mode in (1, 2, 3, 4, 6, 7):
@@ -537,7 +538,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             connection_values = user_input.pop("connection_settings", {})
             user_input.update({
                 key: value for key, value in connection_values.items()
-                if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD}
+                if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
             })
             user_input = {key: value for key, value in user_input.items() if key in applicable}
             if CONF_FUEL_RATES in user_input:
@@ -616,6 +617,10 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 )
             ),
             vol.Optional(
+                CONF_ADAPTER_RECOVERY,
+                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
+            ): selector.BooleanSelector(),
+            vol.Optional(
                 CONF_PIN,
                 default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)
             ): vol.All(
@@ -693,7 +698,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             if key.schema in applicable
         }
 
-        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD}
+        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
         connection_schema = {
             key: validator for key, validator in schema_dict.items()
             if key.schema in connection_keys

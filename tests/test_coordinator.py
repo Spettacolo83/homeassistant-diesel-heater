@@ -1951,7 +1951,7 @@ class TestAsyncConfigurationCommands:
         coordinator = create_mock_coordinator()
         coordinator._send_command = AsyncMock(return_value=True)
 
-        await coordinator.async_set_language(2)  # German
+        await coordinator.async_set_language(2)  # Russian
 
         coordinator._send_command.assert_called_once()
         # Command 14 is set language
