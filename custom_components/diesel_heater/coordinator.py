@@ -5909,7 +5909,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Set voice notification language (cmd 14).
 
         Args:
-            language: Language code (0=Chinese, 1=English, 2=Russian, etc.)
+            language: Language code for the active family mapping
         """
         self._logger.info("🗣️ Setting language to %d (cmd 14)", language)
         success = await self._send_command(14, language)

@@ -266,14 +266,22 @@ CMD_SET_ALTITUDE_UNIT: Final = 19  # Was incorrectly 16
 CMD_SET_OFFSET: Final = 20
 CMD_SET_BACKLIGHT: Final = 21
 
-# Language options (byte 26) - verified by @Xev testing
-# Note: Values 1, 5, 6 may not be supported by all heaters
+# Language options (byte 26) for AirHeaterBLE AA55/AA66 controllers.
+# AirHeaterBLE 2.2.000 (versionCode 22000) parseBluetoothData.js maps:
+# 0 English, 1 Chinese, 2 Russian, 3 Silent/Close, 4 German.
+# The same app's legacy picker also offers 5 Turkish and 6 Korean.
+# AirHeaterBLE 1.2.0 sends cmd 14 with picker indexes
+# en, zh-hans, ru, null, ge and clamps status byte 26 to 0-5.
+# Values 1, 5 and 6 may not be supported by all heaters.
+# This mapping is distinct from CBFF V2.1 codes.
 LANGUAGE_OPTIONS: Final = {
     0: "English",
     1: "Chinese",
-    2: "German",
+    2: "Russian",
     3: "Silent",
-    4: "Russian",
+    4: "German",
+    5: "Turkish",
+    6: "Korean",
 }
 
 # Sunster 2.2.000 app-service.js, offsets 841469-842500:

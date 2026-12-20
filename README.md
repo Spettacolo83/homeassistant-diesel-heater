@@ -607,7 +607,7 @@ This integration communicates via Bluetooth LE and supports ten protocol modes a
 | 3 | Turn ON/OFF | 0=OFF, 1=ON |
 | 4 | Set level or temperature | 1-10 (level) or 8-36 (temp) |
 | 10 | Time sync | 60 * hours + minutes |
-| 14 | Set language | 0=EN, 1=CN, 2=DE, 3=Silent, 4=RU |
+| 14 | Set language | 0=EN, 1=CN, 2=RU, 3=Silent, 4=DE, 5=TR, 6=KO |
 | 15 | Set temp unit | 0=Celsius, 1=Fahrenheit |
 | 16 | Set tank volume | 0-10 (index-based) |
 | 17 | Set pump type | 0-3 (16µl, 22µl, 28µl, 32µl) |
