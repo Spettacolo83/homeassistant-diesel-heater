@@ -272,13 +272,11 @@ def release_coordinator(monkeypatch, version, service):
     monkeypatch.setattr(transport, "establish_connection", AsyncMock(side_effect=peers))
     device = SimpleNamespace(address=ADDRESS)
     monkeypatch.setattr(mxr, "make_session", lambda *args: transport.MXRSession(device, identity, KEY))
-    coordinator = object.__new__(mxr.MXRCoordinator)
-    coordinator.hass = None
-    coordinator.address = ADDRESS
-    coordinator.credentials = KEY
-    coordinator.release_between_polls = True
-    coordinator.session = None
-    coordinator._session_lock = asyncio.Lock()
+    entry = SimpleNamespace(data={
+        mxr.CONF_ADDRESS: ADDRESS, "connection_policy": "release_between_polls",
+    })
+    coordinator = mxr.MXRCoordinator(None, entry, KEY)
+    coordinator.config_entry = entry
     coordinator.last_update_success = True
     coordinator.data = None
     coordinator.async_update_listeners = lambda: None

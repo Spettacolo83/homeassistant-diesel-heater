@@ -109,10 +109,10 @@ class MXRCoordinator(DataUpdateCoordinator):
                     if self.release_between_polls:
                         values = {**(self.data or {}), **values}
             except asyncio.CancelledError:
-                await self._disconnect()
+                await self._cleanup_failed_session()
                 raise
             except CONNECTION_ERRORS as err:
-                await self._disconnect()
+                await self._cleanup_failed_session()
                 raise UpdateFailed(str(err)) from err
             if self.release_between_polls:
                 try:
@@ -140,6 +140,13 @@ class MXRCoordinator(DataUpdateCoordinator):
             finally:
                 if session.client is None and self.session is session:
                     self.session = None
+
+    async def _cleanup_failed_session(self) -> None:
+        """Retain a wedged client for retry without suppressing recovery."""
+        try:
+            await self._disconnect()
+        except CONNECTION_ERRORS as err:
+            _LOGGER.debug("Retaining MXR session after failed disconnect: %s", err)
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:
