@@ -24,6 +24,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from . import VevorHeaterConfigEntry
 from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
+from .connection_source_sensor import ConnectionSourceSensor
 from .const import (
     DOMAIN,
     RUNNING_MODE_MANUAL,
@@ -36,6 +37,7 @@ from .const import (
 from .coordinator import VevorHeaterCoordinator
 from .faults import error_name
 from .operating_state import reported_running_mode, reported_running_step
+from .signal_strength import SignalStrengthSensorMixin
 from .temperature import NativeTemperatureMixin
 
 
@@ -61,16 +63,24 @@ async def async_setup_entry(
     from . import mxr_protocol as wire
 
     if entry.data.get(wire.MXR_CONFIG) is True:
-        from .mxr_entities import MXRExchanger, MXRProtocol
+        from .mxr_entities import MXRExchanger, MXRProtocol, MXRSignalStrength
 
-        async_add_entities([MXRExchanger(entry.runtime_data), MXRProtocol(entry.runtime_data)])
+        async_add_entities([
+            MXRExchanger(entry.runtime_data),
+            MXRProtocol(entry.runtime_data),
+            MXRSignalStrength(entry.runtime_data),
+            ConnectionSourceSensor(entry.runtime_data),
+        ])
         return
 
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         from .blf_entities import entities_for
 
-        async_add_entities(entities_for("sensor", coordinator))
+        async_add_entities([
+            *entities_for("sensor", coordinator),
+            ConnectionSourceSensor(coordinator),
+        ])
         return
     capabilities = controller_capabilities(coordinator)
 
@@ -79,6 +89,8 @@ async def async_setup_entry(
         VevorCabTemperatureSensor(coordinator),
         VevorSupplyVoltageSensor(coordinator),
         VevorProtocolSensor(coordinator),
+        VevorSignalStrengthSensor(coordinator),
+        ConnectionSourceSensor(coordinator),
     ]
 
     if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
@@ -421,6 +433,14 @@ class VevorHeaterOffsetSensor(VevorSensorBase):
     def available(self) -> bool:
         """Return whether a supported controller has supplied an offset."""
         return self.coordinator.protocol_mode != 7 and super().available
+
+
+class VevorSignalStrengthSensor(SignalStrengthSensorMixin, VevorSensorBase):
+    """Report the heater's last advertisement signal strength."""
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, "signal_strength", "Signal Strength")
 
 
 class VevorSupplyVoltageSensor(VevorSensorBase):

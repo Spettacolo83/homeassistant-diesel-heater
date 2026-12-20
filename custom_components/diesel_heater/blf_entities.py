@@ -16,6 +16,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import blf
 from .const import DOMAIN
+from .signal_strength import SignalStrengthSensorMixin
 
 if TYPE_CHECKING:
     from homeassistant.helpers.entity import Entity
@@ -272,5 +273,14 @@ def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Ent
             sensors.append(
                 BLFSensor(coordinator, "temperature", name, SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS)
             )
+        sensors.append(BLFSignalStrength(coordinator))
         return list(sensors)
     return []
+
+
+class BLFSignalStrength(SignalStrengthSensorMixin, BLFEntity, SensorEntity):
+    """Report the last advertisement signal strength for a BLF heater."""
+
+    def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
+        super().__init__(coordinator, "signal_strength", "Signal Strength")
+        self._attr_unique_id = f"{coordinator.address}_signal_strength"

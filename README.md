@@ -175,7 +175,14 @@ Full control over your heater including temperature, level, and mode selection:
 - Brief disconnections won't affect your automations
 - If unavailable persists, check the issues above
 
-**2. Enable Debug Logging**
+**2. Automatic Bluetooth recovery**
+> After repeated failed polls, the integration can reset the local USB or built-in adapter that actually served the heater, or restart the matching ESPHome proxy when that proxy exposes a unique restart button.
+- Leave **Automatically recover Bluetooth connection** on unless a reset would interrupt other devices you cannot spare
+- A proxy restart can briefly disconnect the proxy's other Bluetooth devices
+- Turn the option off in the heater's Bluetooth settings if you want to keep recovery manual
+- The **Bluetooth connection source** sensor shows which adapter or proxy last connected
+
+**3. Enable Debug Logging**
 > Add this to your `configuration.yaml` to see detailed connection logs:
 ```yaml
 logger:
@@ -296,6 +303,8 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Switch | `switch.diesel_heater_power` | Simple ON/OFF control |
 | Number | `number.diesel_heater_tank_capacity` | Set tank capacity for fuel estimation *(Config)* |
 | Sensor | Interior Temperature, Supply Voltage, Protocol | Controller telemetry and detected protocol |
+| Sensor | Signal Strength | Last advertisement RSSI, adapter or proxy, and last-seen time *(Diagnostic, disabled by default)* |
+| Sensor | Bluetooth connection source | Adapter or ESPHome proxy used by the last established heater connection *(Diagnostic)* |
 | Binary Sensor | Active, Connected | Heater activity and BLE connection *(Diagnostic)* |
 
 #### Established Air-Heater Entities (AA55, AA66, ABBA, CBFF, Hcalory, HeatGenie, Warm Drive)
@@ -609,7 +618,7 @@ This integration communicates via Bluetooth LE and supports ten protocol modes a
 | 3 | Turn ON/OFF | 0=OFF, 1=ON |
 | 4 | Set level or temperature | 1-10 (level) or 8-36 (temp) |
 | 10 | Time sync | 60 * hours + minutes |
-| 14 | Set language | 0=EN, 1=CN, 2=DE, 3=Silent, 4=RU |
+| 14 | Set language | 0=EN, 1=CN, 2=RU, 3=Silent, 4=DE, 5=TR, 6=KO |
 | 15 | Set temp unit | 0=Celsius, 1=Fahrenheit |
 | 16 | Set tank volume | 0-10 (index-based) |
 | 17 | Set pump type | 0-3 (16µl, 22µl, 28µl, 32µl) |

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from datetime import timedelta
 from secrets import token_hex
 
@@ -87,6 +88,13 @@ class MXRCoordinator(DataUpdateCoordinator):
         self.credentials = credentials
         self.session: MXRSession | None = None
         self._session_lock = asyncio.Lock()
+        self._recovery_connection_source: str | None = None
+        self._consecutive_failures = 0
+        self._stopping = False
+        self._recovery_task: asyncio.Task | None = None
+        self._last_internal_recovery_at = 0.0
+        self._internal_recovery_threshold = 2
+        self._internal_recovery_cooldown_s = 60.0
 
     @property
     def connected(self) -> bool:
@@ -99,34 +107,88 @@ class MXRCoordinator(DataUpdateCoordinator):
 
     async def _async_update_data(self) -> dict[int, int | bool]:
         async with self._session_lock:
+            if self._stopping:
+                raise UpdateFailed("The heater integration is unloading")
             try:
                 async with asyncio.timeout(27):
                     if not self.connected:
                         await self._disconnect()
                         session = self.session = make_session(self.hass, self.address, self.credentials)
                         await session.connect()
+                        from .adapter_recovery import connection_source
+
+                        self._recovery_connection_source = connection_source(session.client)
                         session.updated = lambda: self._received(session)
                     else:
                         session = self.session
                     assert session is not None
                     await session.poll()
+                    self._consecutive_failures = 0
                     return dict(session.values)
             except asyncio.CancelledError:
-                await self._disconnect()
+                await self._cleanup_failed_session()
                 raise
             except CONNECTION_ERRORS as err:
-                await self._disconnect()
+                await self._cleanup_failed_session()
+                self._consecutive_failures += 1
+                self._schedule_recovery()
                 raise UpdateFailed(str(err)) from err
 
+    def _schedule_recovery(self) -> None:
+        from .const import CONF_ADAPTER_RECOVERY
+
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+            return
+        if self._recovery_task is not None and not self._recovery_task.done():
+            return
+        if self._consecutive_failures < self._internal_recovery_threshold:
+            return
+        if time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s:
+            return
+        self._last_internal_recovery_at = time.time()
+        self._recovery_task = self.hass.async_create_task(self._async_recover_internally())
+
+    async def _async_recover_internally(self) -> bool:
+        from .adapter_recovery import recover_recorded_source
+        from .const import CONF_ADAPTER_RECOVERY
+
+        async with self._session_lock:
+            # A poll/control or unload can win the lock before this queued task.
+            if (
+                self._stopping
+                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True)
+                or self._consecutive_failures < self._internal_recovery_threshold
+            ):
+                return False
+            return await recover_recorded_source(
+                self.hass,
+                _LOGGER,
+                self.address,
+                self._recovery_connection_source,
+                self._consecutive_failures,
+                self._cleanup_failed_session,
+            )
+
     async def _disconnect(self) -> None:
-        session, self.session = self.session, None
+        session = self.session
         if session is not None:
-            await session.close()
+            try:
+                await session.close()
+            finally:
+                if session.client is None and self.session is session:
+                    self.session = None
+
+    async def _cleanup_failed_session(self) -> None:
+        """Retain a wedged client for retry without suppressing recovery."""
+        try:
+            await self._disconnect()
+        except CONNECTION_ERRORS as err:
+            _LOGGER.debug("Retaining MXR session after failed disconnect: %s", err)
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:
             session = self.session
-            if session is None or not session.connected or not self.last_update_success:
+            if self._stopping or session is None or not session.connected or not self.last_update_success:
                 raise HomeAssistantError("The heater's Bluetooth session is unavailable")
             if dp == wire.SETPOINT and session.values.get(wire.UNIT, 0) != 0:
                 raise HomeAssistantError("The heater must report Celsius before setting temperature")
@@ -138,6 +200,12 @@ class MXRCoordinator(DataUpdateCoordinator):
                 raise HomeAssistantError("The heater did not confirm the requested setting") from err
 
     async def async_shutdown(self) -> None:
+        self._stopping = True
+        recovery = self._recovery_task
+        if recovery is not None and not recovery.done():
+            recovery.cancel()
+            await asyncio.gather(recovery, return_exceptions=True)
+        self._recovery_task = None
         await super().async_shutdown()
         async with self._session_lock:
             await self._disconnect()
