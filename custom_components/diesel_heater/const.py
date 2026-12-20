@@ -482,3 +482,5 @@ def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
 
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"
+
+CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"

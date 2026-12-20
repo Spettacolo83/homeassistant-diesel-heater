@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import asyncio
-from contextlib import suppress
 from datetime import datetime
 from struct import pack
 from time import time_ns
 
-from bleak import BleakClient
 from bleak.exc import BleakError
 from bleak_retry_connector import establish_connection
 
 from . import mxr_protocol as wire
+from .ble_cleanup import CleanupBleakClient as BleakClient
+from .ble_cleanup import disconnect_client, finish_cleanup
 
 
 class MXRSession:
@@ -111,19 +111,31 @@ class MXRSession:
         await self.send(self.next_sequence(), wire.PAIR, self.credentials.pair_payload, key=None, flag=0)
         await asyncio.sleep(2)
 
-    async def close(self) -> None:
-        self.authenticated = False
-        self.updated = None
-        pending_tasks = list(self.tasks)
-        for task in pending_tasks:
-            task.cancel()
-        if pending_tasks:
-            await asyncio.gather(*pending_tasks, return_exceptions=True)
-        client, self.client = self.client, None
-        if client and client.is_connected:
-            with suppress(BleakError, OSError, TimeoutError):
-                async with asyncio.timeout(5):
-                    await client.disconnect()
+    async def close(self, *, confirm: bool = False) -> None:
+        """Finish owned-resource cleanup before propagating cancellation."""
+        async def cleanup():
+            self.authenticated = False
+            self.updated = None
+            pending_tasks = list(self.tasks)
+            for task in pending_tasks:
+                task.cancel()
+            if pending_tasks:
+                await asyncio.gather(*pending_tasks, return_exceptions=True)
+            client = self.client
+            if client is None:
+                return
+            try:
+                # A down radio link can still own an open BlueZ D-Bus socket.
+                await disconnect_client(client)
+            except (BleakError, OSError, TimeoutError):
+                if client.is_connected:
+                    raise
+            if client.is_connected:
+                raise wire.MXRError("The heater Bluetooth connection did not close")
+            if self.client is client:
+                self.client = None
+
+        await finish_cleanup(cleanup())
 
     def receive(self, _characteristic, data: bytes) -> None:
         if (envelope := self.frames.feed(data)) is None:
