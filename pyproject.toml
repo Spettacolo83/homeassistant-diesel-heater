@@ -1,6 +1,6 @@
 [project]
 name = "homeassistant-diesel-heater"
-version = "2.1.5b20"
+version = "2.1.5.1"
 description = "Home Assistant integration for Vevor/Hcalory/Sunster diesel heaters via BLE"
 requires-python = ">=3.12"
 license = {text = "MIT"}

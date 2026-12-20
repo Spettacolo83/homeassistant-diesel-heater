@@ -1815,7 +1815,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "serving it (likely remote proxy or no recent advertisement)",
                 self.address,
             )
-            await self._cleanup_connection()
+            await self._cleanup_blf_or_connection()
             return False
 
         hci_idx, mac = target
@@ -1837,7 +1837,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Drop our stale BleakClient so the next poll opens a fresh connection
         # against the just-reset HCI stack.
-        await self._cleanup_connection()
+        await self._cleanup_blf_or_connection()
 
         if recovered:
             self.hass.bus.async_fire(
@@ -1928,6 +1928,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 snapshot.update(blf_selected_mode=status.mode, blf_preferences=preferences)
             return snapshot
 
+    @ble_transaction
     async def async_control_blf(
         self, *, power: bool | None = None, mode: str | None = None,
         parameter: str | None = None, value: int | None = None,
@@ -3428,6 +3429,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Note: heater_offset is now read from byte 34 of the response,
         # so we don't overwrite it here. It shows what the heater reports.
+
+    async def _cleanup_blf_or_connection(self) -> None:
+        """Drop the client while holding the BLF lock when this is a BLF heater."""
+        if getattr(self, "_blf_candidate", False):
+            async with self._blf_lock:
+                await self._cleanup_connection()
+            return
+        await self._cleanup_connection()
 
     async def _cleanup_connection(self) -> None:
         """Finish client teardown before forgetting its owned resources."""
@@ -6241,8 +6250,5 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._auto_offset_unsub()
             self._auto_offset_unsub = None
 
-        if getattr(self, "_blf_candidate", False):
-            async with self._blf_lock:
-                await self._cleanup_connection()
         async with self.ble_operation():
-            await self._cleanup_connection()
+            await self._cleanup_blf_or_connection()

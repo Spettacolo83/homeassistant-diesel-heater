@@ -60,6 +60,33 @@ class TestSafeUpdateUniqueId:
         registry.async_remove.assert_called_once_with("sensor.duplicate_entity")
         registry.async_update_entity.assert_not_called()
 
+    def test_update_ignores_other_domain_unique_id(self):
+        """A matching unique_id in another integration must not delete this entity."""
+        registry = MagicMock()
+        current = MagicMock()
+        current.domain = "sensor"
+        current.platform = "diesel_heater"
+        registry.async_get.return_value = current
+        other = MagicMock()
+        other.unique_id = "new_uid"
+        other.entity_id = "sensor.other_integration"
+        other.domain = "sensor"
+        other.platform = "other_integration"
+        registry.entities = {"sensor.other_integration": other}
+
+        result = _safe_update_unique_id(
+            registry,
+            "sensor.duplicate_entity",
+            "corrupted_uid",
+            "new_uid",
+        )
+
+        assert result is True
+        registry.async_remove.assert_not_called()
+        registry.async_update_entity.assert_called_once_with(
+            "sensor.duplicate_entity", new_unique_id="new_uid"
+        )
+
     def test_update_handles_value_error(self):
         """Test graceful handling of unexpected ValueError."""
         registry = MagicMock()

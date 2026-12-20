@@ -155,6 +155,10 @@ async def async_setup_entry(hass, entry) -> bool:
         entry.runtime_data = coordinator
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     except (Exception, asyncio.CancelledError):
+        try:
+            await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+        except Exception:
+            _LOGGER.exception("Failed to unload MaXpeedingRods platforms after setup failed")
         await coordinator.async_shutdown()
         if getattr(entry, "runtime_data", None) is coordinator:
             del entry.runtime_data

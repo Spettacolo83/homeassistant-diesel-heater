@@ -32,6 +32,76 @@ from .mxr_protocol import MXR_CONFIG
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 from .coordinator import VevorHeaterCoordinator
 
+def _normalize_heater_id(value: str) -> str:
+    """Return a colon-free uppercase heater identifier."""
+    return value.replace("-", "").replace(":", "").upper()
+
+
+def _eligible_service_heaters(
+    hass: HomeAssistant, *, timer_only: bool = False
+) -> list[VevorHeaterCoordinator]:
+    """Return loaded heaters that a domain service may target."""
+    heaters: list[VevorHeaterCoordinator] = []
+    for config_entry in hass.config_entries.async_entries(DOMAIN):
+        coord = getattr(config_entry, "runtime_data", None)
+        if not isinstance(coord, VevorHeaterCoordinator):
+            continue
+        if timer_only and coord.protocol_mode not in (2, 4):
+            continue
+        heaters.append(coord)
+    return heaters
+
+
+def _select_service_heaters(
+    hass: HomeAssistant,
+    device_id: str | None,
+    *,
+    timer_only: bool = False,
+    missing_key: str = "no_heater_found",
+) -> list[VevorHeaterCoordinator]:
+    """Return the single heater a service call is allowed to target."""
+    heaters = _eligible_service_heaters(hass, timer_only=timer_only)
+    if device_id:
+        needle = _normalize_heater_id(device_id)
+        exact = [
+            coord
+            for coord in heaters
+            if _normalize_heater_id(coord.address) == needle
+        ]
+        matches = exact or [
+            coord
+            for coord in heaters
+            if needle and _normalize_heater_id(coord.address).endswith(needle)
+        ]
+        if len(matches) > 1:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="heater_target_ambiguous",
+                translation_placeholders={"device_id": device_id},
+            )
+        if not matches:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key=missing_key,
+                translation_placeholders={"device_id": device_id},
+            )
+        return matches
+    if len(heaters) == 1:
+        return heaters
+    if not heaters:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key=missing_key,
+            translation_placeholders={"device_id": "all"},
+        )
+    raise ServiceValidationError(
+        translation_domain=DOMAIN,
+        translation_key="heater_target_required",
+        translation_placeholders={"count": str(len(heaters))},
+    )
+
+
+
 DieselHeaterConfigEntry = ConfigEntry[VevorHeaterCoordinator]
 # Backwards compatibility alias for existing platform modules
 VevorHeaterConfigEntry = DieselHeaterConfigEntry
@@ -80,9 +150,7 @@ SERVICE_SET_TIMER_SCHEMA = vol.Schema({
 })
 
 SERVICE_RECOVER_BLUETOOTH_SCHEMA = vol.Schema({
-    # Optional: specify a specific adapter (hci0, hci1, ...). If omitted,
-    # all HCI adapters known to Home Assistant are recovered.
-    vol.Optional(ATTR_ADAPTER): cv.string,
+    vol.Required(ATTR_ADAPTER): cv.string,
 })
 
 PLATFORMS: list[Platform] = [
@@ -147,18 +215,44 @@ def _safe_update_unique_id(
 
     Returns True if the entity was updated or removed, False if skipped.
     """
-    # Check if target unique_id is already used by another entity
+    current = registry.async_get(entity_id)
+    current_domain = (
+        current.domain
+        if current is not None and isinstance(getattr(current, "domain", None), str)
+        else entity_id.split(".", 1)[0]
+    )
+    current_platform = (
+        current.platform
+        if current is not None and isinstance(getattr(current, "platform", None), str)
+        else DOMAIN
+    )
+    # Unique IDs are unique per platform, not across the whole registry.
     for existing in registry.entities.values():
-        if existing.unique_id == new_uid and existing.entity_id != entity_id:
-            # Target unique_id already exists — remove the corrupted entity
-            _LOGGER.info(
-                "Removing duplicate entity %s (unique_id %s conflicts with %s)",
-                entity_id,
-                old_uid,
-                existing.entity_id,
-            )
-            registry.async_remove(entity_id)
-            return True
+        if existing.unique_id != new_uid or existing.entity_id == entity_id:
+            continue
+        existing_domain = (
+            existing.domain
+            if isinstance(getattr(existing, "domain", None), str)
+            else existing.entity_id.split(".", 1)[0]
+        )
+        existing_platform = (
+            existing.platform
+            if isinstance(getattr(existing, "platform", None), str)
+            else None
+        )
+        if existing_domain != current_domain:
+            continue
+        if existing_platform not in (None, current_platform):
+            continue
+        # Target unique_id already exists — remove the corrupted entity
+        _LOGGER.info(
+            "Removing duplicate entity %s (unique_id %s conflicts with %s)",
+            entity_id,
+            old_uid,
+            existing.entity_id,
+        )
+        registry.async_remove(entity_id)
+        return True
 
     # Safe to update
     try:
@@ -251,6 +345,109 @@ def _migrate_entity_unique_ids(
                 break
 
 
+def _async_register_heater_services(hass: HomeAssistant) -> None:
+    """Register heater services even when setup is still retrying."""
+    # Register debug service (only once)
+    if not hass.services.has_service(DOMAIN, SERVICE_SEND_COMMAND):
+        async def async_send_command(call: ServiceCall) -> None:
+            """Handle send_command service call for debugging."""
+            command = call.data[ATTR_COMMAND]
+            argument = call.data[ATTR_ARGUMENT]
+            device_id = call.data.get(ATTR_DEVICE_ID)
+
+            _LOGGER.info(
+                "Service %s.%s called: command=%d, argument=%d, device_id=%s",
+                DOMAIN, SERVICE_SEND_COMMAND, command, argument, device_id
+            )
+
+            target_coords = _select_service_heaters(hass, device_id)
+
+            failures = []
+            for coord in target_coords:
+                _LOGGER.info("Sending command to heater: %s", coord.address)
+                try:
+                    if not await coord.async_send_raw_command(command, argument):
+                        failures.append(f"{coord.address}: command not confirmed")
+                except Exception as err:
+                    failures.append(f"{coord.address}: {err}")
+            if failures:
+                raise HomeAssistantError(
+                    "Command failed for " + ", ".join(failures)
+                    + f" ({len(target_coords) - len(failures)} confirmed)"
+                )
+
+        hass.services.async_register(
+            DOMAIN,
+            SERVICE_SEND_COMMAND,
+            async_send_command,
+            schema=SERVICE_SEND_COMMAND_SCHEMA,
+        )
+        _LOGGER.debug("Registered debug service: %s.%s", DOMAIN, SERVICE_SEND_COMMAND)
+
+    # Register set_timer service (only once, issue #48)
+    if not hass.services.has_service(DOMAIN, SERVICE_SET_TIMER):
+        async def async_set_timer(call: ServiceCall) -> None:
+            """Handle set_timer service call (AA55/AA66 encrypted only)."""
+            start_time_str = call.data[ATTR_START_TIME]
+            duration = call.data[ATTR_DURATION]
+            device_id = call.data.get(ATTR_DEVICE_ID)
+
+            # Parse start_time "HH:MM" to minutes from midnight
+            try:
+                parts = start_time_str.split(":")
+                if len(parts) != 2:
+                    raise ValueError("Invalid time format")
+                hours = int(parts[0])
+                minutes = int(parts[1])
+                if not (0 <= hours < 24 and 0 <= minutes < 60):
+                    raise ValueError("Hours must be 0-23, minutes 0-59")
+                start_minutes = hours * 60 + minutes
+            except (ValueError, IndexError) as err:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="invalid_time_format",
+                    translation_placeholders={"time": start_time_str},
+                ) from err
+
+            _LOGGER.info(
+                "Service %s.%s called: start=%s (%d min), duration=%d min, device_id=%s",
+                DOMAIN, SERVICE_SET_TIMER, start_time_str, start_minutes, duration, device_id
+            )
+
+            target_coords = _select_service_heaters(
+                hass,
+                device_id,
+                timer_only=True,
+                missing_key="no_timer_heater_found",
+            )
+
+            for coord in target_coords:
+                _LOGGER.info("Setting timer on heater: %s", coord.address)
+                try:
+                    async with coord.ble_operation():
+                        if not await coord.async_set_timer_start(start_minutes):
+                            raise HomeAssistantError("The timer start time was not confirmed")
+                        if not await coord.async_set_timer_duration(duration):
+                            raise HomeAssistantError("Start time accepted, but duration was not confirmed")
+                except Exception as err:
+                    raise HomeAssistantError(
+                        translation_domain=DOMAIN,
+                        translation_key="timer_set_failed",
+                        translation_placeholders={
+                            "address": coord.address,
+                            "error": str(err),
+                        },
+                    ) from err
+
+        hass.services.async_register(
+            DOMAIN,
+            SERVICE_SET_TIMER,
+            async_set_timer,
+            schema=SERVICE_SET_TIMER_SCHEMA,
+        )
+        _LOGGER.debug("Registered timer service: %s.%s", DOMAIN, SERVICE_SET_TIMER)
+
+
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Set up the Diesel Heater integration."""
     # Migrate storage files from old domain if they exist
@@ -266,7 +463,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     # ------------------------------------------------------------------
     if not hass.services.has_service(DOMAIN, SERVICE_RECOVER_BLUETOOTH):
         async def async_recover_bluetooth(call: ServiceCall) -> dict[str, Any]:
-            """Reset one or all BT adapters at kernel level."""
+            """Reset one named local Bluetooth adapter at kernel level."""
             try:
                 from bluetooth_adapters import get_adapters as _get_adapters
                 from bluetooth_auto_recovery import recover_adapter
@@ -276,7 +473,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                     "cannot recover the Bluetooth adapter from the integration"
                 ) from err
 
-            requested_adapter = call.data.get(ATTR_ADAPTER)
+            requested_adapter = call.data[ATTR_ADAPTER]
             try:
                 adapters_mgr = _get_adapters()
                 await adapters_mgr.refresh()
@@ -290,7 +487,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             for adapter_name, details in adapters.items():
                 if not adapter_name.startswith("hci"):
                     continue
-                if requested_adapter and adapter_name != requested_adapter:
+                if adapter_name != requested_adapter:
                     continue
                 try:
                     hci_idx = int(adapter_name[3:])
@@ -324,9 +521,10 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                     )
 
             if not results:
-                raise HomeAssistantError(
-                    "No HCI Bluetooth adapters found to recover"
-                    + (f" (filter: {requested_adapter})" if requested_adapter else "")
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="adapter_not_found",
+                    translation_placeholders={"adapter": requested_adapter},
                 )
 
             hass.bus.async_fire(
@@ -347,6 +545,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             SERVICE_RECOVER_BLUETOOTH,
         )
 
+    _async_register_heater_services(hass)
     return True
 
 
@@ -429,141 +628,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
             await coordinator.async_shutdown()
         raise
 
-    # Register debug service (only once)
-    if not hass.services.has_service(DOMAIN, SERVICE_SEND_COMMAND):
-        async def async_send_command(call: ServiceCall) -> None:
-            """Handle send_command service call for debugging."""
-            command = call.data[ATTR_COMMAND]
-            argument = call.data[ATTR_ARGUMENT]
-            device_id = call.data.get(ATTR_DEVICE_ID)
-
-            _LOGGER.info(
-                "Service %s.%s called: command=%d, argument=%d, device_id=%s",
-                DOMAIN, SERVICE_SEND_COMMAND, command, argument, device_id
-            )
-
-            # Find target heaters
-            target_coords = []
-            for config_entry in hass.config_entries.async_entries(DOMAIN):
-                coord = getattr(config_entry, "runtime_data", None)
-                if not isinstance(coord, VevorHeaterCoordinator):
-                    continue
-                if device_id:
-                    # Match by MAC address (last 5 chars or full address)
-                    if (device_id.upper() in coord.address.upper() or
-                        coord.address.upper().endswith(device_id.upper().replace(":", ""))):
-                        target_coords.append(coord)
-                else:
-                    # No device_id specified, send to all
-                    target_coords.append(coord)
-
-            if not target_coords:
-                raise ServiceValidationError(
-                    translation_domain=DOMAIN,
-                    translation_key="no_heater_found",
-                    translation_placeholders={"device_id": device_id or "all"},
-                )
-
-            failures = []
-            for coord in target_coords:
-                _LOGGER.info("Sending command to heater: %s", coord.address)
-                try:
-                    if not await coord.async_send_raw_command(command, argument):
-                        failures.append(f"{coord.address}: command not confirmed")
-                except Exception as err:
-                    failures.append(f"{coord.address}: {err}")
-            if failures:
-                raise HomeAssistantError(
-                    "Command failed for " + ", ".join(failures)
-                    + f" ({len(target_coords) - len(failures)} confirmed)"
-                )
-
-        hass.services.async_register(
-            DOMAIN,
-            SERVICE_SEND_COMMAND,
-            async_send_command,
-            schema=SERVICE_SEND_COMMAND_SCHEMA,
-        )
-        _LOGGER.debug("Registered debug service: %s.%s", DOMAIN, SERVICE_SEND_COMMAND)
-
-    # Register set_timer service (only once, issue #48)
-    if not hass.services.has_service(DOMAIN, SERVICE_SET_TIMER):
-        async def async_set_timer(call: ServiceCall) -> None:
-            """Handle set_timer service call (AA55/AA66 encrypted only)."""
-            start_time_str = call.data[ATTR_START_TIME]
-            duration = call.data[ATTR_DURATION]
-            device_id = call.data.get(ATTR_DEVICE_ID)
-
-            # Parse start_time "HH:MM" to minutes from midnight
-            try:
-                parts = start_time_str.split(":")
-                if len(parts) != 2:
-                    raise ValueError("Invalid time format")
-                hours = int(parts[0])
-                minutes = int(parts[1])
-                if not (0 <= hours < 24 and 0 <= minutes < 60):
-                    raise ValueError("Hours must be 0-23, minutes 0-59")
-                start_minutes = hours * 60 + minutes
-            except (ValueError, IndexError) as err:
-                raise ServiceValidationError(
-                    translation_domain=DOMAIN,
-                    translation_key="invalid_time_format",
-                    translation_placeholders={"time": start_time_str},
-                ) from err
-
-            _LOGGER.info(
-                "Service %s.%s called: start=%s (%d min), duration=%d min, device_id=%s",
-                DOMAIN, SERVICE_SET_TIMER, start_time_str, start_minutes, duration, device_id
-            )
-
-            # Find target heaters (same logic as send_command)
-            target_coords = []
-            for config_entry in hass.config_entries.async_entries(DOMAIN):
-                coord = getattr(config_entry, "runtime_data", None)
-                if not isinstance(coord, VevorHeaterCoordinator):
-                    continue
-                # Timer only supported on AA55/AA66 encrypted
-                if coord.protocol_mode not in (2, 4):
-                    continue
-                if device_id:
-                    if (device_id.upper() in coord.address.upper() or
-                        coord.address.upper().endswith(device_id.upper().replace(":", ""))):
-                        target_coords.append(coord)
-                else:
-                    target_coords.append(coord)
-
-            if not target_coords:
-                raise ServiceValidationError(
-                    translation_domain=DOMAIN,
-                    translation_key="no_timer_heater_found",
-                    translation_placeholders={"device_id": device_id or "all"},
-                )
-
-            for coord in target_coords:
-                _LOGGER.info("Setting timer on heater: %s", coord.address)
-                try:
-                    async with coord.ble_operation():
-                        if not await coord.async_set_timer_start(start_minutes):
-                            raise HomeAssistantError("The timer start time was not confirmed")
-                        if not await coord.async_set_timer_duration(duration):
-                            raise HomeAssistantError("Start time accepted, but duration was not confirmed")
-                except Exception as err:
-                    raise HomeAssistantError(
-                        translation_domain=DOMAIN,
-                        translation_key="timer_set_failed",
-                        translation_placeholders={
-                            "address": coord.address,
-                            "error": str(err),
-                        },
-                    ) from err
-
-        hass.services.async_register(
-            DOMAIN,
-            SERVICE_SET_TIMER,
-            async_set_timer,
-            schema=SERVICE_SET_TIMER_SCHEMA,
-        )
-        _LOGGER.debug("Registered timer service: %s.%s", DOMAIN, SERVICE_SET_TIMER)
+    _async_register_heater_services(hass)
 
     return True
 
