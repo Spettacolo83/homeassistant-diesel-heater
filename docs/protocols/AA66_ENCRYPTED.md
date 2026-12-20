@@ -26,7 +26,7 @@ remain the normal unencrypted eight-byte AA55 packets.
 | 17 | Four-level marker | 0xF0 on supported controllers |
 | 19-20 | Device time | Big-endian minutes since midnight |
 | 21-25 | Timer | Big-endian start and duration minutes, then enable flag |
-| 26 | Language | Controller value |
+| 26 | Language | `0` English, `1` Chinese, `2` Russian, `3` Silent, `4` German, `5` Turkish, `6` Korean |
 | 27 | Temperature unit | `0` Celsius, `1` Fahrenheit |
 | 28 | Tank volume | Controller value |
 | 29 | Pump type / RF433 | `20` RF433 off, `21` RF433 on, otherwise pump type |

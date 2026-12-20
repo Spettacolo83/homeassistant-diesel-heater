@@ -102,7 +102,9 @@ async def test_other_families_keep_legacy_mapping(mode):
     coordinator = create_mock_coordinator(mode)
     coordinator.data.update(language=2, cbff_language_mask=0)
     entity = VevorHeaterLanguageSelect(coordinator)
-    assert entity.options == ["English", "Chinese", "German", "Silent", "Russian"]
-    assert entity.current_option == "German"
+    assert entity.options == [
+        "English", "Chinese", "Russian", "Silent", "German", "Turkish", "Korean",
+    ]
+    assert entity.current_option == "Russian"
     await entity.async_select_option("German")
-    coordinator.async_set_language.assert_awaited_once_with(2)
+    coordinator.async_set_language.assert_awaited_once_with(4)

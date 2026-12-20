@@ -42,23 +42,30 @@ def _install_bt_stubs(adapters: dict, recover_result: bool = True):
     return adapters_mgr, recover_adapter
 
 
-def _patch_last_service_info(source_mac_or_proxy: str | None):
-    """Patch `coordinator.bluetooth.async_last_service_info` for this test.
+def _prepare_recovery(coordinator, source: str | None):
+    """Record the connection source used by recovery and keep HA lookups real."""
+    coordinator._recovery_connection_source = source
+    coordinator.hass.data = {}
+    coordinator.hass.config_entries.async_entries.return_value = []
+    coordinator.config_entry.data = {
+        **coordinator.config_entry.data,
+        "automatic_adapter_recovery": True,
+    }
 
-    Pass a local MAC string (uppercase) to simulate the heater being seen
-    via that local adapter, a proxy string (e.g. "ESP-xxx") to simulate a
-    remote scanner, or None to simulate no recent advertisement.
-    """
-    from custom_components.diesel_heater import coordinator as coord_module
+
+def _patch_last_service_info(source_mac_or_proxy: str | None):
+    """Patch last advertisement presence for recovery recency checks."""
+    from custom_components.diesel_heater import adapter_recovery as recovery_module
 
     if source_mac_or_proxy is None:
         return patch.object(
-            coord_module.bluetooth, "async_last_service_info", return_value=None
+            recovery_module.bluetooth, "async_last_service_info", return_value=None
         )
     info = MagicMock()
     info.source = source_mac_or_proxy
+    info.time = time.monotonic()
     return patch.object(
-        coord_module.bluetooth, "async_last_service_info", return_value=info
+        recovery_module.bluetooth, "async_last_service_info", return_value=info
     )
 
 
@@ -122,6 +129,7 @@ class TestAsyncRecoverInternally:
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         c.address = "11:22:33:44:55:66"
+        _prepare_recovery(c, "BB:BB:BB:BB:BB:BB")
 
         with _patch_last_service_info("BB:BB:BB:BB:BB:BB"):
             ok = self._run(c._async_recover_internally())
@@ -137,9 +145,10 @@ class TestAsyncRecoverInternally:
         })
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "11:22:33:44:55:66")
 
-        # Scanner source is a proxy name, not a local HCI MAC
-        with _patch_last_service_info("esphome-proxy-livingroom"):
+        # Recorded source is a proxy MAC with no matching restart button.
+        with _patch_last_service_info("11:22:33:44:55:66"):
             ok = self._run(c._async_recover_internally())
 
         assert ok is False
@@ -156,6 +165,7 @@ class TestAsyncRecoverInternally:
         })
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, None)
 
         with _patch_last_service_info(None):
             ok = self._run(c._async_recover_internally())
@@ -174,6 +184,7 @@ class TestAsyncRecoverInternally:
         })
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "CC:CC:CC:CC:CC:CC")
 
         with _patch_last_service_info("CC:CC:CC:CC:CC:CC"):
             self._run(c._async_recover_internally())
@@ -187,6 +198,7 @@ class TestAsyncRecoverInternally:
         c._cleanup_connection = AsyncMock()
         c.address = "99:99:99:99:99:99"
         c._consecutive_failures = 3
+        _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
 
         with _patch_last_service_info("AA:BB:CC:DD:EE:FF"):
             self._run(c._async_recover_internally())
@@ -207,6 +219,7 @@ class TestAsyncRecoverInternally:
         )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
 
         with _patch_last_service_info("AA:BB:CC:DD:EE:FF"):
             ok = self._run(c._async_recover_internally())
@@ -220,12 +233,33 @@ class TestAsyncRecoverInternally:
         recover_mock.side_effect = RuntimeError("hcidown failed")
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
 
         with _patch_last_service_info("AA:BB:CC:DD:EE:FF"):
             ok = self._run(c._async_recover_internally())
 
         assert ok is False
         c._cleanup_connection.assert_awaited_once()
+
+
+    def test_toggle_off_skips_recovery(self):
+        _, recover_mock = _install_bt_stubs({
+            "hci0": {"address": "AA:BB:CC:DD:EE:FF"},
+        })
+        c = create_mock_coordinator()
+        c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
+        c.config_entry.data["automatic_adapter_recovery"] = False
+        c._consecutive_failures = 5
+        c._last_internal_recovery_at = 0.0
+
+        assert c._should_auto_recover() is False
+        with _patch_last_service_info("AA:BB:CC:DD:EE:FF"):
+            ok = self._run(c._async_recover_internally())
+
+        assert ok is False
+        recover_mock.assert_not_awaited()
+        c._cleanup_connection.assert_not_awaited()
 
     def test_graceful_when_bluetooth_auto_recovery_module_absent(self):
         sys.modules.pop("bluetooth_auto_recovery", None)
@@ -236,8 +270,10 @@ class TestAsyncRecoverInternally:
 
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
+        _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
 
-        ok = self._run(c._async_recover_internally())
+        with _patch_last_service_info("AA:BB:CC:DD:EE:FF"):
+            ok = self._run(c._async_recover_internally())
 
         assert ok is False
         c._cleanup_connection.assert_not_called()

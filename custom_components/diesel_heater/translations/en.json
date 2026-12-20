@@ -106,7 +106,8 @@
           "external_temp_sensor": "External Temperature Sensor",
           "auto_offset_max": "Max Auto Offset (\u00b0C)",
           "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model"
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection"
         },
         "data_description": {
           "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20\u00b0C.",
@@ -117,7 +118,8 @@
           "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
           "auto_offset_max": "Maximum automatic offset in \u00b0C. Limits how much the temperature can be adjusted based on external sensor. Default: 5\u00b0C.",
           "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model."
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts."
         },
         "sections": {
           "fuel_rates": {
@@ -149,7 +151,7 @@
           },
           "connection_settings": {
             "name": "Connection settings",
-            "description": "Bluetooth connection policy and credentials for this heater."
+            "description": "Bluetooth credentials and automatic recovery for this heater."
           }
         }
       }
@@ -198,6 +200,9 @@
       },
       "supply_voltage": {
         "name": "Supply Voltage"
+      },
+      "signal_strength": {
+        "name": "Signal Strength"
       },
       "running_step": {
         "name": "Running Step"
@@ -273,6 +278,9 @@
       },
       "burnoff_hours": {
         "name": "Heat Hours Since Burn-off"
+      },
+      "bluetooth_connection_source": {
+        "name": "Bluetooth connection source"
       }
     },
     "binary_sensor": {

@@ -36,7 +36,7 @@ async def test_detected_family_options(mode, expected):
     if mode != 9:
         expected = expected | {"fuel_rates"}
     credentials = {"pin", "neo_password"}
-    connection = {"connection_settings"} if expected & credentials else set()
+    connection = {"connection_settings"}
     assert {k.schema for k in form["data_schema"].schema} == (expected - credentials) | connection
 
 
@@ -67,7 +67,7 @@ async def test_unloaded_entry_keeps_recovery_credentials_without_cronus_guess():
     f = flow(None)
     form = await f.async_step_init()
     keys = {k.schema for k in form["data_schema"].schema}
-    assert keys == set()
+    assert keys == {"connection_settings"}
     assert "cronus_heater_model" not in keys
 
 
@@ -82,7 +82,7 @@ async def test_saved_warm_drive_identity_recovers_password_without_coordinator()
 async def test_validated_protocol_overrides_stale_stored_identity():
     f = flow(9, data={"neo_controller_type": "air"})
     form = await f.async_step_init()
-    assert {k.schema for k in form["data_schema"].schema} == {"cronus_heater_model"}
+    assert {k.schema for k in form["data_schema"].schema} == {"cronus_heater_model", "connection_settings"}
 
 
 @pytest.mark.asyncio
@@ -107,7 +107,7 @@ async def test_vevor_never_shows_foreign_settings_even_if_stored(mode):
 async def test_unloaded_validated_neo_does_not_expose_aa_options():
     f = flow(None, data={"validated_protocol_mode": 0, "validated_neo_transport": True})
     f._config_entry.runtime_data = None
-    assert f._applicable_options() == COMMON | {"neo_password"}
+    assert f._applicable_options() == COMMON | {"neo_password", "automatic_adapter_recovery"}
 
 
 @pytest.mark.asyncio

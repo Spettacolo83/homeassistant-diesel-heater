@@ -449,7 +449,7 @@ class TestAsyncSetupEntry:
         async_add_entities.assert_called_once()
         call_args = async_add_entities.call_args[0][0]
         # Mode 1 creates only core sensors (21 core + altitude = 22)
-        assert len(call_args) == 22
+        assert len(call_args) == 24
 
     @pytest.mark.asyncio
     async def test_async_setup_entry_adds_warm_drive_motor_speed(self):
@@ -546,7 +546,7 @@ class TestAsyncSetupEntry:
         async_add_entities.assert_called_once()
         call_args = async_add_entities.call_args[0][0]
         # Mode 0 creates all sensors (21 core + altitude + 3 extended + 5 CBFF = 30)
-        assert len(call_args) == 22
+        assert len(call_args) == 24
 
     @pytest.mark.asyncio
     async def test_async_setup_entry_protocol_mode_2(self):
@@ -565,7 +565,7 @@ class TestAsyncSetupEntry:
         async_add_entities.assert_called_once()
         call_args = async_add_entities.call_args[0][0]
         # Mode 2 creates core + extended (21 + altitude + 3 = 25)
-        assert len(call_args) == 25
+        assert len(call_args) == 27
 
     @pytest.mark.asyncio
     async def test_async_setup_entry_protocol_mode_6(self):
@@ -584,7 +584,7 @@ class TestAsyncSetupEntry:
         async_add_entities.assert_called_once()
         call_args = async_add_entities.call_args[0][0]
         # Mode 6 creates all sensors (21 core + altitude + 3 extended + 5 CBFF = 30)
-        assert len(call_args) == 30
+        assert len(call_args) == 32
 
 
 # ---------------------------------------------------------------------------
