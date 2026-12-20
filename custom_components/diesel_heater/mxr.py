@@ -133,9 +133,13 @@ class MXRCoordinator(DataUpdateCoordinator):
         return session
 
     async def _disconnect(self) -> None:
-        if self.session is not None:
-            await self.session.close(confirm=self.release_between_polls)
-            self.session = None
+        session = self.session
+        if session is not None:
+            try:
+                await session.close()
+            finally:
+                if session.client is None and self.session is session:
+                    self.session = None
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:
