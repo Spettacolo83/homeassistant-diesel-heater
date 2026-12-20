@@ -123,3 +123,31 @@ def test_cbff_ventilation_never_uses_custom_rate():
     c._update_fuel_tracking(3600)
     assert c._total_fuel_consumed == 0
     assert c.data["hourly_fuel_consumption"] == 0
+
+
+@pytest.mark.asyncio
+async def test_neo_fan_rpm_toggle_stays_in_collapsed_fuel_section(monkeypatch):
+    class Section:
+        def __init__(self, schema, options):
+            self.schema, self.options = schema, options
+
+        def __call__(self, value):
+            return self.schema(value)
+
+    monkeypatch.setattr(config_flow, "section", Section)
+    f = flow(0, neo=True, data={"validated_neo_transport": True})
+    form = await f.async_step_init()
+    rates = next(v for k, v in form["data_schema"].schema.items() if k.schema == "fuel_rates")
+    assert rates.options == {"collapsed": True}
+    assert list(rates.schema.schema)[0].schema == "neo_fan_rpm_fuel"
+    assert rates.schema({})["neo_fan_rpm_fuel"] is True
+    assert all(k.schema != "neo_fan_rpm_fuel" for k in form["data_schema"].schema)
+
+    await f.async_step_init({
+        "preset_away_temp": 8,
+        "preset_comfort_temp": 21,
+        "connection_settings": {"neo_password": 100000000},
+        "fuel_rates": {"neo_fan_rpm_fuel": False},
+    })
+    saved = f.hass.config_entries.async_update_entry.call_args.kwargs["data"]
+    assert saved["neo_fan_rpm_fuel"] is False

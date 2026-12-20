@@ -92,6 +92,8 @@ from .const import (
     FORCE_TEMP_UNIT_FAHRENHEIT,
     DOMAIN,
     CONF_FUEL_RATES,
+    CONF_NEO_FAN_RPM_FUEL,
+    DEFAULT_NEO_FAN_RPM_FUEL,
     FUEL_CONSUMPTION_TABLE,
     HEATGENIE_SERVICE_UUID,
     HCALORY_MVP1_NOTIFY_UUID,
@@ -387,6 +389,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             "neo_run_type": None,
             "neo_min_target": None,
             "neo_max_target": None,
+            "neo_pump_min_raw": None,
+            "neo_pump_max_raw": None,
+            "neo_fan_min_rpm": None,
+            "neo_fan_max_rpm": None,
         }
 
         # Fuel consumption tracking (minimal)
@@ -1326,6 +1332,58 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Pump flow is mL per 1000 strokes in the Neo and Warm Drive apps.
         return frequency * flow_ml * 0.0036
 
+    def _neo_fan_rpm(self) -> int | None:
+        """Return the latest DZ06 Neo fan rpm from the runtime status frame."""
+        reply = getattr(self, "_neo_poll_reply", None)
+        if (
+            isinstance(reply, (bytes, bytearray))
+            and len(reply) >= 9
+            and reply[0] == 0x5A
+            and reply[1] == 0x25
+        ):
+            return int.from_bytes(reply[7:9], "big")
+        rpm = self.data.get("motor_speed")
+        return rpm if isinstance(rpm, int) else None
+
+    def _neo_fan_rpm_fuel_rate(self) -> float | None:
+        """Estimate L/h from live fan rpm when pump Hz is not usable.
+
+        The Sunster Neo and Warm Drive apps display fan rpm and the configured
+        pump and fan ranges. They do not convert rpm into fuel. This remains a
+        labelled estimate for controllers that never report a positive pump
+        field.
+        """
+        if not self.is_dz06_neo or self._neo_pump_fuel_rate() is not None:
+            return None
+        entry = getattr(self, "config_entry", None)
+        if getattr(entry, "data", {}).get(
+            CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
+        ) is False:
+            return None
+        flow_ml = WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type"))
+        rpm = self._neo_fan_rpm()
+        pump_min_raw = self.data.get("neo_pump_min_raw")
+        pump_max_raw = self.data.get("neo_pump_max_raw")
+        fan_min = self.data.get("neo_fan_min_rpm")
+        fan_max = self.data.get("neo_fan_max_rpm")
+        if (
+            flow_ml is None
+            or not isinstance(rpm, int)
+            or rpm <= 0
+            or not isinstance(pump_min_raw, int)
+            or not isinstance(pump_max_raw, int)
+            or not isinstance(fan_min, int)
+            or not isinstance(fan_max, int)
+            or pump_min_raw >= pump_max_raw
+            or fan_min <= 0
+            or fan_min >= fan_max
+        ):
+            return None
+        fraction = (rpm - fan_min) / (fan_max - fan_min)
+        fraction = min(1.0, max(0.0, fraction))
+        frequency = (pump_min_raw + fraction * (pump_max_raw - pump_min_raw)) / 10.0
+        return frequency * flow_ml * 0.0036
+
     def _cronus_fuel_rate(self) -> float:
         """Return the selected Cronus model's estimated current rate in L/h."""
         profile = self.cronus_fuel_profile
@@ -1439,6 +1497,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if neo_pump_rate is not None:
             return neo_pump_rate * elapsed_seconds / 3600.0
 
+        neo_fan_rate = self._neo_fan_rpm_fuel_rate()
+        if neo_fan_rate is not None:
+            return neo_fan_rate * elapsed_seconds / 3600.0
+
         power_level = self._fuel_tracking_level()
 
         # Issue #47: Hcalory doesn't report power level in Temperature mode
@@ -1477,10 +1539,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Calculate instantaneous consumption rate.
         neo_pump_rate = self._neo_pump_fuel_rate()
+        neo_fan_rate = self._neo_fan_rpm_fuel_rate()
         if self._protocol_mode == 9:
             hourly_consumption = self._cronus_fuel_rate()
         elif neo_pump_rate is not None:
             hourly_consumption = neo_pump_rate if self._is_running_for_tracking() else 0.0
+        elif neo_fan_rate is not None:
+            hourly_consumption = neo_fan_rate if self._is_running_for_tracking() else 0.0
         else:
             power_level = self._fuel_tracking_level()
 
@@ -1510,9 +1575,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             basis = (
                 "not_running" if not self._is_running_for_tracking()
                 else "pump_frequency" if neo_pump_rate is not None
+                else "fan_rpm_estimate" if neo_fan_rate is not None
                 else "reported_level_table" if level is not None
                 else "minimum_level_table_fallback"
             )
+            if self._is_running_for_tracking():
+                if neo_pump_rate is not None:
+                    self.data["fuel_estimate_source"] = "pump_frequency"
+                elif neo_fan_rate is not None:
+                    self.data["fuel_estimate_source"] = "fan_rpm_estimate"
+                else:
+                    self.data["fuel_estimate_source"] = "level_table"
             self._logger.debug(
                 "Neo fuel basis=%s raw_state=%s run_type=%s pump_hz=%s pump_type=%s "
                 "flow_ml_per_1000=%s cached_level=%s usable_level=%s rate_lph=%.6f "
@@ -2917,6 +2990,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     )
                 # Both APKs read the pump flow index from byte 16 of 5C16.
                 self.data["pump_type"] = data[16]
+                # Both APKs display 5C16 bytes 6-7 as min/max pump Hz / 10
+                # and bytes 8-11 as min/max fan rpm.
+                self.data["neo_pump_min_raw"] = data[6]
+                self.data["neo_pump_max_raw"] = data[7]
+                self.data["neo_fan_min_rpm"] = int.from_bytes(data[8:10], "big")
+                self.data["neo_fan_max_rpm"] = int.from_bytes(data[10:12], "big")
                 self._logger.debug(
                     "Neo pump config minimum_raw=%d maximum_raw=%d fan_min_rpm=%d "
                     "fan_max_rpm=%d pump_flow_index=%d",

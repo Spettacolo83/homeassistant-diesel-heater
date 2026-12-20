@@ -1487,3 +1487,113 @@ def test_neo_configuration_probe_does_not_persist_pump_evidence():
     h.hass = MagicMock()
     h._remember_neo_pump_frequency()
     h.hass.config_entries.async_update_entry.assert_not_called()
+
+
+def _htb1_config() -> bytearray:
+    """5C16 bounds reported by FarmerJack69's HTB1: 1.5-5.5 Hz, 1550-4500 rpm, 22 mL."""
+    frame = neo_config_response()
+    frame[6] = 15
+    frame[7] = 55
+    frame[8:10] = (1550).to_bytes(2, "big")
+    frame[10:12] = (4500).to_bytes(2, "big")
+    frame[16] = 1
+    return frame
+
+
+def _status_with_rpm(run_type: int, target: int, pump_tenths_hz: int, rpm: int, raw_state: int = 5) -> bytearray:
+    frame = _warm_drive_status(run_type, target, pump_tenths_hz, raw_state=raw_state)
+    frame[7:9] = rpm.to_bytes(2, "big")
+    return frame
+
+
+def test_5c16_stores_pump_and_fan_bounds() -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._notification_callback(FFF2, _htb1_config())
+
+    assert coordinator.data["neo_pump_min_raw"] == 15
+    assert coordinator.data["neo_pump_max_raw"] == 55
+    assert coordinator.data["neo_fan_min_rpm"] == 1550
+    assert coordinator.data["neo_fan_max_rpm"] == 4500
+    assert coordinator.data["pump_type"] == 1
+
+
+def test_neo_fan_rpm_estimate_used_when_pump_hz_stays_zero() -> None:
+    """HTB1-style frames keep pump Hz at 0, so fuel uses the labelled fan-rpm estimate."""
+    coordinator = coordinator_for_layout(True, name="Sunster Neo")
+    coordinator._total_fuel_consumed = 0.0
+    coordinator._daily_fuel_consumed = 0.0
+    coordinator._fuel_consumed_since_reset = 0.0
+    coordinator._update_fuel_remaining = MagicMock()
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, 4500))
+
+    assert coordinator.data["pump_frequency"] == 0.0
+    assert coordinator._neo_pump_fuel_rate() is None
+    assert coordinator._neo_fan_rpm_fuel_rate() == pytest.approx(0.4356)
+    assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.4356)
+
+    coordinator._update_fuel_tracking(3600)
+    assert coordinator.data["hourly_fuel_consumption"] == 0.44
+    assert coordinator.data["fuel_estimate_source"] == "fan_rpm_estimate"
+    assert coordinator._total_fuel_consumed == pytest.approx(0.4356)
+
+
+def test_neo_live_pump_hz_still_beats_fan_rpm_estimate() -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 25, 4500))
+
+    assert coordinator._neo_pump_fuel_rate() == pytest.approx(0.198)
+    assert coordinator._neo_fan_rpm_fuel_rate() is None
+    assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.198)
+
+
+def test_neo_fan_rpm_estimate_requires_controller_bounds_and_live_rpm() -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._notification_callback(FFF2, neo_config_response())
+    coordinator.data["pump_type"] = 1
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, 4500))
+    assert coordinator._neo_fan_rpm_fuel_rate() is None
+    assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.16)
+
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, 0))
+    assert coordinator._neo_fan_rpm_fuel_rate() is None
+    assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.16)
+
+
+@pytest.mark.parametrize(
+    ("rpm", "litres_per_hour"),
+    [(1550, 0.1188), (3025, 0.2772), (4500, 0.4356), (1200, 0.1188), (4800, 0.4356)],
+)
+def test_neo_fan_rpm_estimate_maps_and_clamps_controller_ranges(
+    rpm: int, litres_per_hour: float
+) -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, rpm))
+
+    assert coordinator._neo_fan_rpm_fuel_rate() == pytest.approx(litres_per_hour)
+
+
+def test_neo_fan_rpm_estimate_debug_basis_is_labelled() -> None:
+    coordinator = coordinator_for_layout(True)
+    coordinator._total_fuel_consumed = 0.0
+    coordinator._daily_fuel_consumed = 0.0
+    coordinator._fuel_consumed_since_reset = 0.0
+    coordinator._update_fuel_remaining = MagicMock()
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, 4500))
+    coordinator._update_fuel_tracking(60)
+
+    assert "basis=fan_rpm_estimate" in "\n".join(_debug_messages(coordinator))
+
+
+def test_neo_fan_rpm_estimate_can_be_turned_off() -> None:
+    coordinator = coordinator_for_layout(True, name="Sunster Neo")
+    coordinator.config_entry.data["neo_fan_rpm_fuel"] = False
+    coordinator._notification_callback(FFF2, _htb1_config())
+    coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, 4500))
+
+    assert coordinator._neo_fan_rpm_fuel_rate() is None
+    assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.16)
