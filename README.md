@@ -104,6 +104,8 @@ Monitor locally estimated fuel consumption for the established air-heater protoc
 
 For **Webasto Cronus Smart** controllers, the mobile protocol reports whether the controller is connected to an air or water heater, but does not report the attached heater model. Fuel-tracking entities are therefore disabled until the installed model is selected in the integration options. The available diesel profiles are Air Top Evo 40/55 and Thermo Top Evo 4/5 kW. Ventilation is tracked as zero fuel use; heating is an estimate from the model's documented modulation range, with the air-heater Boost and Eco modes using their documented mode behavior.
 
+On **Sunster Neo** and **Warm Drive** controllers, the estimate uses live pump frequency when the controller reports it. If that field stays at zero, the estimate maps the live fan speed across the controller's configured minimum and maximum pump and fan ranges. That fan-speed figure is an estimate, not a pump measurement. It is on by default and can be turned off under **Configure → Fuel estimates**.
+
 ### Heater Controls
 Full control over your heater including temperature, level, and mode selection:
 

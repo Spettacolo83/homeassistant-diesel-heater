@@ -646,8 +646,11 @@ class VevorHourlyFuelConsumptionSensor(VevorSensorBase):
     @property
     def extra_state_attributes(self) -> dict | None:
         """Do not imply a coarse session counter is an instantaneous flow meter."""
-        if self.coordinator.data.get("fuel_estimate_source") == "controller_session":
+        source = self.coordinator.data.get("fuel_estimate_source")
+        if source == "controller_session":
             return {"estimate_basis": "level_table"}
+        if source == "fan_rpm_estimate":
+            return {"estimate_basis": "fan_rpm"}
         return None
 
 

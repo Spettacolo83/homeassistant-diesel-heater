@@ -482,5 +482,8 @@ def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
 
 # Local per-heater estimate overrides, in litres per hour for each level.
 CONF_FUEL_RATES: Final = "fuel_rates"
+# Sunster Neo / Warm Drive fan-rpm estimate when pump Hz stays at zero.
+CONF_NEO_FAN_RPM_FUEL: Final = "neo_fan_rpm_fuel"
+DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
 CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"
