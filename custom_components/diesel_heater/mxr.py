@@ -126,10 +126,10 @@ class MXRCoordinator(DataUpdateCoordinator):
                     self._consecutive_failures = 0
                     return dict(session.values)
             except asyncio.CancelledError:
-                await self._disconnect()
+                await self._cleanup_failed_session()
                 raise
             except CONNECTION_ERRORS as err:
-                await self._disconnect()
+                await self._cleanup_failed_session()
                 self._consecutive_failures += 1
                 self._schedule_recovery()
                 raise UpdateFailed(str(err)) from err
@@ -166,7 +166,7 @@ class MXRCoordinator(DataUpdateCoordinator):
                 self.address,
                 self._recovery_connection_source,
                 self._consecutive_failures,
-                self._disconnect,
+                self._cleanup_failed_session,
             )
 
     async def _disconnect(self) -> None:
@@ -177,6 +177,13 @@ class MXRCoordinator(DataUpdateCoordinator):
             finally:
                 if session.client is None and self.session is session:
                     self.session = None
+
+    async def _cleanup_failed_session(self) -> None:
+        """Retain a wedged client for retry without suppressing recovery."""
+        try:
+            await self._disconnect()
+        except CONNECTION_ERRORS as err:
+            _LOGGER.debug("Retaining MXR session after failed disconnect: %s", err)
 
     async def async_write(self, dp: int, value: int | bool) -> None:
         async with self._session_lock:

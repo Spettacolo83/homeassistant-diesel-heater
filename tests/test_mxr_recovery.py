@@ -1,4 +1,5 @@
 """Serialize, recheck and cancel MaXpeedingRods recovery."""
+
 import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -9,11 +10,15 @@ from custom_components.diesel_heater import adapter_recovery, mxr
 
 from . import conftest  # noqa: F401
 
+pytestmark = pytest.mark.parametrize("variant_policy", [(3, False), (3, True), (4, False), (4, True)])
 
-def coordinator():
+
+def coordinator(version=3, release=False):
     c = mxr.MXRCoordinator.__new__(mxr.MXRCoordinator)
     c.hass = SimpleNamespace(async_create_task=asyncio.create_task)
-    c.config_entry = SimpleNamespace(data={})
+    c.config_entry = SimpleNamespace(data={"connection_policy": "release_between_polls" if release else "persistent"})
+    c.release_between_polls = release
+    c.credentials = SimpleNamespace(version=version)
     c.address = "AA:BB:CC:DD:EE:FF"
     c._session_lock = asyncio.Lock()
     c._stopping = False
@@ -27,8 +32,8 @@ def coordinator():
     return c
 
 
-async def test_recovery_waits_for_controls_and_rechecks_success(monkeypatch):
-    c = coordinator()
+async def test_recovery_waits_for_controls_and_rechecks_success(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
     recover = AsyncMock(return_value=True)
     monkeypatch.setattr(adapter_recovery, "recover_recorded_source", recover)
     async with c._session_lock:
@@ -40,8 +45,8 @@ async def test_recovery_waits_for_controls_and_rechecks_success(monkeypatch):
     recover.assert_not_awaited()
 
 
-async def test_only_one_recovery_task_is_scheduled(monkeypatch):
-    c = coordinator()
+async def test_only_one_recovery_task_is_scheduled(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
     recover = AsyncMock(return_value=True)
     monkeypatch.setattr(adapter_recovery, "recover_recorded_source", recover)
     async with c._session_lock:
@@ -54,8 +59,8 @@ async def test_only_one_recovery_task_is_scheduled(monkeypatch):
     recover.assert_awaited_once()
 
 
-async def test_shutdown_cancels_queued_recovery(monkeypatch):
-    c = coordinator()
+async def test_shutdown_cancels_queued_recovery(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
     recover = AsyncMock(return_value=True)
     monkeypatch.setattr(adapter_recovery, "recover_recorded_source", recover)
     await c._session_lock.acquire()
@@ -70,16 +75,20 @@ async def test_shutdown_cancels_queued_recovery(monkeypatch):
     assert c._recovery_task is None
 
 
-async def test_shutdown_cancels_running_recovery_and_closes_session(monkeypatch):
-    c = coordinator()
+async def test_shutdown_cancels_running_recovery_and_closes_session(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
     started = asyncio.Event()
+
     async def recover(*args):
         started.set()
         await asyncio.Event().wait()
+
     monkeypatch.setattr(adapter_recovery, "recover_recorded_source", recover)
     s = SimpleNamespace(client=object())
+
     async def close():
         s.client = None
+
     s.close = AsyncMock(side_effect=close)
     c.session = s
     c._schedule_recovery()
@@ -90,8 +99,8 @@ async def test_shutdown_cancels_running_recovery_and_closes_session(monkeypatch)
 
 
 @pytest.mark.parametrize("stopping", [False, True])
-async def test_disabled_or_unloaded_coordinator_cannot_reset(monkeypatch, stopping):
-    c = coordinator()
+async def test_disabled_or_unloaded_coordinator_cannot_reset(monkeypatch, stopping, variant_policy):
+    c = coordinator(*variant_policy)
     c._stopping = stopping
     c.config_entry.data["automatic_adapter_recovery"] = False
     recover = AsyncMock()
@@ -100,3 +109,32 @@ async def test_disabled_or_unloaded_coordinator_cannot_reset(monkeypatch, stoppi
     assert c._recovery_task is None
     assert await c._async_recover_internally() is False
     recover.assert_not_awaited()
+
+
+async def test_failed_disconnect_does_not_block_proxy_recovery(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
+    s = SimpleNamespace(client=object(), close=AsyncMock(side_effect=OSError("proxy busy")))
+    c.session = s
+
+    async def recover(*args):
+        await args[-1]()
+        return True
+
+    recovery = AsyncMock(side_effect=recover)
+    monkeypatch.setattr(adapter_recovery, "recover_recorded_source", recovery)
+    assert await c._async_recover_internally() is True
+    recovery.assert_awaited_once()
+    assert c.session is s
+    s.close.assert_awaited_once()
+
+
+async def test_failed_cleanup_still_counts_poll_failure(monkeypatch, variant_policy):
+    c = coordinator(*variant_policy)
+    c._consecutive_failures = 1
+    s = SimpleNamespace(connected=False, client=object(), close=AsyncMock(side_effect=OSError("busy")))
+    c.session = s
+    c._schedule_recovery = lambda: None
+    with pytest.raises(mxr.UpdateFailed):
+        await c._async_update_data()
+    assert c._consecutive_failures == 2
+    assert c.session is s
