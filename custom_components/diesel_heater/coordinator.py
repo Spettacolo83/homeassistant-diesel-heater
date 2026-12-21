@@ -173,6 +173,10 @@ from .fuel import SessionFuel, fuel_rate_for_level
 
 _LOGGER = logging.getLogger(__name__)
 
+# Consecutive failed disconnects of a still-connected client before cleanup
+# gives up on it, so a dead client cannot block every reconnect attempt.
+MAX_CLEANUP_DISCONNECT_FAILURES = 3
+
 
 class _HeaterLoggerAdapter(logging.LoggerAdapter):
     """Logger adapter that prefixes messages with heater ID."""
@@ -3461,7 +3465,28 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         self._logger.debug("Could not stop notifications: %s", err)
             finally:
                 if client is not None:
-                    await disconnect_client(client)
+                    try:
+                        await disconnect_client(client)
+                    except Exception as err:
+                        # Keep a still-connected client so the next cleanup can
+                        # retry its disconnect, but never indefinitely: a client
+                        # whose link is already down (or that keeps failing) has
+                        # nothing left to release, and retaining it makes every
+                        # reconnect attempt fail in this same cleanup.
+                        failures = getattr(self, "_cleanup_disconnect_failures", 0) + 1
+                        self._cleanup_disconnect_failures = failures
+                        if client.is_connected and failures < MAX_CLEANUP_DISCONNECT_FAILURES:
+                            self._logger.debug(
+                                "Disconnect failed (attempt %d), keeping client for retry: %r",
+                                failures, err,
+                            )
+                            raise
+                        self._logger.warning(
+                            "Dropping BLE client after failed disconnect "
+                            "(attempt %d, still connected: %s): %r",
+                            failures, client.is_connected, err,
+                        )
+            self._cleanup_disconnect_failures = 0
             self._neo_receive_buffer = bytearray()
             self._neo_receive_at = 0.0
             self._fdik_session_verified = False
