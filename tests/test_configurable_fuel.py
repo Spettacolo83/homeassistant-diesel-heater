@@ -139,7 +139,7 @@ async def test_neo_fan_rpm_toggle_stays_in_collapsed_fuel_section(monkeypatch):
     form = await f.async_step_init()
     rates = next(v for k, v in form["data_schema"].schema.items() if k.schema == "fuel_rates")
     assert rates.options == {"collapsed": True}
-    assert list(rates.schema.schema)[0].schema == "neo_fan_rpm_fuel"
+    assert {key.schema for key in rates.schema.schema} == {"neo_fan_rpm_fuel", "pump_delivery_ul"}
     assert rates.schema({})["neo_fan_rpm_fuel"] is True
     assert all(k.schema != "neo_fan_rpm_fuel" for k in form["data_schema"].schema)
 
