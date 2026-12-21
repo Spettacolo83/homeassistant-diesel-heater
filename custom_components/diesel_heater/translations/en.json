@@ -5,6 +5,24 @@
     },
     "command_failed": {
       "message": "Failed to send command to heater {address}: {error}"
+    },
+    "heater_target_required": {
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+    },
+    "heater_target_ambiguous": {
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+    },
+    "adapter_not_found": {
+      "message": "No local Bluetooth adapter named {adapter} was found"
+    },
+    "no_timer_heater_found": {
+      "message": "No matching timer-capable heater found for device: {device_id}"
+    },
+    "invalid_time_format": {
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+    },
+    "timer_set_failed": {
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {

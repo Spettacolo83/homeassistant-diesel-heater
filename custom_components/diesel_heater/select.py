@@ -57,7 +57,7 @@ async def async_setup_entry(
 
         async_add_entities([
             MXRSelect(entry.runtime_data, wire.MODE, "mxr_mode", ["smart", "auto"]),
-            MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3", "4", "5"]),
+            MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3"]),
         ])
         return
 

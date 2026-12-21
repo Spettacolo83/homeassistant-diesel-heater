@@ -12,7 +12,7 @@
 
 > This is a maintained fork of the original [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), enhanced with HACS 2.0+ compatibility, multi-brand support, and additional improvements.
 
-Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, Webasto ThermoConnect Cronus, and FDIK A5.0 controllers using the six-byte protocol.
+Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, Webasto ThermoConnect Cronus, FDIK A5.0, Belief/JP, and MaXpeedingRods controllers.
 
 ## Features
 
@@ -21,11 +21,11 @@ Control supported diesel air and water heaters from Home Assistant via Bluetooth
 - ⚙️ **Mode Selection** - Select the modes supported by the detected controller
 - 📊 **Protocol-backed Sensors** - Monitor the values supplied by the controller
 - ⛽ **Fuel Consumption Tracking** - Local estimates for the established air-heater protocols
-  - Hourly consumption rate (L/h) - real-time instantaneous rate
+  - Hourly consumption rate (L/h) - local estimate, not a measured pump reading
   - Daily consumption (L) - automatically resets at midnight
   - Total consumption (L) - lifetime tracking
 - 🔌 **Bluetooth LE** - Direct local connection, no cloud required
-- ⚡ **Real-time Updates** - 30-second polling interval
+- ⚡ **Real-time Updates** - 15-second polling interval, 5 seconds for Hcalory
 - 💾 **Data Persistence** - Fuel consumption data saved across restarts
 - 🌐 **Multi-Protocol Support** - Protocol-specific coverage for the supported controller families
 - 🛠️ **Conditional Controls** - Configuration, calibration, timers, and unit settings are created only when supported by the active protocol
@@ -284,7 +284,7 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Controller family | Additional controls and entities | Important limits |
 |---|---|---|
 | AA55 / AA66 | Established air-heater baseline and existing local auto-offset | No encrypted-controller configuration, timer, component bits, or intake/outlet probes |
-| AA55 Encrypted | Baseline, Temperature Offset, Backlight, and Timer | No Language, Pump Type, Tank Volume, or unit switches |
+| AA55 Encrypted | Baseline, Temperature Offset, Backlight, Timer, and Language when the controller reports it | Pump Type, Tank Volume, and unit switches follow the reported controller fields |
 | AA66 Encrypted | Baseline, Temperature Offset, Backlight, Timer, Language, Pump Type, Tank Volume, Auto Start/Stop, Temperature Unit, Altitude Unit, and controller-advertised ventilation | Extended telemetry and ventilation are limited to the reported controller fields |
 | ABBA / HeaterCC | Baseline, Auto Start/Stop, Temperature Unit, Altitude Unit, High Altitude, and ventilation when the controller supports it | Level changes are relative controller steps; no timer, component bits, or intake/outlet probes |
 | CBFF / Sunster | Baseline, extended telemetry, controller-supported Language, Pump Type, Tank Volume, Auto Start/Stop, Temperature Unit, Altitude Unit, controller-advertised ventilation, and CBFF diagnostics | No component bits or intake/outlet probes |
@@ -599,14 +599,14 @@ content: |
 
 ## Protocol Details
 
-This integration communicates via Bluetooth LE and supports ten protocol modes across the AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, ThermoConnect, and FDIK families. See the [protocol reference](docs/protocols/README.md) for the validated transport, frame, and command details.
+This integration communicates via Bluetooth LE and supports the AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, ThermoConnect, FDIK, Belief/JP, Warm Drive, and MaXpeedingRods families. See the [protocol reference](docs/protocols/README.md) for the validated transport, frame, and command details.
 
 ### AA55/AA66 Protocol (AirHeaterBLE heaters)
 
 - **Service UUID**: `0000ffe0-0000-1000-8000-00805f9b34fb`
 - **Characteristic UUID**: `0000ffe1` (read/write/notify)
 - **Variants**: AA55 (18/20-byte), AA66 (20-byte), encrypted (48-byte) and unencrypted
-- **Encryption**: XOR with the 8-byte key `12345678`
+- **Encryption**: XOR with the 8-byte ASCII key `password`
 - **Default Passkey**: `1234` (configurable)
 
 #### AA55/AA66 Commands
