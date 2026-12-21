@@ -6,7 +6,7 @@
 ## Transport and encryption
 
 Encrypted AA55 uses the AA-family FFE0/FFE1 transport and sends 48-byte status
-notifications. Every byte is XORed with the repeating ASCII key `12345678`.
+notifications. Every byte is XORed with the repeating ASCII key `password`.
 The integration decrypts the notification before checking its inner `AA 55`
 header. Commands remain the normal unencrypted eight-byte AA55 packets.
 

@@ -34,7 +34,7 @@ async def test_mxr_platform_setup_without_generic_protocol_mode(platform, transp
         assert all(isinstance(entity, MXRSelect) for entity in entities)
         assert [entity.dp for entity in entities] == [wire.MODE, wire.LEVEL]
         assert [entity._attr_options for entity in entities] == [
-            ["smart", "auto"], ["1", "2", "3", "4", "5"],
+            ["smart", "auto"], ["1", "2", "3"],
         ]
     else:
         assert [type(entity) for entity in entities] == [MXRExchanger, MXRProtocol, MXRSignalStrength, ConnectionSourceSensor]

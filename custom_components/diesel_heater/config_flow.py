@@ -255,7 +255,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
                 ),
                 }.items()
-                if errors and str(key) == (
+                if str(key) == (
                     CONF_NEO_PASSWORD if _is_warm_drive_device(self._discovery_info) else CONF_PIN
                 )
             }),
@@ -273,7 +273,11 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         address = self._discovery_info.address
         errors = {}
         if user_input is not None:
-            info = bluetooth.async_last_service_info(self.hass, address)
+            info = (
+                bluetooth.async_last_service_info(self.hass, address)
+                if getattr(self, "hass", None) is not None
+                else None
+            )
             identity = wire.identity_from_advertisement(info)
             if identity is None:
                 errors["base"] = "mxr_not_in_range"
@@ -330,14 +334,15 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 }
                 return await self.async_step_confirm()
 
-            return self.async_create_entry(
-                title=f"Vevor Heater {address[-5:].replace(':', '')}",
-                data={
-                    CONF_ADDRESS: address,
-                    CONF_PIN: user_input.get(CONF_PIN, DEFAULT_PIN),
-                    CONF_NEO_PASSWORD: user_input.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD),
-                },
+            info = (
+                bluetooth.async_last_service_info(self.hass, address)
+                if getattr(self, "hass", None) is not None
+                else None
             )
+            if info is not None and _is_likely_heater(info):
+                self._discovery_info = info
+                return await self.async_step_confirm()
+            return await self.async_step_manual()
 
         # Get current bluetooth devices
         current_addresses = self._async_current_ids()
@@ -418,6 +423,15 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         data={CONF_ADDRESS: address, CONF_BLF: True},
                     )
 
+                info = (
+                    bluetooth.async_last_service_info(self.hass, address)
+                    if getattr(self, "hass", None) is not None
+                    else None
+                )
+                if info is not None and wire.identity_from_advertisement(info) is not None:
+                    self._discovery_info = info
+                    return await self.async_step_mxr()
+
                 data = {
                     CONF_ADDRESS: address,
                     CONF_PIN: user_input.get(CONF_PIN, DEFAULT_PIN),
@@ -450,7 +464,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
                 ),
                 }.items()
-                if str(key) in (CONF_ADDRESS, CONF_BLF) or errors.get("base")
+                if str(key) in (CONF_ADDRESS, CONF_BLF, CONF_PIN, CONF_NEO_PASSWORD)
             }),
             errors=errors,
             description_placeholders={
@@ -485,8 +499,9 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         """Use detected transport capabilities, not a configured field's presence."""
         coordinator = getattr(self.config_entry, "runtime_data", None)
         mode = getattr(coordinator, "protocol_mode", None)
-        if coordinator is None:
+        if coordinator is None or getattr(coordinator, "protocol_mode", None) is None:
             mode = self.config_entry.data.get("validated_protocol_mode")
+            coordinator = None
         if (
             mode in (PROTOCOL_MODE_FDIK, BLF_PROTOCOL)
             or self.config_entry.data.get(CONF_BLF) is True
@@ -516,6 +531,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             keys.add(CONF_FORCE_TEMP_UNIT)
         if known and not neo and mode != 9:
             keys.add(CONF_FUEL_RATES)
+        # A first setup retry may not yet have a validated family. Still allow
+        # the stored connection credentials to be repaired.
+        if coordinator is None and not known and not neo:
+            if CONF_PIN in self.config_entry.data:
+                keys.add(CONF_PIN)
+            if (
+                CONF_NEO_PASSWORD in self.config_entry.data
+                and self.config_entry.data.get("validated_neo_transport") is True
+            ):
+                keys.add(CONF_NEO_PASSWORD)
         if neo:
             keys.add(CONF_NEO_FAN_RPM_FUEL)
         return keys

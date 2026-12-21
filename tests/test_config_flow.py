@@ -619,23 +619,30 @@ class TestUserStep:
 
     async def test_select_device_creates_entry(self):
         flow = VevorHeaterConfigFlow()
+        flow._discovered_devices[MOCK_ADDRESS] = _make_ble_discovery()
 
         result = await flow.async_step_user(
             user_input={CONF_ADDRESS: MOCK_ADDRESS, CONF_PIN: DEFAULT_PIN}
         )
 
-        assert result["type"] == "create_entry"
-        assert result["data"][CONF_ADDRESS] == MOCK_ADDRESS
-        assert result["data"][CONF_PIN] == DEFAULT_PIN
+        assert result["type"] == "form"
+        assert result["step_id"] == "confirm"
+        entry = await flow.async_step_confirm({CONF_PIN: DEFAULT_PIN})
+        assert entry["type"] == "create_entry"
+        assert entry["data"][CONF_ADDRESS] == MOCK_ADDRESS
+        assert entry["data"][CONF_PIN] == DEFAULT_PIN
 
     async def test_select_device_default_pin(self):
         flow = VevorHeaterConfigFlow()
+        flow._discovered_devices[MOCK_ADDRESS] = _make_ble_discovery()
 
         result = await flow.async_step_user(
             user_input={CONF_ADDRESS: MOCK_ADDRESS}
         )
 
-        assert result["data"][CONF_PIN] == DEFAULT_PIN
+        assert result["step_id"] == "confirm"
+        entry = await flow.async_step_confirm({})
+        assert entry["data"][CONF_PIN] == DEFAULT_PIN
 
     async def test_select_device_already_configured_aborts(self):
         flow = VevorHeaterConfigFlow()
@@ -999,7 +1006,7 @@ async def test_discovery_only_offers_its_protocol_credential(name, credential):
     flow._discovery_info.service_uuids = []
     flow._discovery_info.address = MOCK_ADDRESS
     result = await flow.async_step_confirm()
-    assert not result["data_schema"].schema
+    assert {str(key) for key in result["data_schema"].schema} == {credential}
     flow._validate_credentials = AsyncMock(return_value=False)
     retry = await flow.async_step_confirm({})
     assert {str(key) for key in retry["data_schema"].schema} == {credential}
@@ -1063,3 +1070,17 @@ async def test_credential_probe_cleans_up_failed_connection():
         assert not await VALIDATE_CREDENTIALS(flow, {CONF_ADDRESS: MOCK_ADDRESS})
     coordinator._send_command.assert_not_awaited()
     coordinator.async_shutdown.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_user_step_does_not_create_unvalidated_entry():
+    flow = VevorHeaterConfigFlow()
+    flow.hass = MagicMock()
+    flow.context = {}
+    with patch(
+        "custom_components.diesel_heater.config_flow.bluetooth"
+    ) as mock_bt:
+        mock_bt.async_last_service_info.return_value = None
+        result = await flow.async_step_user({CONF_ADDRESS: MOCK_ADDRESS})
+    assert result["type"] == "form"
+    assert result["step_id"] == "manual"

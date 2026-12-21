@@ -269,11 +269,20 @@ async def test_cross_task_coordinator_refresh_runs_after_operation_release():
 
 
 @pytest.mark.asyncio
-async def test_recovery_and_shutdown_wait_for_operation_without_connecting():
+@pytest.mark.parametrize("release", [False, True])
+@pytest.mark.parametrize("blf", [False, True])
+async def test_recovery_and_shutdown_wait_for_operation_without_connecting(release, blf):
     h = heater()
     scheduler = h._ble_operation_lock
+    h._release_between_polls = release
+    h._blf_candidate = blf
+    h._blf_lock = asyncio.Lock()
     h._ensure_connected = AsyncMock()
-    h._cleanup_connection = AsyncMock()
+    async def assert_cleanup_lock():
+        assert scheduler.owned_by_current_task()
+        assert h._blf_lock.locked() is blf
+
+    h._cleanup_connection = AsyncMock(side_effect=assert_cleanup_lock)
     h._auto_offset_unsub = None
     async with scheduler.operation():
         task = asyncio.create_task(h.async_shutdown())

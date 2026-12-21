@@ -110,3 +110,12 @@ async def test_unloaded_validated_neo_does_not_expose_aa_options():
     assert f._applicable_options() == COMMON | {
         "neo_password", "connection_policy", "automatic_adapter_recovery", "neo_fan_rpm_fuel",
     }
+
+
+@pytest.mark.asyncio
+async def test_retry_without_family_can_repair_stored_pin():
+    f = flow(None, data={"pin": 4321})
+    f._config_entry.runtime_data = None
+    form = await f.async_step_init()
+    assert {k.schema for k in form["data_schema"].schema} == {"connection_settings"}
+
