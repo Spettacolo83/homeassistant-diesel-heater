@@ -162,3 +162,75 @@ async def test_cancelled_coordinator_cleanup_finishes_dead_proxy_then_propagates
         await task
     assert h._client is None
     assert c.is_connected is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("attempts", [1, 3, 5])
+async def test_repeated_failed_disconnect_never_abandons_live_client(attempts):
+    h = create_mock_coordinator()
+    c = SimpleNamespace(is_connected=True, disconnect=AsyncMock(side_effect=TimeoutError("still live")))
+    h._client = c
+    h._active_char_uuid = None
+    for _ in range(attempts):
+        with pytest.raises(TimeoutError):
+            await h._cleanup_connection()
+        assert h._client is c
+    assert c.is_connected is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("operation", ["cleanup", "shutdown", "recovery"])
+async def test_slot_settle_timeout_after_link_closed_does_not_block(operation):
+    h = create_mock_coordinator()
+    c = SimpleNamespace(is_connected=False, disconnect=AsyncMock(side_effect=TimeoutError("slot settle")))
+    h._client = c
+    h._auto_offset_unsub = None
+    if operation == "cleanup":
+        await h._cleanup_connection()
+    elif operation == "shutdown":
+        await h.async_shutdown()
+    else:
+        await recover_recorded_source(h.hass, h._logger, h.address, None, 4, h._cleanup_connection)
+    assert h._client is None
+    c.disconnect.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_disconnect_retry_can_finish_once_link_is_confirmed_down():
+    h = create_mock_coordinator()
+    c = SimpleNamespace(is_connected=True, disconnect=AsyncMock(side_effect=TimeoutError()))
+    h._client = c
+    h._active_char_uuid = None
+    with pytest.raises(TimeoutError):
+        await h._cleanup_connection()
+    assert h._client is c
+    c.is_connected = False
+    await h._cleanup_connection()
+    assert h._client is None
+
+
+@pytest.mark.asyncio
+async def test_cancelled_cleanup_finishes_closed_link_timeout_then_propagates():
+    h = create_mock_coordinator()
+    started, proceed = asyncio.Event(), asyncio.Event()
+    c = SimpleNamespace(is_connected=True)
+
+    async def disconnect():
+        started.set()
+        await proceed.wait()
+        c.is_connected = False
+        raise TimeoutError("slot settle")
+
+    c.disconnect = AsyncMock(side_effect=disconnect)
+    h._client = c
+    h._active_char_uuid = None
+    task = asyncio.create_task(h._cleanup_connection())
+    await started.wait()
+    task.cancel()
+    await asyncio.sleep(0)
+    assert not task.done()
+    proceed.set()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert h._client is None
+

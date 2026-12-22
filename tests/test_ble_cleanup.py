@@ -64,3 +64,43 @@ async def test_failed_disconnect_retains_client_for_retry(release):
     client.disconnect.side_effect = lambda: setattr(client, "is_connected", False)
     await coordinator._cleanup_connection()
     assert coordinator._client is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("release", [False, True])
+async def test_failed_disconnect_of_dropped_link_releases_client(release):
+    """A proxy client whose link is already gone must not block reconnects.
+
+    ESPHome proxy clients can time out in disconnect() after the proxy's API
+    session was re-established; retaining such a client made every following
+    _ensure_connected() fail in cleanup, so the heater never came back.
+    """
+    coordinator = create_mock_coordinator()
+    coordinator._release_between_polls = release
+    client = MagicMock()
+    client.is_connected = False
+    client.disconnect = AsyncMock(side_effect=TimeoutError())
+    coordinator._client = client
+    await coordinator._cleanup_connection()
+    client.disconnect.assert_awaited_once()
+    assert coordinator._client is None
+
+
+@pytest.mark.asyncio
+async def test_repeated_failed_disconnect_retains_connected_client_until_confirmed():
+    """Repeated failures do not prove the link is gone; a real disconnect does."""
+    coordinator = create_mock_coordinator()
+    client = MagicMock()
+    client.is_connected = True
+    client.disconnect = AsyncMock(side_effect=TimeoutError())
+    coordinator._client = client
+    for _ in range(5):
+        with pytest.raises(TimeoutError):
+            await coordinator._cleanup_connection()
+        assert coordinator._client is client
+
+    client.disconnect.side_effect = lambda: setattr(client, "is_connected", False)
+    await coordinator._cleanup_connection()
+    assert client.is_connected is False
+    assert coordinator._client is None
+    assert client.disconnect.await_count == 6

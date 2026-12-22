@@ -93,6 +93,7 @@ from .const import (
     DOMAIN,
     CONF_FUEL_RATES,
     CONF_NEO_FAN_RPM_FUEL,
+    CONF_PUMP_DELIVERY,
     DEFAULT_NEO_FAN_RPM_FUEL,
     FUEL_CONSUMPTION_TABLE,
     HEATGENIE_SERVICE_UUID,
@@ -152,7 +153,6 @@ from .const import (
     TEMP_UNIT_FAHRENHEIT,
     UPDATE_INTERVAL,
     UPDATE_INTERVAL_HCALORY,
-    WARM_DRIVE_PUMP_FLOW_ML,
     heater_max_level,
 )
 from diesel_heater_ble import (
@@ -1316,10 +1316,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return self.data.get("running_state") == RUNNING_STATE_ON
         return self.data.get("running_step") == RUNNING_STEP_RUNNING
 
+    def _pump_delivery_ul(self) -> float | None:
+        """Read this heater's calibration without changing its pump configuration."""
+        from .fuel import pump_delivery_for_type
+
+        entry = getattr(self, "config_entry", None)
+        return pump_delivery_for_type(
+            self.data.get("pump_type"),
+            getattr(entry, "data", {}).get(CONF_PUMP_DELIVERY),
+        )
+
     def _neo_pump_fuel_rate(self) -> float | None:
         """Estimate L/h from DZ06 Neo live frequency and configured pump flow."""
         frequency = self.data.get("pump_frequency")
-        flow_ml = WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type"))
+        flow_ml = self._pump_delivery_ul()
         if (
             not isinstance(frequency, (int, float))
             or frequency <= 0
@@ -1360,7 +1370,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
         ) is False:
             return None
-        flow_ml = WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type"))
+        flow_ml = self._pump_delivery_ul()
         rpm = self._neo_fan_rpm()
         pump_min_raw = self.data.get("neo_pump_min_raw")
         pump_max_raw = self.data.get("neo_pump_max_raw")
@@ -1592,7 +1602,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "elapsed_s=%.3f interval_litres=%.8f",
                 basis, self.data.get("neo_raw_state"), self.data.get("neo_run_type"),
                 self.data.get("pump_frequency"), self.data.get("pump_type"),
-                WARM_DRIVE_PUMP_FLOW_ML.get(self.data.get("pump_type")),
+                self._pump_delivery_ul(),
                 self.data.get("set_level"), level, hourly_consumption, elapsed_seconds, fuel_consumed,
             )
         # Update data dictionary

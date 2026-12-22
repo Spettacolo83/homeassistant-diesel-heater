@@ -9,10 +9,13 @@ from .test_connection_policy import releasing_heater
 from .test_heater_options import flow
 
 
+@pytest.mark.parametrize("calibration", [22.0, 23.4])
 @pytest.mark.parametrize("warm_drive", [False, True])
 @pytest.mark.parametrize("frequency,expected", [(0.0, 0.4356), (2.5, 0.198)])
-async def test_neo_fuel_estimate_survives_intentional_release(warm_drive, frequency, expected):
+async def test_neo_fuel_estimate_survives_intentional_release(warm_drive, frequency, expected, calibration):
     h, client = releasing_heater(0)
+    h.config_entry.data["pump_delivery_ul"] = calibration
+    expected *= calibration / 22.0
     h._ble_device.name = "Air Heater" if warm_drive else "Neo"
     h._is_abba_device = True
     h._characteristic = characteristic(source.DZ06_NEO_NOTIFY_UUID, "notify")
@@ -45,12 +48,13 @@ async def test_saving_connection_and_fuel_options_preserves_both():
                 "connection_policy": "release_between_polls",
                 "automatic_adapter_recovery": False,
             },
-            "fuel_rates": {"neo_fan_rpm_fuel": False},
+            "fuel_rates": {"neo_fan_rpm_fuel": False, "pump_delivery_ul": 23.4},
         }
     )
     saved = f.hass.config_entries.async_update_entry.call_args.kwargs["data"]
     assert saved["connection_policy"] == "release_between_polls"
     assert saved["automatic_adapter_recovery"] is False
     assert saved["neo_fan_rpm_fuel"] is False
+    assert saved["pump_delivery_ul"] == 23.4
     assert saved["neo_password"] == 123456789
     f.hass.config_entries.async_schedule_reload.assert_called_once()

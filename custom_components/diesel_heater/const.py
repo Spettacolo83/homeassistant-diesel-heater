@@ -484,6 +484,7 @@ def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
 CONF_FUEL_RATES: Final = "fuel_rates"
 # Sunster Neo / Warm Drive fan-rpm estimate when pump Hz stays at zero.
 CONF_NEO_FAN_RPM_FUEL: Final = "neo_fan_rpm_fuel"
+CONF_PUMP_DELIVERY: Final = "pump_delivery_ul"
 DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
 # Per-device idle connection release.

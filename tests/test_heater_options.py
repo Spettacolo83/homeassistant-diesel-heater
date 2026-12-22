@@ -108,8 +108,9 @@ async def test_unloaded_validated_neo_does_not_expose_aa_options():
     f = flow(None, data={"validated_protocol_mode": 0, "validated_neo_transport": True})
     f._config_entry.runtime_data = None
     assert f._applicable_options() == COMMON | {
-        "neo_password", "connection_policy", "automatic_adapter_recovery", "neo_fan_rpm_fuel",
+        "neo_password", "connection_policy", "automatic_adapter_recovery", "neo_fan_rpm_fuel", "pump_delivery_ul",
     }
+
 
 
 @pytest.mark.asyncio
