@@ -3461,7 +3461,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         self._logger.debug("Could not stop notifications: %s", err)
             finally:
                 if client is not None:
-                    await disconnect_client(client)
+                    try:
+                        await disconnect_client(client)
+                    except Exception as err:
+                        if client.is_connected:
+                            # Keep ownership: retries do not prove the link is gone.
+                            raise
+                        self._logger.debug(
+                            "Disconnect cleanup failed after the BLE link closed: %r", err
+                        )
             self._neo_receive_buffer = bytearray()
             self._neo_receive_at = 0.0
             self._fdik_session_verified = False
