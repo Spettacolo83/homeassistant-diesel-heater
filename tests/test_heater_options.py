@@ -107,7 +107,7 @@ async def test_vevor_never_shows_foreign_settings_even_if_stored(mode):
 async def test_unloaded_validated_neo_does_not_expose_aa_options():
     f = flow(None, data={"validated_protocol_mode": 0, "validated_neo_transport": True})
     f._config_entry.runtime_data = None
-    assert f._applicable_options() == COMMON | {"neo_password", "neo_fan_rpm_fuel", "automatic_adapter_recovery"}
+    assert f._applicable_options() == COMMON | {"neo_password", "neo_fan_rpm_fuel", "pump_delivery_ul", "automatic_adapter_recovery"}
 
 
 @pytest.mark.asyncio

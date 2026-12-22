@@ -32,6 +32,7 @@ from .const import (
     CONF_PIN,
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
+    CONF_PUMP_DELIVERY,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_CRONUS_HEATER_MODEL,
@@ -55,7 +56,7 @@ from .const import (
     PROTOCOL_MODE_FDIK,
     heater_max_level,
 )
-from .fuel import fuel_rate_for_level
+from .fuel import fuel_rate_for_level, pump_delivery_for_type
 from .hcalory import hcalory_variant_from_discovery, is_abba_named_controller
 
 _LOGGER = logging.getLogger(__name__)
@@ -489,6 +490,14 @@ def _validate_fuel_rate(value: Any) -> float:
     return rate
 
 
+def _validate_pump_delivery(value: Any) -> float:
+    """Accept positive finite user calibration, including fractional microlitres."""
+    result = _validate_fuel_rate(value)
+    if result <= 0:
+        raise vol.Invalid("Enter a positive pump delivery in microlitres per stroke")
+    return result
+
+
 class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
     """Handle options flow for Vevor Heater."""
 
@@ -539,7 +548,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             ):
                 keys.add(CONF_NEO_PASSWORD)
         if neo:
-            keys.add(CONF_NEO_FAN_RPM_FUEL)
+            keys.update((CONF_NEO_FAN_RPM_FUEL, CONF_PUMP_DELIVERY))
         return keys
 
     def _fuel_schema(self) -> vol.Schema:
@@ -576,7 +585,19 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                     user_input[CONF_NEO_FAN_RPM_FUEL] = self.config_entry.data.get(
                         CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
                     )
+                if isinstance(fuel_values, dict) and CONF_PUMP_DELIVERY in fuel_values:
+                    user_input[CONF_PUMP_DELIVERY] = fuel_values[CONF_PUMP_DELIVERY]
             user_input = {key: value for key, value in user_input.items() if key in applicable}
+            if CONF_PUMP_DELIVERY in user_input:
+                try:
+                    user_input[CONF_PUMP_DELIVERY] = _validate_pump_delivery(
+                        user_input[CONF_PUMP_DELIVERY]
+                    )
+                except vol.Invalid:
+                    return self.async_show_form(
+                        step_id="init", data_schema=self._options_schema(),
+                        errors={CONF_FUEL_RATES: "invalid_pump_delivery"},
+                    )
             if CONF_FUEL_RATES in user_input:
                 try:
                     raw_rates = user_input[CONF_FUEL_RATES]
@@ -735,8 +756,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             )
 
         if CONF_NEO_FAN_RPM_FUEL in applicable:
+            coordinator = getattr(self.config_entry, "runtime_data", None)
+            pump_type = getattr(coordinator, "data", {}).get("pump_type")
+            delivery = pump_delivery_for_type(
+                pump_type, self.config_entry.data.get(CONF_PUMP_DELIVERY)
+            )
             schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(
                 vol.Schema({
+                    vol.Optional(
+                        CONF_PUMP_DELIVERY, **({"default": delivery} if delivery is not None else {}),
+                    ): vol.All(vol.Coerce(float), vol.Range(min=0)),
                     vol.Optional(
                         CONF_NEO_FAN_RPM_FUEL,
                         default=self.config_entry.data.get(

@@ -118,3 +118,21 @@ def fuel_rate_for_level(level: int, overrides: object) -> float:
     if not math.isfinite(rate) or rate < 0:
         return default
     return rate
+
+
+def pump_delivery_for_type(pump_type: object, override: object = None) -> float | None:
+    """Return local microlitres per stroke, retaining the controller's nominal flow."""
+    import math
+
+    from .const import WARM_DRIVE_PUMP_FLOW_ML
+
+    if not isinstance(override, bool):
+        try:
+            calibrated = float(override)
+        except (TypeError, ValueError, OverflowError):
+            pass
+        else:
+            if math.isfinite(calibrated) and calibrated > 0:
+                return calibrated
+    # mL per 1000 strokes equals microlitres per stroke.
+    return WARM_DRIVE_PUMP_FLOW_ML.get(pump_type) if type(pump_type) is int else None
