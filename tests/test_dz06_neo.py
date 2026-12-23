@@ -37,6 +37,7 @@ def neo_config_response(
     frame[:2] = bytearray((0x5C, 0x16))
     frame[2] = device_type
     frame[4], frame[5] = minimum, maximum
+    frame[17:21] = (100000000).to_bytes(4, "big")
     return frame
 
 
@@ -1169,7 +1170,7 @@ async def test_neo_poll_reads_metadata_in_apk_order_and_preserves_status(configu
     coordinator._notification_data = status
     calls = []
 
-    async def config():
+    async def config(**_kwargs):
         calls.append("config")
         coordinator._notification_data = neo_config_response()
         return configuration_ok
@@ -1207,7 +1208,7 @@ async def test_native_startup_read_order_and_failure(warm_drive, failed_read):
 
     calls = []
 
-    async def config():
+    async def config(**_kwargs):
         calls.append("config")
         return failed_read != "config"
 
@@ -1358,7 +1359,10 @@ async def test_known_water_startup_keeps_existing_read_order():
     h.data["neo_controller_type"] = "water"
     calls = []
     for read in ("run_settings", "configuration", "board_info"):
-        setattr(h, "_send_dz06_neo_" + read, AsyncMock(side_effect=lambda key=read: calls.append(key) or True))
+        setattr(
+            h, "_send_dz06_neo_" + read,
+            AsyncMock(side_effect=lambda key=read, **_kwargs: calls.append(key) or True),
+        )
     assert await h._initialize_neo_reads()
     assert calls == ["run_settings", "configuration", "board_info"]
 

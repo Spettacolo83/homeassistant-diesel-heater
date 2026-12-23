@@ -605,7 +605,7 @@ class TestUserStep:
         )
         assert form["step_id"] == "confirm"
         entry = await flow.async_step_confirm({})
-        assert entry["data"][CONF_PIN] == 0
+        assert CONF_PIN not in entry["data"]
         assert entry["data"][CONF_NEO_PASSWORD] == 12345678
 
     async def test_discovered_device_uses_its_pin_default_if_picker_omits_pin(self):

@@ -72,11 +72,14 @@ def hcalory_variant_from_discovery(
     if is_abba_named_controller(discovery_info.name):
         return None
     service_uuids = {uuid.lower() for uuid in discovery_info.service_uuids}
-    if not service_uuids.intersection(
-        {HCALORY_MVP1_SERVICE_UUID, HCALORY_MVP2_SERVICE_UUID}
-    ):
-        return None
-    return classify_hcalory_manufacturer_data(discovery_info.manufacturer_data)
+    variant = classify_hcalory_manufacturer_data(discovery_info.manufacturer_data)
+    if service_uuids.intersection({HCALORY_MVP1_SERVICE_UUID, HCALORY_MVP2_SERVICE_UUID}):
+        return variant
+    # The app also accepts BDF7/BDF8 endpoints under FFE0. Only a complete
+    # versioned manufacturer record identifies that otherwise shared service.
+    if "0000ffe0-0000-1000-8000-00805f9b34fb" in service_uuids and variant is not HcaloryVariant.MVP1:
+        return variant
+    return None
 
 
 def uses_mvp2_commands(variant: HcaloryVariant) -> bool:

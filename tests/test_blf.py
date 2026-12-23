@@ -298,7 +298,7 @@ async def test_legacy_fallback_records_identity_without_enabling_writes(monkeypa
     coordinator = install_fake(monkeypatch, client)
     with pytest.raises(UpdateFailed, match="Legacy BLF panel 0xcc"):
         await coordinator._async_update_data()
-    assert client.writes == [blf.frame(blf.IDENTITY), blf.LEGACY_IDENTITY]
+    assert client.writes == [blf.frame(blf.IDENTITY)] * 5 + [blf.LEGACY_IDENTITY]
 
 
 async def test_session_disregards_bad_crc_and_unrelated_packet():

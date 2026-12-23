@@ -11,8 +11,8 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from . import VevorHeaterConfigEntry
 from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
+from .backlight import backlight_options
 from .const import (
-    BACKLIGHT_OPTIONS,
     CBFF_LANGUAGE_OPTIONS,
     DOMAIN,
     HIGH_ALTITUDE_MODE_OPTIONS,
@@ -191,11 +191,20 @@ class VevorHeaterModeSelect(SelectEntity):
         # Sunster's AA66 app only exposes ventilation for explicitly
         # advertised controller revisions; do not make it a generic AA66 mode.
         elif (
-            self.coordinator.protocol_mode == 4
+            self.coordinator.protocol_mode in (2, 4)
             and self.coordinator.supports_aa66_ventilation
         ) or (
             self.coordinator.protocol_mode == 6
             and self.coordinator.supports_cbff_ventilation
+        ):
+            base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
+
+        if (
+            self.coordinator.protocol_mode == 8
+            and self.coordinator.data.get("heatgenie_raw_state") in (5, 8)
+            and self.coordinator.data.get(
+                "heatgenie_error_raw", self.coordinator.data.get("error_code")
+            ) in (0, 128, 512)
         ):
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
 
@@ -494,7 +503,6 @@ class VevorBacklightSelect(SelectEntity):
     _attr_name = "Backlight"
     _attr_icon = "mdi:brightness-6"
     _attr_entity_category = EntityCategory.CONFIG
-    _attr_options = list(BACKLIGHT_OPTIONS.values())
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the select entity."""
@@ -512,19 +520,22 @@ class VevorBacklightSelect(SelectEntity):
         """Return if entity is available."""
         return self.coordinator.data.get("backlight") is not None
 
+    def _choices(self) -> dict[int, str]:
+        return backlight_options(self.coordinator.protocol_mode, self.coordinator.data.get("backlight"))
+
+    @property
+    def options(self) -> list[str]:
+        """Return only this controller's supported brightness choices."""
+        return list(self._choices().values())
+
     @property
     def current_option(self) -> str | None:
-        """Return the current backlight level."""
-        backlight = self.coordinator.data.get("backlight")
-        if backlight is not None:
-            if backlight in BACKLIGHT_OPTIONS:
-                return BACKLIGHT_OPTIONS[backlight]
-            return str(backlight)
-        return None
+        """Return the app label for the reported wire value."""
+        return self._choices().get(self.coordinator.data.get("backlight"))
 
     async def async_select_option(self, option: str) -> None:
         """Change the backlight brightness."""
-        for value, name in BACKLIGHT_OPTIONS.items():
+        for value, name in self._choices().items():
             if name == option:
                 _LOGGER.info("Setting backlight to: %s (value: %d)", option, value)
                 await self.coordinator.async_set_backlight(value)

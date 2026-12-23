@@ -118,3 +118,19 @@ The Warm Drive facts above are specific to the verified app/controller path.
 They do not extend to an arbitrary device sharing FFF0, nor do they change the
 separate DZ06 Neo controller support described in
 [DZ06 Sunster Neo](../DZ06_SUNSTER_NEO.md).
+
+## Neo transport fallback and initial code confirmation
+
+Sunster Neo 1.1.0 and Warm Drive 1.0.3 `BlueSearchActivity` first subscribe to
+FFF2 and write FFF1 under FFF0; their legacy fallback subscribes to FFF1 and
+writes FFF2. Both start with the same native configuration read. The legacy
+direction is also used by unrelated heaters, so it is selected as Neo only
+with an existing Neo/Warm Drive identity, never from the UUID pair alone.
+A valid native configuration and runtime status remain required.
+
+During initial setup the 5C16 configuration's returned code (bytes 17–20,
+big endian) must match the configured connection code, except for the app's
+factory-code case. An invalid code fails startup without caching the settings
+as verified. Subsequent metadata reads are separate from this initial check.
+The water activity's incomplete APK evidence does not justify changing its
+existing startup order or adding unverified water controls.

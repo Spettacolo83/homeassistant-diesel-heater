@@ -21,7 +21,7 @@ def flow(mode, neo=False, data=None):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("mode,expected", [
     (1, COMMON | OFFSET | {"pin"}),
-    (2, COMMON | OFFSET | {"pin"}),
+    (2, COMMON | OFFSET | {"pin", "force_temp_unit"}),
     (3, COMMON | OFFSET | {"pin"}),
     (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
     (5, COMMON | {"force_temp_unit"}),

@@ -75,7 +75,8 @@ def _is_heatgenie_device(discovery_info: BluetoothServiceInfoBleak) -> bool:
 def _default_pin_for_discovery(discovery_info: BluetoothServiceInfoBleak) -> int:
     """Return the APK-defined default PIN for a discovered controller."""
     service_uuids = {uuid.lower() for uuid in discovery_info.service_uuids}
-    if HCALORY_MVP2_SERVICE_UUID.lower() in service_uuids:
+    if (HCALORY_MVP2_SERVICE_UUID.lower() in service_uuids
+        or hcalory_variant_from_discovery(discovery_info) is not None):
         return DEFAULT_HCALORY_PIN
     return DEFAULT_PIN
 
@@ -199,6 +200,12 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 step_id="confirm",
                 description_placeholders={"name": name},
             )
+        if _is_warm_drive_device(self._discovery_info):
+            credential = CONF_NEO_PASSWORD
+        elif _is_heatgenie_device(self._discovery_info) or "CRONUS" in (self._discovery_info.name or "").upper():
+            credential = None
+        else:
+            credential = CONF_PIN
         default_pin = self._selected_credentials.get(
             CONF_PIN, _default_pin_for_discovery(self._discovery_info)
         )
@@ -208,13 +215,11 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         errors = {}
         if user_input is not None:
-            data = {
-                CONF_ADDRESS: self._discovery_info.address,
-                CONF_PIN: user_input.get(CONF_PIN, default_pin),
-                CONF_NEO_PASSWORD: user_input.get(
-                    CONF_NEO_PASSWORD, default_neo_password
-                ),
-            }
+            data = {CONF_ADDRESS: self._discovery_info.address}
+            if credential == CONF_PIN:
+                data[CONF_PIN] = user_input.get(CONF_PIN, default_pin)
+            elif credential == CONF_NEO_PASSWORD:
+                data[CONF_NEO_PASSWORD] = user_input.get(CONF_NEO_PASSWORD, default_neo_password)
             if controller_type := _warm_drive_controller_type(self._discovery_info):
                 data[CONF_NEO_CONTROLLER_TYPE] = controller_type
             if variant := hcalory_variant_from_discovery(self._discovery_info):
@@ -225,10 +230,10 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     data=data,
                 )
             self._selected_credentials = {
-                CONF_PIN: data[CONF_PIN], CONF_NEO_PASSWORD: data[CONF_NEO_PASSWORD]
+                key: value for key, value in data.items() if key in (CONF_PIN, CONF_NEO_PASSWORD)
             }
-            default_pin = data[CONF_PIN]
-            default_neo_password = data[CONF_NEO_PASSWORD]
+            default_pin = data.get(CONF_PIN, default_pin)
+            default_neo_password = data.get(CONF_NEO_PASSWORD, default_neo_password)
             errors["base"] = "cannot_connect"
 
         self._set_confirm_only()
@@ -253,9 +258,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
                 ),
                 }.items()
-                if str(key) == (
-                    CONF_NEO_PASSWORD if _is_warm_drive_device(self._discovery_info) else CONF_PIN
-                )
+                if str(key) == credential
             }),
             errors=errors,
             description_placeholders={
@@ -533,7 +536,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             keys.update((CONF_PRESET_AWAY_TEMP, CONF_PRESET_COMFORT_TEMP))
         if not neo and mode in (1, 2, 3, 4, 6):
             keys.update((CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX))
-        if not neo and mode in (4, 5, 6, 7):
+        if not neo and mode in (2, 4, 5, 6, 7):
             keys.add(CONF_FORCE_TEMP_UNIT)
         if known and not neo and mode != 9:
             keys.add(CONF_FUEL_RATES)
