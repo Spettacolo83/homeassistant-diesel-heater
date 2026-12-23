@@ -1749,12 +1749,21 @@ class TestAsyncCommands:
     async def test_heatgenie_command_waits_for_reported_effect(self):
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 8
+        coordinator._is_heatgenie_device = True
         coordinator._client = MagicMock(is_connected=True)
         coordinator._characteristic = MagicMock()
         coordinator._protocol = coordinator._protocols[8]
 
+        from .test_heatgenie_priming import report
+        async def fresh(_timeout):
+            report(coordinator, state=3)
+            return True
+        coordinator._wait_for_heatgenie_status = AsyncMock(side_effect=fresh)
+
         async def write(_packet):
+            report(coordinator, state=3)
             coordinator.data["set_level"] = 5
+            coordinator._wait_for_heatgenie_status = AsyncMock(return_value=True)
             coordinator._heatgenie_status_event.set()
 
         coordinator._write_gatt = AsyncMock(side_effect=write)
@@ -1828,6 +1837,8 @@ class TestAsyncCommands:
     async def test_async_set_backlight(self):
         """Test async_set_backlight sends correct command."""
         coordinator = create_mock_coordinator()
+        coordinator._protocol_mode = 4
+        coordinator.data["backlight"] = 50
         coordinator._send_command = AsyncMock(return_value=True)
 
         await coordinator.async_set_backlight(5)

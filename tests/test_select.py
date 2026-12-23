@@ -623,15 +623,15 @@ class TestVevorBacklightSelect:
 
     def test_current_option_off(self):
         """Test current_option returns Off."""
-        coordinator = create_mock_coordinator()
-        coordinator.data["backlight"] = 0  # Off
+        coordinator = create_mock_coordinator(protocol_mode=4)
+        coordinator.data["backlight"] = 255  # Off
         select = VevorBacklightSelect(coordinator)
 
         assert select.current_option == "Off"
 
     def test_current_option_level_3(self):
         """Test current_option returns level 3."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 3
         select = VevorBacklightSelect(coordinator)
 
@@ -639,7 +639,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_10(self):
         """Test current_option returns level 10."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 10
         select = VevorBacklightSelect(coordinator)
 
@@ -647,7 +647,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_50(self):
         """Test current_option returns level 50."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 50
         select = VevorBacklightSelect(coordinator)
 
@@ -655,7 +655,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_100(self):
         """Test current_option returns level 100."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 100
         select = VevorBacklightSelect(coordinator)
 
@@ -663,30 +663,30 @@ class TestVevorBacklightSelect:
 
     def test_current_option_none_when_no_data(self):
         """Test current_option returns None when no backlight."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = None
         select = VevorBacklightSelect(coordinator)
 
         assert select.current_option is None
 
     def test_current_option_unknown_value(self):
-        """Test current_option with non-standard value shows raw number."""
-        coordinator = create_mock_coordinator()
+        """Test current_option with an unsupported value remains unset."""
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 15  # Not in options
         select = VevorBacklightSelect(coordinator)
 
-        assert select.current_option == "15"
+        assert select.current_option is None
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
-        assert len(select._attr_options) > 0
+        assert len(select.options) > 0
 
     def test_unique_id(self):
         """Test unique_id format."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         assert "_backlight" in select.unique_id
@@ -694,17 +694,17 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_off(self):
         """Test selecting Off."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("Off")
 
-        coordinator.async_set_backlight.assert_called_once_with(0)
+        coordinator.async_set_backlight.assert_called_once_with(255)
 
     @pytest.mark.asyncio
     async def test_async_select_option_level_5(self):
         """Test selecting level 5."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("5")
@@ -714,7 +714,7 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_level_50(self):
         """Test selecting level 50."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("50")
@@ -724,7 +724,7 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_unknown(self):
         """Test selecting unknown option does nothing."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("Unknown")
@@ -733,7 +733,7 @@ class TestVevorBacklightSelect:
 
     def test_available_when_backlight_set(self):
         """Test available when backlight is set."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 5
         select = VevorBacklightSelect(coordinator)
 
@@ -741,7 +741,7 @@ class TestVevorBacklightSelect:
 
     def test_unavailable_when_backlight_none(self):
         """Test unavailable when backlight is None."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = None
         select = VevorBacklightSelect(coordinator)
 

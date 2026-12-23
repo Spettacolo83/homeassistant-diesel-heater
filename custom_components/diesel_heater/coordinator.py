@@ -31,6 +31,7 @@ from homeassistant.util import dt as dt_util
 from homeassistant.helpers.event import async_track_state_change_event
 
 from . import blf
+from .backlight import backlight_options
 from .adapter_recovery import connection_source, recover_recorded_source
 from .ble_operation import BleOperationLock, ble_transaction, transaction_context
 from .burnoff import BurnoffController, BurnoffPhase
@@ -220,6 +221,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._active_char_uuid: str | None = None  # Track which UUID variant is active
         self._notification_data: bytearray | None = None
         self._neo_config_received = False
+        self._neo_validate_code = False
+        self._neo_config_error = False
+        self._neo_legacy_transport = False
         self._neo_run_settings_received = False
         self._warm_drive_board_config: bytearray | None = None
         # Get passkey from config, default to 1234 (factory default for most heaters)
@@ -232,10 +236,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         force_temp_unit = config_entry.data.get(
             CONF_FORCE_TEMP_UNIT, DEFAULT_FORCE_TEMP_UNIT
         )
+        aa55_encrypted = ProtocolAA55Encrypted()
         aa66_encrypted = ProtocolAA66Encrypted()
         if force_temp_unit == FORCE_TEMP_UNIT_CELSIUS:
+            aa55_encrypted.set_temperature_unit_override(TEMP_UNIT_CELSIUS)
             aa66_encrypted.set_temperature_unit_override(TEMP_UNIT_CELSIUS)
         elif force_temp_unit == FORCE_TEMP_UNIT_FAHRENHEIT:
+            aa55_encrypted.set_temperature_unit_override(TEMP_UNIT_FAHRENHEIT)
             aa66_encrypted.set_temperature_unit_override(TEMP_UNIT_FAHRENHEIT)
 
         cbff = ProtocolCBFF()
@@ -245,7 +252,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         self._protocols: dict[int, HeaterProtocol] = {
             1: ProtocolAA55(),
-            2: ProtocolAA55Encrypted(),
+            2: aa55_encrypted,
             3: ProtocolAA66(),
             4: aa66_encrypted,
             5: ProtocolABBA(),
@@ -436,15 +443,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     @property
     def supports_aa66_ventilation(self) -> bool:
-        """Return whether this AA66 controller advertises fan-only mode.
+        """Return whether this extended AA controller advertises fan-only mode.
 
-        Sunster exposes AA66 ventilation only for controller versions 3, 4,
+        Sunster exposes extended AA ventilation only for controller versions 3, 4,
         and 5. Its app also continues to show the mode when an older status
         frame already reports running mode 3. Do not infer support from the
         AA66 protocol alone: many AA66 controllers expose only level and
         temperature modes.
         """
-        if self._protocol_mode != 4:
+        if self._protocol_mode not in (2, 4):
             return False
         return self.data.get("motherboard_version") in (3, 4, 5) or (
             self.data.get("running_mode") == RUNNING_MODE_VENTILATION
@@ -612,8 +619,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._is_abba_device
             and self._characteristic
             and self._abba_write_char
-            and self._characteristic.uuid.lower() == DZ06_NEO_NOTIFY_UUID.lower()
-            and self._abba_write_char.uuid.lower() == DZ06_NEO_WRITE_UUID.lower()
+            and (
+                (self._characteristic.uuid.lower(), self._abba_write_char.uuid.lower())
+                == (
+                    (DZ06_NEO_WRITE_UUID.lower(), DZ06_NEO_NOTIFY_UUID.lower())
+                    if getattr(self, "_neo_legacy_transport", False)
+                    else (DZ06_NEO_NOTIFY_UUID.lower(), DZ06_NEO_WRITE_UUID.lower())
+                )
+            )
             and "notify" in self._characteristic.properties
             and (
                 "write" in self._abba_write_char.properties
@@ -2295,6 +2308,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._characteristic = None
             self._active_char_uuid = None
             self._is_abba_device = False
+            self._neo_legacy_transport = False
             self._abba_write_char = None
             self._fdik_session_verified = False
             self._abba_split_ffe0 = False
@@ -2447,6 +2461,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             self._characteristic = fff2_char
                             self._active_char_uuid = fff2_char.uuid
                             self._abba_write_char = fff1_char
+                        elif legacy_abba and self.is_warm_drive_controller:
+                            # Both Neo APKs fall back to this direction. The
+                            # shared UUIDs alone never identify a Neo controller.
+                            self._neo_legacy_transport = True
+                            self._is_abba_device = True
+                            self._protocol_mode = 0
+                            self._protocol = None
+                            self._characteristic = fff1_char
+                            self._active_char_uuid = fff1_char.uuid
+                            self._abba_write_char = fff2_char
+                            self._logger.info("Detected identified Neo controller on legacy FFF0 transport")
                         elif legacy_abba or hybrid_abba:
                             self._logger.info(
                                 "Detected ABBA FFF0 transport (%s)",
@@ -2792,6 +2817,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._neo_poll_native = (run_type, data[5], int.from_bytes(data[6:8], "big"))
                 self._neo_run_settings_received = True
             if len(data) == 24 and data[:2] == bytearray((0x5C, 0x16)):
+                if getattr(self, "_neo_validate_code", False):
+                    returned_code = int.from_bytes(data[17:21], "big")
+                    if returned_code != DEFAULT_NEO_PASSWORD and (
+                        not returned_code or returned_code != int(self._neo_password)
+                    ):
+                        self._neo_config_error = True
+                        self._logger.warning("Neo controller did not confirm the configured connection code")
+                        return
                 minimum, maximum = data[4], data[5]
                 if minimum <= maximum:
                     self.data["neo_min_target"] = minimum
@@ -3336,8 +3369,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             previous_fahrenheit = self._heater_uses_fahrenheit
             if protocol.protocol_mode == 8:
                 self._heater_uses_fahrenheit = False
-            elif protocol.protocol_mode == 4:
-                # AirHeaterBLE converts AA66's Celsius telemetry only for UI
+            elif protocol.protocol_mode in (2, 4):
+                # AirHeaterBLE converts extended AA's Celsius telemetry only for UI
                 # presentation when this flag is Fahrenheit. Keep HA's native
                 # temperatures Celsius and retain the flag solely for commands.
                 self._aa66_uses_fahrenheit_display = parsed["temp_unit"] == 1
@@ -4202,13 +4235,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self.data.get("neo_controller_type") == "water":
             if not await self._send_dz06_neo_run_settings():
                 return False
-            if not await self._send_dz06_neo_configuration():
+            if not await self._send_dz06_neo_configuration(validate_code=True):
                 return False
             await self._send_dz06_neo_board_info()
             return True
         # Both BlueSearchActivity implementations read 5C configuration
         # before entering WindMachineActivity and requesting FF settings.
-        if not await self._send_dz06_neo_configuration():
+        if not await self._send_dz06_neo_configuration(validate_code=True):
             return False
         if not await self._send_dz06_neo_run_settings():
             return False
@@ -4241,7 +4274,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return True
         return False
 
-    async def _send_dz06_neo_configuration(self) -> bool:
+    async def _send_dz06_neo_configuration(self, *, validate_code: bool = False) -> bool:
         """Read Neo configuration using its configured connection password."""
         now = dt_util.now()
         timestamp = int(now.timestamp()) + int((now.utcoffset() or timedelta()).total_seconds())
@@ -4263,13 +4296,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         packet.extend(crc.to_bytes(2, "big"))
         self._notification_data = None
         self._neo_config_received = False
-        await self._write_gatt(packet)
-        deadline = time.monotonic() + 10
-        while time.monotonic() < deadline:
-            await asyncio.sleep(0.1)
-            if self._neo_config_received:
-                return True
-        return False
+        self._neo_validate_code = validate_code
+        self._neo_config_error = False
+        try:
+            await self._write_gatt(packet)
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                if self._neo_config_error:
+                    return False
+                if self._neo_config_received:
+                    return True
+                await asyncio.sleep(0.1)
+            return False
+        finally:
+            self._neo_validate_code = False
 
     async def _read_neo_poll_metadata(self) -> None:
         """Follow Sunster Neo's status/configuration/board-info polling order."""
@@ -4381,6 +4421,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         expected_button: tuple[int, int] | None,
     ) -> bool:
         """Return whether the latest F2 report reflects a HeatGenie command."""
+        if command == 101:
+            # A button acknowledgement alone cannot prove fan-only operation.
+            return self.data.get("heatgenie_raw_state") == ProtocolHeatGenie.VENTILATION_STATE
         if expected_button is not None:
             if self._heatgenie_acknowledged_button == expected_button:
                 return True
@@ -4412,7 +4455,28 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         ):
             self._logger.warning("Stop HeatGenie priming before requesting heat or changing mode")
             return False
-        packet = self._build_command_packet(command, argument)
+        client = self._client
+        wire_argument = argument
+        if command in (101, 5):
+            if client is None or not await self._confirm_heatgenie_priming(client, lambda: True):
+                return False
+            if self._burnoff.active and not self._burnoff.cycle.applying:
+                return False
+            state = self.data.get("heatgenie_raw_state")
+            if command == 101:
+                if state not in (ProtocolHeatGenie.STANDBY_STATE, ProtocolHeatGenie.VENTILATION_STATE):
+                    return False
+                if self.data.get("heatgenie_error_raw", self.data.get("error_code")) not in (0, 128, 512):
+                    return False
+                if state == ProtocolHeatGenie.VENTILATION_STATE:
+                    return True
+            elif state == ProtocolHeatGenie.VENTILATION_STATE:
+                if not 1 <= argument <= 5:
+                    return False
+                wire_argument = argument * 2
+            elif state not in (1, 2, 3, ProtocolHeatGenie.STANDBY_STATE):
+                return False
+        packet = self._build_command_packet(command, wire_argument)
         self._notification_data = None
         self._heatgenie_status_event.clear()
         expected_button = (
@@ -4424,6 +4488,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             "Sending HeatGenie command: %s (cmd=%d, arg=%d)",
             self._packet_for_log(packet), command, argument,
         )
+        previous_status = self._heatgenie_last_status_at
         try:
             await self._write_gatt(packet)
             if command == 10:
@@ -4440,6 +4505,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     return False
                 if not await self._wait_for_heatgenie_status(remaining):
                     return False
+                if self._stopping or self._client is not client or not client.is_connected:
+                    return False
+                if command in (101, 5) and self._heatgenie_last_status_at <= previous_status:
+                    self._heatgenie_status_event.clear()
+                    continue
                 if self._heatgenie_command_confirmed(command, argument, expected_button):
                     return True
                 self._heatgenie_status_event.clear()
@@ -5573,8 +5643,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             command_temp = int(round(max(minimum, min(maximum, raw_temperature))))
             temperature = self._dz06_neo_display_temperature(command_temp)
             unit_str = "F" if self._heater_uses_fahrenheit else "C"
-        elif self._protocol_mode == 4:
-            # AA66 status telemetry is Celsius. Its display preference affects
+        elif self._protocol_mode in (2, 4):
+            # Extended AA status telemetry is Celsius. Its display preference affects
             # only setpoint encoding, matching AirHeaterBLE's converttemp().
             temperature = max(8, min(36, temperature))
             command_temp = (
@@ -5607,7 +5677,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         )
 
         # Convert to int for command (protocols expect integer temperatures)
-        if not self.is_dz06_neo and self._protocol_mode not in (4, 8):
+        if not self.is_dz06_neo and self._protocol_mode not in (2, 4, 8):
             command_temp = int(round(temperature))
         if self.is_dz06_neo:
             settings = self._neo_control_settings()
@@ -5681,6 +5751,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             _, target, altitude = settings
             run_type = 1 if mode == RUNNING_MODE_LEVEL else 2
             return await self._async_set_dz06_neo_control(run_type, target, altitude)
+
+        if mode == RUNNING_MODE_VENTILATION and self._protocol_mode == 8:
+            success = await self._send_command(101, 0)
+            if success:
+                await self._refresh_after_control_command()
+            return success
 
         # Ventilation mode is protocol-specific. ABBA uses its dedicated
         # 0xA4 command; app-capable AA66 controllers use normal set-mode(3).
@@ -5967,7 +6043,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if success:
             # Native measurements keep the unit of their last validated frame.
             # AA66's display preference is separate from its Celsius telemetry.
-            if self._protocol_mode == 4:
+            if self._protocol_mode in (2, 4):
                 self._aa66_uses_fahrenheit_display = use_fahrenheit
                 self._heater_uses_fahrenheit = False
             self._logger.info("✅ Temperature unit set to %s", unit_name)
@@ -6103,15 +6179,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     @ble_transaction
     async def async_set_backlight(self, level: int) -> None:
-        """Set display backlight brightness (cmd 21).
-
-        Values: 0=Off, 1-10, 20-100 (in steps of 10).
-        The heater may round to nearest supported value.
-
-        Args:
-            level: Brightness level (0-100)
-        """
-        level = max(0, min(100, level))
+        """Write only brightness encodings offered by this controller's app."""
+        if level not in backlight_options(self._protocol_mode, self.data.get("backlight")):
+            self._logger.warning("Unsupported backlight value: %s", level)
+            return
         self._logger.info("Setting backlight to %d (cmd 21)", level)
         success = await self._send_command(21, level)
         if success:

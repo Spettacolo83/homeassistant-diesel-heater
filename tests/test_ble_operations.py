@@ -103,7 +103,7 @@ async def test_warm_drive_startup_reads_and_configuration_cache_survive_polls():
     )
     config = bytearray(range(20))
 
-    async def read_config():
+    async def read_config(**_kwargs):
         h._warm_drive_board_config = config
         return True
 

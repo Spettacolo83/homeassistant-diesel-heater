@@ -91,3 +91,17 @@ displays E08 only; the initial overheat description came from an LLM rather
 than the controller or manual. Descriptions therefore follow the APK rather
 than another protocol's fault table. Error flags, parser priority and fault detection
 are unchanged.
+
+## Fan-only operation (HeatGenie 1.1.1)
+
+The app's `pages/device/device.vue` `blowMode()` sends button 9 through opcode
+0x61 with a nonce and zero final argument. Entry requires freshly reported
+Standby (raw state 5) or Ventilation (8), no manual pumping, and raw fault
+flags 0,128,or512, matching the app. It never starts combustion to enter
+Ventilation. Button 2 (ordinary Off) exits.
+
+A matching acknowledgement alone does not confirm entry: a fresh F2 report
+from the same connection must report state 8. Fan speeds 1–5 map to wire
+values 2,4,6,8,10. The heating level range and encoding remain 1–10. Burn-off
+continues to block external mode/level writes, and ventilation is not counted
+as burning fuel or a burn-off run.
