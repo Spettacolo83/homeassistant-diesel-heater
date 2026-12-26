@@ -233,3 +233,4 @@ async def test_cancelled_cleanup_finishes_closed_link_timeout_then_propagates():
     with pytest.raises(asyncio.CancelledError):
         await task
     assert h._client is None
+

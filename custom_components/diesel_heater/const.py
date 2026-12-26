@@ -487,4 +487,8 @@ CONF_NEO_FAN_RPM_FUEL: Final = "neo_fan_rpm_fuel"
 CONF_PUMP_DELIVERY: Final = "pump_delivery_ul"
 DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
+# Per-device idle connection release.
+CONF_CONNECTION_POLICY: Final = "connection_policy"
+CONNECTION_PERSISTENT: Final = "persistent"
+CONNECTION_RELEASE: Final = "release_between_polls"
 CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"

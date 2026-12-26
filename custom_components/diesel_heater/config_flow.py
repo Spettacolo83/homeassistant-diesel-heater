@@ -21,6 +21,7 @@ from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     CONF_ADAPTER_RECOVERY,
     CONF_AUTO_OFFSET_MAX,
+    CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -33,6 +34,9 @@ from .const import (
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
     CONF_PUMP_DELIVERY,
+    CONNECTION_PERSISTENT,
+    CONNECTION_RELEASE,
+
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_CRONUS_HEATER_MODEL,
@@ -513,7 +517,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or self.config_entry.data.get(CONF_BLF) is True
             or self.config_entry.data.get(wire.MXR_CONFIG) is True
         ):
-            return {CONF_ADAPTER_RECOVERY}
+            return {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
         # Use a retained validated identity when setup is temporarily unavailable.
         # Stored credential defaults alone do not identify a heater family.
         known = type(mode) is int and mode in range(1, 10)
@@ -522,7 +526,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or (coordinator is None and self.config_entry.data.get("validated_neo_transport") is True)
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys = {CONF_ADAPTER_RECOVERY}
+        keys = {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
         if neo:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and mode in (1, 2, 3, 4, 6, 7):
@@ -573,7 +577,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             connection_values = user_input.pop("connection_settings", {})
             user_input.update({
                 key: value for key, value in connection_values.items()
-                if key in {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+                if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
             })
             if CONF_NEO_FAN_RPM_FUEL in applicable:
                 fuel_values = user_input.pop(CONF_FUEL_RATES, {})
@@ -639,6 +643,10 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             reload_needed = any(
                 self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields
             )
+            reload_needed |= (
+                self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
+                != new_data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT)
+            )
             self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
             if reload_needed:
                 self.hass.config_entries.async_schedule_reload(self.config_entry.entry_id)
@@ -659,6 +667,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         # Build schema - only show auto_offset_max if external sensor is configured
         schema_dict = {
+            vol.Optional(
+                CONF_CONNECTION_POLICY,
+                default=self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[CONNECTION_PERSISTENT, CONNECTION_RELEASE],
+                    translation_key=CONF_CONNECTION_POLICY,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(
                 CONF_ADAPTER_RECOVERY,
                 default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
@@ -741,7 +759,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             if key.schema in applicable
         }
 
-        connection_keys = {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
         connection_schema = {
             key: validator for key, validator in schema_dict.items()
             if key.schema in connection_keys
