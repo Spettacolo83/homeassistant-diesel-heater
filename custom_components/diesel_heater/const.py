@@ -488,3 +488,18 @@ CONF_PUMP_DELIVERY: Final = "pump_delivery_ul"
 DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
 CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"
+
+# --- Poll-then-disconnect fork (Hcalory MVP2 only, default OFF) -----------------
+# Stock behaviour holds one BleakClient open and polls every 5 s. On this
+# heater the controller drops that link after ~10-15 min and the coordinator
+# never tears the dead client down, so the heater stays Unavailable until HA
+# restarts. With poll-disconnect enabled the coordinator instead does what
+# the phone app does: connect fresh, handshake, poll once, disconnect, and
+# wait a longer interval before the next fresh connect. See FORK_PLAN.md.
+# No protocol bytes, PIN handling or command payloads are changed by this.
+CONF_POLL_DISCONNECT: Final = "poll_disconnect"
+CONF_POLL_DISCONNECT_INTERVAL: Final = "poll_disconnect_interval"
+DEFAULT_POLL_DISCONNECT: Final = False
+DEFAULT_POLL_DISCONNECT_INTERVAL: Final = 60  # seconds between fresh polls
+MIN_POLL_DISCONNECT_INTERVAL: Final = 30
+MAX_POLL_DISCONNECT_INTERVAL: Final = 300

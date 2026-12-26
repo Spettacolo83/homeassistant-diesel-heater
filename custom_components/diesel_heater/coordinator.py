@@ -151,6 +151,13 @@ from .const import (
     TEMP_UNIT_FAHRENHEIT,
     UPDATE_INTERVAL,
     UPDATE_INTERVAL_HCALORY,
+    CONF_POLL_DISCONNECT,
+    CONF_POLL_DISCONNECT_INTERVAL,
+    DEFAULT_POLL_DISCONNECT,
+    DEFAULT_POLL_DISCONNECT_INTERVAL,
+    MIN_POLL_DISCONNECT_INTERVAL,
+    MAX_POLL_DISCONNECT_INTERVAL,
+    WARM_DRIVE_PUMP_FLOW_ML,
     heater_max_level,
 )
 from diesel_heater_ble import (
@@ -1814,6 +1821,60 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._last_internal_recovery_at = time.time()
             self.create_background_task(self._async_recover_internally())
 
+    # --- Poll-then-disconnect fork (Hcalory MVP2 only, default OFF) ----------
+    def _poll_disconnect_enabled(self) -> bool:
+        """True only when the user enabled the mode AND this is an MVP2 heater.
+
+        Gated on protocol_mode == 7 + _is_hcalory_device + _hcalory_mvp2_device
+        (BD39 transport). Those flags are only set inside _ensure_connected()
+        after GATT discovery, so the very first connect always uses stock
+        behaviour; the mode only takes effect once the heater is positively
+        identified as Hcalory MVP2. All other protocols are unaffected.
+        """
+        if not self.config_entry.data.get(CONF_POLL_DISCONNECT, DEFAULT_POLL_DISCONNECT):
+            return False
+        return (
+            self._protocol_mode == 7
+            and self._is_hcalory_device
+            and self._hcalory_mvp2_device
+        )
+
+    def _poll_disconnect_interval_seconds(self) -> int:
+        """Configured gap between fresh polls, clamped to 30-300 s."""
+        try:
+            value = int(
+                self.config_entry.data.get(
+                    CONF_POLL_DISCONNECT_INTERVAL, DEFAULT_POLL_DISCONNECT_INTERVAL
+                )
+            )
+        except (TypeError, ValueError):
+            value = DEFAULT_POLL_DISCONNECT_INTERVAL
+        return max(MIN_POLL_DISCONNECT_INTERVAL, min(MAX_POLL_DISCONNECT_INTERVAL, value))
+
+    def _apply_poll_disconnect_interval(self) -> None:
+        """Set the coordinator interval to the long poll-disconnect gap."""
+        self.update_interval = timedelta(seconds=self._poll_disconnect_interval_seconds())
+
+    async def _disconnect_after_poll(self) -> None:
+        """Hang up after a successful poll (fork mode only).
+
+        Never raises: a disconnect failure must not turn a good poll into a
+        failed update. _cleanup_connection() already resets the MVP2 password
+        state and _time_synced_this_connection, so the next poll re-runs the
+        full connect -> handshake -> wake-up sequence from scratch.
+        """
+        if not self._poll_disconnect_enabled():
+            return
+        try:
+            await self._cleanup_connection()
+        except Exception as err:  # noqa: BLE001 - disconnect must not fail a poll
+            self._logger.debug("Poll-disconnect teardown failed (non-fatal): %s", err)
+        self._apply_poll_disconnect_interval()
+        self._logger.debug(
+            "Poll-then-disconnect: hung up; next fresh poll in %ds",
+            self._poll_disconnect_interval_seconds(),
+        )
+
     def _should_auto_recover(self) -> bool:
         """Decide whether to trigger an in-process kernel BT recovery now.
 
@@ -2204,8 +2265,22 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     await self.async_save_data()
                     self._last_save_time = current_time
 
+                # Fork: hang up after a successful poll, so the next poll
+                # reconnects fresh (app behaviour). All tracking/saving above
+                # runs while still connected; data["connected"] is left True
+                # so entities stay available between polls.
+                await self._disconnect_after_poll()
+
                 return self.data
             else:
+                # Fork: a silent status timeout must not leave a zombie
+                # client behind for the next poll to trust. Tear it down
+                # now; the next poll reconnects fresh.
+                if self._poll_disconnect_enabled():
+                    try:
+                        await self._cleanup_connection()
+                    except Exception as err:  # noqa: BLE001 - best effort
+                        self._logger.debug("Poll failure teardown failed: %s", err)
                 self._handle_connection_failure(Exception("No status received"))
                 # During stale tolerance window, return stale data instead of
                 # raising UpdateFailed — keeps entities available
@@ -2217,6 +2292,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             raise
         except Exception as err:
             self._logger.debug("Error updating data: %s", err)
+            # Fork: same zombie-teardown as the no-status branch above.
+            if self._poll_disconnect_enabled():
+                try:
+                    await self._cleanup_connection()
+                except Exception as cleanup_err:  # noqa: BLE001 - best effort
+                    self._logger.debug("Poll error teardown failed: %s", cleanup_err)
             self._handle_connection_failure(err)
             if self._consecutive_failures <= self._max_stale_cycles:
                 return self.data
@@ -2342,7 +2423,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     hcalory_variant is None or uses_mvp2_commands(hcalory_variant)
                 )
                 self._protocol.set_transport(bd39=True)
-                self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
+                # Fork: in poll-disconnect mode the gap between fresh polls
+                # is the configured interval, not 5 s. _disconnect_after_poll()
+                # re-applies it after every successful poll; setting it here
+                # covers a poll that fails after connecting.
+                if self._poll_disconnect_enabled():
+                    self._apply_poll_disconnect_interval()
+                else:
+                    self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
                 self._characteristic = notify
                 self._active_char_uuid = notify.uuid
                 self._hcalory_write_char = write
@@ -4658,6 +4746,29 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """
         if self._stopping or getattr(self, "_blf_candidate", False):
             return False
+        # Fork: in poll-disconnect mode the link is hung up between polls by
+        # design, so "not connected" is the normal state for a command, not
+        # an error. Reconnect fresh first (full handshake + wake-up, same as
+        # a poll). This is the single choke point: every Hcalory command
+        # setter (level cmd 5, temp cmd 4, mode cmd 2, power cmd 3, auto
+        # start/stop cmd 18, altitude cmd 9, offset cmd 20, etc.) reaches
+        # here, including the read-then-write sequences in
+        # async_set_auto_start_stop / async_set_altitude_mode that call this
+        # method directly. No recursion: _ensure_connected() uses
+        # _write_gatt / handshake / wake-up directly, never this method.
+        # _connection_attempts is 0 after a clean disconnect, so the
+        # exponential backoff in _ensure_connected() does not delay this.
+        if self._poll_disconnect_enabled() and (
+            not self._client or not self._client.is_connected
+        ):
+            try:
+                await self._ensure_connected_with_timeout()
+            except Exception as err:
+                self._logger.warning(
+                    "Poll-disconnect command reconnect failed (cmd=%d): %s",
+                    command, err,
+                )
+                return False
         # Optimize timeout and retries for Hcalory (@Xev: 5s too slow)
         if self._protocol_mode == 7:
             timeout = 0.5  # seconds (@Xev: app completes in ~1.5s, 0.5s per attempt)
@@ -5697,6 +5808,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 success = await self._send_command(101, 0)
                 if success:
                     await self.async_request_refresh()
+                return success
+
+            if self._protocol_mode == 7:
+                # Hcalory app exposes fan-only ventilation; command 0x08.
+                self._logger.info("Selecting ventilation mode (Hcalory fan-only)")
+                success = await self._send_command(2, RUNNING_MODE_VENTILATION)
+                if success:
+                    await self._refresh_after_control_command()
                 return success
 
             if not (self.supports_aa66_ventilation or self.supports_cbff_ventilation):

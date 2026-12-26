@@ -30,6 +30,8 @@ from .const import (
     CONF_NEO_FAN_RPM_FUEL,
     CONF_NEO_PASSWORD,
     CONF_PIN,
+    CONF_POLL_DISCONNECT,
+    CONF_POLL_DISCONNECT_INTERVAL,
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
     CONF_PUMP_DELIVERY,
@@ -41,6 +43,8 @@ from .const import (
     DEFAULT_NEO_FAN_RPM_FUEL,
     DEFAULT_NEO_PASSWORD,
     DEFAULT_PIN,
+    DEFAULT_POLL_DISCONNECT,
+    DEFAULT_POLL_DISCONNECT_INTERVAL,
     DEFAULT_PRESET_AWAY_TEMP,
     DEFAULT_PRESET_COMFORT_TEMP,
     DOMAIN,
@@ -50,9 +54,11 @@ from .const import (
     MAX_AUTO_OFFSET_MAX,
     MAX_NEO_PASSWORD,
     MAX_PIN,
+    MAX_POLL_DISCONNECT_INTERVAL,
     MIN_AUTO_OFFSET_MAX,
     MIN_NEO_PASSWORD,
     MIN_PIN,
+    MIN_POLL_DISCONNECT_INTERVAL,
     PROTOCOL_MODE_FDIK,
     heater_max_level,
 )
@@ -527,6 +533,9 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             keys.add(CONF_NEO_PASSWORD)
         if not neo and mode in (1, 2, 3, 4, 6, 7):
             keys.add(CONF_PIN)
+        # Fork: poll-then-disconnect is offered only for Hcalory (mode 7).
+        if not neo and mode == 7:
+            keys.update((CONF_POLL_DISCONNECT, CONF_POLL_DISCONNECT_INTERVAL))
         if not neo and mode == 9:
             keys.add(CONF_CRONUS_HEATER_MODEL)
         elif neo or known:
@@ -573,7 +582,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             connection_values = user_input.pop("connection_settings", {})
             user_input.update({
                 key: value for key, value in connection_values.items()
-                if key in {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+                if key in {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY,
+                           CONF_POLL_DISCONNECT, CONF_POLL_DISCONNECT_INTERVAL}
             })
             if CONF_NEO_FAN_RPM_FUEL in applicable:
                 fuel_values = user_input.pop(CONF_FUEL_RATES, {})
@@ -635,6 +645,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             reload_fields = {
                 CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT,
                 CONF_EXTERNAL_TEMP_SENSOR, CONF_CRONUS_HEATER_MODEL,
+                CONF_POLL_DISCONNECT, CONF_POLL_DISCONNECT_INTERVAL,
             }
             reload_needed = any(
                 self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields
@@ -663,6 +674,22 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 CONF_ADAPTER_RECOVERY,
                 default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
             ): selector.BooleanSelector(),
+            # Fork: poll-then-disconnect (Hcalory MVP2 only, off by default).
+            vol.Optional(
+                CONF_POLL_DISCONNECT,
+                default=self.config_entry.data.get(
+                    CONF_POLL_DISCONNECT, DEFAULT_POLL_DISCONNECT
+                ),
+            ): selector.BooleanSelector(),
+            vol.Optional(
+                CONF_POLL_DISCONNECT_INTERVAL,
+                default=self.config_entry.data.get(
+                    CONF_POLL_DISCONNECT_INTERVAL, DEFAULT_POLL_DISCONNECT_INTERVAL
+                ),
+            ): vol.All(
+                vol.Coerce(int),
+                vol.Range(min=MIN_POLL_DISCONNECT_INTERVAL, max=MAX_POLL_DISCONNECT_INTERVAL),
+            ),
             vol.Optional(
                 CONF_PIN,
                 default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)
@@ -741,7 +768,8 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             if key.schema in applicable
         }
 
-        connection_keys = {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+        connection_keys = {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY,
+                           CONF_POLL_DISCONNECT, CONF_POLL_DISCONNECT_INTERVAL}
         connection_schema = {
             key: validator for key, validator in schema_dict.items()
             if key.schema in connection_keys

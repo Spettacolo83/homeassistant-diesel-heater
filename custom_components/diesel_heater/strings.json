@@ -107,7 +107,9 @@
           "auto_offset_max": "Max Auto Offset (\u00b0C)",
           "force_temp_unit": "Force Temperature Unit",
           "cronus_heater_model": "Webasto Cronus Heater Model",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection"
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "poll_disconnect": "Poll, then disconnect (Hcalory MVP2)",
+          "poll_disconnect_interval": "Seconds between polls (poll-disconnect mode)"
         },
         "data_description": {
           "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20\u00b0C.",
@@ -119,7 +121,9 @@
           "auto_offset_max": "Maximum automatic offset in \u00b0C. Limits how much the temperature can be adjusted based on external sensor. Default: 5\u00b0C.",
           "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
           "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts."
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "poll_disconnect": "Experimental fork option. Instead of holding one Bluetooth connection open, connect fresh, poll once, then disconnect, and wait the interval below before the next poll. Only for Hcalory MVP2 heaters whose controller drops a long-lived connection. Leave off unless the heater keeps going Unavailable after 10-15 minutes.",
+          "poll_disconnect_interval": "Gap between fresh polls when poll-disconnect is on. Default 60 seconds. Range 30-300. A longer gap means fewer reconnects but slower updates and slower response to level/power changes."
         },
         "sections": {
           "fuel_rates": {
