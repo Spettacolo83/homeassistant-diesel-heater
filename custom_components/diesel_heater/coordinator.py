@@ -1960,6 +1960,23 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             ):
                 await self._release_ble_connection(intentional=True)
 
+    async def _release_failed_burnoff_poll(self) -> None:
+        """Release a failed session without cancelling or restoring burn-off."""
+        # Nigel James's #225/#226 report exposed the failed-poll case while
+        # the healthy burn-off session is otherwise intentionally kept open.
+        if (
+            self.release_between_polls
+            and self.burnoff_active
+            and not getattr(self, "_ble_release_pending", False)
+        ):
+            try:
+                await self._release_ble_connection()
+            except Exception as err:
+                # The release path retains its handle and pending barrier.
+                # Preserve poll-failure accounting; the next operation must
+                # settle cleanup before reconnecting or sending controls.
+                self._logger.debug("Failed-poll disconnect remains pending: %s", err)
+
     async def _release_ble_connection(self, *, intentional: bool = False) -> None:
         """Bound and confirm release; retain a failed client for cleanup retry."""
         client = self._client
@@ -2199,6 +2216,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._handle_connection_failure(err)
                 raise UpdateFailed(f"Failed to connect: {err}")
 
+        status = False
         try:
             if getattr(self, "_is_cronus_device", False):
                 try:
@@ -2364,6 +2382,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
                 return self.data
             else:
+                await self._release_failed_burnoff_poll()
                 self._handle_connection_failure(Exception("No status received"))
                 # During stale tolerance window, return stale data instead of
                 # raising UpdateFailed — keeps entities available
@@ -2375,6 +2394,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             raise
         except Exception as err:
             self._logger.debug("Error updating data: %s", err)
+            if not status:
+                await self._release_failed_burnoff_poll()
             self._handle_connection_failure(err)
             if self._consecutive_failures <= self._max_stale_cycles:
                 return self.data
