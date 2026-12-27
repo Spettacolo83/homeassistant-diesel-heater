@@ -1992,10 +1992,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             async with asyncio.timeout(10):
                 try:
                     await self._cancel_pending_ble_handshake()
-                    # AirHeaterBLE closes an AA66 link directly. Disconnect also
-                    # clears this client's notification subscriptions.
-                    direct_aa66_release = intentional and self._protocol_mode == 4
-                    if client.is_connected and self._active_char_uuid and not direct_aa66_release:
+                    # AirHeaterBLE 2.2.000 requests notification disable before
+                    # closing the link (BluetoothManager.js:1005-1020).
+                    # Keep that best-effort teardown bounded for AA66 as well.
+                    if client.is_connected and self._active_char_uuid:
                         try:
                             async with asyncio.timeout(3):
                                 target = self._characteristic if self._hcalory_mvp2_device else self._active_char_uuid

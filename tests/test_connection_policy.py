@@ -31,20 +31,17 @@ def releasing_heater(mode=4):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("mode", range(10))
+@pytest.mark.parametrize("mode", range(12))
 async def test_each_protocol_releases_with_stored_option(mode):
     h, c = releasing_heater(mode)
     await h._finish_ble_operation()
     c.disconnect.assert_awaited_once()
-    if mode == 4:
-        c.stop_notify.assert_not_awaited()
-    else:
-        c.stop_notify.assert_awaited_once()
+    c.stop_notify.assert_awaited_once()
     assert h._client is None
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("mode", range(10))
+@pytest.mark.parametrize("mode", range(12))
 async def test_default_persistent_for_every_protocol(mode):
     h, c = releasing_heater(mode)
     h.config_entry.data.pop(CONF_CONNECTION_POLICY)
@@ -64,7 +61,7 @@ async def test_idle_release_retains_validated_status_and_clock():
     assert h.data == before
     assert h._time_synced_this_connection
     assert h.update_interval.total_seconds() == 60
-    c.stop_notify.assert_not_awaited()
+    c.stop_notify.assert_awaited_once()
     c.disconnect.assert_awaited_once()
 
 
