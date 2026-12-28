@@ -664,7 +664,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         schema_dict = {
             vol.Optional(
                 CONF_ADAPTER_RECOVERY,
-                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
+                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False),
             ): selector.BooleanSelector(),
             vol.Optional(
                 CONF_PIN,
