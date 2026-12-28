@@ -125,3 +125,27 @@ async def test_retry_without_family_can_repair_stored_pin():
     f._config_entry.runtime_data = None
     form = await f.async_step_init()
     assert {k.schema for k in form["data_schema"].schema} == {"connection_settings"}
+
+
+def test_connection_settings_section_has_field_labels():
+    """Home Assistant reads Connection settings labels from the section."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "diesel_heater"
+    for name in ("strings.json", "translations/en.json"):
+        data = json.loads((root / name).read_text(encoding="utf-8"))
+        step = data["options"]["step"]["init"]
+        section = step["sections"]["connection_settings"]
+        expected = {
+            key: step["data"][key]
+            for key in (
+                "connection_policy",
+                "automatic_adapter_recovery",
+                "pin",
+                "neo_password",
+            )
+            if key in step["data"]
+        }
+        assert expected
+        assert section.get("data") == expected

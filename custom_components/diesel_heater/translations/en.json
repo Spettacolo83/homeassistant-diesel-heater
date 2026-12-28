@@ -156,7 +156,17 @@
           },
           "connection_settings": {
             "name": "Connection settings",
-            "description": "Bluetooth credentials and automatic recovery for this heater."
+            "description": "Bluetooth credentials and automatic recovery for this heater.",
+            "data": {
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password"
+            },
+            "data_description": {
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload."
+            }
           }
         }
       }
