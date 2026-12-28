@@ -1,19 +1,21 @@
 """Tests for Diesel Heater button platform."""
+
 from __future__ import annotations
 
+from unittest.mock import AsyncMock, MagicMock
+
 import pytest
-from unittest.mock import MagicMock, AsyncMock
+
+from custom_components.diesel_heater.button import (
+    VevorPowerOffNowButton,
+    VevorResetFuelLevelButton,
+    VevorRunBurnoffButton,
+    VevorTimeSyncButton,
+    async_setup_entry,
+)
 
 # Import stubs first
 from . import conftest  # noqa: F401
-
-from custom_components.diesel_heater.button import (
-    VevorTimeSyncButton,
-    VevorResetFuelLevelButton,
-    VevorPowerOffNowButton,
-    VevorRunBurnoffButton,
-    async_setup_entry,
-)
 
 
 def create_mock_coordinator() -> MagicMock:
@@ -42,6 +44,7 @@ def create_mock_coordinator() -> MagicMock:
 # Time sync button tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorTimeSyncButton:
     """Tests for Vevor time sync button entity."""
 
@@ -64,6 +67,7 @@ class TestVevorTimeSyncButton:
 # Reset fuel level button tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorResetFuelLevelButton:
     """Tests for Vevor reset fuel level button entity."""
 
@@ -85,6 +89,7 @@ class TestVevorResetFuelLevelButton:
 # ---------------------------------------------------------------------------
 # Availability tests
 # ---------------------------------------------------------------------------
+
 
 class TestButtonAvailability:
     """Tests for button availability."""
@@ -125,6 +130,7 @@ class TestButtonAvailability:
 # ---------------------------------------------------------------------------
 # Async setup entry tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry."""
@@ -167,6 +173,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # Async press tests
 # ---------------------------------------------------------------------------
+
 
 class TestButtonAsyncPress:
     """Tests for async_press methods."""
@@ -215,6 +222,7 @@ class TestButtonAsyncPress:
 # ---------------------------------------------------------------------------
 # Button attribute tests
 # ---------------------------------------------------------------------------
+
 
 class TestButtonAttributes:
     """Tests for button entity attributes."""
@@ -302,6 +310,4 @@ class TestCronusButtonSetup:
 
         await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
 
-        assert [type(entity) for entity in async_add_entities.call_args[0][0]] == [
-            VevorResetFuelLevelButton
-        ]
+        assert [type(entity) for entity in async_add_entities.call_args[0][0]] == [VevorResetFuelLevelButton]

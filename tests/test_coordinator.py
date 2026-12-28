@@ -3,6 +3,7 @@
 Tests the coordinator logic without requiring actual BLE connections.
 Focuses on data processing, fuel/runtime tracking, and protocol handling.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -14,15 +15,14 @@ from unittest.mock import AsyncMock, MagicMock, call, patch
 import pytest
 from bleak.exc import BleakError
 
-# Import stubs first
-from . import conftest  # noqa: F401
-
 # Now we can import the coordinator
 from custom_components.diesel_heater.burnoff import BurnoffController, BurnoffPhase
-from custom_components.diesel_heater.coordinator import UpdateFailed, VevorHeaterCoordinator
-from custom_components.diesel_heater.hcalory import HcaloryVariant
 from custom_components.diesel_heater.const import (
     ABBA_MAX_LEVEL,
+    CONF_BURNOFF_AFTER_CYCLES,
+    CONF_BURNOFF_AFTER_HOURS,
+    CONF_BURNOFF_DURATION,
+    CONF_BURNOFF_ENABLED,
     CONF_CRONUS_HEATER_MODEL,
     CONF_FORCE_TEMP_UNIT,
     CRONUS_FUEL_PROFILES,
@@ -40,38 +40,44 @@ from custom_components.diesel_heater.const import (
     RUNNING_STEP_SELF_TEST,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
-    STORAGE_KEY_TOTAL_FUEL,
-    STORAGE_KEY_DAILY_FUEL,
+    STORAGE_KEY_AUTO_OFFSET_ENABLED,
+    STORAGE_KEY_BURNOFF,
+    STORAGE_KEY_BURNOFF_ACCUMULATOR,
     STORAGE_KEY_DAILY_DATE,
+    STORAGE_KEY_DAILY_FUEL,
     STORAGE_KEY_DAILY_HISTORY,
-    STORAGE_KEY_TOTAL_RUNTIME,
     STORAGE_KEY_DAILY_RUNTIME,
     STORAGE_KEY_DAILY_RUNTIME_DATE,
     STORAGE_KEY_DAILY_RUNTIME_HISTORY,
     STORAGE_KEY_FUEL_SINCE_RESET,
-    STORAGE_KEY_TANK_CAPACITY,
     STORAGE_KEY_LAST_REFUELED,
-    STORAGE_KEY_AUTO_OFFSET_ENABLED,
-    STORAGE_KEY_BURNOFF,
-    STORAGE_KEY_BURNOFF_ACCUMULATOR,
+    STORAGE_KEY_TANK_CAPACITY,
+    STORAGE_KEY_TOTAL_FUEL,
+    STORAGE_KEY_TOTAL_RUNTIME,
     UPDATE_INTERVAL,
     UPDATE_INTERVAL_HCALORY,
-    CONF_BURNOFF_AFTER_CYCLES,
-    CONF_BURNOFF_AFTER_HOURS,
-    CONF_BURNOFF_DURATION,
-    CONF_BURNOFF_ENABLED,
 )
+from custom_components.diesel_heater.coordinator import UpdateFailed, VevorHeaterCoordinator
+from custom_components.diesel_heater.hcalory import HcaloryVariant
 
+# Import stubs first
+from . import conftest  # noqa: F401
 
 # ---------------------------------------------------------------------------
 # Test fixtures
 # ---------------------------------------------------------------------------
 
+
 def create_mock_coordinator() -> VevorHeaterCoordinator:
     """Create a mock coordinator for testing without calling __init__."""
     from diesel_heater_ble import (
-        ProtocolAA55, ProtocolAA66, ProtocolAA55Encrypted,
-        ProtocolAA66Encrypted, ProtocolABBA, ProtocolCBFF, ProtocolCronus,
+        ProtocolAA55,
+        ProtocolAA55Encrypted,
+        ProtocolAA66,
+        ProtocolAA66Encrypted,
+        ProtocolABBA,
+        ProtocolCBFF,
+        ProtocolCronus,
         ProtocolHeatGenie,
     )
 
@@ -103,6 +109,7 @@ def create_mock_coordinator() -> VevorHeaterCoordinator:
     coordinator._stopping = False
     coordinator._background_tasks = set()
     from custom_components.diesel_heater.ble_operation import BleOperationLock
+
     coordinator._ble_operation_lock = BleOperationLock()
     coordinator._ble_refresh_pending = False
 
@@ -253,6 +260,7 @@ def create_mock_coordinator() -> VevorHeaterCoordinator:
 # AA66 encrypted temperature-unit override tests
 # ---------------------------------------------------------------------------
 
+
 class TestAA66TemperatureUnitOverride:
     """Tests AA66 temperature-unit override wiring."""
 
@@ -275,6 +283,7 @@ class TestAA66TemperatureUnitOverride:
 # ---------------------------------------------------------------------------
 # Fuel consumption calculation tests
 # ---------------------------------------------------------------------------
+
 
 class TestFuelConsumption:
     """Tests for fuel consumption calculations."""
@@ -347,44 +356,32 @@ class TestCronusFuelProfiles:
         return coordinator
 
     def test_air_boost_uses_selected_model_rate(self):
-        coordinator = self._cronus_coordinator(
-            "air_top_evo_55_diesel", "air", "boost"
-        )
+        coordinator = self._cronus_coordinator("air_top_evo_55_diesel", "air", "boost")
 
-        assert coordinator._calculate_fuel_consumption(3600) == CRONUS_FUEL_PROFILES[
-            "air_top_evo_55_diesel"
-        ]["boost"]
+        assert coordinator._calculate_fuel_consumption(3600) == CRONUS_FUEL_PROFILES["air_top_evo_55_diesel"]["boost"]
 
     def test_air_ventilation_uses_no_fuel(self):
-        coordinator = self._cronus_coordinator(
-            "air_top_evo_40_diesel", "air", "ventilation"
-        )
+        coordinator = self._cronus_coordinator("air_top_evo_40_diesel", "air", "ventilation")
 
         assert coordinator._calculate_fuel_consumption(3600) == 0.0
         coordinator._update_fuel_tracking(3600)
         assert coordinator.data["hourly_fuel_consumption"] == 0.0
 
     def test_water_heating_uses_water_model_rate(self):
-        coordinator = self._cronus_coordinator(
-            "thermo_top_evo_5_diesel", "water", "heating"
-        )
+        coordinator = self._cronus_coordinator("thermo_top_evo_5_diesel", "water", "heating")
 
-        assert coordinator._calculate_fuel_consumption(3600) == CRONUS_FUEL_PROFILES[
-            "thermo_top_evo_5_diesel"
-        ]["heating"]
+        assert (
+            coordinator._calculate_fuel_consumption(3600) == CRONUS_FUEL_PROFILES["thermo_top_evo_5_diesel"]["heating"]
+        )
 
     def test_mismatched_profile_disables_estimate(self):
-        coordinator = self._cronus_coordinator(
-            "air_top_evo_40_diesel", "water", "heating"
-        )
+        coordinator = self._cronus_coordinator("air_top_evo_40_diesel", "water", "heating")
 
         assert coordinator.has_cronus_fuel_estimate is False
         assert coordinator._calculate_fuel_consumption(3600) == 0.0
 
     def test_cronus_active_state_counts_runtime(self):
-        coordinator = self._cronus_coordinator(
-            "thermo_top_evo_4_diesel", "water", "heating"
-        )
+        coordinator = self._cronus_coordinator("thermo_top_evo_4_diesel", "water", "heating")
 
         coordinator._update_runtime_tracking(3600)
 
@@ -449,6 +446,7 @@ class TestFuelTracking:
 # Runtime tracking tests
 # ---------------------------------------------------------------------------
 
+
 class TestRuntimeTracking:
     """Tests for runtime tracking logic."""
 
@@ -481,6 +479,7 @@ class TestRuntimeTracking:
 # ---------------------------------------------------------------------------
 # Data management tests
 # ---------------------------------------------------------------------------
+
 
 class TestDataManagement:
     """Tests for data clearing, saving, and restoring."""
@@ -527,6 +526,7 @@ class TestDataManagement:
 # Protocol detection tests
 # ---------------------------------------------------------------------------
 
+
 class TestProtocolDetection:
     """Tests for protocol detection logic."""
 
@@ -550,6 +550,7 @@ class TestProtocolDetection:
         # 48 bytes, after decryption should have AA55 or AA66 header
         # Create encrypted data that decrypts to AA55
         from diesel_heater_ble import _encrypt_data
+
         plain = bytearray([0xAA, 0x55] + [0x00] * 46)
         data = _encrypt_data(plain)
         header = (data[0] << 8) | data[1]
@@ -587,8 +588,7 @@ class TestProtocolDetection:
         coordinator = create_mock_coordinator()
         coordinator._is_heatgenie_device = True
         frame = bytearray.fromhex(
-            "aa09ff06000000f2332572002003d2001c08210000008b0bf87ff87f00000"
-            "440b1145942000000000510000000000000af0c6409"
+            "aa09ff06000000f2332572002003d2001c08210000008b0bf87ff87f00000440b1145942000000000510000000000000af0c6409"
         )
 
         coordinator._parse_response(frame)
@@ -618,8 +618,7 @@ class TestProtocolDetection:
         coordinator._protocols[6].set_device_sn("DC32623528D3")
 
         data = bytearray.fromhex(
-            "ca8840416e5dc151720a71037d136442574153425cae2c0d7677"
-            "030b660b4254414b335cc9d8780200030a65f1c948"
+            "ca8840416e5dc151720a71037d136442574153425cae2c0d7677030b660b4254414b335cc9d8780200030a65f1c948"
         )
         header = (data[0] << 8) | data[1]
 
@@ -646,6 +645,7 @@ class TestProtocolDetection:
 # Command building tests
 # ---------------------------------------------------------------------------
 
+
 class TestCommandBuilding:
     """Tests for command packet building."""
 
@@ -669,6 +669,7 @@ class TestCommandBuilding:
 
         # Need to set protocol to ABBA
         from diesel_heater_ble import ProtocolABBA
+
         coordinator._protocol = ProtocolABBA()
 
         packet = coordinator._build_command_packet(1, 0)  # Status request
@@ -681,6 +682,7 @@ class TestCommandBuilding:
 # ---------------------------------------------------------------------------
 # UI temperature offset tests
 # ---------------------------------------------------------------------------
+
 
 class TestUITemperatureOffset:
     """Tests for UI temperature offset application."""
@@ -725,6 +727,7 @@ class TestUITemperatureOffset:
 # Connection failure handling tests
 # ---------------------------------------------------------------------------
 
+
 class TestConnectionFailureHandling:
     """Tests for connection failure handling."""
 
@@ -753,6 +756,7 @@ class TestConnectionFailureHandling:
 # ---------------------------------------------------------------------------
 # History cleaning tests
 # ---------------------------------------------------------------------------
+
 
 class TestHistoryCleaning:
     """Tests for history data cleanup."""
@@ -815,6 +819,7 @@ class TestHistoryCleaning:
 # Protocol mode property tests
 # ---------------------------------------------------------------------------
 
+
 class TestProtocolMode:
     """Tests for protocol_mode property."""
 
@@ -837,6 +842,7 @@ class TestProtocolMode:
 # Notification callback tests
 # ---------------------------------------------------------------------------
 
+
 class TestNotificationCallback:
     """Tests for BLE notification callback."""
 
@@ -845,7 +851,7 @@ class TestNotificationCallback:
         coordinator = create_mock_coordinator()
 
         # Method should exist and be callable
-        assert hasattr(coordinator, '_notification_callback')
+        assert hasattr(coordinator, "_notification_callback")
         assert callable(coordinator._notification_callback)
 
     @pytest.mark.asyncio
@@ -866,8 +872,8 @@ class TestNotificationCallback:
         assert coordinator._v21_handshake_authenticated is True
 
     @pytest.mark.asyncio
-    async def test_non_feaa_initial_status_does_not_auto_sync_time(self):
-        """Only CBFF performs an automatic post-connect time sync."""
+    async def test_aa_initial_status_syncs_time_when_due(self):
+        """AA controllers retain automatic clock synchronization when it is due."""
         coordinator = create_mock_coordinator()
         client = MagicMock()
         client.is_connected = True
@@ -876,9 +882,7 @@ class TestNotificationCallback:
         coordinator._protocol = coordinator._protocols[1]
         coordinator._check_daily_reset = AsyncMock()
         coordinator._check_daily_runtime_reset = AsyncMock()
-        coordinator._ensure_connected = AsyncMock(
-            side_effect=lambda: setattr(coordinator, "_client", client)
-        )
+        coordinator._ensure_connected = AsyncMock(side_effect=lambda: setattr(coordinator, "_client", client))
         coordinator._send_command = AsyncMock(return_value=True)
         coordinator._save_valid_data = MagicMock()
         coordinator._update_fuel_tracking = MagicMock()
@@ -887,7 +891,8 @@ class TestNotificationCallback:
 
         await coordinator._async_update_data()
 
-        coordinator.async_sync_time.assert_not_awaited()
+        coordinator.async_sync_time.assert_awaited_once()
+
     @pytest.mark.asyncio
     async def test_feaa_initial_status_does_not_auto_sync_time(self):
         """FEAA must not receive AA55-style automatic command 10."""
@@ -899,9 +904,7 @@ class TestNotificationCallback:
         coordinator._protocol = coordinator._protocols[6]
         coordinator._check_daily_reset = AsyncMock()
         coordinator._check_daily_runtime_reset = AsyncMock()
-        coordinator._ensure_connected = AsyncMock(
-            side_effect=lambda: setattr(coordinator, "_client", client)
-        )
+        coordinator._ensure_connected = AsyncMock(side_effect=lambda: setattr(coordinator, "_client", client))
         coordinator._send_command = AsyncMock(return_value=True)
         coordinator._save_valid_data = MagicMock()
         coordinator._update_fuel_tracking = MagicMock()
@@ -935,9 +938,7 @@ class TestNotificationCallback:
 
         async def acknowledge_settings_write(_packet):
             raw_ack = protocol._build_feaa(0x83, 0x01, b"\x01")
-            coordinator._notification_callback(
-                0, protocol._encrypt_cbff(raw_ack, "AABBCCDDEEFF")
-            )
+            coordinator._notification_callback(0, protocol._encrypt_cbff(raw_ack, "AABBCCDDEEFF"))
 
         coordinator._write_gatt = AsyncMock(side_effect=acknowledge_settings_write)
 
@@ -958,9 +959,16 @@ class TestNotificationCallback:
         client.is_connected = True
         client.disconnect = AsyncMock()
         coordinator._client = None
-        coordinator._ensure_connected = AsyncMock(
-            side_effect=lambda: setattr(coordinator, "_client", client)
-        )
+
+        async def connect_authenticated():
+            coordinator._client = client
+            coordinator._characteristic = MagicMock()
+            protocol.set_v21_mode(True)
+            coordinator._v21_handshake_sent = True
+            coordinator._v21_handshake_authenticated = True
+            coordinator._cbff_metadata_requested = True
+
+        coordinator._ensure_connected = AsyncMock(side_effect=connect_authenticated)
         coordinator._check_daily_reset = AsyncMock()
         coordinator._check_daily_runtime_reset = AsyncMock()
         coordinator._save_valid_data = MagicMock()
@@ -978,16 +986,12 @@ class TestNotificationCallback:
                 status_payload[15] = 120
                 coordinator._notification_callback(
                     0,
-                    protocol._encrypt_cbff(
-                        protocol._build_feaa(0x80, 0x00, status_payload), serial
-                    ),
+                    protocol._encrypt_cbff(protocol._build_feaa(0x80, 0x00, status_payload), serial),
                 )
             elif decoded[6:8] == bytearray((0x03, 0x01)):
                 coordinator._notification_callback(
                     0,
-                    protocol._encrypt_cbff(
-                        protocol._build_feaa(0x83, 0x01, b"\x01"), serial
-                    ),
+                    protocol._encrypt_cbff(protocol._build_feaa(0x83, 0x01, b"\x01"), serial),
                 )
 
         coordinator._write_gatt = AsyncMock(side_effect=respond_to_write)
@@ -998,11 +1002,9 @@ class TestNotificationCallback:
         ):
             data = await coordinator._async_update_data()
 
-        assert data["connected"] is True
+        assert data["connected"] is True, coordinator._logger.mock_calls
         assert sent_commands == [(0x00, 0x00), (0x03, 0x01)]
-        time_sync = protocol._decrypt_cbff(
-            coordinator._write_gatt.await_args_list[1].args[0], serial
-        )
+        time_sync = protocol._decrypt_cbff(coordinator._write_gatt.await_args_list[1].args[0], serial)
         assert time_sync[10:12] == bytearray((0x3A, 0x82))
 
         await coordinator._cleanup_connection()
@@ -1014,12 +1016,14 @@ class TestNotificationCallback:
         ):
             data = await coordinator._async_update_data()
 
-        assert data["connected"] is True
+        assert data["connected"] is True, coordinator._logger.mock_calls
         assert sent_commands == [(0x00, 0x00), (0x03, 0x01), (0x00, 0x00)]
+
 
 # ---------------------------------------------------------------------------
 # Additional fuel tracking tests
 # ---------------------------------------------------------------------------
+
 
 class TestFuelTrackingAdvanced:
     """Advanced tests for fuel tracking."""
@@ -1078,6 +1082,7 @@ class TestFuelTrackingAdvanced:
 # Additional runtime tracking tests
 # ---------------------------------------------------------------------------
 
+
 class TestRuntimeTrackingAdvanced:
     """Advanced tests for runtime tracking."""
 
@@ -1111,6 +1116,7 @@ class TestRuntimeTrackingAdvanced:
 # ---------------------------------------------------------------------------
 # Additional command building tests
 # ---------------------------------------------------------------------------
+
 
 class TestCommandBuildingAdvanced:
     """Advanced tests for command building."""
@@ -1169,6 +1175,7 @@ class TestCommandBuildingAdvanced:
 # Additional protocol detection tests
 # ---------------------------------------------------------------------------
 
+
 class TestProtocolDetectionAdvanced:
     """Advanced tests for protocol detection."""
 
@@ -1203,6 +1210,7 @@ class TestProtocolDetectionAdvanced:
 # Data persistence format tests
 # ---------------------------------------------------------------------------
 
+
 class TestDataFormat:
     """Tests for data format and rounding."""
 
@@ -1232,6 +1240,7 @@ class TestDataFormat:
 # ---------------------------------------------------------------------------
 # Edge case tests
 # ---------------------------------------------------------------------------
+
 
 class TestEdgeCases:
     """Tests for edge cases and boundary conditions."""
@@ -1307,6 +1316,7 @@ class TestEdgeCases:
 # Temperature offset advanced tests
 # ---------------------------------------------------------------------------
 
+
 class TestTemperatureOffsetAdvanced:
     """Advanced tests for temperature offset."""
 
@@ -1358,6 +1368,7 @@ class TestTemperatureOffsetAdvanced:
 # ---------------------------------------------------------------------------
 # Async data persistence tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncDataPersistence:
     """Tests for async data persistence methods."""
@@ -1456,6 +1467,7 @@ class TestAsyncDataPersistence:
 # Async fuel management tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncFuelManagement:
     """Tests for async fuel management methods."""
 
@@ -1508,6 +1520,7 @@ class TestAsyncFuelManagement:
 # ---------------------------------------------------------------------------
 # Daily reset tests
 # ---------------------------------------------------------------------------
+
 
 class TestDailyReset:
     """Tests for daily reset functionality."""
@@ -1584,6 +1597,7 @@ class TestDailyReset:
 # ---------------------------------------------------------------------------
 # Async command tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncCommands:
     """Tests for async command methods."""
@@ -1783,6 +1797,7 @@ class TestAsyncCommands:
         await coordinator.async_set_auto_start_stop(True)
 
         coordinator._send_command.assert_called_once()
+
     @pytest.mark.asyncio
     async def test_async_set_auto_start_stop_skips_unsupported_cbff(self):
         """CBFF capability markers must prevent a no-op settings command."""
@@ -1795,7 +1810,6 @@ class TestAsyncCommands:
         await coordinator.async_set_auto_start_stop(True)
 
         coordinator._send_command.assert_not_awaited()
-
 
     @pytest.mark.asyncio
     async def test_async_sync_time(self):
@@ -1864,6 +1878,7 @@ class TestAsyncCommands:
 # Address and heater ID tests
 # ---------------------------------------------------------------------------
 
+
 class TestAddressProperties:
     """Tests for address-related properties."""
 
@@ -1873,7 +1888,7 @@ class TestAddressProperties:
         coordinator._address = "AA:BB:CC:DD:EE:FF"
 
         # Check if address property exists and works
-        assert hasattr(coordinator, '_address')
+        assert hasattr(coordinator, "_address")
         assert coordinator._address == "AA:BB:CC:DD:EE:FF"
 
     def test_heater_id_format(self):
@@ -1887,6 +1902,7 @@ class TestAddressProperties:
 # ---------------------------------------------------------------------------
 # ABBA protocol specific tests
 # ---------------------------------------------------------------------------
+
 
 class TestABBAProtocol:
     """Tests for ABBA protocol specific behavior."""
@@ -1918,6 +1934,7 @@ class TestABBAProtocol:
 # Statistics import tests
 # ---------------------------------------------------------------------------
 
+
 class TestStatisticsImport:
     """Tests for statistics import functionality."""
 
@@ -1925,20 +1942,21 @@ class TestStatisticsImport:
         """Test _import_statistics method exists."""
         coordinator = create_mock_coordinator()
 
-        assert hasattr(coordinator, '_import_statistics')
+        assert hasattr(coordinator, "_import_statistics")
         assert callable(coordinator._import_statistics)
 
     def test_has_import_runtime_statistics_method(self):
         """Test _import_runtime_statistics method exists."""
         coordinator = create_mock_coordinator()
 
-        assert hasattr(coordinator, '_import_runtime_statistics')
+        assert hasattr(coordinator, "_import_runtime_statistics")
         assert callable(coordinator._import_runtime_statistics)
 
 
 # ---------------------------------------------------------------------------
 # Additional async command tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncConfigurationCommands:
     """Tests for async configuration commands."""
@@ -2084,6 +2102,7 @@ class TestAsyncConfigurationCommands:
 # Response parsing tests
 # ---------------------------------------------------------------------------
 
+
 class TestResponseParsing:
     """Tests for response parsing functionality."""
 
@@ -2107,7 +2126,7 @@ class TestResponseParsing:
         """Test _parse_response method exists."""
         coordinator = create_mock_coordinator()
 
-        assert hasattr(coordinator, '_parse_response')
+        assert hasattr(coordinator, "_parse_response")
         assert callable(coordinator._parse_response)
 
     def test_parse_response_processes_data(self):
@@ -2129,6 +2148,7 @@ class TestResponseParsing:
 # ---------------------------------------------------------------------------
 # Utility methods tests
 # ---------------------------------------------------------------------------
+
 
 class TestUtilityMethods:
     """Tests for utility methods."""
@@ -2178,6 +2198,7 @@ class TestUtilityMethods:
 # Temperature clamp tests
 # ---------------------------------------------------------------------------
 
+
 class TestTemperatureClamp:
     """Tests for temperature clamping logic."""
 
@@ -2207,6 +2228,7 @@ class TestTemperatureClamp:
 # ---------------------------------------------------------------------------
 # Level clamp tests
 # ---------------------------------------------------------------------------
+
 
 class TestLevelClamp:
     """Tests for level clamping logic."""
@@ -2248,6 +2270,7 @@ class TestLevelClamp:
 # ---------------------------------------------------------------------------
 # Mode command tests
 # ---------------------------------------------------------------------------
+
 
 class TestModeCommands:
     """Tests for mode switching commands."""
@@ -2329,13 +2352,15 @@ class TestModeCommands:
 # HeaterLoggerAdapter tests
 # ---------------------------------------------------------------------------
 
+
 class TestHeaterLoggerAdapter:
     """Tests for the HeaterLoggerAdapter class."""
 
     def test_process_prefixes_message(self):
         """Test that process() prefixes messages with heater ID."""
-        from custom_components.diesel_heater.coordinator import _HeaterLoggerAdapter
         import logging
+
+        from custom_components.diesel_heater.coordinator import _HeaterLoggerAdapter
 
         base_logger = logging.getLogger("test")
         adapter = _HeaterLoggerAdapter(base_logger, {"heater_id": "EE:FF"})
@@ -2347,8 +2372,9 @@ class TestHeaterLoggerAdapter:
 
     def test_process_preserves_kwargs(self):
         """Test that process() preserves kwargs."""
-        from custom_components.diesel_heater.coordinator import _HeaterLoggerAdapter
         import logging
+
+        from custom_components.diesel_heater.coordinator import _HeaterLoggerAdapter
 
         base_logger = logging.getLogger("test")
         adapter = _HeaterLoggerAdapter(base_logger, {"heater_id": "AA:BB"})
@@ -2362,6 +2388,7 @@ class TestHeaterLoggerAdapter:
 # ---------------------------------------------------------------------------
 # async_load_data tests (edge cases)
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncLoadDataEdgeCases:
     """Tests for async_load_data edge cases."""
@@ -2522,6 +2549,7 @@ class TestAsyncLoadDataEdgeCases:
 # External temperature sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestExternalTempSensor:
     """Tests for external temperature sensor integration."""
 
@@ -2552,7 +2580,9 @@ class TestExternalTempSensor:
 
         # Mock async_track_state_change_event
         mock_unsub = MagicMock()
-        with patch("custom_components.diesel_heater.coordinator.async_track_state_change_event", return_value=mock_unsub) as mock_track:
+        with patch(
+            "custom_components.diesel_heater.coordinator.async_track_state_change_event", return_value=mock_unsub
+        ) as mock_track:
             await coordinator._setup_external_temp_listener()
 
             mock_track.assert_called_once()
@@ -2576,6 +2606,7 @@ class TestExternalTempSensor:
 # ---------------------------------------------------------------------------
 # Auto offset calculation tests
 # ---------------------------------------------------------------------------
+
 
 class TestAutoOffsetCalculation:
     """Tests for auto temperature offset calculation."""
@@ -2609,6 +2640,7 @@ class TestAutoOffsetCalculation:
     async def test_auto_offset_throttled(self):
         """Test auto offset is throttled."""
         import time
+
         from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
@@ -2724,7 +2756,7 @@ class TestAutoOffsetCalculation:
     @pytest.mark.asyncio
     async def test_auto_offset_applies_offset(self):
         """Test auto offset applies when difference is significant."""
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2751,7 +2783,7 @@ class TestAutoOffsetCalculation:
     @pytest.mark.asyncio
     async def test_auto_offset_clamped_to_max(self):
         """Test auto offset is clamped to max value."""
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2778,7 +2810,7 @@ class TestAutoOffsetCalculation:
     @pytest.mark.asyncio
     async def test_auto_offset_no_change_skipped(self):
         """Test auto offset skips sending when offset unchanged."""
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2809,7 +2841,7 @@ class TestAutoOffsetCalculation:
         Issue #31: External sensor in Fahrenheit was not converted before offset calculation.
         Example: External=52.1°F (11.2°C), Heater=12°C → offset should be ~-1, not +40.
         """
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2838,7 +2870,7 @@ class TestAutoOffsetCalculation:
     @pytest.mark.asyncio
     async def test_auto_offset_fahrenheit_with_difference(self):
         """Test auto offset with Fahrenheit sensor and significant difference."""
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2868,7 +2900,7 @@ class TestAutoOffsetCalculation:
     @pytest.mark.asyncio
     async def test_auto_offset_celsius_unit_explicit(self):
         """Test auto offset with explicit Celsius unit works normally."""
-        from custom_components.diesel_heater.const import CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX
+        from custom_components.diesel_heater.const import CONF_AUTO_OFFSET_MAX, CONF_EXTERNAL_TEMP_SENSOR
 
         coordinator = create_mock_coordinator()
         coordinator._protocol_mode = 4
@@ -2897,6 +2929,7 @@ class TestAutoOffsetCalculation:
 # ---------------------------------------------------------------------------
 # Connection failure handling tests
 # ---------------------------------------------------------------------------
+
 
 class TestConnectionFailureHandling2:
     """Additional tests for connection failure handling."""
@@ -2934,6 +2967,7 @@ class TestConnectionFailureHandling2:
 # _async_update_data tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncUpdateData:
     """Tests for the main _async_update_data method."""
 
@@ -2948,6 +2982,7 @@ class TestAsyncUpdateData:
         coordinator._handle_connection_failure = MagicMock()
 
         from homeassistant.helpers.update_coordinator import UpdateFailed
+
         with pytest.raises(UpdateFailed):
             await coordinator._async_update_data()
 
@@ -3000,7 +3035,7 @@ class TestAsyncUpdateData:
         coordinator._update_runtime_tracking = MagicMock()
         coordinator.async_save_data = AsyncMock()
 
-        result = await coordinator._async_update_data()
+        await coordinator._async_update_data()
 
         # Should have tried 3 times
         assert coordinator._send_command.call_count == 3
@@ -3091,6 +3126,7 @@ class TestAsyncUpdateData:
         coordinator._handle_connection_failure = MagicMock()
 
         from homeassistant.helpers.update_coordinator import UpdateFailed
+
         with pytest.raises(UpdateFailed) as exc_info:
             await coordinator._async_update_data()
 
@@ -3121,6 +3157,7 @@ class TestAsyncUpdateData:
 # External temp callback tests
 # ---------------------------------------------------------------------------
 
+
 class TestExternalTempCallback:
     """Tests for external temperature change callback."""
 
@@ -3129,6 +3166,7 @@ class TestExternalTempCallback:
         coordinator = create_mock_coordinator()
         coordinator._async_calculate_auto_offset = AsyncMock()
         mock_task = MagicMock()
+
         def close_task(coro):
             coro.close()
             return mock_task
@@ -3144,6 +3182,7 @@ class TestExternalTempCallback:
 # ---------------------------------------------------------------------------
 # async_save_data tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncSaveData:
     """Tests for async_save_data method."""
@@ -3180,6 +3219,7 @@ class TestAsyncSaveData:
 # Statistics import tests
 # ---------------------------------------------------------------------------
 
+
 class TestStatisticsImportDetailed:
     """Detailed tests for statistics import functionality."""
 
@@ -3211,9 +3251,14 @@ class TestStatisticsImportDetailed:
         coordinator = create_mock_coordinator()
         mock_recorder = MagicMock()
 
-        with patch("custom_components.diesel_heater.coordinator.get_instance", return_value=mock_recorder):
-            with patch("custom_components.diesel_heater.coordinator.async_add_external_statistics", side_effect=Exception("Stats error")):
-                await coordinator._import_statistics("2024-01-15", 2.5)
+        with (
+            patch("custom_components.diesel_heater.coordinator.get_instance", return_value=mock_recorder),
+            patch(
+                "custom_components.diesel_heater.coordinator.async_add_external_statistics",
+                side_effect=Exception("Stats error"),
+            ),
+        ):
+            await coordinator._import_statistics("2024-01-15", 2.5)
 
         coordinator._logger.warning.assert_called()
 
@@ -3258,9 +3303,14 @@ class TestStatisticsImportDetailed:
         coordinator = create_mock_coordinator()
         mock_recorder = MagicMock()
 
-        with patch("custom_components.diesel_heater.coordinator.get_instance", return_value=mock_recorder):
-            with patch("custom_components.diesel_heater.coordinator.async_add_external_statistics", side_effect=Exception("Stats error")):
-                await coordinator._import_runtime_statistics("2024-01-15", 4.5)
+        with (
+            patch("custom_components.diesel_heater.coordinator.get_instance", return_value=mock_recorder),
+            patch(
+                "custom_components.diesel_heater.coordinator.async_add_external_statistics",
+                side_effect=Exception("Stats error"),
+            ),
+        ):
+            await coordinator._import_runtime_statistics("2024-01-15", 4.5)
 
         coordinator._logger.warning.assert_called()
 
@@ -3282,6 +3332,7 @@ class TestStatisticsImportDetailed:
 # ---------------------------------------------------------------------------
 # BLE connection cleanup tests
 # ---------------------------------------------------------------------------
+
 
 class TestBLEConnectionCleanup:
     """Tests for BLE connection cleanup."""
@@ -3378,6 +3429,7 @@ class TestBLEConnectionCleanup:
 # GATT write tests
 # ---------------------------------------------------------------------------
 
+
 class TestGATTWrite:
     """Tests for GATT write operations."""
 
@@ -3423,6 +3475,7 @@ class TestGATTWrite:
 # ---------------------------------------------------------------------------
 # Wake up ping tests
 # ---------------------------------------------------------------------------
+
 
 class TestWakeUpPing:
     """Tests for wake-up ping functionality."""
@@ -3472,6 +3525,7 @@ class TestWakeUpPing:
 # ---------------------------------------------------------------------------
 # Send command tests
 # ---------------------------------------------------------------------------
+
 
 class TestSendCommand:
     """Tests for _send_command method."""
@@ -3582,9 +3636,7 @@ class TestSendCommand:
         coordinator._protocol = ProtocolHcalory()
 
         async def mock_write(packet):
-            coordinator._notification_callback(0, bytearray.fromhex(
-                "000300010001000B0C0000060101020304011E"
-            ))
+            coordinator._notification_callback(0, bytearray.fromhex("000300010001000B0C0000060101020304011E"))
 
         coordinator._write_gatt = AsyncMock(side_effect=mock_write)
 
@@ -3604,9 +3656,7 @@ class TestSendCommand:
         coordinator._passkey = 1231
 
         async def mock_write(packet):
-            coordinator._notification_callback(0, bytearray.fromhex(
-                "000300010001000B0C0000060101020301021C"
-            ))
+            coordinator._notification_callback(0, bytearray.fromhex("000300010001000B0C0000060101020301021C"))
 
         coordinator._write_gatt = AsyncMock(side_effect=mock_write)
 
@@ -3637,6 +3687,7 @@ class TestSendCommand:
 # ---------------------------------------------------------------------------
 # Build command packet edge cases
 # ---------------------------------------------------------------------------
+
 
 class TestBuildCommandPacketEdgeCases:
     """Edge case tests for _build_command_packet."""
@@ -3669,6 +3720,7 @@ class TestBuildCommandPacketEdgeCases:
 # ---------------------------------------------------------------------------
 # ABBA toggle guard tests
 # ---------------------------------------------------------------------------
+
 
 class TestABBAToggleGuard:
     """Tests for ABBA protocol toggle guard."""
@@ -3778,6 +3830,7 @@ class TestABBAToggleGuard:
 # Fahrenheit conversion tests
 # ---------------------------------------------------------------------------
 
+
 class TestHeatGenieGATTWrite:
     """Tests for HeatGenie's dynamically selected GATT characteristics."""
 
@@ -3851,6 +3904,7 @@ class TestFahrenheitConversion:
 # Additional async command tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncCommands2:
     """Additional tests for async command methods."""
 
@@ -3906,6 +3960,7 @@ class TestAsyncCommands2:
 # Tests for _ensure_connected (lines 903-1046)
 # ---------------------------------------------------------------------------
 
+
 class TestEnsureConnected:
     """Tests for the _ensure_connected BLE connection method."""
 
@@ -3927,6 +3982,7 @@ class TestEnsureConnected:
     async def test_exponential_backoff_delay(self):
         """Test exponential backoff is applied between connection attempts."""
         import time
+
         coordinator = create_mock_coordinator()
         coordinator._client = None
         coordinator._ble_device = MagicMock()
@@ -3964,7 +4020,7 @@ class TestEnsureConnected:
             mock_establish.side_effect = Exception("Test error")
             coordinator._cleanup_connection = AsyncMock()
 
-            with pytest.raises(Exception):
+            with pytest.raises(Exception, match="Test error"):
                 await coordinator._ensure_connected()
 
             # Cleanup should be called at least once
@@ -3974,8 +4030,8 @@ class TestEnsureConnected:
     async def test_abba_device_detection(self):
         """Test ABBA/HeaterCC device detection via fff0 service."""
         from custom_components.diesel_heater.const import (
-            ABBA_SERVICE_UUID,
             ABBA_NOTIFY_UUID,
+            ABBA_SERVICE_UUID,
             ABBA_WRITE_UUID,
         )
 
@@ -4013,9 +4069,7 @@ class TestEnsureConnected:
 
         async def write_gatt(_char, packet, *, response):
             if packet[:4].hex() == "baab04cc":
-                coordinator._notification_callback(
-                    0, bytearray.fromhex("abba11cc") + bytearray(17)
-                )
+                coordinator._notification_callback(0, bytearray.fromhex("abba11cc") + bytearray(17))
 
         mock_client.write_gatt_char = AsyncMock(side_effect=write_gatt)
 
@@ -4035,8 +4089,8 @@ class TestEnsureConnected:
     async def test_fff0_fff1_controller_is_not_forced_to_abba(self):
         """FFF0/FFF1 alone remains available for AA-family protocol detection."""
         from custom_components.diesel_heater.const import (
-            ABBA_SERVICE_UUID,
             ABBA_NOTIFY_UUID,
+            ABBA_SERVICE_UUID,
         )
 
         coordinator = create_mock_coordinator()
@@ -4124,8 +4178,8 @@ class TestEnsureConnected:
     async def test_vevor_service_discovery(self):
         """Test standard Vevor service/characteristic discovery."""
         from custom_components.diesel_heater.const import (
-            SERVICE_UUID,
             CHARACTERISTIC_UUID,
+            SERVICE_UUID,
         )
 
         coordinator = create_mock_coordinator()
@@ -4169,8 +4223,8 @@ class TestEnsureConnected:
     async def test_cbff_reconnect_only_authenticates_v21(self, v21):
         """Only a known V2.1 controller sends its handshake after reconnecting."""
         from custom_components.diesel_heater.const import (
-            SERVICE_UUID,
             CHARACTERISTIC_UUID,
+            SERVICE_UUID,
         )
 
         coordinator = create_mock_coordinator()
@@ -4270,8 +4324,8 @@ class TestEnsureConnected:
     async def test_characteristic_no_notify(self):
         """Test warning when characteristic doesn't support notify."""
         from custom_components.diesel_heater.const import (
-            SERVICE_UUID,
             CHARACTERISTIC_UUID,
+            SERVICE_UUID,
         )
 
         coordinator = create_mock_coordinator()
@@ -4313,7 +4367,8 @@ class TestEnsureConnected:
 # Tests for _notification_callback and _parse_response (lines 1048-1165)
 # ---------------------------------------------------------------------------
 
-class TestNotificationCallback:
+
+class TestNotificationCallbackProtocolCoverage:
     """Tests for notification callback and response parsing."""
 
     def test_notification_callback_logs_and_parses(self):
@@ -4392,9 +4447,7 @@ class TestNotificationCallback:
         mock_protocol.parse = MagicMock(side_effect=ValueError("Bad data"))
 
         # Mock _detect_protocol to return our failing protocol
-        coordinator._detect_protocol = MagicMock(
-            return_value=(mock_protocol, bytearray(18))
-        )
+        coordinator._detect_protocol = MagicMock(return_value=(mock_protocol, bytearray(18)))
 
         # Valid AA55 header but bad data
         data = bytearray([0xAA, 0x55] + [0x00] * 16)
@@ -4579,6 +4632,7 @@ class TestDetectProtocol:
 # Tests for CBFF decryption and temp_unit detection (lines 1147-1165)
 # ---------------------------------------------------------------------------
 
+
 class TestCBFFDecryption:
     """Tests for CBFF decryption status logging."""
 
@@ -4720,6 +4774,7 @@ class TestCBFFDecryption:
 # Tests for post-status request (lines 1338-1342)
 # ---------------------------------------------------------------------------
 
+
 class TestPostStatusRequest:
     """Tests for post-command status request."""
 
@@ -4736,6 +4791,7 @@ class TestPostStatusRequest:
         # ABBA protocol needs post status
         mock_protocol = MagicMock()
         mock_protocol.needs_post_status = True
+        mock_protocol.needs_password_handshake = False
         mock_protocol.name = "ABBA"
         mock_protocol.build_command.return_value = bytearray([0xAB, 0xBA, 0x00, 0x00])
         coordinator._protocol = mock_protocol
@@ -4746,7 +4802,7 @@ class TestPostStatusRequest:
 
         coordinator._write_gatt.side_effect = set_notification_after_write
 
-        result = await coordinator._send_command(4, 5, timeout=0.2)  # Not command 1
+        await coordinator._send_command(4, 5, timeout=0.2)  # Not command 1
 
         # Should have called build_command twice (original + status)
         assert mock_protocol.build_command.call_count == 2
@@ -4765,6 +4821,7 @@ class TestPostStatusRequest:
 
         mock_protocol = MagicMock()
         mock_protocol.needs_post_status = True
+        mock_protocol.needs_password_handshake = False
         mock_protocol.build_command.return_value = bytearray([0xAB, 0xBA, 0x00, 0x00])
         coordinator._protocol = mock_protocol
 
@@ -4774,7 +4831,7 @@ class TestPostStatusRequest:
 
         coordinator._write_gatt.side_effect = set_notification_after_write
 
-        result = await coordinator._send_command(1, 0, timeout=0.2)  # Command 1 = status request
+        await coordinator._send_command(1, 0, timeout=0.2)  # Command 1 = status request
 
         # Should only call build_command once (no post-status for status command)
         assert mock_protocol.build_command.call_count == 1
@@ -4783,6 +4840,7 @@ class TestPostStatusRequest:
 # ---------------------------------------------------------------------------
 # Tests for auto-offset disable (lines 1654-1656)
 # ---------------------------------------------------------------------------
+
 
 class TestAutoOffsetDisable:
     """Tests for disabling auto-offset."""
@@ -4838,6 +4896,7 @@ class TestAutoOffsetDisable:
 # Tests for async_send_raw_command (lines 1658-1684)
 # ---------------------------------------------------------------------------
 
+
 class TestSendRawCommand:
     """Tests for raw command sending."""
 
@@ -4871,6 +4930,7 @@ class TestSendRawCommand:
 # ---------------------------------------------------------------------------
 # Tests for async_shutdown (lines 1686-1695)
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncShutdown:
     """Tests for coordinator shutdown."""
@@ -4972,6 +5032,7 @@ class TestAsyncShutdown:
 # ---------------------------------------------------------------------------
 # Tests for set_xxx method failure paths (lines 1475, 1507, 1522, etc.)
 # ---------------------------------------------------------------------------
+
 
 class TestSetMethodFailures:
     """Tests for set_xxx method failure paths."""
@@ -5112,6 +5173,7 @@ class TestSetMethodFailures:
 # ---------------------------------------------------------------------------
 # Max-power burn-off (soot burn-off) before shutdown
 # ---------------------------------------------------------------------------
+
 
 def _enable_burnoff(coordinator, duration: int = 10) -> None:
     """Enable burn-off on a mock coordinator config entry."""
@@ -5519,10 +5581,12 @@ class TestBurnoffOnShutdown:
                 coordinator.data["running_mode"] = argument
             elif command == 5:
                 coordinator.data["set_level"] += argument
-            frame = bytearray.fromhex("abba11cc01") + bytes((
-                0x00 if coordinator.data["running_mode"] == RUNNING_MODE_LEVEL else 0x01,
-                coordinator.data["set_level"],
-            ))
+            frame = bytearray.fromhex("abba11cc01") + bytes(
+                (
+                    0x00 if coordinator.data["running_mode"] == RUNNING_MODE_LEVEL else 0x01,
+                    coordinator.data["set_level"],
+                )
+            )
             frame += bytes(13)
             frame.append(sum(frame) & 0xFF)
             coordinator._notification_data = frame
@@ -5697,9 +5761,7 @@ class TestBurnoffOnShutdown:
         await coordinator.async_turn_off()
 
         assert coordinator.burnoff_active is True
-        assert (3, 0) not in [
-            call[0] for call in coordinator._send_command.call_args_list
-        ]
+        assert (3, 0) not in [call[0] for call in coordinator._send_command.call_args_list]
 
     @pytest.mark.asyncio
     async def test_self_test_starts_burnoff(self):
@@ -5751,16 +5813,13 @@ class TestBurnoffOnShutdown:
         assert coordinator._burnoff.cycle.saved_mode == RUNNING_MODE_TEMPERATURE
         assert coordinator._burnoff.cycle.phase == BurnoffPhase.RESTORING
         assert coordinator.burnoff_active is True
-        assert (3, 0) not in [
-            call[0] for call in coordinator._send_command.call_args_list
-        ]
+        assert (3, 0) not in [call[0] for call in coordinator._send_command.call_args_list]
         assert coordinator._burnoff.cycle.shutdown_after is True
         coordinator._burnoff.restore_saved_mode = AsyncMock(return_value=True)
         coordinator._power_off = AsyncMock()
         await coordinator._burnoff.try_snapshot_write()
         coordinator._power_off.assert_awaited_once()
         assert not coordinator.burnoff_active
-
 
     @pytest.mark.asyncio
     async def test_restore_after_cooldown_ends(self):
@@ -5917,9 +5976,7 @@ class TestBurnoffOnShutdown:
 
         await coordinator.async_turn_off()
 
-        assert (3, 0) not in [
-            call[0] for call in coordinator._send_command.call_args_list
-        ]
+        assert (3, 0) not in [call[0] for call in coordinator._send_command.call_args_list]
 
     @pytest.mark.asyncio
     async def test_wait_uses_hass_background_task(self):
@@ -5978,16 +6035,10 @@ class TestUnifiedBurnoff:
         """Heating to standby while ON counts one cycle; cooldown then standby does not double."""
         coordinator = create_mock_coordinator()
         tasks = _install_task_runner(coordinator)
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN)
         assert coordinator._burnoff.accumulator.cycles == 1
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY)
         assert coordinator._burnoff.accumulator.cycles == 1
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
@@ -5998,12 +6049,8 @@ class TestUnifiedBurnoff:
         coordinator = create_mock_coordinator()
         tasks = _install_task_runner(coordinator)
         coordinator._burnoff.ha_power_off = True
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN)
         assert coordinator._burnoff.accumulator.cycles == 0
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
@@ -6020,23 +6067,15 @@ class TestUnifiedBurnoff:
         coordinator._burnoff.schedule_wait = MagicMock()
         tasks = _install_task_runner(coordinator)
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY)
         assert coordinator.burnoff_active is False
         assert coordinator._burnoff.accumulator.pending is True
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_IGNITION
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_IGNITION)
         assert coordinator.burnoff_active is False
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
         if tasks:
             await asyncio.gather(*tasks, return_exceptions=True)
 
@@ -6224,9 +6263,7 @@ class TestUnifiedBurnoff:
         """Forcing running_state=0 without observe (parse-error path) is not LCD Off."""
         coordinator = create_mock_coordinator()
         _enable_burnoff(coordinator)
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
         coordinator.data["running_state"] = 0
         coordinator.data["running_step"] = 0
 
@@ -6243,13 +6280,9 @@ class TestUnifiedBurnoff:
         coordinator._burnoff.schedule_wait = MagicMock()
         tasks = _install_task_runner(coordinator)
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
         await coordinator.async_power_off_now()
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY)
 
         assert coordinator._burnoff.accumulator.pending is False
         assert coordinator.burnoff_active is False
@@ -6304,9 +6337,7 @@ class TestUnifiedBurnoff:
         coordinator._burnoff.accumulator.skip_in_run = True
 
         await coordinator.async_save_data()
-        payload = coordinator._store.async_save.call_args[0][0][
-            STORAGE_KEY_BURNOFF_ACCUMULATOR
-        ]
+        payload = coordinator._store.async_save.call_args[0][0][STORAGE_KEY_BURNOFF_ACCUMULATOR]
         assert payload["seconds"] == 7200.0
         assert payload["cycles"] == 3
         assert payload["pending"] is True
@@ -6322,9 +6353,7 @@ class TestUnifiedBurnoff:
         assert resumed._burnoff.accumulator.skip_in_run is True
 
         legacy = create_mock_coordinator()
-        legacy._burnoff.load_accumulator(
-            {"seconds": 1.0, "cycles": 0, "pending": False}
-        )
+        legacy._burnoff.load_accumulator({"seconds": 1.0, "cycles": 0, "pending": False})
         assert legacy._burnoff.accumulator.in_run_aborts == 0
         assert legacy._burnoff.accumulator.skip_in_run is False
 
@@ -6388,15 +6417,9 @@ class TestUnifiedBurnoff:
         coordinator._send_command = AsyncMock(return_value=True)
         tasks = _install_task_runner(coordinator)
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_STANDBY)
+        self._seed_status(coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY)
 
         assert coordinator._burnoff.accumulator.pending is False
         assert coordinator.burnoff_active is False
@@ -6411,15 +6434,9 @@ class TestUnifiedBurnoff:
         coordinator._send_command = AsyncMock(return_value=True)
         tasks = _install_task_runner(coordinator)
 
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN
-        )
-        self._seed_status(
-            coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY
-        )
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_RUNNING)
+        self._seed_status(coordinator, state=RUNNING_STATE_ON, step=RUNNING_STEP_COOLDOWN)
+        self._seed_status(coordinator, state=RUNNING_STATE_OFF, step=RUNNING_STEP_STANDBY)
 
         assert coordinator._burnoff.accumulator.pending is True
         assert coordinator.burnoff_active is False
@@ -6453,9 +6470,7 @@ class TestUnifiedBurnoff:
         coordinator._burnoff.cycle.shutdown_after = False
         coordinator._burnoff.cycle.saved_mode = RUNNING_MODE_TEMPERATURE
         coordinator._burnoff.cycle.saved_temp = 21
-        coordinator._burnoff.cycle.ends_at = datetime.now(UTC) + timedelta(
-            seconds=remaining_seconds
-        )
+        coordinator._burnoff.cycle.ends_at = datetime.now(UTC) + timedelta(seconds=remaining_seconds)
         coordinator._burnoff.task = None
 
     @pytest.mark.asyncio
@@ -6562,9 +6577,7 @@ class TestBurnoffProtocolNativePaths:
         coordinator.data["running_mode"] = RUNNING_MODE_LEVEL
         coordinator.async_set_level = AsyncMock(return_value=True)
 
-        assert await coordinator.async_apply_burnoff_max_power(
-            coordinator._burnoff.cycle
-        ) is True
+        assert await coordinator.async_apply_burnoff_max_power(coordinator._burnoff.cycle) is True
         coordinator.async_set_level.assert_awaited_once_with(ABBA_MAX_LEVEL)
 
     @pytest.mark.asyncio
@@ -6574,9 +6587,7 @@ class TestBurnoffProtocolNativePaths:
         coordinator._send_command = AsyncMock(return_value=True)
         coordinator.async_set_level = AsyncMock(return_value=True)
 
-        assert await coordinator.async_apply_burnoff_max_power(
-            coordinator._burnoff.cycle
-        ) is True
+        assert await coordinator.async_apply_burnoff_max_power(coordinator._burnoff.cycle) is True
         coordinator._send_command.assert_awaited_once_with(2, 1)
         coordinator.async_set_level.assert_awaited_once_with(MAX_LEVEL)
 
@@ -6684,9 +6695,7 @@ class TestCronusTransactionSafety:
             await coordinator._async_update_cronus_data()
             await coordinator._async_update_cronus_data()
 
-        coordinator._async_write_cronus_record.assert_awaited_once_with(
-            "time", bytes((15, 4, 5, 24, 10, 26))
-        )
+        coordinator._async_write_cronus_record.assert_awaited_once_with("time", bytes((15, 4, 5, 24, 10, 26)))
         assert coordinator._time_synced_this_connection
 
     @pytest.mark.asyncio
@@ -6801,6 +6810,7 @@ class TestCronusTransactionSafety:
 
         coordinator._async_write_cronus_record.assert_awaited_once_with("power", b"\x01\x01")
         coordinator.async_request_refresh.assert_awaited_once()
+
 
 class TestTimeSync:
     """Exercise only app-backed time synchronization paths."""
@@ -6919,9 +6929,7 @@ class TestTimeSync:
         ):
             assert await coordinator.async_sync_time() is True
 
-        coordinator._async_write_cronus_record.assert_awaited_once_with(
-            "time", bytes((15, 4, 5, 24, 10, 26))
-        )
+        coordinator._async_write_cronus_record.assert_awaited_once_with("time", bytes((15, 4, 5, 24, 10, 26)))
 
     @pytest.mark.parametrize(
         "variant",
@@ -6973,9 +6981,7 @@ class TestTimeSync:
             coordinator._hcalory_mvp2_device = False
         coordinator._check_daily_reset = AsyncMock()
         coordinator._check_daily_runtime_reset = AsyncMock()
-        coordinator._ensure_connected = AsyncMock(
-            side_effect=lambda: setattr(coordinator, "_client", client)
-        )
+        coordinator._ensure_connected = AsyncMock(side_effect=lambda: setattr(coordinator, "_client", client))
         coordinator._send_command = AsyncMock(return_value=True)
         coordinator._save_valid_data = MagicMock()
         coordinator._update_fuel_tracking = MagicMock()

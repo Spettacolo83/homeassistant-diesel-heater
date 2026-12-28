@@ -133,9 +133,7 @@ async def test_recover_bluetooth_resets_only_named_adapter():
         result = await handlers["recover_bluetooth"](call)
 
     recover_adapter.assert_awaited_once_with(1, "BB:BB:BB:BB:BB:BB", True)
-    assert result["adapters"] == [
-        {"adapter": "hci1", "mac": "BB:BB:BB:BB:BB:BB", "recovered": True}
-    ]
+    assert result["adapters"] == [{"adapter": "hci1", "mac": "BB:BB:BB:BB:BB:BB", "recovered": True}]
 
 
 @pytest.mark.asyncio

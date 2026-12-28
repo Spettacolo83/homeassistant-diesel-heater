@@ -1,4 +1,5 @@
 """Operating-state labels shared by the mode and telemetry entities."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final

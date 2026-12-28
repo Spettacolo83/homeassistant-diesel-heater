@@ -456,9 +456,7 @@ class BurnoffController:
         self.cycle.saved_level = burnoff.get("saved_level")
         self.cycle.saved_temp = burnoff.get("saved_temp")
         saved_protocol_state = burnoff.get("saved_protocol_state")
-        self.cycle.saved_protocol_state = (
-            saved_protocol_state if isinstance(saved_protocol_state, dict) else None
-        )
+        self.cycle.saved_protocol_state = saved_protocol_state if isinstance(saved_protocol_state, dict) else None
         self.cycle.ends_at = self._parse_ends_at(burnoff.get("ends_at")) or datetime.now(UTC)
 
         remaining = self.remaining_seconds
@@ -681,7 +679,8 @@ class BurnoffController:
         """Apply a queued write only for the cycle that still owns it."""
         async with self._host.ble_operation(), self.lock:
             if (
-                self.cycle is cycle and cycle.phase == BurnoffPhase.RUNNING
+                self.cycle is cycle
+                and cycle.phase == BurnoffPhase.RUNNING
                 and not self.cancel_event.is_set()
                 and self._host.data.get("running_step") in BURNOFF_HEAT_STEPS
                 and self._host.data.get("running_mode") != RUNNING_MODE_VENTILATION

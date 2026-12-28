@@ -3,14 +3,14 @@
 APK: sunster-2.2.000-app-service.js character offsets 839300 and
 841469-842500 (metadata mask and mapping), 821491-821700 (255 unsupported).
 """
+
 import pytest
 
 from custom_components.diesel_heater.select import VevorHeaterLanguageSelect
 
 from .test_select import create_mock_coordinator
 
-LANGUAGES = ["Off", "English", "Chinese", "Russian", "German",
-             "Turkish", "Korean", "French", "Polish"]
+LANGUAGES = ["Off", "English", "Chinese", "Russian", "German", "Turkish", "Korean", "French", "Polish"]
 
 
 @pytest.mark.parametrize(("code", "name"), list(enumerate(LANGUAGES)))
@@ -103,7 +103,13 @@ async def test_other_families_keep_legacy_mapping(mode):
     coordinator.data.update(language=2, cbff_language_mask=0)
     entity = VevorHeaterLanguageSelect(coordinator)
     assert entity.options == [
-        "English", "Chinese", "Russian", "Silent", "German", "Turkish", "Korean",
+        "English",
+        "Chinese",
+        "Russian",
+        "Silent",
+        "German",
+        "Turkish",
+        "Korean",
     ]
     assert entity.current_option == "Russian"
     await entity.async_select_option("German")

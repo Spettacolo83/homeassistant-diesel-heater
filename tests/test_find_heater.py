@@ -2,35 +2,35 @@
 
 Tests the BLE scanning utility functions without requiring actual BLE hardware.
 """
+
 from __future__ import annotations
 
 import json
 import sys
 import tempfile
 from pathlib import Path
-from unittest.mock import MagicMock, AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
+
 import pytest
 
 # We need to mock bleak before importing find_heater
-sys.modules['bleak'] = MagicMock()
-
 from custom_components.diesel_heater.find_heater import (
-    save_scan,
-    load_scan,
     compare_scans,
+    load_scan,
+    save_scan,
 )
-
 
 # ---------------------------------------------------------------------------
 # save_scan tests
 # ---------------------------------------------------------------------------
+
 
 class TestSaveScan:
     """Tests for save_scan function."""
 
     def test_save_scan_creates_file(self):
         """Test save_scan creates a JSON file."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             filename = f.name
 
         data = {"AA:BB:CC:DD:EE:FF": {"name": "Test", "rssi": -50, "services": []}}
@@ -43,7 +43,7 @@ class TestSaveScan:
 
     def test_save_scan_writes_valid_json(self):
         """Test save_scan writes valid JSON."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             filename = f.name
 
         data = {
@@ -52,7 +52,7 @@ class TestSaveScan:
         }
         save_scan(data, filename)
 
-        with open(filename, 'r') as f:
+        with open(filename) as f:
             loaded = json.load(f)
 
         assert loaded == data
@@ -62,12 +62,12 @@ class TestSaveScan:
 
     def test_save_scan_empty_data(self):
         """Test save_scan with empty data."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             filename = f.name
 
         save_scan({}, filename)
 
-        with open(filename, 'r') as f:
+        with open(filename) as f:
             loaded = json.load(f)
 
         assert loaded == {}
@@ -80,6 +80,7 @@ class TestSaveScan:
 # load_scan tests
 # ---------------------------------------------------------------------------
 
+
 class TestLoadScan:
     """Tests for load_scan function."""
 
@@ -87,7 +88,7 @@ class TestLoadScan:
         """Test load_scan reads JSON file correctly."""
         data = {"AA:BB:CC:DD:EE:FF": {"name": "Test", "rssi": -50, "services": []}}
 
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             json.dump(data, f)
             filename = f.name
 
@@ -100,7 +101,7 @@ class TestLoadScan:
 
     def test_load_scan_empty_file(self):
         """Test load_scan with empty JSON object."""
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             json.dump({}, f)
             filename = f.name
 
@@ -119,7 +120,7 @@ class TestLoadScan:
             "77:88:99:AA:BB:CC": {"name": "Device3", "rssi": -55, "services": ["c"]},
         }
 
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             json.dump(data, f)
             filename = f.name
 
@@ -136,6 +137,7 @@ class TestLoadScan:
 # ---------------------------------------------------------------------------
 # compare_scans tests
 # ---------------------------------------------------------------------------
+
 
 class TestCompareScans:
     """Tests for compare_scans function."""
@@ -252,7 +254,7 @@ class TestCompareScans:
             "AA:BB:CC:DD:EE:FF": {
                 "name": "Heater",
                 "rssi": -50,
-                "services": ["0000ffe0-0000-1000-8000-00805f9b34fb", "other-uuid"]
+                "services": ["0000ffe0-0000-1000-8000-00805f9b34fb", "other-uuid"],
             },
         }
         after = {}
@@ -289,12 +291,17 @@ class TestCompareScans:
 
         captured = capsys.readouterr()
         # Should not show RSSI changes section for small changes
-        assert "RSSI CHANGES" not in captured.out or "AA:BB:CC:DD:EE:FF" not in captured.out.split("RSSI CHANGES")[1] if "RSSI CHANGES" in captured.out else True
+        assert (
+            "RSSI CHANGES" not in captured.out or "AA:BB:CC:DD:EE:FF" not in captured.out.split("RSSI CHANGES")[1]
+            if "RSSI CHANGES" in captured.out
+            else True
+        )
 
 
 # ---------------------------------------------------------------------------
 # scan_devices tests (mocked)
 # ---------------------------------------------------------------------------
+
 
 class TestScanDevices:
     """Tests for scan_devices function with mocked BLE."""
@@ -312,11 +319,9 @@ class TestScanDevices:
         mock_adv.rssi = -50
         mock_adv.service_uuids = ["uuid1", "uuid2"]
 
-        mock_result = {
-            "AA:BB:CC:DD:EE:FF": (mock_device, mock_adv)
-        }
+        mock_result = {"AA:BB:CC:DD:EE:FF": (mock_device, mock_adv)}
 
-        with patch('custom_components.diesel_heater.find_heater.BleakScanner') as mock_scanner:
+        with patch("custom_components.diesel_heater.find_heater.BleakScanner") as mock_scanner:
             mock_scanner.discover = AsyncMock(return_value=mock_result)
 
             result = await scan_devices()
@@ -331,7 +336,7 @@ class TestScanDevices:
         """Test scan_devices with no devices found."""
         from custom_components.diesel_heater.find_heater import scan_devices
 
-        with patch('custom_components.diesel_heater.find_heater.BleakScanner') as mock_scanner:
+        with patch("custom_components.diesel_heater.find_heater.BleakScanner") as mock_scanner:
             mock_scanner.discover = AsyncMock(return_value={})
 
             result = await scan_devices()
@@ -350,11 +355,9 @@ class TestScanDevices:
         mock_adv.rssi = -60
         mock_adv.service_uuids = None
 
-        mock_result = {
-            "AA:BB:CC:DD:EE:FF": (mock_device, mock_adv)
-        }
+        mock_result = {"AA:BB:CC:DD:EE:FF": (mock_device, mock_adv)}
 
-        with patch('custom_components.diesel_heater.find_heater.BleakScanner') as mock_scanner:
+        with patch("custom_components.diesel_heater.find_heater.BleakScanner") as mock_scanner:
             mock_scanner.discover = AsyncMock(return_value=mock_result)
 
             result = await scan_devices()
@@ -367,6 +370,7 @@ class TestScanDevices:
 # main function tests (mocked)
 # ---------------------------------------------------------------------------
 
+
 class TestMain:
     """Tests for main function with mocked I/O."""
 
@@ -375,7 +379,7 @@ class TestMain:
         """Test main with no arguments shows usage and exits."""
         from custom_components.diesel_heater.find_heater import main
 
-        with patch.object(sys, 'argv', ['find_heater.py']):
+        with patch.object(sys, "argv", ["find_heater.py"]):
             with pytest.raises(SystemExit) as exc_info:
                 await main()
 
@@ -386,7 +390,7 @@ class TestMain:
         """Test main with invalid argument shows usage and exits."""
         from custom_components.diesel_heater.find_heater import main
 
-        with patch.object(sys, 'argv', ['find_heater.py', 'invalid']):
+        with patch.object(sys, "argv", ["find_heater.py", "invalid"]):
             with pytest.raises(SystemExit) as exc_info:
                 await main()
 
@@ -399,26 +403,28 @@ class TestMain:
 
         mock_devices = {"AA:BB:CC:DD:EE:FF": {"name": "Test", "rssi": -50, "services": []}}
 
-        with patch.object(sys, 'argv', ['find_heater.py', 'before']), \
-             patch('builtins.input', return_value=''), \
-             patch('custom_components.diesel_heater.find_heater.scan_devices', AsyncMock(return_value=mock_devices)), \
-             patch('custom_components.diesel_heater.find_heater.save_scan') as mock_save:
-
+        with (
+            patch.object(sys, "argv", ["find_heater.py", "before"]),
+            patch("builtins.input", return_value=""),
+            patch("custom_components.diesel_heater.find_heater.scan_devices", AsyncMock(return_value=mock_devices)),
+            patch("custom_components.diesel_heater.find_heater.save_scan") as mock_save,
+        ):
             await main()
 
             mock_save.assert_called_once()
             call_args = mock_save.call_args
             assert call_args[0][0] == mock_devices
-            assert 'before' in call_args[0][1]
+            assert "before" in call_args[0][1]
 
     @pytest.mark.asyncio
     async def test_main_after_mode_no_before_file(self):
         """Test main in 'after' mode when before file doesn't exist."""
         from custom_components.diesel_heater.find_heater import main
 
-        with patch.object(sys, 'argv', ['find_heater.py', 'after']), \
-             patch('custom_components.diesel_heater.find_heater.Path') as mock_path:
-
+        with (
+            patch.object(sys, "argv", ["find_heater.py", "after"]),
+            patch("custom_components.diesel_heater.find_heater.Path") as mock_path,
+        ):
             mock_path.return_value.exists.return_value = False
 
             with pytest.raises(SystemExit) as exc_info:
@@ -434,14 +440,15 @@ class TestMain:
         before_data = {"AA:BB:CC:DD:EE:FF": {"name": "Heater", "rssi": -50, "services": []}}
         after_data = {"11:22:33:44:55:66": {"name": "Other", "rssi": -70, "services": []}}
 
-        with patch.object(sys, 'argv', ['find_heater.py', 'after']), \
-             patch('builtins.input', return_value=''), \
-             patch('custom_components.diesel_heater.find_heater.Path') as mock_path, \
-             patch('custom_components.diesel_heater.find_heater.scan_devices', AsyncMock(return_value=after_data)), \
-             patch('custom_components.diesel_heater.find_heater.save_scan'), \
-             patch('custom_components.diesel_heater.find_heater.load_scan', return_value=before_data), \
-             patch('custom_components.diesel_heater.find_heater.compare_scans') as mock_compare:
-
+        with (
+            patch.object(sys, "argv", ["find_heater.py", "after"]),
+            patch("builtins.input", return_value=""),
+            patch("custom_components.diesel_heater.find_heater.Path") as mock_path,
+            patch("custom_components.diesel_heater.find_heater.scan_devices", AsyncMock(return_value=after_data)),
+            patch("custom_components.diesel_heater.find_heater.save_scan"),
+            patch("custom_components.diesel_heater.find_heater.load_scan", return_value=before_data),
+            patch("custom_components.diesel_heater.find_heater.compare_scans") as mock_compare,
+        ):
             mock_path.return_value.exists.return_value = True
 
             await main()
@@ -452,6 +459,7 @@ class TestMain:
 # ---------------------------------------------------------------------------
 # Edge case tests
 # ---------------------------------------------------------------------------
+
 
 class TestEdgeCases:
     """Tests for edge cases."""
@@ -477,15 +485,9 @@ class TestEdgeCases:
 
     def test_save_and_load_roundtrip(self):
         """Test that save and load are inverses."""
-        data = {
-            "AA:BB:CC:DD:EE:FF": {
-                "name": "Test Device",
-                "rssi": -45,
-                "services": ["uuid1", "uuid2", "uuid3"]
-            }
-        }
+        data = {"AA:BB:CC:DD:EE:FF": {"name": "Test Device", "rssi": -45, "services": ["uuid1", "uuid2", "uuid3"]}}
 
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             filename = f.name
 
         save_scan(data, filename)

@@ -1,23 +1,25 @@
 """Tests for Diesel Heater switch platform."""
+
 from __future__ import annotations
 
+from unittest.mock import AsyncMock, MagicMock
+
 import pytest
-from unittest.mock import MagicMock, AsyncMock
+
+from custom_components.diesel_heater.switch import (
+    VevorAltitudeUnitSwitch,
+    VevorAutoOffsetSwitch,
+    VevorAutoStartStopSwitch,
+    VevorBurnoffSwitch,
+    VevorHeaterPowerSwitch,
+    VevorHighAltitudeSwitch,
+    VevorTempUnitSwitch,
+    VevorWarmDriveMaxHeatSwitch,
+    async_setup_entry,
+)
 
 # Import stubs first
 from . import conftest  # noqa: F401
-
-from custom_components.diesel_heater.switch import (
-    VevorHeaterPowerSwitch,
-    VevorBurnoffSwitch,
-    VevorAutoStartStopSwitch,
-    VevorWarmDriveMaxHeatSwitch,
-    VevorAutoOffsetSwitch,
-    VevorTempUnitSwitch,
-    VevorAltitudeUnitSwitch,
-    VevorHighAltitudeSwitch,
-    async_setup_entry,
-)
 
 
 def create_mock_coordinator() -> MagicMock:
@@ -59,6 +61,7 @@ def create_mock_coordinator() -> MagicMock:
 # ---------------------------------------------------------------------------
 # Power switch tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterPowerSwitch:
     """Tests for Vevor power switch entity."""
@@ -195,6 +198,7 @@ class TestVevorBurnoffSwitch:
 # Auto start/stop switch tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorAutoStartStopSwitch:
     """Tests for Vevor auto start/stop switch entity."""
 
@@ -307,6 +311,7 @@ class TestVevorAutoStartStopSwitch:
 # Warm Drive Max Heat switch tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorWarmDriveMaxHeatSwitch:
     """Tests for the app-backed Warm Drive Max Heat switch."""
 
@@ -346,6 +351,7 @@ class TestVevorWarmDriveMaxHeatSwitch:
 # ---------------------------------------------------------------------------
 # Auto offset switch tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorAutoOffsetSwitch:
     """Tests for Vevor auto offset switch entity."""
@@ -445,6 +451,7 @@ class TestVevorAutoOffsetSwitch:
 # Temperature unit switch tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorTempUnitSwitch:
     """Tests for Vevor temperature unit switch entity."""
 
@@ -525,6 +532,7 @@ class TestVevorTempUnitSwitch:
 # Altitude unit switch tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorAltitudeUnitSwitch:
     """Tests for Vevor altitude unit switch entity."""
 
@@ -604,6 +612,7 @@ class TestVevorAltitudeUnitSwitch:
 # ---------------------------------------------------------------------------
 # High altitude switch tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHighAltitudeSwitch:
     """Tests for Vevor high altitude switch entity."""
@@ -712,6 +721,7 @@ class TestVevorHighAltitudeSwitch:
 # Availability tests
 # ---------------------------------------------------------------------------
 
+
 class TestSwitchAvailability:
     """Tests for switch availability."""
 
@@ -735,6 +745,7 @@ class TestSwitchAvailability:
 # ---------------------------------------------------------------------------
 # Entity attributes tests
 # ---------------------------------------------------------------------------
+
 
 class TestSwitchEntityAttributes:
     """Tests for switch entity attributes."""
@@ -820,6 +831,7 @@ class TestSwitchEntityAttributes:
 # async_setup_entry tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry with different protocol modes."""
 
@@ -885,7 +897,9 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator()
         coordinator.protocol_mode = 4
 
-        coordinator.data.update(supports_auto_start_stop=True, supports_temp_unit=True, supports_altitude_unit=True, supports_timer=True)
+        coordinator.data.update(
+            supports_auto_start_stop=True, supports_temp_unit=True, supports_altitude_unit=True, supports_timer=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -965,6 +979,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on all switch entities."""

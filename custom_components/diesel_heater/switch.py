@@ -1,4 +1,5 @@
 """Switch platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -135,7 +136,8 @@ class VevorHeaterPowerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEn
             if not await self.coordinator.async_fdik_control(3, 1):
                 raise HomeAssistantError("FDIK did not confirm power on")
             return
-        await self.coordinator.async_turn_on()
+        if await self.coordinator.async_turn_on() is False:
+            raise HomeAssistantError("Heater did not confirm power on")
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the heater off."""
@@ -143,7 +145,8 @@ class VevorHeaterPowerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEn
             if not await self.coordinator.async_fdik_control(3, 0):
                 raise HomeAssistantError("FDIK did not confirm power off")
             return
-        await self.coordinator.async_turn_off()
+        if await self.coordinator.async_turn_off() is False:
+            raise HomeAssistantError("Heater did not confirm power off")
 
     @callback
     def _handle_coordinator_update(self) -> None:
@@ -248,9 +251,7 @@ class VevorAutoStartStopSwitch(CoordinatorEntity[VevorHeaterCoordinator], Switch
         self.async_write_ha_state()
 
 
-class VevorWarmDriveMaxHeatSwitch(
-    CoordinatorEntity[VevorHeaterCoordinator], SwitchEntity
-):
+class VevorWarmDriveMaxHeatSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEntity):
     """Warm Drive Max Heat switch backed by its 0x26 configuration field."""
 
     _attr_has_entity_name = True

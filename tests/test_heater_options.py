@@ -1,4 +1,5 @@
 """Options must follow validated heater capabilities and preserve hidden data."""
+
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -19,17 +20,20 @@ def flow(mode, neo=False, data=None):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("mode,expected", [
-    (1, COMMON | OFFSET | {"pin"}),
-    (2, COMMON | OFFSET | {"pin"}),
-    (3, COMMON | OFFSET | {"pin"}),
-    (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
-    (5, COMMON | {"force_temp_unit"}),
-    (6, COMMON | OFFSET | {"pin", "force_temp_unit"}),
-    (7, COMMON | {"pin", "force_temp_unit"}),
-    (8, COMMON),
-    (9, {"cronus_heater_model"}),
-])
+@pytest.mark.parametrize(
+    "mode,expected",
+    [
+        (1, COMMON | OFFSET | {"pin"}),
+        (2, COMMON | OFFSET | {"pin"}),
+        (3, COMMON | OFFSET | {"pin"}),
+        (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
+        (5, COMMON | {"force_temp_unit"}),
+        (6, COMMON | OFFSET | {"pin", "force_temp_unit"}),
+        (7, COMMON | {"pin", "force_temp_unit"}),
+        (8, COMMON),
+        (9, {"cronus_heater_model"}),
+    ],
+)
 async def test_detected_family_options(mode, expected):
     f = flow(mode)
     form = await f.async_step_init()
@@ -107,7 +111,12 @@ async def test_vevor_never_shows_foreign_settings_even_if_stored(mode):
 async def test_unloaded_validated_neo_does_not_expose_aa_options():
     f = flow(None, data={"validated_protocol_mode": 0, "validated_neo_transport": True})
     f._config_entry.runtime_data = None
-    assert f._applicable_options() == COMMON | {"neo_password", "neo_fan_rpm_fuel", "pump_delivery_ul", "automatic_adapter_recovery"}
+    assert f._applicable_options() == COMMON | {
+        "neo_password",
+        "neo_fan_rpm_fuel",
+        "pump_delivery_ul",
+        "automatic_adapter_recovery",
+    }
 
 
 @pytest.mark.asyncio

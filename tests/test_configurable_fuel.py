@@ -1,4 +1,5 @@
 """Per-heater rate overrides and collapsed configuration regression coverage."""
+
 from types import SimpleNamespace
 
 import pytest
@@ -143,11 +144,13 @@ async def test_neo_fan_rpm_toggle_stays_in_collapsed_fuel_section(monkeypatch):
     assert rates.schema({})["neo_fan_rpm_fuel"] is True
     assert all(k.schema != "neo_fan_rpm_fuel" for k in form["data_schema"].schema)
 
-    await f.async_step_init({
-        "preset_away_temp": 8,
-        "preset_comfort_temp": 21,
-        "connection_settings": {"neo_password": 100000000},
-        "fuel_rates": {"neo_fan_rpm_fuel": False},
-    })
+    await f.async_step_init(
+        {
+            "preset_away_temp": 8,
+            "preset_comfort_temp": 21,
+            "connection_settings": {"neo_password": 100000000},
+            "fuel_rates": {"neo_fan_rpm_fuel": False},
+        }
+    )
     saved = f.hass.config_entries.async_update_entry.call_args.kwargs["data"]
     assert saved["neo_fan_rpm_fuel"] is False

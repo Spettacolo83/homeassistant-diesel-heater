@@ -1,29 +1,29 @@
 """Climate platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 import logging
 from typing import Any
 
 from homeassistant.components.climate import (
+    PRESET_AWAY,
+    PRESET_COMFORT,
+    PRESET_NONE,
     ClimateEntity,
     ClimateEntityFeature,
     HVACAction,
     HVACMode,
-    PRESET_AWAY,
-    PRESET_COMFORT,
-    PRESET_NONE,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
-from homeassistant.exceptions import HomeAssistantError
-
-from . import VevorHeaterConfigEntry
-from .blf import BLF_PROTOCOL
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from . import VevorHeaterConfigEntry
+from .blf import BLF_PROTOCOL
 from .const import (
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
@@ -31,15 +31,15 @@ from .const import (
     DEFAULT_PRESET_COMFORT_TEMP,
     DOMAIN,
     RUNNING_MODE_TEMPERATURE,
-    RUNNING_STEP_STANDBY,
-    RUNNING_STEP_SELF_TEST,
+    RUNNING_STEP_COOLDOWN,
     RUNNING_STEP_IGNITION,
     RUNNING_STEP_RUNNING,
-    RUNNING_STEP_COOLDOWN,
+    RUNNING_STEP_SELF_TEST,
+    RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
 )
-from .temperature import convert_native_temperature, temperature_bounds
 from .coordinator import VevorHeaterCoordinator
+from .temperature import convert_native_temperature, temperature_bounds
 
 PARALLEL_UPDATES = 1
 
@@ -66,9 +66,7 @@ async def async_setup_entry(
     async_add_entities([VevorHeaterClimate(coordinator, entry)])
 
 
-class VevorHeaterClimate(
-    CoordinatorEntity[VevorHeaterCoordinator], ClimateEntity, RestoreEntity
-):
+class VevorHeaterClimate(CoordinatorEntity[VevorHeaterCoordinator], ClimateEntity, RestoreEntity):
     """Climate entity for Vevor Heater."""
 
     _attr_has_entity_name = True
@@ -163,14 +161,13 @@ class VevorHeaterClimate(
             saved_unit = last_state.attributes.get("unit_of_measurement") or self.hass.config.units.temperature_unit
             if saved_unit in (UnitOfTemperature.CELSIUS, UnitOfTemperature.FAHRENHEIT):
                 target = convert_native_temperature(
-                    target, saved_unit == UnitOfTemperature.FAHRENHEIT,
+                    target,
+                    saved_unit == UnitOfTemperature.FAHRENHEIT,
                     self.coordinator._heater_uses_fahrenheit,
                 )
             if self.min_temp <= target <= self.max_temp:
                 self._restored_abba_target = float(target)
                 self._restored_abba_uses_fahrenheit = self.coordinator._heater_uses_fahrenheit
-
-
 
     @property
     def _temperature_control_available(self) -> bool:
@@ -231,7 +228,8 @@ class VevorHeaterClimate(
             if self._restored_abba_target is not None:
                 self._restored_abba_target = convert_native_temperature(
                     self._restored_abba_target,
-                    self._restored_abba_uses_fahrenheit, native_fahrenheit,
+                    self._restored_abba_uses_fahrenheit,
+                    native_fahrenheit,
                 )
             self._restored_abba_uses_fahrenheit = native_fahrenheit
             if isinstance(target, (int, float)) and self.min_temp <= target <= self.max_temp:
@@ -246,9 +244,17 @@ class VevorHeaterClimate(
         target_temperature = native_target_temperature
 
     @property
+    def hvac_modes(self) -> list[HVACMode]:
+        if self.coordinator.protocol_mode == 8:
+            return [HVACMode.OFF, HVACMode.HEAT, HVACMode.FAN_ONLY]
+        return self._attr_hvac_modes
+
+    @property
     def hvac_mode(self) -> HVACMode:
         """Return current HVAC mode."""
         running_state = self.coordinator.data.get("running_state", 0)
+        if self.coordinator.protocol_mode == 8 and self.coordinator.data.get("heatgenie_raw_state") == 8:
+            return HVACMode.FAN_ONLY
         if running_state == 1:
             return HVACMode.HEAT
         return HVACMode.OFF
@@ -267,11 +273,7 @@ class VevorHeaterClimate(
         if self.coordinator.protocol_mode == 9:
             if running_state != 1:
                 return HVACAction.OFF
-            return (
-                HVACAction.FAN
-                if self.coordinator.data.get("cronus_mode") == "ventilation"
-                else HVACAction.HEATING
-            )
+            return HVACAction.FAN if self.coordinator.data.get("cronus_mode") == "ventilation" else HVACAction.HEATING
 
         if running_step is None:
             return None
@@ -294,16 +296,12 @@ class VevorHeaterClimate(
 
     def _get_away_temp(self) -> int:
         """Get configured away preset temperature."""
-        celsius = self._config_entry.data.get(
-            CONF_PRESET_AWAY_TEMP, DEFAULT_PRESET_AWAY_TEMP
-        )
+        celsius = self._config_entry.data.get(CONF_PRESET_AWAY_TEMP, DEFAULT_PRESET_AWAY_TEMP)
         return round(celsius * 9 / 5 + 32) if self.coordinator._heater_uses_fahrenheit else celsius
 
     def _get_comfort_temp(self) -> int:
         """Get configured comfort preset temperature."""
-        celsius = self._config_entry.data.get(
-            CONF_PRESET_COMFORT_TEMP, DEFAULT_PRESET_COMFORT_TEMP
-        )
+        celsius = self._config_entry.data.get(CONF_PRESET_COMFORT_TEMP, DEFAULT_PRESET_COMFORT_TEMP)
         return round(celsius * 9 / 5 + 32) if self.coordinator._heater_uses_fahrenheit else celsius
 
     @property
@@ -392,10 +390,17 @@ class VevorHeaterClimate(
         """Set new HVAC mode."""
         if hvac_mode == HVACMode.HEAT:
             _LOGGER.info("Turning heater ON")
-            await self.coordinator.async_turn_on()
+            if await self.coordinator.async_turn_on() is False:
+                raise HomeAssistantError("Heater did not confirm power on")
+        elif hvac_mode == HVACMode.FAN_ONLY and self.coordinator.protocol_mode == 8:
+            if await self.coordinator.async_set_mode(3) is False:
+                raise HomeAssistantError("Heater did not confirm ventilation")
         elif hvac_mode == HVACMode.OFF:
             _LOGGER.info("Turning heater OFF")
-            await self.coordinator.async_turn_off()
+            if await self.coordinator.async_turn_off() is False:
+                raise HomeAssistantError("Heater did not confirm power off")
+        else:
+            raise HomeAssistantError("HVAC mode is not supported by this heater")
 
     async def async_turn_on(self) -> None:
         """Turn on the heater."""

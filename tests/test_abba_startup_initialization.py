@@ -24,12 +24,8 @@ def controller(hint=False):
     h._auto_offset_unsub = None
     # Issue165's FFF1 is writable as well as notifying; FFF2 supports both
     # write types. Exercise that exact layout rather than write-only mocks.
-    client.services[0].characteristics[0].properties = [
-        "read", "write-without-response", "write", "notify"
-    ]
-    client.services[0].characteristics[1].properties = [
-        "write-without-response", "write"
-    ]
+    client.services[0].characteristics[0].properties = ["read", "write-without-response", "write", "notify"]
+    client.services[0].characteristics[1].properties = ["write-without-response", "write"]
     client.stop_notify = AsyncMock()
     return h, client
 
@@ -385,7 +381,6 @@ async def test_timed_out_cleanup_clears_partial_session_references():
     assert not h._time_synced_this_connection
 
 
-
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("write_properties", "status", "connected"),
@@ -407,9 +402,7 @@ async def test_hybrid_fff0_requires_abba_status_on_ffe0(write_properties, status
     heater._ble_device.name = "Heater5275"
     notify = SimpleNamespace(uuid=source.SERVICE_UUID, properties=["notify"])
     writer = SimpleNamespace(uuid=source.CHARACTERISTIC_UUID, properties=write_properties)
-    indicate = SimpleNamespace(
-        uuid="0000ae05-0000-1000-8000-00805f9b34fb", properties=["indicate"]
-    )
+    indicate = SimpleNamespace(uuid="0000ae05-0000-1000-8000-00805f9b34fb", properties=["indicate"])
     client.services[0].characteristics = [writer, indicate, notify]
     packets = []
 
@@ -425,9 +418,7 @@ async def test_hybrid_fff0_requires_abba_status_on_ffe0(write_properties, status
     with (
         patch.object(source, "establish_connection", AsyncMock(return_value=client)),
         patch.object(source.asyncio, "sleep", AsyncMock()),
-        patch.object(
-            source.dt_util, "now", return_value=datetime(2026, 11, 8, 13, 14, 15, tzinfo=UTC)
-        ),
+        patch.object(source.dt_util, "now", return_value=datetime(2026, 11, 8, 13, 14, 15, tzinfo=UTC)),
     ):
         data = await heater._async_update_data()
         assert bool(data.get("connected")) is connected

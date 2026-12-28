@@ -1,4 +1,5 @@
 """Sunster APK-backed CBFF ventilation and clock-write regressions."""
+
 import asyncio
 from datetime import datetime
 from types import SimpleNamespace
@@ -251,7 +252,6 @@ async def test_unsolicited_status_cannot_complete_attribute_read():
     assert p.attribute_revision == 0
 
 
-
 def test_cbff_fan_only_does_not_count_estimated_fuel():
     h = create_mock_coordinator()
     h._protocol_mode = 6
@@ -259,7 +259,6 @@ def test_cbff_fan_only_does_not_count_estimated_fuel():
     assert h._calculate_fuel_consumption(60) == 0
     h._update_fuel_tracking(60)
     assert h.data["hourly_fuel_consumption"] == 0
-
 
 
 def test_ventilation_uses_confirmed_fan_level_or_apk_default_one():

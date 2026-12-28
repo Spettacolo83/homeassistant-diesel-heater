@@ -186,7 +186,9 @@ async def test_toggle_switch_is_idempotent(mode, enabled):
     await coordinator.async_set_auto_start_stop(enabled)
     if mode == 7:
         assert coordinator._send_command_unlocked.await_args_list == [
-            call(1, 0), call(1, 0), call(18, int(enabled)),
+            call(1, 0),
+            call(1, 0),
+            call(18, int(enabled)),
         ]
     else:
         coordinator._send_command.assert_awaited_once_with(18, int(enabled))
@@ -336,8 +338,10 @@ async def test_unsupported_heatgenie_probe_has_no_entity():
     coordinator = create_mock_coordinator()
     coordinator._protocol_mode = 8
     coordinator.data.update(
-        intake_temperature=None, outlet_temperature=0,
-        supports_intake_temperature=False, supports_outlet_temperature=True,
+        intake_temperature=None,
+        outlet_temperature=0,
+        supports_intake_temperature=False,
+        supports_outlet_temperature=True,
     )
     entry = SimpleNamespace(runtime_data=coordinator, data={})
     collected = []

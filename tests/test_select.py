@@ -1,21 +1,23 @@
 """Tests for Diesel Heater select platform."""
+
 from __future__ import annotations
 
-import pytest
-from unittest.mock import MagicMock, AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
-# Import stubs first
-from . import conftest  # noqa: F401
+import pytest
 
 from custom_components.diesel_heater.select import (
     CronusModeSelect,
-    VevorHeaterModeSelect,
+    VevorBacklightSelect,
     VevorHeaterLanguageSelect,
+    VevorHeaterModeSelect,
     VevorHeaterPumpTypeSelect,
     VevorHeaterTankVolumeSelect,
-    VevorBacklightSelect,
     async_setup_entry,
 )
+
+# Import stubs first
+from . import conftest  # noqa: F401
 
 
 def create_mock_coordinator(protocol_mode: int = 1) -> MagicMock:
@@ -55,6 +57,7 @@ def create_mock_coordinator(protocol_mode: int = 1) -> MagicMock:
 # ---------------------------------------------------------------------------
 # Mode select tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterModeSelect:
     """Tests for Vevor heater mode select entity."""
@@ -262,6 +265,7 @@ class TestVevorHeaterModeSelect:
 # Language select tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterLanguageSelect:
     """Tests for Vevor heater language select entity."""
 
@@ -377,6 +381,7 @@ class TestVevorHeaterLanguageSelect:
 # ---------------------------------------------------------------------------
 # Pump type select tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterPumpTypeSelect:
     """Tests for Vevor heater pump type select entity."""
@@ -503,6 +508,7 @@ class TestVevorHeaterPumpTypeSelect:
 # Tank volume select tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterTankVolumeSelect:
     """Tests for Vevor heater tank volume select entity."""
 
@@ -617,6 +623,7 @@ class TestVevorHeaterTankVolumeSelect:
 # ---------------------------------------------------------------------------
 # Backlight select tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorBacklightSelect:
     """Tests for Vevor backlight select entity."""
@@ -752,6 +759,7 @@ class TestVevorBacklightSelect:
 # Availability tests
 # ---------------------------------------------------------------------------
 
+
 class TestSelectAvailability:
     """Tests for select availability."""
 
@@ -793,6 +801,7 @@ class TestSelectAvailability:
 # ---------------------------------------------------------------------------
 # Entity attributes tests
 # ---------------------------------------------------------------------------
+
 
 class TestSelectEntityAttributes:
     """Tests for select entity attributes."""
@@ -872,6 +881,7 @@ class TestSelectEntityAttributes:
 # async_setup_entry tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry with different protocol modes."""
 
@@ -938,7 +948,9 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator()
         coordinator.protocol_mode = 4
 
-        coordinator.data.update(supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True)
+        coordinator.data.update(
+            supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -976,7 +988,9 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator()
         coordinator.protocol_mode = 6
 
-        coordinator.data.update(supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True)
+        coordinator.data.update(
+            supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -1016,6 +1030,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on all select entities."""
@@ -1075,6 +1090,7 @@ class TestHandleCoordinatorUpdate:
 # Additional async_added_to_hass tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncAddedToHass:
     """Tests for async_added_to_hass on all select entities."""
 
@@ -1130,6 +1146,7 @@ class TestAsyncAddedToHass:
 # ---------------------------------------------------------------------------
 # Edge cases for current_option
 # ---------------------------------------------------------------------------
+
 
 class TestCurrentOptionEdgeCases:
     """Tests for edge cases in current_option properties."""
@@ -1188,6 +1205,7 @@ class TestCurrentOptionEdgeCases:
 # Device info tests
 # ---------------------------------------------------------------------------
 
+
 class TestDeviceInfo:
     """Tests for device_info on all select entities."""
 
@@ -1222,6 +1240,7 @@ class TestDeviceInfo:
 
         assert select._attr_device_info is not None
         assert "identifiers" in select._attr_device_info
+
 
 class TestCronusModeSelect:
     """Tests for the ThermoConnect air-controller selector."""
