@@ -458,15 +458,14 @@ class TestSendCommandTimeoutWrapper:
             f"expected TimeoutError, got {type(err_arg).__name__}"
         )
 
+
 def test_missing_adapter_recovery_defaults_off():
     """A heater that never saved the recovery switch stays off."""
     from .test_coordinator import create_mock_coordinator
 
     coordinator = create_mock_coordinator()
     coordinator.config_entry.data = {
-        key: value
-        for key, value in coordinator.config_entry.data.items()
-        if key != "automatic_adapter_recovery"
+        key: value for key, value in coordinator.config_entry.data.items() if key != "automatic_adapter_recovery"
     }
     coordinator._consecutive_failures = 10
     coordinator._last_internal_recovery_at = 0.0
