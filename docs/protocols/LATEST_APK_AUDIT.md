@@ -61,5 +61,5 @@ Assistant instance was restarted, installed or controlled.
 Still left out: manual MXR enrollment without the product advertisement has no
 verified replacement for product/transport identification. No guessed schema,
 negative-temperature heuristic or other capture-dependent protocol change was
-added. BLE 0.3.17 still needs publication with both pending source sets before
+added. The library version and manifest requirement are aligned to BLE 0.3.17. It still needs publication with both pending source sets before
 an integration release; its guard was not bypassed.
