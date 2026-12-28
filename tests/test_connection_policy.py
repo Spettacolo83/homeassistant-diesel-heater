@@ -748,6 +748,7 @@ async def test_persistent_disconnect_failure_reaches_poll_recovery_threshold(mon
     from custom_components.diesel_heater import coordinator as source
 
     h, client = releasing_heater()
+    h.config_entry.data["automatic_adapter_recovery"] = True
     h._ble_release_pending = True
     h._internal_recovery_threshold = 2
     h._last_internal_recovery_at = 0
