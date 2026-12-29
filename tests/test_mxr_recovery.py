@@ -16,12 +16,7 @@ pytestmark = pytest.mark.parametrize("variant_policy", [(3, False), (3, True), (
 def coordinator(version=3, release=False):
     c = mxr.MXRCoordinator.__new__(mxr.MXRCoordinator)
     c.hass = SimpleNamespace(async_create_task=asyncio.create_task)
-    c.config_entry = SimpleNamespace(
-        data={
-            "connection_policy": "release_between_polls" if release else "persistent",
-            "automatic_adapter_recovery": True,
-        }
-    )
+    c.config_entry = SimpleNamespace(data={"connection_policy": "release_between_polls" if release else "persistent"})
     c.release_between_polls = release
     c.credentials = SimpleNamespace(version=version)
     c.address = "AA:BB:CC:DD:EE:FF"
