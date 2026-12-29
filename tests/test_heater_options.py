@@ -117,7 +117,6 @@ async def test_retry_without_family_can_repair_stored_pin():
     form = await f.async_step_init()
     assert {k.schema for k in form["data_schema"].schema} == {"connection_settings"}
 
-
 def test_connection_settings_section_has_field_labels():
     """Home Assistant reads Connection settings labels from the section."""
     import json
@@ -135,6 +134,7 @@ def test_connection_settings_section_has_field_labels():
                 "automatic_adapter_recovery",
                 "pin",
                 "neo_password",
+                "bluetooth_source",
             )
             if key in step["data"]
         }

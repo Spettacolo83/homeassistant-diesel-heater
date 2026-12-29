@@ -245,7 +245,6 @@ async def test_cross_task_coordinator_refresh_runs_after_operation_release():
 @pytest.mark.asyncio
 async def test_recovery_and_shutdown_wait_for_operation_without_connecting():
     h = heater()
-    h.config_entry.data["automatic_adapter_recovery"] = True
     scheduler = h._ble_operation_lock
     h._ensure_connected = AsyncMock()
     h._cleanup_connection = AsyncMock()
@@ -416,7 +415,6 @@ async def test_cancelled_waiter_does_not_consume_owners_pending_refresh():
 @pytest.mark.asyncio
 async def test_bounded_gatt_write_allows_waiting_off_and_recovery():
     h = heater()
-    h.config_entry.data["automatic_adapter_recovery"] = True
     h._protocol_mode = 4
     h._characteristic = characteristic("0000ffe1-0000-1000-8000-00805f9b34fb", "write")
     h._ensure_connected = AsyncMock()
