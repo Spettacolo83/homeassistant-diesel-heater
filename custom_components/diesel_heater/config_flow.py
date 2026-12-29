@@ -674,7 +674,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         schema_dict = {
             vol.Optional(
                 CONF_ADAPTER_RECOVERY,
-                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False),
+                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
             ): selector.BooleanSelector(),
             vol.Optional(
                 CONF_BLUETOOTH_SOURCE,

@@ -415,7 +415,6 @@ async def test_cancelled_waiter_does_not_consume_owners_pending_refresh():
 @pytest.mark.asyncio
 async def test_bounded_gatt_write_allows_waiting_off_and_recovery():
     h = heater()
-    h.config_entry.data["automatic_adapter_recovery"] = True
     h._protocol_mode = 4
     h._characteristic = characteristic("0000ffe1-0000-1000-8000-00805f9b34fb", "write")
     h._ensure_connected = AsyncMock()

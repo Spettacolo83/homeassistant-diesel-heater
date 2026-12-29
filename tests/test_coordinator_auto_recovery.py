@@ -79,34 +79,29 @@ class TestShouldAutoRecover:
 
     def test_below_threshold_returns_false(self):
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 1
         assert c._should_auto_recover() is False
 
     def test_at_threshold_returns_true(self):
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 2
         c._last_internal_recovery_at = 0.0
         assert c._should_auto_recover() is True
 
     def test_above_threshold_returns_true(self):
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 10
         c._last_internal_recovery_at = 0.0
         assert c._should_auto_recover() is True
 
     def test_inside_cooldown_returns_false(self):
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 100
         c._last_internal_recovery_at = time.time() - 5.0
         assert c._should_auto_recover() is False
 
     def test_after_cooldown_returns_true(self):
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 5
         c._last_internal_recovery_at = time.time() - 120.0
         assert c._should_auto_recover() is True
@@ -293,7 +288,6 @@ class TestHandleConnectionFailureSchedulesRecovery:
     def test_single_failure_does_not_schedule_recovery(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 0
         c.hass.async_create_task = MagicMock()
 
@@ -304,7 +298,6 @@ class TestHandleConnectionFailureSchedulesRecovery:
     def test_second_failure_schedules_recovery_once(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 1
         c._last_internal_recovery_at = 0.0
 
@@ -323,7 +316,6 @@ class TestHandleConnectionFailureSchedulesRecovery:
     def test_third_failure_within_cooldown_does_not_reschedule(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 10
         c._last_internal_recovery_at = time.time() - 5.0
         c.hass.async_create_task = MagicMock()
@@ -335,7 +327,6 @@ class TestHandleConnectionFailureSchedulesRecovery:
     def test_failure_after_cooldown_schedules_again(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 10
         c._last_internal_recovery_at = time.time() - 120.0
 
@@ -374,7 +365,6 @@ class TestSendCommandTimeoutWrapper:
 
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 0
         c._client = MagicMock()
         c._client.is_connected = True
@@ -425,7 +415,6 @@ class TestSendCommandTimeoutWrapper:
 
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
-        _prepare_recovery(c, "hci0")
         c._consecutive_failures = 0
         c._client = None  # forces the connect branch
 
@@ -457,17 +446,3 @@ class TestSendCommandTimeoutWrapper:
         assert isinstance(err_arg, asyncio.TimeoutError), (
             f"expected TimeoutError, got {type(err_arg).__name__}"
         )
-
-def test_missing_adapter_recovery_defaults_off():
-    """A heater that never saved the recovery switch stays off."""
-    from .test_coordinator import create_mock_coordinator
-
-    coordinator = create_mock_coordinator()
-    coordinator.config_entry.data = {
-        key: value
-        for key, value in coordinator.config_entry.data.items()
-        if key != "automatic_adapter_recovery"
-    }
-    coordinator._consecutive_failures = 10
-    coordinator._last_internal_recovery_at = 0.0
-    assert coordinator._should_auto_recover() is False
