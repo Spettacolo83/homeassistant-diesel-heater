@@ -562,10 +562,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
     # Migrate entity unique_ids from older versions (preserves history)
     _migrate_entity_unique_ids(hass, entry)
 
-    # Get BLE device from Home Assistant's bluetooth integration
-    ble_device = bluetooth.async_ble_device_from_address(
-        hass, address, connectable=True
-    )
+    # Auto keeps Home Assistant's path choice. A saved source pins reconnects.
+    from .bluetooth_source import ble_device_for_entry
+
+    ble_device = ble_device_for_entry(hass, entry, address)
 
     if not ble_device:
         raise ConfigEntryNotReady(

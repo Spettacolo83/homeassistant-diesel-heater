@@ -435,7 +435,7 @@ class TestAsyncSetupEntry:
         entry.data = {CONF_ADDRESS: "AA:BB:CC:DD:EE:FF"}
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ):
@@ -461,7 +461,7 @@ class TestAsyncSetupEntry:
         mock_coordinator.async_config_entry_first_refresh = AsyncMock()
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -501,7 +501,7 @@ class TestAsyncSetupEntry:
         )
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -536,7 +536,7 @@ class TestAsyncSetupEntry:
         )
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -593,7 +593,7 @@ class TestSendCommandService:
         mock_coordinator = self._create_coordinator_mock()
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -639,7 +639,7 @@ class TestSendCommandService:
         mock_coordinator = self._create_coordinator_mock()
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -682,7 +682,7 @@ class TestSendCommandService:
         mock_coordinator = self._create_coordinator_mock()
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -728,7 +728,7 @@ class TestSendCommandService:
         )
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(
@@ -768,7 +768,7 @@ class TestSendCommandService:
         mock_coordinator = self._create_coordinator_mock()
 
         with patch(
-            "custom_components.diesel_heater.bluetooth"
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
         ) as mock_bt, patch(
             "custom_components.diesel_heater._migrate_entity_unique_ids"
         ), patch(

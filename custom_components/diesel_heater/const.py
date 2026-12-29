@@ -488,3 +488,5 @@ CONF_PUMP_DELIVERY: Final = "pump_delivery_ul"
 DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
 CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"
+CONF_BLUETOOTH_SOURCE: Final = "bluetooth_source"
+DEFAULT_BLUETOOTH_SOURCE: Final = "auto"

@@ -1822,7 +1822,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         `_internal_recovery_cooldown_s`. The cooldown prevents a tight loop
         if the kernel reset itself doesn't bring the device back.
         """
-        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
             return False
         if self._consecutive_failures < self._internal_recovery_threshold:
             return False
@@ -1849,7 +1849,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         device and a unique enabled restart button. Recent advertisements
         distinguish a present heater from a device that has simply lost power.
         """
-        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
             return False
         return await recover_recorded_source(
             self.hass,
@@ -2261,6 +2261,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         self._connection_attempts += 1
         self._last_connection_attempt = time.time()
+
+        from .bluetooth_source import ble_device_for_entry, preferred_bluetooth_source
+
+        preferred = preferred_bluetooth_source(getattr(self.config_entry, "data", None))
+        refreshed = ble_device_for_entry(self.hass, self.config_entry, self.address)
+        if refreshed is not None:
+            self._ble_device = refreshed
+        elif preferred:
+            raise BleakError(
+                f"Heater {self.address} is not reachable through Bluetooth source {preferred}"
+            )
 
         self._logger.debug(
             "Connecting to Vevor Heater at %s (attempt %d)",

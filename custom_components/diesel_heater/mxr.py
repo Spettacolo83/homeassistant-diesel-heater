@@ -29,9 +29,11 @@ def credential_store(hass, address):
     return Store(hass, 1, f"diesel_heater.mxr.{address.replace(':', '').lower()}", private=True)
 
 
-def make_session(hass, address, credentials):
+def make_session(hass, address, credentials, preferred_source=None):
+    from .bluetooth_source import ble_device_for_address
+
     identity = wire.identity_from_advertisement(bluetooth.async_last_service_info(hass, address))
-    device = bluetooth.async_ble_device_from_address(hass, address)
+    device = ble_device_for_address(hass, address, preferred_source)
     if identity is None or device is None:
         raise wire.MXRError("No matching MaXpeedingRods Bluetooth advertisement is in range")
     return MXRSession(device, identity, credentials)
@@ -114,7 +116,14 @@ class MXRCoordinator(DataUpdateCoordinator):
                 async with asyncio.timeout(27):
                     if not self.connected:
                         await self._disconnect()
-                        session = self.session = make_session(self.hass, self.address, self.credentials)
+                        from .bluetooth_source import preferred_bluetooth_source
+
+                        session = self.session = make_session(
+                            self.hass,
+                            self.address,
+                            self.credentials,
+                            preferred_bluetooth_source(self.config_entry.data),
+                        )
                         await session.connect()
                         from .adapter_recovery import connection_source
 
@@ -138,7 +147,7 @@ class MXRCoordinator(DataUpdateCoordinator):
     def _schedule_recovery(self) -> None:
         from .const import CONF_ADAPTER_RECOVERY
 
-        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
             return
         if self._recovery_task is not None and not self._recovery_task.done():
             return
@@ -157,7 +166,7 @@ class MXRCoordinator(DataUpdateCoordinator):
             # A poll/control or unload can win the lock before this queued task.
             if (
                 self._stopping
-                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True)
+                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False)
                 or self._consecutive_failures < self._internal_recovery_threshold
             ):
                 return False

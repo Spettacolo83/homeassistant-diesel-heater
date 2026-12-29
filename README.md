@@ -177,10 +177,11 @@ Full control over your heater including temperature, level, and mode selection:
 
 **2. Automatic Bluetooth recovery**
 > After repeated failed polls, the integration can reset the local USB or built-in adapter that actually served the heater, or restart the matching ESPHome proxy when that proxy exposes a unique restart button.
-- Leave **Automatically recover Bluetooth connection** on unless a reset would interrupt other devices you cannot spare
+- **Automatically recover Bluetooth connection** is off by default
+- Turn it on in the heater's Bluetooth settings if you want recovery for the local adapter or the matching ESPHome proxy
 - A proxy restart can briefly disconnect the proxy's other Bluetooth devices
-- Turn the option off in the heater's Bluetooth settings if you want to keep recovery manual
 - The **Bluetooth connection source** sensor shows which adapter or proxy last connected
+- **Bluetooth source** defaults to **Auto**, so Home Assistant chooses the path. Pick one adapter or proxy to keep that heater on it. Each choice shows the adapter name and its area
 
 **3. Enable Debug Logging**
 > Add this to your `configuration.yaml` to see detailed connection logs:
