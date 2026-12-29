@@ -1851,7 +1851,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         `_internal_recovery_cooldown_s`. The cooldown prevents a tight loop
         if the kernel reset itself doesn't bring the device back.
         """
-        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
+        if not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
             return False
         if self._consecutive_failures < self._internal_recovery_threshold:
             return False
@@ -1878,7 +1878,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         device and a unique enabled restart button. Recent advertisements
         distinguish a present heater from a device that has simply lost power.
         """
-        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
             return False
         return await recover_recorded_source(
             self.hass,

@@ -152,7 +152,7 @@ class MXRCoordinator(DataUpdateCoordinator):
     def _schedule_recovery(self) -> None:
         from .const import CONF_ADAPTER_RECOVERY
 
-        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
+        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True):
             return
         if self._recovery_task is not None and not self._recovery_task.done():
             return
@@ -171,7 +171,7 @@ class MXRCoordinator(DataUpdateCoordinator):
             # A poll/control or unload can win the lock before this queued task.
             if (
                 self._stopping
-                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False)
+                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True)
                 or self._consecutive_failures < self._internal_recovery_threshold
             ):
                 return False
