@@ -8,13 +8,22 @@ from unittest.mock import MagicMock, patch
 
 # Import stubs first
 from . import conftest  # noqa: F401
-
 from custom_components.diesel_heater import (
     _migrate_entity_unique_ids,
     _safe_update_unique_id,
     _UNIQUE_ID_MIGRATIONS,
     _UNIQUE_IDS_TO_REMOVE,
 )
+
+
+async def _run_admin_job(job, call):
+    """Execute the admin-service HassJob against a mocked Home Assistant."""
+    result = job.target(call)
+    if hasattr(result, "__await__"):
+        return await result
+    return result
+
+
 
 
 # ---------------------------------------------------------------------------
@@ -450,6 +459,7 @@ class TestAsyncSetupEntry:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
         hass.services.async_register = MagicMock()
 
         entry = MagicMock()
@@ -577,10 +587,11 @@ class TestSendCommandService:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
 
         # Capture the service handler when registered
         service_handler = None
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema=None, *args, **kwargs):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -612,6 +623,7 @@ class TestSendCommandService:
 
         # Create service call
         call = MagicMock()
+        call.context.user_id = None
         call.data = {"command": 10, "argument": 5, "device_id": "EE:FF"}
 
         await service_handler(call)
@@ -624,9 +636,10 @@ class TestSendCommandService:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
 
         service_handler = None
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema=None, *args, **kwargs):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -653,6 +666,7 @@ class TestSendCommandService:
         entry.runtime_data = mock_coordinator
 
         call = MagicMock()
+        call.context.user_id = None
         call.data = {"command": 20, "argument": -3}  # No device_id
 
         await service_handler(call)
@@ -667,9 +681,10 @@ class TestSendCommandService:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
 
         service_handler = None
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema=None, *args, **kwargs):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -697,6 +712,7 @@ class TestSendCommandService:
         entry.runtime_data = mock_coordinator
 
         call = MagicMock()
+        call.context.user_id = None
         call.data = {"command": 10, "argument": 5, "device_id": "XX:YY"}  # Non-matching
 
         with pytest.raises(ServiceValidationError):
@@ -710,9 +726,10 @@ class TestSendCommandService:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
 
         service_handler = None
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema=None, *args, **kwargs):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -742,6 +759,7 @@ class TestSendCommandService:
         entry.runtime_data = mock_coordinator
 
         call = MagicMock()
+        call.context.user_id = None
         call.data = {"command": 10, "argument": 5}
 
         with pytest.raises(HomeAssistantError):
@@ -753,9 +771,10 @@ class TestSendCommandService:
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
         hass.services.has_service.return_value = False
+        hass.async_run_hass_job = _run_admin_job
 
         service_handler = None
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema=None, *args, **kwargs):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -786,6 +805,7 @@ class TestSendCommandService:
         entry.runtime_data = mock_coordinator
 
         call = MagicMock()
+        call.context.user_id = None
         call.data = {"command": 10, "argument": 5}
 
         await service_handler(call)

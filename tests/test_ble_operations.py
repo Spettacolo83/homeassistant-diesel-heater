@@ -268,6 +268,7 @@ async def test_recovery_and_shutdown_wait_for_operation_without_connecting():
         },
     ):
         h._resolve_local_hci_for_heater = lambda adapters: None
+        h.config_entry.data["automatic_adapter_recovery"] = True
         async with scheduler.operation():
             task = asyncio.create_task(h._async_recover_internally())
             await asyncio.sleep(0)
@@ -439,6 +440,7 @@ async def test_bounded_gatt_write_allows_waiting_off_and_recovery():
     h._power_off = off
     h._cleanup_connection = cleanup
     h._resolve_local_hci_for_heater = lambda _: None
+    h.config_entry.data["automatic_adapter_recovery"] = True
     timeout = asyncio.timeout
 
     async def stalled_command():

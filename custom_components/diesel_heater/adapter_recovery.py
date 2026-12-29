@@ -7,6 +7,7 @@ from collections.abc import Awaitable, Callable
 from typing import Any
 
 from homeassistant.components import bluetooth
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 _COOLDOWN = 300
@@ -35,27 +36,64 @@ def connection_source(client) -> str | None:
     return None
 
 
+def scanner_display_name(hass, source: str | None) -> str | None:
+    """Return the public Bluetooth scanner name for a recorded source."""
+    if not source:
+        return None
+    try:
+        scanner = bluetooth.async_scanner_by_source(hass, source)
+    except Exception:  # pragma: no cover - defensive HA lookup
+        return source
+    name = getattr(scanner, "name", None) if scanner is not None else None
+    return str(name) if name else source
+
+
+def esphome_device_for_source(hass, source: str) -> Any | None:
+    """Return the ESPHome device that owns the Bluetooth scanner for source."""
+    if not source:
+        return None
+    registry = dr.async_get(hass)
+    connection_type = dr.CONNECTION_BLUETOOTH
+    if not isinstance(connection_type, str):
+        connection_type = "bluetooth"
+    scanner = registry.async_get_device(
+        connections={(connection_type, source.upper())}
+    )
+    via_device_id = getattr(scanner, "via_device_id", None) if scanner else None
+    if not via_device_id:
+        return None
+    parent = registry.async_get(via_device_id)
+    if parent is None:
+        return None
+    for entry_id in getattr(parent, "config_entries", ()) or ():
+        entry = hass.config_entries.async_get_entry(entry_id)
+        if entry is not None and getattr(entry, "domain", None) == "esphome":
+            return parent
+    return None
+
+
 def matching_esphome_entries(hass, source: str) -> list[Any]:
-    """Return ESPHome entries whose Bluetooth MAC matches the recorded source."""
+    """Return ESPHome entries linked to the recorded Bluetooth source."""
+    device = esphome_device_for_source(hass, source)
+    if device is None:
+        return []
     entries = []
-    for entry in hass.config_entries.async_entries("esphome"):
-        info = getattr(getattr(entry, "runtime_data", None), "device_info", None)
-        mac = getattr(info, "bluetooth_mac_address", None)
-        if isinstance(mac, str) and mac.upper() == source.upper():
+    for entry_id in getattr(device, "config_entries", ()) or ():
+        entry = hass.config_entries.async_get_entry(entry_id)
+        if entry is not None and getattr(entry, "domain", None) == "esphome":
             entries.append(entry)
     return entries
 
 
 async def recover_proxy(hass, source: str) -> bool:
     """Restart only the matching ESPHome device through its restart entity."""
-    entries = matching_esphome_entries(hass, source)
-    if len(entries) != 1:
+    device = esphome_device_for_source(hass, source)
+    if device is None:
         return False
-    entry = entries[0]
     registry = er.async_get(hass)
     candidates = [
         entity
-        for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
+        for entity in er.async_entries_for_device(registry, device.id)
         if entity.domain == "button"
         and entity.platform == "esphome"
         and entity.disabled_by is None
