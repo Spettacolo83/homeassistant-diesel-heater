@@ -14,7 +14,6 @@ Protocols supported:
 
 This module has no dependency on Home Assistant.
 """
-
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -39,16 +38,21 @@ from .const import (
     HCALORY_MIN_LEVEL,
     HCALORY_MIN_TEMP_CELSIUS,
     HCALORY_MIN_TEMP_FAHRENHEIT,
+    HCALORY_POWER_AUTO_OFF,
+    HCALORY_POWER_AUTO_ON,
     HCALORY_POWER_AUTO_TOGGLE,
     HCALORY_POWER_CELSIUS,
     HCALORY_POWER_FAHRENHEIT,
     HCALORY_POWER_OFF,
     HCALORY_POWER_ON,
     HCALORY_POWER_QUERY,
+    HCALORY_STATE_HEATING_MANUAL_GEAR,
+    HCALORY_STATE_HEATING_TEMP_AUTO,
+    HCALORY_STATE_MACHINE_FAULT,
+    HCALORY_STATE_NATURAL_WIND,
+    HCALORY_STATE_STANDBY,
     MAX_TEMP_CELSIUS,
     MIN_TEMP_CELSIUS,
-    PROTOCOL_HEADER_FEAA,
-    PROTOCOL_MODE_FDIK,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MANUAL,
     RUNNING_MODE_MAX_HEAT,
@@ -60,12 +64,13 @@ from .const import (
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
     SUNSTER_V21_KEY,
+    PROTOCOL_HEADER_FEAA,
+    PROTOCOL_MODE_FDIK,
 )
 
 # ---------------------------------------------------------------------------
 # Helper functions
 # ---------------------------------------------------------------------------
-
 
 def _u8_to_number(value: int) -> int:
     """Convert unsigned 8-bit value."""
@@ -135,7 +140,6 @@ def _format_timer(timer_start: int, timer_duration: int, timer_enabled: bool) ->
 # ---------------------------------------------------------------------------
 # Parsed state dataclass
 # ---------------------------------------------------------------------------
-
 
 @dataclass
 class HeaterState:
@@ -253,13 +257,12 @@ class HeaterState:
 # Abstract base class
 # ---------------------------------------------------------------------------
 
-
 class HeaterProtocol(ABC):
     """Abstract base class for heater BLE protocol handlers."""
 
     protocol_mode: int = 0
     name: str = "Unknown"
-    needs_calibration: bool = True  # Call _apply_ui_temperature_offset after parse
+    needs_calibration: bool = True   # Call _apply_ui_temperature_offset after parse
     needs_post_status: bool = False  # Send follow-up status request after commands
 
     @abstractmethod
@@ -293,7 +296,6 @@ class HeaterProtocol(ABC):
 # Shared command builder for Vevor AA55-based protocols
 # ---------------------------------------------------------------------------
 
-
 class VevorCommandMixin:
     """Shared AA55 8-byte command builder used by protocols 1, 2, 3, 4, 6."""
 
@@ -312,7 +314,6 @@ class VevorCommandMixin:
 # ---------------------------------------------------------------------------
 # Protocol implementations
 # ---------------------------------------------------------------------------
-
 
 class ProtocolAA55(VevorCommandMixin, HeaterProtocol):
     """AA55 unencrypted protocol (mode=1, 18-20 bytes)."""
@@ -341,7 +342,9 @@ class ProtocolAA55(VevorCommandMixin, HeaterProtocol):
         elif parsed["running_mode"] == RUNNING_MODE_MANUAL:
             parsed["set_level"] = _u8_to_number(data[10]) + 1
 
-        parsed["supply_voltage"] = (256 * _u8_to_number(data[12]) + _u8_to_number(data[11])) / 10
+        parsed["supply_voltage"] = (
+            (256 * _u8_to_number(data[12]) + _u8_to_number(data[11])) / 10
+        )
         parsed["case_temperature"] = _unsign_to_sign(256 * data[14] + data[13])
         parsed["cab_temperature"] = _unsign_to_sign(256 * data[16] + data[15])
 
@@ -402,8 +405,8 @@ def _parse_aa_encrypted_settings(data: bytearray, parsed: dict[str, Any]) -> Non
 
     # Configuration settings (bytes 26, 28, 29, 30)
     if len(data) > 26:
-        parsed["language"] = _u8_to_number(data[26])
-        parsed["supports_language"] = data[26] != 255
+        parsed["language"] = data[26] & 0x0F
+        parsed["supports_language"] = data[26] >> 4 != 0x0F
 
     if len(data) > 28:
         parsed["tank_volume"] = _u8_to_number(data[28])
@@ -424,8 +427,8 @@ def _parse_aa_encrypted_settings(data: bytearray, parsed: dict[str, Any]) -> Non
             parsed["rf433_enabled"] = None
 
     if len(data) > 30:
-        parsed["altitude_unit"] = _u8_to_number(data[30])
-        parsed["supports_altitude_unit"] = data[30] in (0, 1)
+        parsed["altitude_unit"] = data[30] & 0x0F
+        parsed["supports_altitude_unit"] = data[30] >> 4 != 0x0F
 
 
 def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
@@ -437,7 +440,33 @@ def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
     return None
 
 
-class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
+class _ExtendedAATemperatureMixin:
+    """Normalize display settings without changing native Celsius telemetry."""
+
+    def __init__(self) -> None:
+        """Initialize the extended AA protocol handler."""
+        self._temperature_unit_override: int | None = None
+
+    def set_temperature_unit_override(self, unit: int | None) -> None:
+        """Override the reported temperature unit for defective firmware."""
+        if unit not in (None, 0, 1):
+            raise ValueError("Temperature unit override must be None, 0, or 1")
+        self._temperature_unit_override = unit
+
+    def _parse_temperature(self, data: bytearray, parsed: dict[str, Any]) -> None:
+        unit_byte = data[27]
+        parsed["supports_temp_unit"] = unit_byte >> 4 != 0x0F
+        unit = self._temperature_unit_override
+        if unit is None:
+            unit = unit_byte & 0x0F
+            if unit == 0x0F:
+                unit = 0
+        parsed["temp_unit"] = unit
+        target = round((data[9] - 32) * 5 / 9) if unit == 1 else data[9]
+        parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, target))
+
+
+class ProtocolAA55Encrypted(_ExtendedAATemperatureMixin, VevorCommandMixin, HeaterProtocol):
     """AA55 encrypted protocol (mode=2, 48 bytes decrypted).
 
     Receives already-decrypted data from coordinator._detect_protocol.
@@ -457,7 +486,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         parsed["altitude"] = (_u8_to_number(data[7]) + 256 * _u8_to_number(data[6])) / 10
         parsed["running_mode"] = _u8_to_number(data[8])
         parsed["set_level"] = max(1, min(10, _u8_to_number(data[10])))
-        parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, _u8_to_number(data[9])))
+        self._parse_temperature(data, parsed)
 
         parsed["supply_voltage"] = (256 * data[11] + data[12]) / 10
         parsed["case_temperature"] = _unsign_to_sign(256 * data[13] + data[14])
@@ -473,13 +502,15 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
-            parsed["supports_backlight"] = data[36] != 255
+            parsed["supports_backlight"] = data[36] != 0
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
             parsed["supports_co_sensor"] = _u8_to_number(data[37]) == 1
             if parsed["supports_co_sensor"]:
-                parsed["co_ppm"] = float((_u8_to_number(data[38]) << 8) | _u8_to_number(data[39]))
+                parsed["co_ppm"] = float(
+                    (_u8_to_number(data[38]) << 8) | _u8_to_number(data[39])
+                )
             else:
                 parsed["co_ppm"] = None
 
@@ -492,7 +523,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
                 | (_u8_to_number(data[43]) << 24)
             )
             if part != 0:
-                parsed["part_number"] = format(part, "x")
+                parsed["part_number"] = format(part, 'x')
 
         # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
         motherboard = data[44] if len(data) > 44 else 0
@@ -525,7 +556,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         return parsed
 
 
-class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
+class ProtocolAA66Encrypted(_ExtendedAATemperatureMixin, VevorCommandMixin, HeaterProtocol):
     """AA66 encrypted protocol (mode=4, 48 bytes decrypted).
 
     Receives already-decrypted data from coordinator._detect_protocol.
@@ -534,16 +565,6 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
 
     protocol_mode = 4
     name = "AA66 encrypted"
-
-    def __init__(self) -> None:
-        """Initialize the AA66 encrypted protocol handler."""
-        self._temperature_unit_override: int | None = None
-
-    def set_temperature_unit_override(self, unit: int | None) -> None:
-        """Override the reported temperature unit for defective firmware."""
-        if unit not in (None, 0, 1):
-            raise ValueError("Temperature unit override must be None, 0, or 1")
-        self._temperature_unit_override = unit
 
     def parse(self, data: bytearray) -> dict[str, Any] | None:
         parsed: dict[str, Any] = {}
@@ -561,21 +582,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         parsed["running_mode"] = _u8_to_number(data[8])
         parsed["set_level"] = max(1, min(10, _u8_to_number(data[10])))
 
-        # Byte 27: Temperature unit (0=Celsius, 1=Fahrenheit)
-        temp_unit_byte = _u8_to_number(data[27])
-        parsed["supports_temp_unit"] = temp_unit_byte in (0, 1)
-        temp_unit = self._temperature_unit_override
-        if temp_unit is None:
-            temp_unit = temp_unit_byte
-        parsed["temp_unit"] = temp_unit
-        heater_uses_fahrenheit = temp_unit == 1
-
-        # Byte 9: Set temperature (convert from F to C if needed)
-        raw_set_temp = _u8_to_number(data[9])
-        if heater_uses_fahrenheit:
-            parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, round((raw_set_temp - 32) * 5 / 9)))
-        else:
-            parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, raw_set_temp))
+        self._parse_temperature(data, parsed)
 
         _parse_aa_encrypted_settings(data, parsed)
 
@@ -591,13 +598,15 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
-            parsed["supports_backlight"] = data[36] != 255
+            parsed["supports_backlight"] = data[36] != 0
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
             parsed["supports_co_sensor"] = _u8_to_number(data[37]) == 1
             if parsed["supports_co_sensor"]:
-                parsed["co_ppm"] = float((_u8_to_number(data[38]) << 8) | _u8_to_number(data[39]))
+                parsed["co_ppm"] = float(
+                    (_u8_to_number(data[38]) << 8) | _u8_to_number(data[39])
+                )
             else:
                 parsed["co_ppm"] = None
 
@@ -610,7 +619,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
                 | (_u8_to_number(data[43]) << 24)
             )
             if part != 0:
-                parsed["part_number"] = format(part, "x")
+                parsed["part_number"] = format(part, 'x')
 
         # AirHeaterBLE 2.2.000 recognizes four-level and TWX five-level boards.
         motherboard = data[44] if len(data) > 44 else 0
@@ -656,43 +665,18 @@ class ProtocolCronus(HeaterProtocol):
     _RESPONSE = 0x56
     _RESPONSE_CONTINUATION = 0x57
     RECORD_IDS = {
-        "h1_available": 17,
-        "water_state": 25,
-        "water_mode": 16,
-        "water_interlock": 39,
-        "water_state_real": 37,
-        "water_duration": 18,
-        "water_nonstop": 20,
-        "water_max_duration": 22,
-        "air_state": 26,
-        "air_mode": 48,
-        "air_interlock": 40,
-        "air_state_real": 36,
-        "air_duration": 53,
-        "air_nonstop": 19,
-        "air_max_duration": 21,
-        "air_level": 49,
-        "air_setpoint": 50,
-        "air_setpoint_boost": 27,
-        "air_setpoint_eco": 28,
-        "temp_int": 32,
-        "temp_ext": 33,
-        "temp_coolant": 34,
-        "voltage": 24,
-        "air_pressure": 23,
-        "power": 129,
-        "timer_available": 73,
-        "timer_disposable_day": 74,
-        "timer_assignment": 71,
-        "activated_timers": 72,
-        "timer_mo": 75,
-        "timer_tu": 76,
-        "timer_we": 77,
-        "timer_th": 78,
-        "timer_fr": 79,
-        "timer_sa": 80,
-        "timer_su": 81,
-        "time": 97,
+        "h1_available": 17, "water_state": 25, "water_mode": 16,
+        "water_interlock": 39, "water_state_real": 37, "water_duration": 18,
+        "water_nonstop": 20, "water_max_duration": 22, "air_state": 26,
+        "air_mode": 48, "air_interlock": 40, "air_state_real": 36,
+        "air_duration": 53, "air_nonstop": 19, "air_max_duration": 21,
+        "air_level": 49, "air_setpoint": 50, "air_setpoint_boost": 27,
+        "air_setpoint_eco": 28, "temp_int": 32, "temp_ext": 33,
+        "temp_coolant": 34, "voltage": 24, "air_pressure": 23,
+        "power": 129, "timer_available": 73, "timer_disposable_day": 74,
+        "timer_assignment": 71, "activated_timers": 72, "timer_mo": 75,
+        "timer_tu": 76, "timer_we": 77, "timer_th": 78, "timer_fr": 79,
+        "timer_sa": 80, "timer_su": 81, "time": 97,
     }
     POWER_RECORD_ID = 0x81
     _AIR_MODE_NAMES = {0: "heating", 1: "ventilation", 2: "boost", 3: "eco"}
@@ -726,7 +710,7 @@ class ProtocolCronus(HeaterProtocol):
         offset = 0
         while offset < len(packet):
             size = 7 + packet[offset + 6]
-            frames.append(packet[offset : offset + size])
+            frames.append(packet[offset:offset + size])
             offset += size
         return frames
 
@@ -778,11 +762,9 @@ class ProtocolCronus(HeaterProtocol):
         mode = self._int(records, f"{prefix}_mode")
         interlock = self._int(records, f"{prefix}_interlock", 0)
         parsed: dict[str, Any] = {
-            "connected": True,
-            "cronus_controller_type": prefix,
+            "connected": True, "cronus_controller_type": prefix,
             "cronus_mode": self._AIR_MODE_NAMES.get(mode) if mode is not None else None,
-            "cronus_state": state,
-            "cronus_state_real": state_real,
+            "cronus_state": state, "cronus_state_real": state_real,
             "cronus_interlock": bool(interlock),
             "running_state": int(state in self._ACTIVE_STATES) if state is not None else None,
             "running_step": state_real,
@@ -863,6 +845,8 @@ class ProtocolHeatGenie(HeaterProtocol):
     _COMMAND_SHORT_PARAMETER = 0x66
     _BUTTON_ON = 1
     _BUTTON_OFF = 2
+    _BUTTON_BLOW_ON = 9
+    VENTILATION_STATE = 8
     _BUTTON_SWITCH_TEMP_TO_CELSIUS = 8
     _BUTTON_SWITCH_TEMP_TO_FAHRENHEIT = 10
     _BUTTON_PUMP_ON = 11
@@ -886,7 +870,12 @@ class ProtocolHeatGenie(HeaterProtocol):
     @classmethod
     def parse_command_ack(cls, data: bytearray) -> tuple[bool, int] | None:
         """Decode the app button acknowledgement (AA 00 41 result nonce CRC)."""
-        if len(data) != 8 or data[0] != cls._FRAME_PREFIX or data[2] != cls._COMMAND_ACK or cls.crc16(data) != 0:
+        if (
+            len(data) != 8
+            or data[0] != cls._FRAME_PREFIX
+            or data[2] != cls._COMMAND_ACK
+            or cls.crc16(data) != 0
+        ):
             return None
         return data[3] == 0, data[4]
 
@@ -959,8 +948,12 @@ class ProtocolHeatGenie(HeaterProtocol):
                 (argument >> 6) & 0xFF,
                 argument & 0x3F,
             )
+        if command == 101:
+            return self._button_frame(self._BUTTON_BLOW_ON)
         if command == 15:
-            button = self._BUTTON_SWITCH_TEMP_TO_FAHRENHEIT if argument else self._BUTTON_SWITCH_TEMP_TO_CELSIUS
+            button = (
+                self._BUTTON_SWITCH_TEMP_TO_FAHRENHEIT if argument else self._BUTTON_SWITCH_TEMP_TO_CELSIUS
+            )
             return self._button_frame(button)
         raise ValueError(f"Unsupported HeatGenie command: {command}")
 
@@ -1012,11 +1005,12 @@ class ProtocolHeatGenie(HeaterProtocol):
             "heatgenie_priming_remaining": (
                 int.from_bytes(registers[12:14], "little") if state == self.PRIMING_STATE else None
             ),
-            "running_mode": running_mode,
+            "running_mode": RUNNING_MODE_VENTILATION if state == self.VENTILATION_STATE else running_mode,
             "heatgenie_last_button": registers[34],
             "heatgenie_last_button_nonce": registers[35],
             "heatgenie_run_mode": (flags >> 5) & 0x03,
-            "set_level": registers[32],
+            "set_level": registers[32] // 2 if state == self.VENTILATION_STATE else registers[32],
+            "heatgenie_wire_level": registers[32],
             "set_temp": (registers[33] - 32) * 5 / 9 if temp_unit else registers[33],
             "supply_voltage": int.from_bytes(registers[2:4], "little") / 10,
             "altitude": int.from_bytes(registers[4:6], "little"),
@@ -1024,6 +1018,7 @@ class ProtocolHeatGenie(HeaterProtocol):
             "case_temperature": int.from_bytes(registers[8:10], "little", signed=True) / 10,
             "temp_unit": temp_unit,
             "error_code": raw_error & -raw_error if raw_error else 0,
+            "heatgenie_error_raw": raw_error,
             "pump_active": bool(flags & 0x03),
             "fan_active": bool(flags & 0x04),
             "glow_plug_active": bool(flags & 0x08),
@@ -1309,7 +1304,7 @@ class ProtocolCBFF(HeaterProtocol):
     FEAA_MODE_MAX_HEAT: int = 4
 
     # Defaults when no state is known yet
-    _DEFAULT_MODE: int = 1  # level
+    _DEFAULT_MODE: int = 1   # level
     _DEFAULT_PARAM: int = 5  # level 5
 
     def __init__(self) -> None:
@@ -1493,18 +1488,15 @@ class ProtocolCBFF(HeaterProtocol):
         # Plus payload + checksum
         total_length = 8 + len(payload) + 1
 
-        packet = bytearray(
-            [
-                0xFE,
-                0xAA,  # Header
-                0x00,  # version_num (0=heater)
-                0x00,  # package_num
-                total_length & 0xFF,  # length LSB
-                (total_length >> 8) & 0xFF,  # length MSB
-                cmd_1,  # command code
-                cmd_2,  # command type
-            ]
-        )
+        packet = bytearray([
+            0xFE, 0xAA,          # Header
+            0x00,                # version_num (0=heater)
+            0x00,                # package_num
+            total_length & 0xFF, # length LSB
+            (total_length >> 8) & 0xFF,  # length MSB
+            cmd_1,               # command code
+            cmd_2,               # command type
+        ])
         packet.extend(payload)
 
         # Checksum: sum of all bytes & 0xFF
@@ -1588,34 +1580,14 @@ class ProtocolCBFF(HeaterProtocol):
         # Neither raw nor decrypted data is physically plausible.
         parsed["_cbff_data_suspect"] = True
         for key in (
-            "cab_temperature",
-            "case_temperature",
-            "supply_voltage",
-            "altitude",
-            "co_ppm",
-            "heater_offset",
-            "error_code",
-            "running_step",
-            "running_mode",
-            "set_level",
-            "set_temp",
-            "temp_unit",
-            "altitude_unit",
-            "language",
-            "tank_volume",
-            "pump_type",
-            "rf433_enabled",
-            "backlight",
-            "startup_temp_diff",
-            "shutdown_temp_diff",
-            "wifi_enabled",
-            "auto_start_stop",
-            "heater_mode",
-            "remain_run_time",
-            "hardware_version",
-            "software_version",
-            "pwr_onoff",
-            "cbff_mainboard_type",
+            "cab_temperature", "case_temperature", "supply_voltage",
+            "altitude", "co_ppm", "heater_offset", "error_code",
+            "running_step", "running_mode", "set_level", "set_temp",
+            "temp_unit", "altitude_unit", "language", "tank_volume",
+            "pump_type", "rf433_enabled", "backlight", "startup_temp_diff",
+            "shutdown_temp_diff", "wifi_enabled", "auto_start_stop",
+            "heater_mode", "remain_run_time", "hardware_version",
+            "software_version", "pwr_onoff", "cbff_mainboard_type",
         ):
             parsed.pop(key, None)
         return parsed
@@ -1624,7 +1596,9 @@ class ProtocolCBFF(HeaterProtocol):
         """Accept legacy CBFF or an APK checksum-validated FEAA 80/00 report."""
         if len(data) < 46:
             return False
-        return data[:2] == bytes((0xCB, 0xFF)) or (self._has_valid_feaa_packet(data) and data[6:8] == bytes((0x80, 0)))
+        return data[:2] == bytes((0xCB, 0xFF)) or (
+            self._has_valid_feaa_packet(data) and data[6:8] == bytes((0x80, 0))
+        )
 
     def is_feaa_frame(self, data: bytearray) -> bool:
         """Return True if raw or decrypted data is a valid FEAA packet."""
@@ -1656,13 +1630,17 @@ class ProtocolCBFF(HeaterProtocol):
     def is_control_response(self, data: bytearray) -> bool:
         """Recognize a checksum/length-validated FEAA control/settings reply."""
         packet = self._decode_feaa_packet(data)
-        return packet is not None and (self._is_feaa_run_reply(packet) or (packet[6] == 0x83 and packet[7] == 1))
+        return packet is not None and (
+            self._is_feaa_run_reply(packet)
+            or (packet[6] == 0x83 and packet[7] == 1)
+        )
 
     def is_control_ack_only(self, data: bytearray) -> bool:
         """Keep short run acknowledgements and settings replies out of telemetry."""
         packet = self._decode_feaa_packet(data)
         return packet is not None and (
-            (self._is_feaa_run_reply(packet) and len(packet) < 46) or (packet[6] == 0x83 and packet[7] == 1)
+            (self._is_feaa_run_reply(packet) and len(packet) < 46)
+            or (packet[6] == 0x83 and packet[7] == 1)
         )
 
     def is_v21_status_response(self, data: bytearray) -> bool:
@@ -1688,10 +1666,24 @@ class ProtocolCBFF(HeaterProtocol):
         if self._device_sn:
             candidates.append(self._decrypt_cbff(data, self._device_sn))
         return any(
-            len(candidate) >= 46
-            and candidate[:2] == bytes((0xCB, 0xFF))
+            len(candidate) >= 46 and candidate[:2] == bytes((0xCB, 0xFF))
             and not self._is_data_suspect(self._parse_cbff_fields(candidate))
             for candidate in candidates
+        )
+
+    def reports_powered_off(self, data: bytearray) -> bool:
+        """Recognize a Sunster V2.1 status report with the controller off."""
+        packet = self._decode_feaa_packet(data)
+        # Sunster 2.2.000 maps run_state 1 to Off, except in ventilation.
+        # State 5 is armed Standby and must still accept a shutdown request.
+        return (
+            packet is not None
+            and len(packet) >= 46
+            and packet[6:8] == bytes((0x80, 0))
+            and packet[10] == 1
+            and packet[11] in (self.FEAA_MODE_LEVEL, self.FEAA_MODE_TEMPERATURE)
+            and packet[14] == 0
+            and not self._is_data_suspect(self._parse_cbff_fields(packet))
         )
 
     def reports_ventilation(self, data: bytearray) -> bool:
@@ -1752,7 +1744,10 @@ class ProtocolCBFF(HeaterProtocol):
     def parse_settings_response(self, data: bytearray) -> dict[str, Any] | None:
         """Refresh settings from the full attribute replies handled by the app."""
         packet = self._decode_feaa_packet(data)
-        if packet is None or len(packet) < 46 or packet[6] != 0x83 or packet[7] not in (0, 1, 2):
+        if (
+            packet is None or len(packet) < 46
+            or packet[6] != 0x83 or packet[7] not in (0, 1, 2)
+        ):
             return None
         parsed = self._parse_cbff_fields(packet)
         if self._is_data_suspect(parsed):
@@ -1761,25 +1756,11 @@ class ProtocolCBFF(HeaterProtocol):
         if packet[7] == 0:
             self.attribute_revision += 1
         keys = (
-            "language",
-            "heater_offset",
-            "tank_volume",
-            "pump_type",
-            "rf433_enabled",
-            "backlight",
-            "startup_temp_diff",
-            "shutdown_temp_diff",
-            "wifi_enabled",
-            "auto_start_stop",
-            "temp_unit",
-            "altitude_unit",
-            "supports_auto_start_stop",
-            "supports_language",
-            "supports_tank_volume",
-            "supports_pump_type",
-            "supports_backlight",
-            "supports_startup_temp_diff",
-            "supports_shutdown_temp_diff",
+            "language", "heater_offset", "tank_volume", "pump_type", "rf433_enabled",
+            "backlight", "startup_temp_diff", "shutdown_temp_diff", "wifi_enabled",
+            "auto_start_stop", "temp_unit", "altitude_unit", "supports_auto_start_stop",
+            "supports_language", "supports_tank_volume", "supports_pump_type", "supports_backlight",
+            "supports_startup_temp_diff", "supports_shutdown_temp_diff",
         )
         return {key: parsed[key] for key in keys}
 
@@ -1919,21 +1900,11 @@ class ProtocolCBFF(HeaterProtocol):
         """Parse CBFF byte fields into a dict."""
         parsed: dict[str, Any] = {
             "connected": True,
-            **dict.fromkeys(
-                (
-                    "language",
-                    "tank_volume",
-                    "pump_type",
-                    "rf433_enabled",
-                    "hardware_version",
-                    "software_version",
-                    "backlight",
-                    "startup_temp_diff",
-                    "shutdown_temp_diff",
-                    "wifi_enabled",
-                    "auto_start_stop",
-                )
-            ),
+            **dict.fromkeys((
+                "language", "tank_volume", "pump_type", "rf433_enabled",
+                "hardware_version", "software_version", "backlight", "startup_temp_diff",
+                "shutdown_temp_diff", "wifi_enabled", "auto_start_stop",
+            )),
         }
 
         # Byte 2: protocol_version (stored for diagnostics)
@@ -2082,7 +2053,7 @@ class ProtocolCBFF(HeaterProtocol):
         # Byte 41: wifi (255=not available)
         wifi = _u8_to_number(data[41])
         if wifi != 255:
-            parsed["wifi_enabled"] = wifi == 1
+            parsed["wifi_enabled"] = (wifi == 1)
 
         # Byte 42: auto start/stop (255=not supported)
         auto_start_stop = _u8_to_number(data[42])
@@ -2180,10 +2151,8 @@ class ProtocolHcalory(HeaterProtocol):
     def parse_password_response(data: bytes | bytearray) -> bool | None:
         """Validate the APK 0003/0B0C auth response separately from telemetry."""
         if (
-            len(data) != 19
-            or data[:2] != bytes((0, 3))
-            or data[7:9] != bytes((0x0B, 0x0C))
-            or data[11] != 6
+            len(data) != 19 or data[:2] != bytes((0, 3))
+            or data[7:9] != bytes((0x0B, 0x0C)) or data[11] != 6
             or sum(data[8:-1]) & 255 != data[-1]
         ):
             return None
@@ -2222,18 +2191,21 @@ class ProtocolHcalory(HeaterProtocol):
         try:
             # Import MVP2 constants
             from .const import (
-                HCALORY_MODE_LEVEL,
-                HCALORY_MODE_TEMPERATURE,
-                HCALORY_MODE_VENTILATION,
-                HCALORY_RUNNING_STATUS_ERROR,
                 HCALORY_RUNNING_STATUS_OFF,
                 HCALORY_RUNNING_STATUS_TURNING_OFF,
-                HCALORY_RUNNING_STEP_COOLDOWN,
+                HCALORY_RUNNING_STATUS_HEATING,
+                HCALORY_RUNNING_STATUS_VENTILATION,
+                HCALORY_RUNNING_STATUS_ERROR,
+                HCALORY_RUNNING_STEP_INACTIVE,
                 HCALORY_RUNNING_STEP_FAN,
                 HCALORY_RUNNING_STEP_IGNITION,
-                HCALORY_RUNNING_STEP_INACTIVE,
+                HCALORY_RUNNING_STEP_COOLDOWN,
                 HCALORY_RUNNING_STEP_RUNNING,
                 HCALORY_RUNNING_STEP_STANDBY,
+                HCALORY_MODE_OFF,
+                HCALORY_MODE_TEMPERATURE,
+                HCALORY_MODE_LEVEL,
+                HCALORY_MODE_VENTILATION,
             )
 
             # Byte 20: Complete state byte (status in high nibble, running_step in low nibble)
@@ -2288,10 +2260,7 @@ class ProtocolHcalory(HeaterProtocol):
             set_value_raw = _u8_to_number(data[22])
 
             # Critical: set_value is None when heater is OFF, TURNING_OFF, or ERROR (@Xev's discovery)
-            if complete_state_byte == HCALORY_RUNNING_STATUS_OFF or status in (
-                HCALORY_RUNNING_STATUS_TURNING_OFF,
-                HCALORY_RUNNING_STATUS_ERROR,
-            ):
+            if complete_state_byte == HCALORY_RUNNING_STATUS_OFF or status in (HCALORY_RUNNING_STATUS_TURNING_OFF, HCALORY_RUNNING_STATUS_ERROR):
                 # Heater is OFF - don't parse set_value (coordinator must remember last value)
                 parsed["hcalory_set_value_none"] = True
             else:
@@ -2308,18 +2277,18 @@ class ProtocolHcalory(HeaterProtocol):
             # Byte 23: Auto start/stop (@Xev note 2026-02-19: was swapped, now fixed)
             # 1 = enabled, 2 = disabled (corrected from initial analysis)
             auto_byte = _u8_to_number(data[23])
-            parsed["auto_start_stop"] = auto_byte == 1  # 1 = enabled (fixed swap)
+            parsed["auto_start_stop"] = (auto_byte == 1)  # 1 = enabled (fixed swap)
 
             # Bytes 24-25: Voltage (uint16 BE, /10) - fixed beta.28 per @Xev
-            voltage_raw = (_u8_to_number(data[24]) << 8) | _u8_to_number(data[25])
+            voltage_raw = ((_u8_to_number(data[24]) << 8) | _u8_to_number(data[25]))
             parsed["supply_voltage"] = voltage_raw / 10.0
 
             # APK q2/h.D: sign at 26, magnitude at 27-28; preserve tenths.
-            case_temp_raw = (_u8_to_number(data[27]) << 8) | _u8_to_number(data[28])
+            case_temp_raw = ((_u8_to_number(data[27]) << 8) | _u8_to_number(data[28]))
             parsed["case_temperature"] = (-1 if data[26] == 1 else 1) * case_temp_raw / 10.0
 
             # APK q2/h.D: sign at 29, magnitude at 30-31; preserve tenths.
-            ambient_raw = (_u8_to_number(data[30]) << 8) | _u8_to_number(data[31])
+            ambient_raw = ((_u8_to_number(data[30]) << 8) | _u8_to_number(data[31]))
             parsed["cab_temperature"] = (-1 if data[29] == 1 else 1) * ambient_raw / 10.0
 
             # Byte 18: Altitude mode
@@ -2341,6 +2310,7 @@ class ProtocolHcalory(HeaterProtocol):
             parsed["_parse_error_msg"] = str(e)
 
         return parsed
+
 
     @staticmethod
     def _map_hcalory_to_standard_level(hcalory_level: int) -> int:
@@ -2394,21 +2364,29 @@ class ProtocolHcalory(HeaterProtocol):
                 return self._build_mvp2_query_cmd()
             else:
                 # MVP1: Use 0E04 with query byte
-                return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY]))
+                return self._build_hcalory_cmd(
+                    HCALORY_CMD_POWER,
+                    bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY])
+                )
 
         # Set mode (cmd 2) - Temperature=2, Level=1
         # @Xev btsnoop analysis (issue #43): mode switch uses CMD_POWER, not CMD_SET_MODE
         if command == 2:
             # argument: 1=Level mode, 2=Temperature mode
             from .const import HCALORY_POWER_MODE_LEVEL, HCALORY_POWER_MODE_TEMP
-
             mode_value = HCALORY_POWER_MODE_TEMP if argument == 2 else HCALORY_POWER_MODE_LEVEL
-            return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, mode_value]))
+            return self._build_hcalory_cmd(
+                HCALORY_CMD_POWER,
+                bytes([0, 0, 0, 0, 0, 0, 0, 0, mode_value])
+            )
 
         # Power on/off (cmd 3)
         if command == 3:
             power_arg = HCALORY_POWER_ON if argument == 1 else HCALORY_POWER_OFF
-            return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, power_arg]))
+            return self._build_hcalory_cmd(
+                HCALORY_CMD_POWER,
+                bytes([0, 0, 0, 0, 0, 0, 0, 0, power_arg])
+            )
 
         # Set temperature (cmd 4)
         # Beta.41 fix: Use Hcalory-specific limits (0-40°C / 32-104°F)
@@ -2420,26 +2398,36 @@ class ProtocolHcalory(HeaterProtocol):
             else:
                 temp = max(HCALORY_MIN_TEMP_CELSIUS, min(HCALORY_MAX_TEMP_CELSIUS, argument))
                 unit_byte = 0x00  # Celsius
-            return self._build_hcalory_cmd(HCALORY_CMD_SET_TEMP, bytes([temp, unit_byte]))
+            return self._build_hcalory_cmd(
+                HCALORY_CMD_SET_TEMP,
+                bytes([temp, unit_byte])
+            )
 
         # Set level (cmd 5)
         if command == 5:
             # Beta.36: Use level 1-10 directly, no mapping (@Xev issue #46)
             level = max(HCALORY_MIN_LEVEL, min(HCALORY_MAX_LEVEL, argument))
-            return self._build_hcalory_cmd(HCALORY_CMD_SET_GEAR, bytes([level]))
+            return self._build_hcalory_cmd(
+                HCALORY_CMD_SET_GEAR,
+                bytes([level])
+            )
 
         # Set auto start/stop — toggle command (@Xev, issue #43)
         # Auto start/stop is a TOGGLE (0x05), not separate ON/OFF values
         # cmd 18 = coordinator standard, cmd 22 = legacy/custom
         if command in (18, 22):
             return self._build_hcalory_cmd(
-                HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_AUTO_TOGGLE])
+                HCALORY_CMD_POWER,
+                bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_AUTO_TOGGLE])
             )
 
         # Set temperature unit (cmd 15)
         if command == 15:
             temp_unit_arg = HCALORY_POWER_FAHRENHEIT if argument == 1 else HCALORY_POWER_CELSIUS
-            return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, temp_unit_arg]))
+            return self._build_hcalory_cmd(
+                HCALORY_CMD_POWER,
+                bytes([0, 0, 0, 0, 0, 0, 0, 0, temp_unit_arg])
+            )
 
         # Time sync (cmd 10) - MVP2 uses query command with timestamp to sync time
         # The query packet (dpID 0x0A0A) contains HH:MM:SS:DOW which the heater uses to sync
@@ -2449,7 +2437,10 @@ class ProtocolHcalory(HeaterProtocol):
                 return self._build_mvp2_query_cmd()
             else:
                 # MVP1: Fallback to query (MVP1 may not support explicit time sync)
-                return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY]))
+                return self._build_hcalory_cmd(
+                    HCALORY_CMD_POWER,
+                    bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY])
+                )
 
         # Toggle altitude mode (cmd 9) - MVP2 only (@Xev, issue #34)
         # Cycles through: OFF(0) → MODE_1(1) → MODE_2(2) → OFF(0)
@@ -2457,7 +2448,8 @@ class ProtocolHcalory(HeaterProtocol):
         if command == 9:
             # Use dpID 0x0E04 with special payload ending in 0x09 (toggle command)
             return self._build_hcalory_cmd(
-                HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_ALTITUDE_TOGGLE_CMD])
+                HCALORY_CMD_POWER,
+                bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_ALTITUDE_TOGGLE_CMD])
             )
 
         # Set altitude (cmd 14)
@@ -2467,11 +2459,15 @@ class ProtocolHcalory(HeaterProtocol):
             alt_abs = abs(argument)
             unit = 0x00  # Meters
             return self._build_hcalory_cmd(
-                HCALORY_CMD_SET_ALTITUDE, bytes([sign, (alt_abs >> 8) & 0xFF, alt_abs & 0xFF, unit])
+                HCALORY_CMD_SET_ALTITUDE,
+                bytes([sign, (alt_abs >> 8) & 0xFF, alt_abs & 0xFF, unit])
             )
 
         # Default: status query
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_QUERY])
+        )
 
     @staticmethod
     def _build_hcalory_cmd(cmd_type: int, payload: bytes) -> bytearray:
@@ -2499,28 +2495,19 @@ class ProtocolHcalory(HeaterProtocol):
         payload_len = len(payload)
 
         # Build header (bytes 0-7)
-        packet = bytearray(
-            [
-                0x00,
-                0x02,  # Protocol ID (bytes 0-1)
-                0x00,
-                0x01,  # Reserved (bytes 2-3)
-                0x00,
-                0x01,  # Flags (bytes 4-5)
-                0x00,
-                cmd_hi,  # Command high (bytes 6-7)
-            ]
-        )
+        packet = bytearray([
+            0x00, 0x02,  # Protocol ID (bytes 0-1)
+            0x00, 0x01,  # Reserved (bytes 2-3)
+            0x00, 0x01,  # Flags (bytes 4-5)
+            0x00, cmd_hi,  # Command high (bytes 6-7)
+        ])
 
         # Build payload for checksum calculation (bytes 8+)
-        payload_for_checksum = bytearray(
-            [
-                cmd_lo,  # Command low (byte 8)
-                0x00,
-                0x00,  # Padding (bytes 9-10)
-                payload_len,  # Payload length (byte 11)
-            ]
-        )
+        payload_for_checksum = bytearray([
+            cmd_lo,  # Command low (byte 8)
+            0x00, 0x00,  # Padding (bytes 9-10)
+            payload_len,  # Payload length (byte 11)
+        ])
         payload_for_checksum.extend(payload)
 
         packet.extend(payload_for_checksum)
@@ -2549,38 +2536,26 @@ class ProtocolHcalory(HeaterProtocol):
         if now.tzinfo is None:
             now = now.astimezone()
         # @Xev: timestamp is NOT BCD encoded, just raw bytes + isoweekday()
-        timestamp = bytes(
-            [
-                now.hour,
-                now.minute,
-                now.second,
-                now.isoweekday(),  # 1=Monday, 7=Sunday
-            ]
-        )
+        timestamp = bytes([
+            now.hour,
+            now.minute,
+            now.second,
+            now.isoweekday()  # 1=Monday, 7=Sunday
+        ])
 
         if not self._bd39_transport:
             from datetime import timedelta
-
             shifted_epoch = int(now.timestamp()) + int((now.utcoffset() or timedelta()).total_seconds())
             timestamp = (shifted_epoch & 0xFFFFFFFF).to_bytes(4, "big")
 
         # Build packet: header + dpID 0A0A + payload length (5) + timestamp + 00
-        packet = bytearray(
-            [
-                0x00,
-                0x02,  # Protocol ID
-                0x00,
-                0x01,  # Reserved
-                0x00,
-                0x01,  # Flags (expects response)
-                0x00,
-                0x0A,
-                0x0A,
-                0x00,  # dpID 0A0A
-                0x00,
-                0x05,  # Payload length = 5
-            ]
-        )
+        packet = bytearray([
+            0x00, 0x02,  # Protocol ID
+            0x00, 0x01,  # Reserved
+            0x00, 0x01,  # Flags (expects response)
+            0x00, 0x0A, 0x0A, 0x00,  # dpID 0A0A
+            0x00, 0x05,  # Payload length = 5
+        ])
 
         # Add timestamp (4 bytes: HH MM SS DOW) + trailing 00
         packet.extend(timestamp)
@@ -2620,30 +2595,20 @@ class ProtocolHcalory(HeaterProtocol):
         # Payload for checksum (bytes 8-16): 0C 00 00 05 01 D1 D2 D3 D4
         # Checksum (byte 17): sum(bytes 8-16) & 0xFF
 
-        packet = bytearray(
-            [
-                0x00,
-                0x02,  # Protocol ID (bytes 0-1)
-                0x00,
-                0x01,  # Reserved (bytes 2-3)
-                0x00,
-                0x01,  # Flags (bytes 4-5)
-                0x00,
-                0x0A,  # Command 0A (bytes 6-7)
-            ]
-        )
+        packet = bytearray([
+            0x00, 0x02,  # Protocol ID (bytes 0-1)
+            0x00, 0x01,  # Reserved (bytes 2-3)
+            0x00, 0x01,  # Flags (bytes 4-5)
+            0x00, 0x0A,  # Command 0A (bytes 6-7)
+        ])
 
         # Payload for checksum calculation starts here (byte 8)
         # Structure: 0C 00 00 05 01 D1 D2 D3 D4
-        payload_for_checksum = bytearray(
-            [
-                0x0C,
-                0x00,
-                0x00,  # dpID continuation + padding
-                0x05,  # Payload type/length indicator
-                0x01,  # Fixed byte
-            ]
-        )
+        payload_for_checksum = bytearray([
+            0x0C, 0x00, 0x00,  # dpID continuation + padding
+            0x05,  # Payload type/length indicator
+            0x01,  # Fixed byte
+        ])
         payload_for_checksum.extend(digits)  # Add 4 PIN digits
 
         packet.extend(payload_for_checksum)
@@ -2670,10 +2635,9 @@ class ProtocolHcalory(HeaterProtocol):
         temp_clamped = max(HCALORY_MIN_TEMP_CELSIUS, min(HCALORY_MAX_TEMP_CELSIUS, temp))
         # Use CMD_SET_TEMP (0x0706) with [temp, unit=0]
         from .const import HCALORY_CMD_SET_TEMP
-
         return self._build_hcalory_cmd(
             HCALORY_CMD_SET_TEMP,
-            bytes([temp_clamped, 0x00]),  # temp, unit=Celsius
+            bytes([temp_clamped, 0x00])  # temp, unit=Celsius
         )
 
     def set_temperature_fahrenheit(self, temp_f: int) -> bytearray:
@@ -2686,10 +2650,9 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to set temperature
         """
         from .const import HCALORY_CMD_SET_TEMP
-
         return self._build_hcalory_cmd(
             HCALORY_CMD_SET_TEMP,
-            bytes([temp_f, 0x01]),  # temp, unit=Fahrenheit
+            bytes([temp_f, 0x01])  # temp, unit=Fahrenheit
         )
 
     def set_level_mode(self) -> bytearray:
@@ -2705,9 +2668,11 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to switch to level mode
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_MODE_LEVEL
-
         # @Xev btsnoop analysis (issue #43): 0x07=Level, 0x06=Temp
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_MODE_LEVEL]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_MODE_LEVEL])
+        )
 
     def set_temperature_mode(self) -> bytearray:
         """Switch to Temperature mode.
@@ -2716,9 +2681,11 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to switch to temperature mode
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_MODE_TEMP
-
         # @Xev btsnoop analysis (issue #43): 0x07=Level, 0x06=Temp
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_MODE_TEMP]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_MODE_TEMP])
+        )
 
     def set_ventilation_mode(self) -> bytearray:
         """Switch to Ventilation/Fan-only mode.
@@ -2729,8 +2696,10 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to enable ventilation mode
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_VENTILATION
-
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_VENTILATION]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_VENTILATION])
+        )
 
     def toggle_auto_start_stop(self) -> bytearray:
         """Toggle automatic start/stop feature.
@@ -2742,8 +2711,10 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to toggle auto start/stop
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_AUTO_TOGGLE
-
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_AUTO_TOGGLE]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_AUTO_TOGGLE])
+        )
 
     # Keep aliases for backwards compatibility
     def enable_auto_start_stop(self) -> bytearray:
@@ -2761,8 +2732,10 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to switch to Celsius
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_CELSIUS
-
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_CELSIUS]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_CELSIUS])
+        )
 
     def set_temperature_unit_fahrenheit(self) -> bytearray:
         """Set temperature display unit to Fahrenheit.
@@ -2771,5 +2744,7 @@ class ProtocolHcalory(HeaterProtocol):
             Command packet to switch to Fahrenheit
         """
         from .const import HCALORY_CMD_POWER, HCALORY_POWER_FAHRENHEIT
-
-        return self._build_hcalory_cmd(HCALORY_CMD_POWER, bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_FAHRENHEIT]))
+        return self._build_hcalory_cmd(
+            HCALORY_CMD_POWER,
+            bytes([0, 0, 0, 0, 0, 0, 0, 0, HCALORY_POWER_FAHRENHEIT])
+        )
