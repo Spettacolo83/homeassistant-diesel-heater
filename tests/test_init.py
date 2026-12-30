@@ -554,7 +554,7 @@ class TestSendCommandService:
         # Capture the service handler when registered
         service_handler = None
 
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema, supports_response=False):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -599,7 +599,7 @@ class TestSendCommandService:
 
         service_handler = None
 
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema, supports_response=False):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -641,7 +641,7 @@ class TestSendCommandService:
 
         service_handler = None
 
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema, supports_response=False):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -683,7 +683,7 @@ class TestSendCommandService:
 
         service_handler = None
 
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema, supports_response=False):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
@@ -723,7 +723,7 @@ class TestSendCommandService:
 
         service_handler = None
 
-        def capture_handler(domain, service, handler, schema):
+        def capture_handler(domain, service, handler, schema, supports_response=False):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler

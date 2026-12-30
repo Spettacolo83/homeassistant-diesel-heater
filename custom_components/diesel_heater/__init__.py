@@ -25,6 +25,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers import entity_registry as er
 
+from .ble_cleanup import finish_cleanup
 from .capabilities import async_remove_unsupported_entities
 from .const import DOMAIN, OLD_DOMAIN, PROTOCOL_MODE_FDIK
 from .mxr_protocol import MXR_CONFIG
@@ -633,8 +634,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry
     coordinator: VevorHeaterCoordinator = entry.runtime_data
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, _platforms_for(coordinator)):
         # Save fuel data before shutdown
-        await coordinator.async_save_data()
-        await coordinator.async_shutdown()
+        try:
+            await coordinator.async_save_data()
+        finally:
+            await finish_cleanup(coordinator.async_shutdown())
 
     return unload_ok
 

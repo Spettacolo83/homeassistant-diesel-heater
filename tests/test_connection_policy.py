@@ -593,6 +593,7 @@ async def test_retained_heatgenie_link_requires_new_f2_without_resending_reporti
 @pytest.mark.asyncio
 async def test_recovery_is_not_blocked_by_the_client_it_needs_to_recover():
     h, client = releasing_heater()
+    h.config_entry.data[CONF_ADAPTER_RECOVERY] = True
     h._ble_release_pending = True
     h._release_ble_connection = AsyncMock()
     async with transaction_context(h, "_async_recover_internally"):
