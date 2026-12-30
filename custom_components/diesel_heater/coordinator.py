@@ -2464,9 +2464,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if refreshed is not None:
             self._ble_device = refreshed
         elif preferred:
-            raise BleakError(
-                f"Heater {self.address} is not reachable through Bluetooth source {preferred}"
-            )
+            raise BleakError(f"Heater {self.address} is not reachable through Bluetooth source {preferred}")
 
         self._logger.debug(
             "Connecting to Vevor Heater at %s (attempt %d)", self._ble_device.address, self._connection_attempts

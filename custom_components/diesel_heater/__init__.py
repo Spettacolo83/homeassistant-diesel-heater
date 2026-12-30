@@ -2,6 +2,7 @@
 
 Supports Vevor, BYD, HeaterCC, Sunster and other Chinese diesel heaters via BLE.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -11,8 +12,6 @@ import shutil
 from typing import Any
 
 import voluptuous as vol
-
-from homeassistant.components import bluetooth
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
 from homeassistant.core import HomeAssistant, ServiceCall
@@ -22,24 +21,23 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
+from .ble_cleanup import finish_cleanup
 from .capabilities import async_remove_unsupported_entities
 from .const import DOMAIN, OLD_DOMAIN, PROTOCOL_MODE_FDIK
+from .coordinator import VevorHeaterCoordinator
 from .mxr_protocol import MXR_CONFIG
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-from .coordinator import VevorHeaterCoordinator
+
 
 def _normalize_heater_id(value: str) -> str:
     """Return a colon-free uppercase heater identifier."""
     return value.replace("-", "").replace(":", "").upper()
 
 
-def _eligible_service_heaters(
-    hass: HomeAssistant, *, timer_only: bool = False
-) -> list[VevorHeaterCoordinator]:
+def _eligible_service_heaters(hass: HomeAssistant, *, timer_only: bool = False) -> list[VevorHeaterCoordinator]:
     """Return loaded heaters that a domain service may target."""
     heaters: list[VevorHeaterCoordinator] = []
     for config_entry in hass.config_entries.async_entries(DOMAIN):
@@ -63,15 +61,9 @@ def _select_service_heaters(
     heaters = _eligible_service_heaters(hass, timer_only=timer_only)
     if device_id:
         needle = _normalize_heater_id(device_id)
-        exact = [
-            coord
-            for coord in heaters
-            if _normalize_heater_id(coord.address) == needle
-        ]
+        exact = [coord for coord in heaters if _normalize_heater_id(coord.address) == needle]
         matches = exact or [
-            coord
-            for coord in heaters
-            if needle and _normalize_heater_id(coord.address).endswith(needle)
+            coord for coord in heaters if needle and _normalize_heater_id(coord.address).endswith(needle)
         ]
         if len(matches) > 1:
             raise ServiceValidationError(
@@ -99,7 +91,6 @@ def _select_service_heaters(
         translation_key="heater_target_required",
         translation_placeholders={"count": str(len(heaters))},
     )
-
 
 
 DieselHeaterConfigEntry = ConfigEntry[VevorHeaterCoordinator]
@@ -137,21 +128,27 @@ ATTR_START_TIME = "start_time"
 ATTR_DURATION = "duration"
 ATTR_ADAPTER = "adapter"
 
-SERVICE_SEND_COMMAND_SCHEMA = vol.Schema({
-    vol.Optional(ATTR_DEVICE_ID): cv.string,
-    vol.Required(ATTR_COMMAND): vol.All(vol.Coerce(int), vol.Range(min=0, max=255)),
-    vol.Required(ATTR_ARGUMENT): vol.All(vol.Coerce(int), vol.Range(min=-128, max=127)),
-})
+SERVICE_SEND_COMMAND_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_DEVICE_ID): cv.string,
+        vol.Required(ATTR_COMMAND): vol.All(vol.Coerce(int), vol.Range(min=0, max=255)),
+        vol.Required(ATTR_ARGUMENT): vol.All(vol.Coerce(int), vol.Range(min=-128, max=127)),
+    }
+)
 
-SERVICE_SET_TIMER_SCHEMA = vol.Schema({
-    vol.Optional(ATTR_DEVICE_ID): cv.string,
-    vol.Required(ATTR_START_TIME): cv.string,  # Format "HH:MM"
-    vol.Required(ATTR_DURATION): vol.All(vol.Coerce(int), vol.Range(min=0, max=65535)),  # Minutes
-})
+SERVICE_SET_TIMER_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_DEVICE_ID): cv.string,
+        vol.Required(ATTR_START_TIME): cv.string,  # Format "HH:MM"
+        vol.Required(ATTR_DURATION): vol.All(vol.Coerce(int), vol.Range(min=0, max=65535)),  # Minutes
+    }
+)
 
-SERVICE_RECOVER_BLUETOOTH_SCHEMA = vol.Schema({
-    vol.Required(ATTR_ADAPTER): cv.string,
-})
+SERVICE_RECOVER_BLUETOOTH_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_ADAPTER): cv.string,
+    }
+)
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -180,7 +177,8 @@ async def async_migrate_from_old_domain(hass: HomeAssistant) -> None:
     2. Entity registry updates happen automatically via unique_id
     """
     await hass.async_add_executor_job(
-        _migrate_old_storage_files, hass.config.path(".storage"),
+        _migrate_old_storage_files,
+        hass.config.path(".storage"),
     )
 
 
@@ -222,9 +220,7 @@ def _safe_update_unique_id(
         else entity_id.split(".", 1)[0]
     )
     current_platform = (
-        current.platform
-        if current is not None and isinstance(getattr(current, "platform", None), str)
-        else DOMAIN
+        current.platform if current is not None and isinstance(getattr(current, "platform", None), str) else DOMAIN
     )
     # Unique IDs are unique per platform, not across the whole registry.
     for existing in registry.entities.values():
@@ -235,11 +231,7 @@ def _safe_update_unique_id(
             if isinstance(getattr(existing, "domain", None), str)
             else existing.entity_id.split(".", 1)[0]
         )
-        existing_platform = (
-            existing.platform
-            if isinstance(getattr(existing, "platform", None), str)
-            else None
-        )
+        existing_platform = existing.platform if isinstance(getattr(existing, "platform", None), str) else None
         if existing_domain != current_domain:
             continue
         if existing_platform not in (None, current_platform):
@@ -336,8 +328,7 @@ def _migrate_entity_unique_ids(
         for suffix in _UNIQUE_IDS_TO_REMOVE:
             if uid.endswith(suffix):
                 _LOGGER.info(
-                    "Removing deprecated entity %s (unique_id: %s, "
-                    "replaced by new entity on different platform)",
+                    "Removing deprecated entity %s (unique_id: %s, replaced by new entity on different platform)",
                     entity.entity_id,
                     uid,
                 )
@@ -349,6 +340,7 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
     """Register heater services even when setup is still retrying."""
     # Register debug service (only once)
     if not hass.services.has_service(DOMAIN, SERVICE_SEND_COMMAND):
+
         async def async_send_command(call: ServiceCall) -> None:
             """Handle send_command service call for debugging."""
             command = call.data[ATTR_COMMAND]
@@ -357,7 +349,11 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
 
             _LOGGER.info(
                 "Service %s.%s called: command=%d, argument=%d, device_id=%s",
-                DOMAIN, SERVICE_SEND_COMMAND, command, argument, device_id
+                DOMAIN,
+                SERVICE_SEND_COMMAND,
+                command,
+                argument,
+                device_id,
             )
 
             target_coords = _select_service_heaters(hass, device_id)
@@ -372,8 +368,7 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
                     failures.append(f"{coord.address}: {err}")
             if failures:
                 raise HomeAssistantError(
-                    "Command failed for " + ", ".join(failures)
-                    + f" ({len(target_coords) - len(failures)} confirmed)"
+                    "Command failed for " + ", ".join(failures) + f" ({len(target_coords) - len(failures)} confirmed)"
                 )
 
         hass.services.async_register(
@@ -386,6 +381,7 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
 
     # Register set_timer service (only once, issue #48)
     if not hass.services.has_service(DOMAIN, SERVICE_SET_TIMER):
+
         async def async_set_timer(call: ServiceCall) -> None:
             """Handle set_timer service call (AA55/AA66 encrypted only)."""
             start_time_str = call.data[ATTR_START_TIME]
@@ -411,7 +407,12 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
 
             _LOGGER.info(
                 "Service %s.%s called: start=%s (%d min), duration=%d min, device_id=%s",
-                DOMAIN, SERVICE_SET_TIMER, start_time_str, start_minutes, duration, device_id
+                DOMAIN,
+                SERVICE_SET_TIMER,
+                start_time_str,
+                start_minutes,
+                duration,
+                device_id,
             )
 
             target_coords = _select_service_heaters(
@@ -462,6 +463,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     # async_setup_entry only runs after a successful entry setup.
     # ------------------------------------------------------------------
     if not hass.services.has_service(DOMAIN, SERVICE_RECOVER_BLUETOOTH):
+
         async def async_recover_bluetooth(call: ServiceCall) -> dict[str, Any]:
             """Reset one named local Bluetooth adapter at kernel level."""
             try:
@@ -479,9 +481,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 await adapters_mgr.refresh()
                 adapters = adapters_mgr.adapters
             except Exception as err:
-                raise HomeAssistantError(
-                    f"Could not enumerate Bluetooth adapters: {err}"
-                ) from err
+                raise HomeAssistantError(f"Could not enumerate Bluetooth adapters: {err}") from err
 
             results: list[dict[str, Any]] = []
             for adapter_name, details in adapters.items():
@@ -492,9 +492,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 try:
                     hci_idx = int(adapter_name[3:])
                 except ValueError:
-                    _LOGGER.warning(
-                        "Skipping adapter %s: cannot parse hci index", adapter_name
-                    )
+                    _LOGGER.warning("Skipping adapter %s: cannot parse hci index", adapter_name)
                     continue
                 mac = (details.get("address") or "").upper()
                 _LOGGER.info(
@@ -504,21 +502,15 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 )
                 try:
                     ok = await recover_adapter(hci_idx, mac, True)
-                    results.append(
-                        {"adapter": adapter_name, "mac": mac, "recovered": bool(ok)}
-                    )
+                    results.append({"adapter": adapter_name, "mac": mac, "recovered": bool(ok)})
                     _LOGGER.info(
                         "Bluetooth adapter recovery result for %s: %s",
                         adapter_name,
                         ok,
                     )
                 except Exception as err:
-                    _LOGGER.exception(
-                        "Bluetooth adapter recovery failed for %s", adapter_name
-                    )
-                    results.append(
-                        {"adapter": adapter_name, "mac": mac, "error": str(err)}
-                    )
+                    _LOGGER.exception("Bluetooth adapter recovery failed for %s", adapter_name)
+                    results.append({"adapter": adapter_name, "mac": mac, "error": str(err)})
 
             if not results:
                 raise ServiceValidationError(
@@ -527,9 +519,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                     translation_placeholders={"adapter": requested_adapter},
                 )
 
-            hass.bus.async_fire(
-                f"{DOMAIN}_bluetooth_recovered", {"adapters": results}
-            )
+            hass.bus.async_fire(f"{DOMAIN}_bluetooth_recovered", {"adapters": results})
             return {"adapters": results}
 
         hass.services.async_register(
@@ -562,15 +552,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
     # Migrate entity unique_ids from older versions (preserves history)
     _migrate_entity_unique_ids(hass, entry)
 
-    # Auto keeps Home Assistant's path choice. A saved source pins reconnects.
+    # Get BLE device from Home Assistant's bluetooth integration
     from .bluetooth_source import ble_device_for_entry
 
     ble_device = ble_device_for_entry(hass, entry, address)
 
     if not ble_device:
-        raise ConfigEntryNotReady(
-            f"Could not find Diesel Heater with address {address}"
-        )
+        raise ConfigEntryNotReady(f"Could not find Diesel Heater with address {address}")
 
     # Create coordinator
     coordinator = VevorHeaterCoordinator(hass, ble_device, entry)
@@ -578,14 +566,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
     initial_timeout = 90.0 if coordinator.is_cronus_device else 30.0
     try:
         await coordinator.async_load_data()
-        await asyncio.wait_for(
-            coordinator.async_config_entry_first_refresh(), timeout=initial_timeout
-        )
-        if not coordinator.data.get("connected") or (
-            coordinator.protocol_mode == 0 and not coordinator.is_dz06_neo
-        ) or (
-            coordinator.protocol_mode == 9
-            and coordinator.data.get("cronus_controller_type") not in ("air", "water")
+        await asyncio.wait_for(coordinator.async_config_entry_first_refresh(), timeout=initial_timeout)
+        if (
+            not coordinator.data.get("connected")
+            or (coordinator.protocol_mode == 0 and not coordinator.is_dz06_neo)
+            or (
+                coordinator.protocol_mode == 9
+                and coordinator.data.get("cronus_controller_type") not in ("air", "water")
+            )
         ):
             raise ConfigEntryNotReady("Waiting for a validated heater protocol and capabilities")
     except asyncio.CancelledError:
@@ -607,11 +595,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
         or entry.data.get("validated_neo_transport") != coordinator.is_dz06_neo
     ):
         hass.config_entries.async_update_entry(
-            entry, data={
+            entry,
+            data={
                 **entry.data,
                 "validated_protocol_mode": coordinator.protocol_mode,
                 "validated_neo_transport": coordinator.is_dz06_neo,
-            }
+            },
         )
     entry.runtime_data = coordinator
     platforms = _platforms_for(coordinator)
@@ -642,8 +631,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry
     coordinator: VevorHeaterCoordinator = entry.runtime_data
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, _platforms_for(coordinator)):
         # Save fuel data before shutdown
-        await coordinator.async_save_data()
-        await coordinator.async_shutdown()
+        try:
+            await coordinator.async_save_data()
+        finally:
+            await finish_cleanup(coordinator.async_shutdown())
 
     return unload_ok
 

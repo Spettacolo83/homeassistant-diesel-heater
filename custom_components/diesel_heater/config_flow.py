@@ -21,8 +21,8 @@ from . import mxr_protocol as wire
 from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     CONF_ADAPTER_RECOVERY,
-    CONF_BLUETOOTH_SOURCE,
     CONF_AUTO_OFFSET_MAX,
+    CONF_BLUETOOTH_SOURCE,
     CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
@@ -38,9 +38,9 @@ from .const import (
     CONF_PUMP_DELIVERY,
     CONNECTION_PERSISTENT,
     CONNECTION_RELEASE,
-    DEFAULT_BLUETOOTH_SOURCE,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
+    DEFAULT_BLUETOOTH_SOURCE,
     DEFAULT_CRONUS_HEATER_MODEL,
     DEFAULT_FORCE_TEMP_UNIT,
     DEFAULT_HCALORY_PIN,
@@ -571,7 +571,14 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 {
                     key: value
                     for key, value in connection_values.items()
-                    if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
+                    if key
+                    in {
+                        CONF_CONNECTION_POLICY,
+                        CONF_PIN,
+                        CONF_NEO_PASSWORD,
+                        CONF_ADAPTER_RECOVERY,
+                        CONF_BLUETOOTH_SOURCE,
+                    }
                 }
             )
             if CONF_NEO_FAN_RPM_FUEL in applicable:
@@ -652,12 +659,10 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         from .bluetooth_source import bluetooth_source_choices
 
         address = self.config_entry.data.get(CONF_ADDRESS)
-        current = self.config_entry.data.get(
-            CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE
-        )
+        current = self.config_entry.data.get(CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE)
         return bluetooth_source_choices(getattr(self, "hass", None), address, current)
 
-    def _options_schema    def _options_schema(self) -> vol.Schema:
+    def _options_schema(self) -> vol.Schema:
         """Keep advanced fuel estimates collapsed within the existing form."""
         applicable = self._applicable_options()
         # Get current external sensor value (may be empty string or None)
@@ -684,9 +689,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             ): selector.BooleanSelector(),
             vol.Optional(
                 CONF_BLUETOOTH_SOURCE,
-                default=self.config_entry.data.get(
-                    CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE
-                ),
+                default=self.config_entry.data.get(CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE),
             ): selector.SelectSelector(
                 selector.SelectSelectorConfig(
                     options=self._bluetooth_source_options(),
@@ -762,7 +765,13 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema in applicable}
 
-        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
+        connection_keys = {
+            CONF_CONNECTION_POLICY,
+            CONF_PIN,
+            CONF_NEO_PASSWORD,
+            CONF_ADAPTER_RECOVERY,
+            CONF_BLUETOOTH_SOURCE,
+        }
         connection_schema = {key: validator for key, validator in schema_dict.items() if key.schema in connection_keys}
         schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema not in connection_keys}
         if connection_schema:

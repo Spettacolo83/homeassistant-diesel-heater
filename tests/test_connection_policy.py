@@ -691,7 +691,10 @@ async def test_first_release_preserves_neo_identity_through_entry_setup_and_unlo
     h.hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
 
     monkeypatch.setattr(integration, "_migrate_entity_unique_ids", Mock())
-    monkeypatch.setattr(integration.bluetooth, "async_ble_device_from_address", Mock(return_value=h._ble_device))
+    monkeypatch.setattr(
+        "custom_components.diesel_heater.bluetooth_source.ble_device_for_entry",
+        Mock(return_value=h._ble_device),
+    )
     monkeypatch.setattr(integration, "VevorHeaterCoordinator", Mock(return_value=h))
 
     assert await integration.async_setup_entry(h.hass, entry)
