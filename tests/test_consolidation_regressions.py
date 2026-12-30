@@ -13,7 +13,7 @@ from .test_heater_options import flow
 async def test_credential_repair_survives_recovery_option():
     f = flow(None, data={"pin": 4321})
     f._config_entry.runtime_data = None
-    assert {"pin", "automatic_adapter_recovery"} <= f._applicable_options()
+    assert {"pin", "automatic_adapter_recovery", "bluetooth_source"} <= f._applicable_options()
     await f.async_step_init({"connection_settings": {"pin": 1234, "automatic_adapter_recovery": False}})
     saved = f.hass.config_entries.async_update_entry.call_args.kwargs["data"]
     assert saved["pin"] == 1234

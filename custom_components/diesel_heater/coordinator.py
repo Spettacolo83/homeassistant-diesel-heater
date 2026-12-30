@@ -2457,6 +2457,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._connection_attempts += 1
         self._last_connection_attempt = time.time()
 
+        from .bluetooth_source import ble_device_for_entry, preferred_bluetooth_source
+
+        preferred = preferred_bluetooth_source(getattr(self.config_entry, "data", None))
+        refreshed = ble_device_for_entry(self.hass, self.config_entry, self.address)
+        if refreshed is not None:
+            self._ble_device = refreshed
+        elif preferred:
+            raise BleakError(
+                f"Heater {self.address} is not reachable through Bluetooth source {preferred}"
+            )
+
         self._logger.debug(
             "Connecting to Vevor Heater at %s (attempt %d)", self._ble_device.address, self._connection_attempts
         )

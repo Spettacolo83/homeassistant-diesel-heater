@@ -181,6 +181,7 @@ Full control over your heater including temperature, level, and mode selection:
 - A proxy restart can briefly disconnect the proxy's other Bluetooth devices
 - Turn the option off in the heater's Bluetooth settings if you want to keep recovery manual
 - The **Bluetooth connection source** sensor shows which adapter or proxy last connected
+- **Bluetooth source** defaults to **Auto**, so Home Assistant chooses the path. Pick one adapter or proxy to keep that heater on it. Each choice shows the adapter name and its area
 
 **3. Enable Debug Logging**
 > Add this to your `configuration.yaml` to see detailed connection logs:

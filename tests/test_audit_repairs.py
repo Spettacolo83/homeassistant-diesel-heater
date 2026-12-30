@@ -480,7 +480,10 @@ async def test_valid_neo_status_can_finish_setup_with_numeric_mode_zero(monkeypa
     entry = MagicMock(data={"address": "AA:BB:CC:DD:EE:FF"})
     monkeypatch.setattr(integration, "VevorHeaterCoordinator", MagicMock(return_value=coordinator))
     monkeypatch.setattr(integration, "_migrate_entity_unique_ids", MagicMock())
-    monkeypatch.setattr(integration.bluetooth, "async_ble_device_from_address", MagicMock(return_value=object()))
+    monkeypatch.setattr(
+        "custom_components.diesel_heater.bluetooth_source.bluetooth.async_ble_device_from_address",
+        MagicMock(return_value=object()),
+    )
     assert await integration.async_setup_entry(hass, entry) is True
     hass.config_entries.async_forward_entry_setups.assert_awaited_once()
     coordinator.async_shutdown.assert_not_awaited()

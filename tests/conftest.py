@@ -94,6 +94,8 @@ _bluetooth_stub = importlib.import_module("homeassistant.components.bluetooth")
 sys.modules["homeassistant.components"].bluetooth = _bluetooth_stub
 _bluetooth_stub.async_last_service_info = MagicMock(return_value=None)
 _bluetooth_stub.async_ble_device_from_address = MagicMock(return_value=None)
+_bluetooth_stub.async_scanner_devices_by_address = MagicMock(return_value=[])
+_bluetooth_stub.async_current_scanners = MagicMock(return_value=[])
 _bluetooth_stub.async_discovered_service_info = MagicMock(return_value=[])
 
 

@@ -2,29 +2,24 @@
 
 Tests the setup, unload, migration, and service registration logic.
 """
-
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, MagicMock, patch
-
-import pytest
-
-from custom_components.diesel_heater import (
-    _UNIQUE_ID_MIGRATIONS,
-    _UNIQUE_IDS_TO_REMOVE,
-    _migrate_entity_unique_ids,
-    _safe_update_unique_id,
-    async_setup_entry,
-    async_unload_entry,
-)
+from unittest.mock import MagicMock, patch
 
 # Import stubs first
 from . import conftest  # noqa: F401
 
+from custom_components.diesel_heater import (
+    _migrate_entity_unique_ids,
+    _safe_update_unique_id,
+    _UNIQUE_ID_MIGRATIONS,
+    _UNIQUE_IDS_TO_REMOVE,
+)
+
+
 # ---------------------------------------------------------------------------
 # _safe_update_unique_id tests
 # ---------------------------------------------------------------------------
-
 
 class TestSafeUpdateUniqueId:
     """Tests for _safe_update_unique_id helper."""
@@ -42,7 +37,9 @@ class TestSafeUpdateUniqueId:
         )
 
         assert result is True
-        registry.async_update_entity.assert_called_once_with("sensor.test_entity", new_unique_id="new_uid")
+        registry.async_update_entity.assert_called_once_with(
+            "sensor.test_entity", new_unique_id="new_uid"
+        )
 
     def test_update_removes_duplicate_on_conflict(self):
         """Test that duplicate entity is removed when target uid exists."""
@@ -86,7 +83,9 @@ class TestSafeUpdateUniqueId:
 
         assert result is True
         registry.async_remove.assert_not_called()
-        registry.async_update_entity.assert_called_once_with("sensor.duplicate_entity", new_unique_id="new_uid")
+        registry.async_update_entity.assert_called_once_with(
+            "sensor.duplicate_entity", new_unique_id="new_uid"
+        )
 
     def test_update_handles_value_error(self):
         """Test graceful handling of unexpected ValueError."""
@@ -108,7 +107,6 @@ class TestSafeUpdateUniqueId:
 # _migrate_entity_unique_ids tests
 # ---------------------------------------------------------------------------
 
-
 class TestMigrateEntityUniqueIds:
     """Tests for entity unique_id migration."""
 
@@ -126,15 +124,17 @@ class TestMigrateEntityUniqueIds:
         entry.entry_id = "test_entry"
 
         registry = MagicMock()
-        entity = self._make_entity("DC:32:62:40:6A:00_est_daily_fuel_consumed", "sensor.test_est_daily")
+        entity = self._make_entity(
+            "DC:32:62:40:6A:00_est_daily_fuel_consumed",
+            "sensor.test_est_daily"
+        )
         registry.entities = {entity.entity_id: entity}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -150,15 +150,15 @@ class TestMigrateEntityUniqueIds:
         registry = MagicMock()
         # Simulates corrupted unique_id with multiple _est_ prefixes
         corrupted_uid = "DC:32:62:40:6A:00_est_est_daily_fuel_consumed"
+        expected_uid = "DC:32:62:40:6A:00_est_daily_fuel_consumed"
         entity = self._make_entity(corrupted_uid, "sensor.test_corrupted")
         registry.entities = {entity.entity_id: entity}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -172,15 +172,17 @@ class TestMigrateEntityUniqueIds:
         entry.entry_id = "test_entry"
 
         registry = MagicMock()
-        entity = self._make_entity("DC:32:62:40:6A:00_backlight", "number.test_backlight")
+        entity = self._make_entity(
+            "DC:32:62:40:6A:00_backlight",
+            "number.test_backlight"
+        )
         registry.entities = {entity.entity_id: entity}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -195,15 +197,17 @@ class TestMigrateEntityUniqueIds:
 
         registry = MagicMock()
         # Old suffix without _est_ prefix
-        entity = self._make_entity("DC:32:62:40:6A:00_daily_fuel_consumed", "sensor.test_daily_fuel")
+        entity = self._make_entity(
+            "DC:32:62:40:6A:00_daily_fuel_consumed",
+            "sensor.test_daily_fuel"
+        )
         registry.entities = {entity.entity_id: entity}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -214,7 +218,6 @@ class TestMigrateEntityUniqueIds:
 # ---------------------------------------------------------------------------
 # Constants tests
 # ---------------------------------------------------------------------------
-
 
 class TestMigrationConstants:
     """Test migration constant definitions."""
@@ -242,7 +245,6 @@ class TestMigrationConstants:
 # Migration edge case tests
 # ---------------------------------------------------------------------------
 
-
 class TestMigrationEdgeCases:
     """Tests for edge cases in entity migration."""
 
@@ -264,12 +266,11 @@ class TestMigrationEdgeCases:
         # Entity in iteration list but NOT in registry.entities
         registry.entities = {}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -298,12 +299,11 @@ class TestMigrationEdgeCases:
 
         registry.async_update_entity.side_effect = remove_entity_side_effect
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -317,7 +317,10 @@ class TestMigrationEdgeCases:
         entry.entry_id = "test_entry"
 
         registry = MagicMock()
-        entity = self._make_entity("DC:32:62:40:6A:00_daily_fuel_consumed", "sensor.test_daily")
+        entity = self._make_entity(
+            "DC:32:62:40:6A:00_daily_fuel_consumed",
+            "sensor.test_daily"
+        )
 
         # Entity exists initially but removed during migration
         entities_dict = {entity.entity_id: entity}
@@ -329,12 +332,11 @@ class TestMigrationEdgeCases:
 
         registry.async_update_entity.side_effect = remove_entity_side_effect
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -355,7 +357,6 @@ class TestMigrationEdgeCases:
 
         # First update succeeds, second fails
         call_count = [0]
-
         def update_side_effect(entity_id, **kwargs):
             call_count[0] += 1
             if call_count[0] > 1:
@@ -363,12 +364,11 @@ class TestMigrationEdgeCases:
 
         registry.async_update_entity.side_effect = update_side_effect
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -383,15 +383,17 @@ class TestMigrationEdgeCases:
 
         registry = MagicMock()
         # Already fixed - no double _est_
-        entity = self._make_entity("DC:32:62:40:6A:00_est_daily_fuel_consumed", "sensor.test")
+        entity = self._make_entity(
+            "DC:32:62:40:6A:00_est_daily_fuel_consumed",
+            "sensor.test"
+        )
         registry.entities = {entity.entity_id: entity}
 
-        with (
-            patch("custom_components.diesel_heater.er.async_get", return_value=registry),
-            patch(
-                "custom_components.diesel_heater.er.async_entries_for_config_entry",
-                return_value=[entity],
-            ),
+        with patch(
+            "custom_components.diesel_heater.er.async_get", return_value=registry
+        ), patch(
+            "custom_components.diesel_heater.er.async_entries_for_config_entry",
+            return_value=[entity],
         ):
             _migrate_entity_unique_ids(hass, entry)
 
@@ -404,6 +406,16 @@ class TestMigrationEdgeCases:
 # async_setup_entry / async_unload_entry tests
 # ---------------------------------------------------------------------------
 
+import pytest
+from unittest.mock import AsyncMock
+
+from custom_components.diesel_heater import (
+    async_setup_entry,
+    async_unload_entry,
+    PLATFORMS,
+    DOMAIN,
+    SERVICE_SEND_COMMAND,
+)
 
 # CONF_ADDRESS is from homeassistant.const (stubbed as MagicMock)
 CONF_ADDRESS = "address"
@@ -422,9 +434,10 @@ class TestAsyncSetupEntry:
         entry = MagicMock()
         entry.data = {CONF_ADDRESS: "AA:BB:CC:DD:EE:FF"}
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
         ):
             mock_bt.async_ble_device_from_address.return_value = None
 
@@ -447,10 +460,13 @@ class TestAsyncSetupEntry:
         mock_coordinator.async_load_data = AsyncMock()
         mock_coordinator.async_config_entry_first_refresh = AsyncMock()
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
 
@@ -460,11 +476,14 @@ class TestAsyncSetupEntry:
         assert entry.runtime_data == mock_coordinator
         hass.config_entries.async_forward_entry_setups.assert_called_once()
         assert hass.services.async_register.call_count == 2
-        assert {call.args[1] for call in hass.services.async_register.call_args_list} == {"send_command", "set_timer"}
+        assert {call.args[1] for call in hass.services.async_register.call_args_list} == {
+            "send_command", "set_timer"
+        }
 
     @pytest.mark.asyncio
     async def test_setup_entry_timeout_retries_before_adding_entities(self):
         """Test setup retries after connection timeout."""
+        import asyncio
 
         hass = MagicMock()
         hass.config_entries.async_forward_entry_setups = AsyncMock()
@@ -477,17 +496,21 @@ class TestAsyncSetupEntry:
         mock_coordinator = MagicMock()
         mock_coordinator.async_load_data = AsyncMock()
         mock_coordinator.async_shutdown = AsyncMock()
-        mock_coordinator.async_config_entry_first_refresh = AsyncMock(side_effect=TimeoutError())
+        mock_coordinator.async_config_entry_first_refresh = AsyncMock(
+            side_effect=asyncio.TimeoutError()
+        )
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
 
             from homeassistant.exceptions import ConfigEntryNotReady
-
             with pytest.raises(ConfigEntryNotReady):
                 await async_setup_entry(hass, entry)
 
@@ -508,17 +531,21 @@ class TestAsyncSetupEntry:
         mock_coordinator = MagicMock()
         mock_coordinator.async_load_data = AsyncMock()
         mock_coordinator.async_shutdown = AsyncMock()
-        mock_coordinator.async_config_entry_first_refresh = AsyncMock(side_effect=Exception("Connection failed"))
+        mock_coordinator.async_config_entry_first_refresh = AsyncMock(
+            side_effect=Exception("Connection failed")
+        )
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
 
             from homeassistant.exceptions import ConfigEntryNotReady
-
             with pytest.raises(ConfigEntryNotReady):
                 await async_setup_entry(hass, entry)
 
@@ -553,12 +580,10 @@ class TestSendCommandService:
 
         # Capture the service handler when registered
         service_handler = None
-
         def capture_handler(domain, service, handler, schema):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
-
         hass.services.async_register = capture_handler
 
         entry = MagicMock()
@@ -567,10 +592,13 @@ class TestSendCommandService:
         mock_ble_device = MagicMock()
         mock_coordinator = self._create_coordinator_mock()
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
             await async_setup_entry(hass, entry)
@@ -598,12 +626,10 @@ class TestSendCommandService:
         hass.services.has_service.return_value = False
 
         service_handler = None
-
         def capture_handler(domain, service, handler, schema):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
-
         hass.services.async_register = capture_handler
 
         entry = MagicMock()
@@ -612,10 +638,13 @@ class TestSendCommandService:
         mock_ble_device = MagicMock()
         mock_coordinator = self._create_coordinator_mock()
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
             await async_setup_entry(hass, entry)
@@ -640,12 +669,10 @@ class TestSendCommandService:
         hass.services.has_service.return_value = False
 
         service_handler = None
-
         def capture_handler(domain, service, handler, schema):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
-
         hass.services.async_register = capture_handler
 
         entry = MagicMock()
@@ -654,10 +681,13 @@ class TestSendCommandService:
         mock_ble_device = MagicMock()
         mock_coordinator = self._create_coordinator_mock()
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
             await async_setup_entry(hass, entry)
@@ -682,12 +712,10 @@ class TestSendCommandService:
         hass.services.has_service.return_value = False
 
         service_handler = None
-
         def capture_handler(domain, service, handler, schema):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
-
         hass.services.async_register = capture_handler
 
         entry = MagicMock()
@@ -695,12 +723,17 @@ class TestSendCommandService:
 
         mock_ble_device = MagicMock()
         mock_coordinator = self._create_coordinator_mock()
-        mock_coordinator.async_send_raw_command = AsyncMock(side_effect=Exception("BLE error"))
+        mock_coordinator.async_send_raw_command = AsyncMock(
+            side_effect=Exception("BLE error")
+        )
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
             await async_setup_entry(hass, entry)
@@ -722,12 +755,10 @@ class TestSendCommandService:
         hass.services.has_service.return_value = False
 
         service_handler = None
-
         def capture_handler(domain, service, handler, schema):
             nonlocal service_handler
             if service == "send_command":
                 service_handler = handler
-
         hass.services.async_register = capture_handler
 
         entry = MagicMock()
@@ -736,10 +767,13 @@ class TestSendCommandService:
         mock_ble_device = MagicMock()
         mock_coordinator = self._create_coordinator_mock()
 
-        with (
-            patch("custom_components.diesel_heater.bluetooth") as mock_bt,
-            patch("custom_components.diesel_heater._migrate_entity_unique_ids"),
-            patch("custom_components.diesel_heater.VevorHeaterCoordinator", return_value=mock_coordinator),
+        with patch(
+            "custom_components.diesel_heater.bluetooth_source.bluetooth"
+        ) as mock_bt, patch(
+            "custom_components.diesel_heater._migrate_entity_unique_ids"
+        ), patch(
+            "custom_components.diesel_heater.VevorHeaterCoordinator",
+            return_value=mock_coordinator
         ):
             mock_bt.async_ble_device_from_address.return_value = mock_ble_device
             await async_setup_entry(hass, entry)

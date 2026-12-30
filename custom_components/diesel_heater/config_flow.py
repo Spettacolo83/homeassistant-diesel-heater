@@ -21,6 +21,7 @@ from . import mxr_protocol as wire
 from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     CONF_ADAPTER_RECOVERY,
+    CONF_BLUETOOTH_SOURCE,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
@@ -37,6 +38,7 @@ from .const import (
     CONF_PUMP_DELIVERY,
     CONNECTION_PERSISTENT,
     CONNECTION_RELEASE,
+    DEFAULT_BLUETOOTH_SOURCE,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_CRONUS_HEATER_MODEL,
@@ -509,7 +511,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or self.config_entry.data.get(CONF_BLF) is True
             or self.config_entry.data.get(wire.MXR_CONFIG) is True
         ):
-            return {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
+            return {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
         # Use a retained validated identity when setup is temporarily unavailable.
         # Stored credential defaults alone do not identify a heater family.
         known = type(mode) is int and mode in range(1, 10)
@@ -518,7 +520,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or (coordinator is None and self.config_entry.data.get("validated_neo_transport") is True)
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys = {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY}
+        keys = {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
         if neo:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and mode in (1, 2, 3, 4, 6, 7):
@@ -569,7 +571,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 {
                     key: value
                     for key, value in connection_values.items()
-                    if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+                    if key in {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
                 }
             )
             if CONF_NEO_FAN_RPM_FUEL in applicable:
@@ -632,6 +634,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 CONF_FORCE_TEMP_UNIT,
                 CONF_EXTERNAL_TEMP_SENSOR,
                 CONF_CRONUS_HEATER_MODEL,
+                CONF_BLUETOOTH_SOURCE,
             }
             reload_needed = any(self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields)
             reload_needed |= self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT) != new_data.get(
@@ -644,7 +647,17 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         return self.async_show_form(step_id="init", data_schema=self._options_schema())
 
-    def _options_schema(self) -> vol.Schema:
+    def _bluetooth_source_options(self) -> list[dict[str, str]]:
+        """List Auto and the adapters or proxies that currently see this heater."""
+        from .bluetooth_source import bluetooth_source_choices
+
+        address = self.config_entry.data.get(CONF_ADDRESS)
+        current = self.config_entry.data.get(
+            CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE
+        )
+        return bluetooth_source_choices(getattr(self, "hass", None), address, current)
+
+    def _options_schema    def _options_schema(self) -> vol.Schema:
         """Keep advanced fuel estimates collapsed within the existing form."""
         applicable = self._applicable_options()
         # Get current external sensor value (may be empty string or None)
@@ -669,6 +682,17 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                 CONF_ADAPTER_RECOVERY,
                 default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
             ): selector.BooleanSelector(),
+            vol.Optional(
+                CONF_BLUETOOTH_SOURCE,
+                default=self.config_entry.data.get(
+                    CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE
+                ),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=self._bluetooth_source_options(),
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
             vol.Optional(CONF_PIN, default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)): vol.All(
                 vol.Coerce(int),
                 vol.Range(min=MIN_PIN, max=MAX_PIN),
@@ -738,7 +762,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema in applicable}
 
-        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
+        connection_keys = {CONF_CONNECTION_POLICY, CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
         connection_schema = {key: validator for key, validator in schema_dict.items() if key.schema in connection_keys}
         schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema not in connection_keys}
         if connection_schema:

@@ -117,6 +117,7 @@ async def test_unloaded_validated_neo_does_not_expose_aa_options():
         "pump_delivery_ul",
         "automatic_adapter_recovery",
         "connection_policy",
+        "bluetooth_source",
     }
 
 
