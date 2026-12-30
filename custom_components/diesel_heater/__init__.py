@@ -22,6 +22,7 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
@@ -376,7 +377,8 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
                     + f" ({len(target_coords) - len(failures)} confirmed)"
                 )
 
-        hass.services.async_register(
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_SEND_COMMAND,
             async_send_command,
@@ -532,7 +534,8 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             )
             return {"adapters": results}
 
-        hass.services.async_register(
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_RECOVER_BLUETOOTH,
             async_recover_bluetooth,

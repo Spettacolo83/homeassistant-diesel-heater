@@ -16,7 +16,12 @@ pytestmark = pytest.mark.parametrize("variant_policy", [(3, False), (3, True), (
 def coordinator(version=3, release=False):
     c = mxr.MXRCoordinator.__new__(mxr.MXRCoordinator)
     c.hass = SimpleNamespace(async_create_task=asyncio.create_task)
-    c.config_entry = SimpleNamespace(data={"connection_policy": "release_between_polls" if release else "persistent"})
+    c.config_entry = SimpleNamespace(
+        data={
+            "connection_policy": "release_between_polls" if release else "persistent",
+            "automatic_adapter_recovery": True,
+        }
+    )
     c.release_between_polls = release
     c.credentials = SimpleNamespace(version=version)
     c.address = "AA:BB:CC:DD:EE:FF"
@@ -79,7 +84,7 @@ async def test_shutdown_cancels_running_recovery_and_closes_session(monkeypatch,
     c = coordinator(*variant_policy)
     started = asyncio.Event()
 
-    async def recover(*args):
+    async def recover(*args, **kwargs):
         started.set()
         await asyncio.Event().wait()
 
@@ -116,7 +121,7 @@ async def test_failed_disconnect_does_not_block_proxy_recovery(monkeypatch, vari
     s = SimpleNamespace(client=object(), close=AsyncMock(side_effect=OSError("proxy busy")))
     c.session = s
 
-    async def recover(*args):
+    async def recover(*args, **kwargs):
         await args[-1]()
         return True
 

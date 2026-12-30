@@ -71,6 +71,25 @@ import importlib
 
 _bluetooth_stub = importlib.import_module("homeassistant.components.bluetooth")
 sys.modules["homeassistant.components"].bluetooth = _bluetooth_stub
+
+def _async_register_admin_service(
+    hass,
+    domain,
+    service,
+    service_func,
+    schema=None,
+    supports_response=False,
+    **kwargs,
+):
+    """Stand in for Home Assistant's admin service helper in stubbed tests."""
+    hass.services.async_register(
+        domain, service, service_func, schema, supports_response
+    )
+
+
+_helpers_service = importlib.import_module("homeassistant.helpers.service")
+_helpers_service.async_register_admin_service = _async_register_admin_service
+
 _bluetooth_stub.async_last_service_info = MagicMock(return_value=None)
 _bluetooth_stub.async_ble_device_from_address = MagicMock(return_value=None)
 _bluetooth_stub.async_discovered_service_info = MagicMock(return_value=[])

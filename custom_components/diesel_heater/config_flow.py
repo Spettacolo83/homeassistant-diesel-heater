@@ -59,6 +59,19 @@ from .const import (
 from .fuel import fuel_rate_for_level, pump_delivery_for_type
 from .hcalory import hcalory_variant_from_discovery, is_abba_named_controller
 
+_PASSWORD_SELECTOR = selector.TextSelector(
+    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+)
+
+
+def _secret_int(minimum: int, maximum: int):
+    """Accept a hidden numeric secret from the password selector."""
+    return vol.All(
+        _PASSWORD_SELECTOR,
+        vol.Coerce(int),
+        vol.Range(min=minimum, max=maximum),
+    )
+
 _LOGGER = logging.getLogger(__name__)
 HEATGENIE_NAME_PATTERN = re.compile(r"^C1:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:FE:[0-9A-F]{2}$")
 
@@ -240,18 +253,12 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 for key, validator in {
                 vol.Optional(
                     CONF_PIN,
-                    default=default_pin,
-                ): vol.All(
-                    vol.Coerce(int),
-                    vol.Range(min=MIN_PIN, max=MAX_PIN),
-                ),
+                    default=str(default_pin),
+                ): _secret_int(MIN_PIN, MAX_PIN),
                 vol.Optional(
                     CONF_NEO_PASSWORD,
-                    default=default_neo_password,
-                ): vol.All(
-                    vol.Coerce(int),
-                    vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
-                ),
+                    default=str(default_neo_password),
+                ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
                 }.items()
                 if str(key) == (
                     CONF_NEO_PASSWORD if _is_warm_drive_device(self._discovery_info) else CONF_PIN
@@ -449,18 +456,12 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Optional(CONF_BLF, default=False): bool,
                 vol.Optional(
                     CONF_PIN,
-                    default=DEFAULT_PIN
-                ): vol.All(
-                    vol.Coerce(int),
-                    vol.Range(min=MIN_PIN, max=MAX_PIN),
-                ),
+                    default=str(DEFAULT_PIN)
+                ): _secret_int(MIN_PIN, MAX_PIN),
                 vol.Optional(
                     CONF_NEO_PASSWORD,
-                    default=DEFAULT_NEO_PASSWORD,
-                ): vol.All(
-                    vol.Coerce(int),
-                    vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
-                ),
+                    default=str(DEFAULT_NEO_PASSWORD),
+                ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
                 }.items()
                 if str(key) in (CONF_ADDRESS, CONF_BLF, CONF_PIN, CONF_NEO_PASSWORD)
             }),
@@ -613,6 +614,10 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                         step_id="init", data_schema=self._options_schema(),
                         errors={CONF_FUEL_RATES: "invalid_fuel_rate"},
                     )
+            for secret in (CONF_PIN, CONF_NEO_PASSWORD):
+                if secret in user_input and user_input[secret] in ("", None):
+                    user_input.pop(secret)
+
             # Handle clearing of external sensor
             # EntitySelector returns None when cleared, store as empty string
             if CONF_EXTERNAL_TEMP_SENSOR in applicable and (
@@ -661,22 +666,16 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         schema_dict = {
             vol.Optional(
                 CONF_ADAPTER_RECOVERY,
-                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
+                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False),
             ): selector.BooleanSelector(),
             vol.Optional(
                 CONF_PIN,
-                default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)
-            ): vol.All(
-                vol.Coerce(int),
-                vol.Range(min=MIN_PIN, max=MAX_PIN),
-            ),
+                default=str(self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)),
+            ): _secret_int(MIN_PIN, MAX_PIN),
             vol.Optional(
                 CONF_NEO_PASSWORD,
-                default=self.config_entry.data.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD),
-            ): vol.All(
-                vol.Coerce(int),
-                vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
-            ),
+                default=str(self.config_entry.data.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD)),
+            ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
             vol.Optional(
                 CONF_PRESET_AWAY_TEMP,
                 default=self.config_entry.data.get(CONF_PRESET_AWAY_TEMP, DEFAULT_PRESET_AWAY_TEMP)

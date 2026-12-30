@@ -13,6 +13,7 @@ from custom_components.diesel_heater.adapter_recovery import (
     recover_proxy,
     recover_recorded_source,
     resolve_local_hci,
+    scanner_display_name,
 )
 
 from . import conftest  # noqa: F401
@@ -50,17 +51,18 @@ def test_claim_recovery_shares_cooldown():
     assert claim_recovery(hass, "11:22:33:44:55:66") is True
 
 
-@pytest.mark.asyncio
-async def test_recover_proxy_presses_unique_restart_button():
+def _proxy_hass():
     hass = MagicMock()
     hass.data = {}
-    entry = SimpleNamespace(
-        entry_id="proxy",
-        runtime_data=SimpleNamespace(
-            device_info=SimpleNamespace(bluetooth_mac_address="11:22:33:44:55:66")
-        ),
-    )
-    hass.config_entries.async_entries.return_value = [entry]
+    hass.config_entries.async_get_entry.return_value = SimpleNamespace(domain="esphome")
+    hass.states.get.return_value = SimpleNamespace(state="unknown")
+    hass.services.async_call = AsyncMock()
+    return hass
+
+
+@pytest.mark.asyncio
+async def test_recover_proxy_presses_unique_restart_button():
+    hass = _proxy_hass()
     button = SimpleNamespace(
         domain="button",
         platform="esphome",
@@ -70,24 +72,69 @@ async def test_recover_proxy_presses_unique_restart_button():
         original_icon="mdi:restart",
         entity_id="button.shed_proxy_restart",
     )
-    hass.states.get.return_value = SimpleNamespace(state="unknown")
-    hass.services.async_call = AsyncMock()
+    scanner = SimpleNamespace(id="scanner-dev", via_device_id="proxy-dev")
+    parent = SimpleNamespace(id="proxy-dev", config_entries={"esphome-entry"})
+    device_registry = MagicMock()
+    device_registry.async_get_device.return_value = scanner
+    device_registry.async_get.return_value = parent
 
     with patch(
+        "custom_components.diesel_heater.adapter_recovery.dr.async_get",
+        return_value=device_registry,
+    ), patch(
         "custom_components.diesel_heater.adapter_recovery.er.async_get",
         return_value=MagicMock(),
     ), patch(
-        "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_config_entry",
+        "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_device",
         return_value=[button],
     ):
         assert await recover_proxy(hass, "11:22:33:44:55:66") is True
 
+    device_registry.async_get_device.assert_called_once_with(
+        connections={("bluetooth", "11:22:33:44:55:66")}
+    )
     hass.services.async_call.assert_awaited_once_with(
         "button",
         "press",
         {"entity_id": "button.shed_proxy_restart"},
         blocking=True,
     )
+
+
+@pytest.mark.asyncio
+async def test_recover_recorded_source_restarts_matching_proxy():
+    hass = _proxy_hass()
+    cleanup = AsyncMock()
+    scanner = SimpleNamespace(id="scanner-dev", via_device_id="proxy-dev")
+    parent = SimpleNamespace(id="proxy-dev", config_entries={"esphome-entry"})
+    device_registry = MagicMock()
+    device_registry.async_get_device.return_value = scanner
+    device_registry.async_get.return_value = parent
+
+    with patch(
+        "custom_components.diesel_heater.adapter_recovery.bluetooth.async_last_service_info",
+        return_value=SimpleNamespace(time=__import__("time").monotonic()),
+    ), patch(
+        "custom_components.diesel_heater.adapter_recovery.dr.async_get",
+        return_value=device_registry,
+    ), patch(
+        "custom_components.diesel_heater.adapter_recovery.recover_proxy",
+        new_callable=AsyncMock,
+        return_value=True,
+    ) as recover:
+        assert (
+            await recover_recorded_source(
+                hass,
+                MagicMock(),
+                "AA:BB:CC:DD:EE:FF",
+                "11:22:33:44:55:66",
+                2,
+                cleanup,
+            )
+            is True
+        )
+    recover.assert_awaited_once_with(hass, "11:22:33:44:55:66")
+    cleanup.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -112,3 +159,12 @@ async def test_recover_recorded_source_skips_stale_advertisement():
             is False
         )
     cleanup.assert_awaited_once()
+
+
+def test_scanner_display_name_uses_public_scanner_name():
+    hass = MagicMock()
+    with patch(
+        "custom_components.diesel_heater.adapter_recovery.bluetooth.async_scanner_by_source",
+        return_value=SimpleNamespace(name="Buttons 4b8d48"),
+    ):
+        assert scanner_display_name(hass, "A0:B7:65:4B:8D:4A") == "Buttons 4b8d48"
