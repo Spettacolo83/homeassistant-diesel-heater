@@ -5632,8 +5632,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return await self.async_fdik_control(3, 0)
         if self._protocol_mode == 9:
             if await self._confirm_cronus_standby():
-                return
-            if await self._async_write_cronus_record("power", bytes((1, 0))):
+                return True
+            success = await self._async_write_cronus_record("power", bytes((1, 0)))
+            if success:
                 await self.async_request_refresh()
             return success
         if immediate:

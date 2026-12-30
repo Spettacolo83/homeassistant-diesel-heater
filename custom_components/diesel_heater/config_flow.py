@@ -540,7 +540,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             keys.update((CONF_PRESET_AWAY_TEMP, CONF_PRESET_COMFORT_TEMP))
         if not neo and mode in (1, 2, 3, 4, 6):
             keys.update((CONF_EXTERNAL_TEMP_SENSOR, CONF_AUTO_OFFSET_MAX))
-        if not neo and mode in (2, 4, 5, 6, 7):
+        if not neo and mode in (4, 5, 6, 7):
             keys.add(CONF_FORCE_TEMP_UNIT)
         if known and not neo and mode != 9:
             keys.add(CONF_FUEL_RATES)
