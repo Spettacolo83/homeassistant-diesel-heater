@@ -65,7 +65,7 @@ def reported_running_mode(coordinator: VevorHeaterCoordinator) -> str | None:
     if mode in (RUNNING_MODE_LEVEL, RUNNING_MODE_TEMPERATURE):
         return RUNNING_MODE_NAMES[mode]
     if (
-        (protocol == 6 or (protocol == 4 and coordinator.supports_aa66_ventilation))
+        (protocol == 6 or (protocol in (2, 4) and coordinator.supports_aa66_ventilation))
         and mode == RUNNING_MODE_VENTILATION
         and data.get("running_state") == RUNNING_STATE_ON
     ):

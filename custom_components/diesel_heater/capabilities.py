@@ -138,7 +138,6 @@ def controller_capabilities(coordinator: VevorHeaterCoordinator) -> dict[str, bo
     hcalory = mode == 7
     abba = mode == 5 and not neo
     cbff = mode == 6
-    aa66 = mode == 4
     aa_encrypted = mode in (2, 4)
     auto_stop = data.get("supports_auto_start_stop") if aa_encrypted or cbff else (abba or hcalory or warm_drive)
 
@@ -182,7 +181,7 @@ def controller_capabilities(coordinator: VevorHeaterCoordinator) -> dict[str, bo
         "shutdown_temp_diff": data.get("supports_shutdown_temp_diff") if cbff else False,
         "non_cronus": not cronus,
         "running_step": not cronus,
-        "temp_unit": data.get("supports_temp_unit") if aa66 else abba or cbff or hcalory or heatgenie,
+        "temp_unit": data.get("supports_temp_unit") if aa_encrypted else abba or cbff or hcalory or heatgenie,
         "time_sync": not cronus and coordinator.supports_time_sync is True,
         "timer": data.get("supports_timer") if aa_encrypted else False,
         "pump_frequency": (

@@ -467,6 +467,8 @@ AA_MAX_HEAT_NAME: Final = "Max Heat"
 
 def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
     """Return the confirmed level limit of the active heater protocol."""
+    if protocol_mode == 8 and data.get("heatgenie_raw_state") == 8:
+        return 5
     if protocol_mode == 5:
         return ABBA_MAX_LEVEL
     if protocol_mode == 7 and data.get("hcalory_mvp1") is True:

@@ -24,7 +24,7 @@ def flow(mode, neo=False, data=None):
     "mode,expected",
     [
         (1, COMMON | OFFSET | {"pin"}),
-        (2, COMMON | OFFSET | {"pin"}),
+        (2, COMMON | OFFSET | {"pin", "force_temp_unit"}),
         (3, COMMON | OFFSET | {"pin"}),
         (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
         (5, COMMON | {"force_temp_unit"}),
@@ -113,10 +113,9 @@ async def test_unloaded_validated_neo_does_not_expose_aa_options():
     f._config_entry.runtime_data = None
     assert f._applicable_options() == COMMON | {
         "neo_password",
-        "connection_policy",
-        "automatic_adapter_recovery",
         "neo_fan_rpm_fuel",
         "pump_delivery_ul",
+        "automatic_adapter_recovery",
     }
 
 

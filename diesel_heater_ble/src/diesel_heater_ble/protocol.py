@@ -405,8 +405,8 @@ def _parse_aa_encrypted_settings(data: bytearray, parsed: dict[str, Any]) -> Non
 
     # Configuration settings (bytes 26, 28, 29, 30)
     if len(data) > 26:
-        parsed["language"] = _u8_to_number(data[26])
-        parsed["supports_language"] = data[26] != 255
+        parsed["language"] = data[26] & 0x0F
+        parsed["supports_language"] = data[26] >> 4 != 0x0F
 
     if len(data) > 28:
         parsed["tank_volume"] = _u8_to_number(data[28])
@@ -427,8 +427,8 @@ def _parse_aa_encrypted_settings(data: bytearray, parsed: dict[str, Any]) -> Non
             parsed["rf433_enabled"] = None
 
     if len(data) > 30:
-        parsed["altitude_unit"] = _u8_to_number(data[30])
-        parsed["supports_altitude_unit"] = data[30] in (0, 1)
+        parsed["altitude_unit"] = data[30] & 0x0F
+        parsed["supports_altitude_unit"] = data[30] >> 4 != 0x0F
 
 
 def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
@@ -440,7 +440,33 @@ def _encrypted_aa_level_limit(data: bytearray, motherboard: int) -> int | None:
     return None
 
 
-class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
+class _ExtendedAATemperatureMixin:
+    """Normalize display settings without changing native Celsius telemetry."""
+
+    def __init__(self) -> None:
+        """Initialize the extended AA protocol handler."""
+        self._temperature_unit_override: int | None = None
+
+    def set_temperature_unit_override(self, unit: int | None) -> None:
+        """Override the reported temperature unit for defective firmware."""
+        if unit not in (None, 0, 1):
+            raise ValueError("Temperature unit override must be None, 0, or 1")
+        self._temperature_unit_override = unit
+
+    def _parse_temperature(self, data: bytearray, parsed: dict[str, Any]) -> None:
+        unit_byte = data[27]
+        parsed["supports_temp_unit"] = unit_byte >> 4 != 0x0F
+        unit = self._temperature_unit_override
+        if unit is None:
+            unit = unit_byte & 0x0F
+            if unit == 0x0F:
+                unit = 0
+        parsed["temp_unit"] = unit
+        target = round((data[9] - 32) * 5 / 9) if unit == 1 else data[9]
+        parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, target))
+
+
+class ProtocolAA55Encrypted(_ExtendedAATemperatureMixin, VevorCommandMixin, HeaterProtocol):
     """AA55 encrypted protocol (mode=2, 48 bytes decrypted).
 
     Receives already-decrypted data from coordinator._detect_protocol.
@@ -460,7 +486,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         parsed["altitude"] = (_u8_to_number(data[7]) + 256 * _u8_to_number(data[6])) / 10
         parsed["running_mode"] = _u8_to_number(data[8])
         parsed["set_level"] = max(1, min(10, _u8_to_number(data[10])))
-        parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, _u8_to_number(data[9])))
+        self._parse_temperature(data, parsed)
 
         parsed["supply_voltage"] = (256 * data[11] + data[12]) / 10
         parsed["case_temperature"] = _unsign_to_sign(256 * data[13] + data[14])
@@ -476,7 +502,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
-            parsed["supports_backlight"] = data[36] != 255
+            parsed["supports_backlight"] = data[36] != 0
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
@@ -530,7 +556,7 @@ class ProtocolAA55Encrypted(VevorCommandMixin, HeaterProtocol):
         return parsed
 
 
-class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
+class ProtocolAA66Encrypted(_ExtendedAATemperatureMixin, VevorCommandMixin, HeaterProtocol):
     """AA66 encrypted protocol (mode=4, 48 bytes decrypted).
 
     Receives already-decrypted data from coordinator._detect_protocol.
@@ -539,16 +565,6 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
 
     protocol_mode = 4
     name = "AA66 encrypted"
-
-    def __init__(self) -> None:
-        """Initialize the AA66 encrypted protocol handler."""
-        self._temperature_unit_override: int | None = None
-
-    def set_temperature_unit_override(self, unit: int | None) -> None:
-        """Override the reported temperature unit for defective firmware."""
-        if unit not in (None, 0, 1):
-            raise ValueError("Temperature unit override must be None, 0, or 1")
-        self._temperature_unit_override = unit
 
     def parse(self, data: bytearray) -> dict[str, Any] | None:
         parsed: dict[str, Any] = {}
@@ -566,21 +582,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         parsed["running_mode"] = _u8_to_number(data[8])
         parsed["set_level"] = max(1, min(10, _u8_to_number(data[10])))
 
-        # Byte 27: Temperature unit (0=Celsius, 1=Fahrenheit)
-        temp_unit_byte = _u8_to_number(data[27])
-        parsed["supports_temp_unit"] = temp_unit_byte in (0, 1)
-        temp_unit = self._temperature_unit_override
-        if temp_unit is None:
-            temp_unit = temp_unit_byte
-        parsed["temp_unit"] = temp_unit
-        heater_uses_fahrenheit = (temp_unit == 1)
-
-        # Byte 9: Set temperature (convert from F to C if needed)
-        raw_set_temp = _u8_to_number(data[9])
-        if heater_uses_fahrenheit:
-            parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, round((raw_set_temp - 32) * 5 / 9)))
-        else:
-            parsed["set_temp"] = max(MIN_TEMP_CELSIUS, min(MAX_TEMP_CELSIUS, raw_set_temp))
+        self._parse_temperature(data, parsed)
 
         _parse_aa_encrypted_settings(data, parsed)
 
@@ -596,7 +598,7 @@ class ProtocolAA66Encrypted(VevorCommandMixin, HeaterProtocol):
         # Byte 36: Backlight brightness
         if len(data) > 36:
             parsed["backlight"] = _u8_to_number(data[36])
-            parsed["supports_backlight"] = data[36] != 255
+            parsed["supports_backlight"] = data[36] != 0
 
         # Byte 37: CO sensor present, Bytes 38-39: CO PPM (big endian)
         if len(data) > 39:
@@ -843,6 +845,8 @@ class ProtocolHeatGenie(HeaterProtocol):
     _COMMAND_SHORT_PARAMETER = 0x66
     _BUTTON_ON = 1
     _BUTTON_OFF = 2
+    _BUTTON_BLOW_ON = 9
+    VENTILATION_STATE = 8
     _BUTTON_SWITCH_TEMP_TO_CELSIUS = 8
     _BUTTON_SWITCH_TEMP_TO_FAHRENHEIT = 10
     _BUTTON_PUMP_ON = 11
@@ -944,6 +948,8 @@ class ProtocolHeatGenie(HeaterProtocol):
                 (argument >> 6) & 0xFF,
                 argument & 0x3F,
             )
+        if command == 101:
+            return self._button_frame(self._BUTTON_BLOW_ON)
         if command == 15:
             button = (
                 self._BUTTON_SWITCH_TEMP_TO_FAHRENHEIT if argument else self._BUTTON_SWITCH_TEMP_TO_CELSIUS
@@ -999,11 +1005,12 @@ class ProtocolHeatGenie(HeaterProtocol):
             "heatgenie_priming_remaining": (
                 int.from_bytes(registers[12:14], "little") if state == self.PRIMING_STATE else None
             ),
-            "running_mode": running_mode,
+            "running_mode": RUNNING_MODE_VENTILATION if state == self.VENTILATION_STATE else running_mode,
             "heatgenie_last_button": registers[34],
             "heatgenie_last_button_nonce": registers[35],
             "heatgenie_run_mode": (flags >> 5) & 0x03,
-            "set_level": registers[32],
+            "set_level": registers[32] // 2 if state == self.VENTILATION_STATE else registers[32],
+            "heatgenie_wire_level": registers[32],
             "set_temp": (registers[33] - 32) * 5 / 9 if temp_unit else registers[33],
             "supply_voltage": int.from_bytes(registers[2:4], "little") / 10,
             "altitude": int.from_bytes(registers[4:6], "little"),
@@ -1011,6 +1018,7 @@ class ProtocolHeatGenie(HeaterProtocol):
             "case_temperature": int.from_bytes(registers[8:10], "little", signed=True) / 10,
             "temp_unit": temp_unit,
             "error_code": raw_error & -raw_error if raw_error else 0,
+            "heatgenie_error_raw": raw_error,
             "pump_active": bool(flags & 0x03),
             "fan_active": bool(flags & 0x04),
             "glow_plug_active": bool(flags & 0x08),
