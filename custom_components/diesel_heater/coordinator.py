@@ -1,38 +1,53 @@
 """Coordinator for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 import asyncio
-import math
 import logging
-import random
+import math
 import time
-from datetime import datetime, timedelta
 from collections.abc import Callable
+from datetime import datetime, timedelta
 from typing import Any
 
 from bleak import BleakClient
 from bleak.exc import BleakError
 from bleak_retry_connector import establish_connection
-
 from homeassistant.components import bluetooth
 from homeassistant.components.recorder import get_instance
 from homeassistant.components.recorder.statistics import (
-    async_add_external_statistics,
     StatisticData,
-    StatisticMetaData,
     StatisticMeanType,
+    StatisticMetaData,
+    async_add_external_statistics,
 )
 from homeassistant.const import UnitOfTime, UnitOfVolume
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from homeassistant.helpers.event import async_track_state_change_event
+from diesel_heater_ble import (
+    HeaterProtocol,
+    ProtocolAA55,
+    ProtocolAA55Encrypted,
+    ProtocolAA66,
+    ProtocolAA66Encrypted,
+    ProtocolABBA,
+    ProtocolCBFF,
+    ProtocolCronus,
+    ProtocolFDIK,
+    ProtocolHcalory,
+    ProtocolHeatGenie,
+    _decrypt_data,
+    _u8_to_number,
+)
 
 from . import blf
 from .backlight import backlight_options
 from .adapter_recovery import connection_source, recover_recorded_source
+from .ble_cleanup import CleanupBleakClient, disconnect_client, finish_cleanup
 from .ble_operation import BleOperationLock, ble_transaction, transaction_context
 from .burnoff import BurnoffController, BurnoffPhase
 from .temperature import convert_native_temperature
@@ -48,7 +63,6 @@ from .const import (
     AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
     ABBA_NOTIFY_UUID,
-    HCALORY_MVP1_MAX_LEVEL,
     ABBA_SERVICE_UUID,
     ABBA_STATUS_MAP,
     ABBA_STEP_SETTLE_SECONDS,
@@ -61,22 +75,24 @@ from .const import (
     CHARACTERISTIC_UUID,
     CHARACTERISTIC_UUID_ALT,
     CONF_ADAPTER_RECOVERY,
-    CONF_AUTO_OFFSET_ENABLED,
     CONF_AUTO_OFFSET_MAX,
     CONF_CONNECTION_POLICY,
     CONF_BURNOFF_AFTER_CYCLES,
     CONF_BURNOFF_AFTER_HOURS,
     CONF_BURNOFF_DURATION,
     CONF_BURNOFF_ENABLED,
+    CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
+    CONF_FUEL_RATES,
     CONF_HCALORY_VARIANT,
-    CONF_CRONUS_HEATER_MODEL,
-    CRONUS_FUEL_PROFILES,
-    CONF_NEO_PASSWORD,
     CONF_NEO_CONTROLLER_TYPE,
+    CONF_NEO_FAN_RPM_FUEL,
+    CONF_NEO_PASSWORD,
     CONF_PIN,
+    CONF_PUMP_DELIVERY,
     CONF_TEMPERATURE_OFFSET,
+    CRONUS_FUEL_PROFILES,
     CRONUS_NOTIFY_UUID,
     CRONUS_WRITE_UUID,
     CONNECTION_RELEASE,
@@ -86,50 +102,48 @@ from .const import (
     DEFAULT_BURNOFF_DURATION,
     DEFAULT_BURNOFF_ENABLED,
     DEFAULT_FORCE_TEMP_UNIT,
+    DEFAULT_NEO_FAN_RPM_FUEL,
     DEFAULT_NEO_PASSWORD,
     DEFAULT_PIN,
     DEFAULT_TEMPERATURE_OFFSET,
+    DOMAIN,
+    DZ06_NEO_NOTIFY_UUID,
+    DZ06_NEO_WRITE_UUID,
     FORCE_TEMP_UNIT_CELSIUS,
     FORCE_TEMP_UNIT_FAHRENHEIT,
-    DOMAIN,
-    CONF_FUEL_RATES,
-    CONF_NEO_FAN_RPM_FUEL,
-    CONF_PUMP_DELIVERY,
-    DEFAULT_NEO_FAN_RPM_FUEL,
     FUEL_CONSUMPTION_TABLE,
-    HEATGENIE_SERVICE_UUID,
+    HCALORY_MVP1_MAX_LEVEL,
     HCALORY_MVP1_NOTIFY_UUID,
     HCALORY_MVP1_SERVICE_UUID,
     HCALORY_MVP1_WRITE_UUID,
     HCALORY_MVP2_NOTIFY_UUID,
     HCALORY_MVP2_SERVICE_UUID,
     HCALORY_MVP2_WRITE_UUID,
-    DZ06_NEO_NOTIFY_UUID,
-    DZ06_NEO_WRITE_UUID,
+    HEATGENIE_SERVICE_UUID,
     MAX_BURNOFF_AFTER_CYCLES,
     MAX_BURNOFF_AFTER_HOURS,
     MAX_BURNOFF_DURATION,
     MAX_HEATER_OFFSET,
-    MAX_LEVEL,
     MAX_HISTORY_DAYS,
+    MAX_LEVEL,
     MIN_BURNOFF_AFTER_CYCLES,
     MIN_BURNOFF_AFTER_HOURS,
     MIN_BURNOFF_DURATION,
     MIN_HEATER_OFFSET,
+    PROTOCOL_HEADER_AA77,
     PROTOCOL_HEADER_ABBA,
     PROTOCOL_HEADER_CBFF,
-    PROTOCOL_HEADER_AA77,
+    PROTOCOL_MODE_FDIK,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MAX_HEAT,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_STATE_OFF,
     RUNNING_STATE_ON,
-    PROTOCOL_MODE_FDIK,
     RUNNING_STEP_COOLDOWN,
-    RUNNING_STEP_SELF_TEST,
     RUNNING_STEP_IGNITION,
     RUNNING_STEP_RUNNING,
+    RUNNING_STEP_SELF_TEST,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
     SENSOR_TEMP_MAX,
@@ -139,15 +153,15 @@ from .const import (
     STORAGE_KEY_AUTO_OFFSET_ENABLED,
     STORAGE_KEY_BURNOFF,
     STORAGE_KEY_BURNOFF_ACCUMULATOR,
-    STORAGE_KEY_FUEL_SINCE_RESET,
-    STORAGE_KEY_LAST_REFUELED,
-    STORAGE_KEY_TANK_CAPACITY,
     STORAGE_KEY_DAILY_DATE,
     STORAGE_KEY_DAILY_FUEL,
     STORAGE_KEY_DAILY_HISTORY,
     STORAGE_KEY_DAILY_RUNTIME,
     STORAGE_KEY_DAILY_RUNTIME_DATE,
     STORAGE_KEY_DAILY_RUNTIME_HISTORY,
+    STORAGE_KEY_FUEL_SINCE_RESET,
+    STORAGE_KEY_LAST_REFUELED,
+    STORAGE_KEY_TANK_CAPACITY,
     STORAGE_KEY_TOTAL_FUEL,
     STORAGE_KEY_TOTAL_RUNTIME,
     TEMP_UNIT_CELSIUS,
@@ -156,23 +170,15 @@ from .const import (
     UPDATE_INTERVAL_HCALORY,
     heater_max_level,
 )
-from diesel_heater_ble import (
-    HeaterProtocol,
-    ProtocolAA55,
-    ProtocolAA55Encrypted,
-    ProtocolAA66,
-    ProtocolAA66Encrypted,
-    ProtocolABBA,
-    ProtocolCronus,
-    ProtocolFDIK,
-    ProtocolHeatGenie,
-    ProtocolCBFF,
-    ProtocolHcalory,
-    _decrypt_data,
-    _u8_to_number,
-)
-
 from .fuel import SessionFuel, fuel_rate_for_level
+from .hcalory import (
+    HcaloryVariant,
+    hcalory_variant_from_discovery,
+    is_abba_named_controller,
+    uses_extended_error_codes,
+    uses_mvp2_commands,
+)
+from .temperature import convert_native_temperature
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -213,9 +219,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._ble_device = ble_device
         self.config_entry = config_entry
         # Per-instance logger with heater ID prefix for multi-heater support
-        self._logger = _HeaterLoggerAdapter(
-            _LOGGER, {"heater_id": ble_device.address[-5:]}
-        )
+        self._logger = _HeaterLoggerAdapter(_LOGGER, {"heater_id": ble_device.address[-5:]})
         self._blf_candidate = config_entry.data.get(blf.CONF_BLF) is True or blf.is_blf_name(
             self._advertised_heater_name()
         )
@@ -313,13 +317,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._legacy_fff0_candidate = False
         self._hcalory_variant: HcaloryVariant | None = None
         try:
-            self._hcalory_variant = HcaloryVariant(
-                config_entry.data.get(CONF_HCALORY_VARIANT)
-            )
+            self._hcalory_variant = HcaloryVariant(config_entry.data.get(CONF_HCALORY_VARIANT))
         except (TypeError, ValueError):
-            discovery_info = bluetooth.async_last_service_info(
-                hass, ble_device.address, connectable=True
-            )
+            discovery_info = bluetooth.async_last_service_info(hass, ble_device.address, connectable=True)
             if discovery_info:
                 self._hcalory_variant = hcalory_variant_from_discovery(discovery_info)
         # Hcalory returns set_value=None when heater is OFF (@Xev's discovery, issue #34)
@@ -479,19 +479,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     @property
     def supports_cbff_max_heat(self) -> bool:
         """Mirror the Sunster app's mainboard-type Max Heat capability."""
-        return (
-            self._protocol_mode == 6
-            and self.data.get("cbff_mainboard_type") in CBFF_MAX_HEAT_MAINBOARD_TYPES
-        )
+        return self._protocol_mode == 6 and self.data.get("cbff_mainboard_type") in CBFF_MAX_HEAT_MAINBOARD_TYPES
 
     @property
     def cronus_fuel_profile(self) -> dict[str, object] | None:
         """Return the selected profile when it matches the connected Cronus type."""
         if self._protocol_mode != 9:
             return None
-        profile = CRONUS_FUEL_PROFILES.get(
-            self.config_entry.data.get(CONF_CRONUS_HEATER_MODEL)
-        )
+        profile = CRONUS_FUEL_PROFILES.get(self.config_entry.data.get(CONF_CRONUS_HEATER_MODEL))
         if profile is None:
             return None
         if profile["controller_type"] != self.data.get("cronus_controller_type"):
@@ -508,23 +503,19 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Return human-readable protocol name with variant details."""
         from .const import PROTOCOL_MODE_NAMES
 
-        if self.is_dz06_neo or (
-            self._protocol_mode == 0 and self.data.get("neo_raw_state") is not None
-        ):
+        if self.is_dz06_neo or (self._protocol_mode == 0 and self.data.get("neo_raw_state") is not None):
             return "DZ06 Neo"
 
         base_name = PROTOCOL_MODE_NAMES.get(self._protocol_mode, "Unknown")
 
         # For Hcalory, add MVP1/MVP2 variant
-        if self._protocol_mode == 7 and self._protocol is not None:
-            if hasattr(self._protocol, '_is_mvp2'):
-                variant = "MVP2" if self._protocol._is_mvp2 else "MVP1"
-                return f"Hcalory {variant}"
+        if self._protocol_mode == 7 and self._protocol is not None and hasattr(self._protocol, "_is_mvp2"):
+            variant = "MVP2" if self._protocol._is_mvp2 else "MVP1"
+            return f"Hcalory {variant}"
 
         # For CBFF, indicate V2.1 encrypted mode if active
-        if self._protocol_mode == 6 and self._protocol is not None:
-            if hasattr(self._protocol, 'v21_mode') and self._protocol.v21_mode:
-                return "CBFF V2.1 (Encrypted)"
+        if self._protocol_mode == 6 and self._protocol is not None and getattr(self._protocol, "v21_mode", False):
+            return "CBFF V2.1 (Encrypted)"
 
         return base_name
 
@@ -541,9 +532,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if hass and address:
             for connectable in (True, False):
                 try:
-                    info = bluetooth.async_last_service_info(
-                        hass, self.address, connectable=connectable
-                    )
+                    info = bluetooth.async_last_service_info(hass, self.address, connectable=connectable)
                 except Exception:  # pragma: no cover - defensive HA lookup
                     continue
                 if info is not None:
@@ -564,9 +553,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return None
         for connectable in (True, False):
             try:
-                info = bluetooth.async_last_service_info(
-                    hass, self.address, connectable=connectable
-                )
+                info = bluetooth.async_last_service_info(hass, self.address, connectable=connectable)
             except Exception:  # pragma: no cover - defensive HA lookup
                 continue
             if info is None:
@@ -605,7 +592,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         config_entries = getattr(getattr(self, "hass", None), "config_entries", None)
         if config_entries is not None:
             config_entries.async_update_entry(
-                entry, data={**entry.data, "neo_pump_frequency_observed": True},
+                entry,
+                data={**entry.data, "neo_pump_frequency_observed": True},
             )
 
     @property
@@ -729,13 +717,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     "Loaded fuel data: total=%.2fL, daily=%.2fL, history entries=%d",
                     self._total_fuel_consumed,
                     self._daily_fuel_consumed,
-                    len(self._daily_fuel_history)
+                    len(self._daily_fuel_history),
                 )
                 self._logger.debug(
                     "Loaded runtime data: total=%.2fh, daily=%.2fh, history entries=%d",
                     self._total_runtime_seconds / 3600.0,
                     self._daily_runtime_seconds / 3600.0,
-                    len(self._daily_runtime_history)
+                    len(self._daily_runtime_history),
                 )
 
                 # Load fuel level tracking
@@ -750,7 +738,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._update_fuel_remaining()
                 self._logger.debug(
                     "Loaded fuel level data: consumed_since_reset=%.2fL, tank_capacity=%s, last_refueled=%s",
-                    self._fuel_consumed_since_reset, self.data.get("tank_capacity"), self.data.get("last_refueled")
+                    self._fuel_consumed_since_reset,
+                    self.data.get("tank_capacity"),
+                    self.data.get("last_refueled"),
                 )
 
                 # Load auto offset enabled state
@@ -760,9 +750,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
                 # Resume in-progress max-power burn-off after HA restart
                 await self._burnoff.load_state(data.get(STORAGE_KEY_BURNOFF))
-                self._burnoff.load_accumulator(
-                    data.get(STORAGE_KEY_BURNOFF_ACCUMULATOR)
-                )
+                self._burnoff.load_accumulator(data.get(STORAGE_KEY_BURNOFF_ACCUMULATOR))
 
                 # Import existing history into statistics for native graphing
                 await self._import_all_history_statistics()
@@ -789,14 +777,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._logger.info(
             "Setting up auto offset from external sensor: %s (max offset: %d°C)",
             external_sensor,
-            self.config_entry.data.get(CONF_AUTO_OFFSET_MAX, DEFAULT_AUTO_OFFSET_MAX)
+            self.config_entry.data.get(CONF_AUTO_OFFSET_MAX, DEFAULT_AUTO_OFFSET_MAX),
         )
 
         # Subscribe to state changes
         self._auto_offset_unsub = async_track_state_change_event(
-            self.hass,
-            [external_sensor],
-            self._async_external_temp_changed
+            self.hass, [external_sensor], self._async_external_temp_changed
         )
 
         # Calculate initial offset
@@ -827,8 +813,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         else:
             self._cronus_pending_data.extend(fragment)
         if complete or (
-            self._cronus_expected_length
-            and len(self._cronus_pending_data) >= self._cronus_expected_length
+            self._cronus_expected_length and len(self._cronus_pending_data) >= self._cronus_expected_length
         ):
             self._cronus_response_event.set()
 
@@ -897,12 +882,25 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     async def _async_update_cronus_data(self) -> dict[str, Any]:
         """Poll one fresh, internally consistent ThermoConnect record snapshot."""
         cronus_data_keys = {
-            "connected", "cronus_controller_type", "cronus_mode", "cronus_state",
-            "cronus_state_real", "cronus_interlock", "cronus_duration",
-            "cronus_max_duration", "cronus_nonstop", "cronus_external_temperature",
-            "cronus_coolant_temperature", "cronus_air_pressure", "running_state",
-            "running_step", "running_mode", "set_level", "set_temp",
-            "supply_voltage", "cab_temperature",
+            "connected",
+            "cronus_controller_type",
+            "cronus_mode",
+            "cronus_state",
+            "cronus_state_real",
+            "cronus_interlock",
+            "cronus_duration",
+            "cronus_max_duration",
+            "cronus_nonstop",
+            "cronus_external_temperature",
+            "cronus_coolant_temperature",
+            "cronus_air_pressure",
+            "running_state",
+            "running_step",
+            "running_mode",
+            "set_level",
+            "set_temp",
+            "supply_voltage",
+            "cab_temperature",
         }
         async with self._cronus_transaction_lock:
             self._cronus_records = {}
@@ -915,21 +913,34 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             is_water = controller_type == b"\x01"
             prefix = "water" if is_water else "air"
             required_records = (
-                f"{prefix}_state", f"{prefix}_state_real", f"{prefix}_mode",
+                f"{prefix}_state",
+                f"{prefix}_state_real",
+                f"{prefix}_mode",
             )
             for name in required_records:
                 if not await self._async_read_cronus_record(name):
                     raise UpdateFailed(f"Cronus required record {name} did not reply")
 
             optional_records = [
-                f"{prefix}_interlock", f"{prefix}_duration", f"{prefix}_nonstop",
-                f"{prefix}_max_duration", "temp_int", "temp_ext", "temp_coolant", "voltage",
+                f"{prefix}_interlock",
+                f"{prefix}_duration",
+                f"{prefix}_nonstop",
+                f"{prefix}_max_duration",
+                "temp_int",
+                "temp_ext",
+                "temp_coolant",
+                "voltage",
             ]
             if not is_water:
-                optional_records.extend((
-                    "air_level", "air_setpoint", "air_setpoint_boost",
-                    "air_setpoint_eco", "air_pressure",
-                ))
+                optional_records.extend(
+                    (
+                        "air_level",
+                        "air_setpoint",
+                        "air_setpoint_boost",
+                        "air_setpoint_eco",
+                        "air_pressure",
+                    )
+                )
             for name in optional_records:
                 await self._async_read_cronus_record(name)
 
@@ -1000,8 +1011,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Throttle offset updates to avoid too many BLE commands
         current_time = time.time()
         if current_time - self._last_auto_offset_time < AUTO_OFFSET_THROTTLE_SECONDS:
-            self._logger.debug("Auto offset throttled (last update %.0fs ago)",
-                         current_time - self._last_auto_offset_time)
+            self._logger.debug(
+                "Auto offset throttled (last update %.0fs ago)", current_time - self._last_auto_offset_time
+            )
             return
 
         # Get external sensor state
@@ -1022,10 +1034,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if unit in ("°F", "℉", "F"):
             # Convert Fahrenheit to Celsius: C = (F - 32) * 5/9
             external_temp_celsius = (external_temp - 32) * 5 / 9
-            self._logger.debug(
-                "External sensor in Fahrenheit: %.1f°F → %.1f°C",
-                external_temp, external_temp_celsius
-            )
+            self._logger.debug("External sensor in Fahrenheit: %.1f°F → %.1f°C", external_temp, external_temp_celsius)
             external_temp = external_temp_celsius
 
         # Get heater's raw cab temperature (before any offset)
@@ -1050,7 +1059,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if abs(difference - self._current_heater_offset) < AUTO_OFFSET_THRESHOLD:
             self._logger.debug(
                 "Auto offset: difference (%.1f°C) below threshold (%.1f°C), no adjustment",
-                difference, AUTO_OFFSET_THRESHOLD
+                difference,
+                AUTO_OFFSET_THRESHOLD,
             )
             return
 
@@ -1068,8 +1078,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._logger.info(
                 "Auto offset: external=%.1f°C (rounded=%d), heater_raw=%.1f°C, "
                 "difference=%.1f°C, sending offset: %d → +%d°C",
-                external_temp, external_temp_rounded, raw_heater_temp,
-                difference, old_offset, new_offset
+                external_temp,
+                external_temp_rounded,
+                raw_heater_temp,
+                difference,
+                old_offset,
+                new_offset,
             )
 
             # Send the offset command to the heater
@@ -1105,7 +1119,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "Saved data: fuel history=%d entries, runtime history=%d entries, auto_offset=%s",
                 len(self._daily_fuel_history),
                 len(self._daily_runtime_history),
-                self.data.get("auto_offset_enabled", False)
+                self.data.get("auto_offset_enabled", False),
             )
             return True
         except Exception as err:
@@ -1143,7 +1157,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     async def _import_statistics(self, date_str: str, liters: float) -> None:
         """Import daily fuel consumption into Home Assistant statistics for graphing."""
         # Skip if recorder is not available
-        if not (recorder := get_instance(self.hass)):
+        if not get_instance(self.hass):
             self._logger.debug("Recorder not available, skipping statistics import")
             return
 
@@ -1181,17 +1195,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Import the statistic (wrapped in try-except to prevent crashes)
         # Use async_add_external_statistics for external statistics (uses : delimiter)
-        self._logger.info(
-            "Importing fuel statistic: id=%s, date=%s, value=%.2fL",
-            statistic_id, date_str, liters
-        )
+        self._logger.info("Importing fuel statistic: id=%s, date=%s, value=%.2fL", statistic_id, date_str, liters)
         try:
             async_add_external_statistics(self.hass, metadata, [statistic])
             self._logger.debug("Successfully imported fuel statistic for %s", date_str)
         except Exception as err:
             self._logger.warning(
-                "Could not import fuel statistic for %s: %s (statistic_id=%s)",
-                date_str, err, statistic_id
+                "Could not import fuel statistic for %s: %s (statistic_id=%s)", date_str, err, statistic_id
             )
 
     async def _import_all_history_statistics(self) -> None:
@@ -1210,7 +1220,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     async def _import_runtime_statistics(self, date_str: str, hours: float) -> None:
         """Import daily runtime into Home Assistant statistics for graphing."""
         # Skip if recorder is not available
-        if not (recorder := get_instance(self.hass)):
+        if not get_instance(self.hass):
             self._logger.debug("Recorder not available, skipping runtime statistics import")
             return
 
@@ -1248,17 +1258,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Import the statistic (wrapped in try-except to prevent crashes)
         # Use async_add_external_statistics for external statistics (uses : delimiter)
-        self._logger.info(
-            "Importing runtime statistic: id=%s, date=%s, value=%.2fh",
-            statistic_id, date_str, hours
-        )
+        self._logger.info("Importing runtime statistic: id=%s, date=%s, value=%.2fh", statistic_id, date_str, hours)
         try:
             async_add_external_statistics(self.hass, metadata, [statistic])
             self._logger.debug("Successfully imported runtime statistic for %s", date_str)
         except Exception as err:
             self._logger.warning(
-                "Could not import runtime statistic for %s: %s (statistic_id=%s)",
-                date_str, err, statistic_id
+                "Could not import runtime statistic for %s: %s (statistic_id=%s)", date_str, err, statistic_id
             )
 
     async def _import_all_runtime_history_statistics(self) -> None:
@@ -1319,7 +1325,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         self._logger.debug(
             "Estimated Hcalory power level: %d (temp_diff=%.1f°C, target=%s, cab=%s)",
-            estimated_level, temp_diff, target_temp, cab_temp
+            estimated_level,
+            temp_diff,
+            target_temp,
+            cab_temp,
         )
         return estimated_level
 
@@ -1343,12 +1352,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Estimate L/h from DZ06 Neo live frequency and configured pump flow."""
         frequency = self.data.get("pump_frequency")
         flow_ml = self._pump_delivery_ul()
-        if (
-            not isinstance(frequency, (int, float))
-            or frequency <= 0
-            or flow_ml is None
-            or not self.is_dz06_neo
-        ):
+        if not isinstance(frequency, (int, float)) or frequency <= 0 or flow_ml is None or not self.is_dz06_neo:
             # A zero report while running provides no usable live rate.
             # Use the same estimate as when the pump configuration is absent.
             return None
@@ -1358,12 +1362,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def _neo_fan_rpm(self) -> int | None:
         """Return the latest DZ06 Neo fan rpm from the runtime status frame."""
         reply = getattr(self, "_neo_poll_reply", None)
-        if (
-            isinstance(reply, (bytes, bytearray))
-            and len(reply) >= 9
-            and reply[0] == 0x5A
-            and reply[1] == 0x25
-        ):
+        if isinstance(reply, (bytes, bytearray)) and len(reply) >= 9 and reply[0] == 0x5A and reply[1] == 0x25:
             return int.from_bytes(reply[7:9], "big")
         rpm = self.data.get("motor_speed")
         return rpm if isinstance(rpm, int) else None
@@ -1379,9 +1378,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if not self.is_dz06_neo or self._neo_pump_fuel_rate() is not None:
             return None
         entry = getattr(self, "config_entry", None)
-        if getattr(entry, "data", {}).get(
-            CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
-        ) is False:
+        if getattr(entry, "data", {}).get(CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL) is False:
             return None
         flow_ml = self._pump_delivery_ul()
         rpm = self._neo_fan_rpm()
@@ -1470,8 +1467,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         minutes, fuel = report["session_runtime_minutes"], report["session_fuel_centilitres"]
         delta = tracker.accept(minutes, fuel)
         self._session_fuel_dirty = getattr(self, "_session_fuel_dirty", False) or before != tracker.payload()
-        if (getattr(self, "_hcalory_refuel_rebase", False)
-                and tracker.minutes == minutes and tracker.centilitres == fuel):
+        if (
+            getattr(self, "_hcalory_refuel_rebase", False)
+            and tracker.minutes == minutes
+            and tracker.centilitres == fuel
+        ):
             self._session_skip_refuel_delta = True
             self._hcalory_refuel_rebase = False
         self.data["hcalory_session_runtime_minutes"] = tracker.minutes
@@ -1482,9 +1482,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def _level_fuel_rate(self, level: int) -> float:
         """Apply only this heater's local level-table overrides."""
         entry = getattr(self, "config_entry", None)
-        return fuel_rate_for_level(
-            level, getattr(entry, "data", {}).get(CONF_FUEL_RATES)
-        )
+        return fuel_rate_for_level(level, getattr(entry, "data", {}).get(CONF_FUEL_RATES))
 
     def _fuel_tracking_level(self) -> int | None:
         """Do not mistake a remembered Neo manual level for live temperature output."""
@@ -1528,15 +1526,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Issue #47: Hcalory doesn't report power level in Temperature mode
         # Estimate it based on temperature difference
-        if power_level is None or power_level == 1:
-            if self._protocol_mode == 7:  # Hcalory
-                running_mode = self.data.get("running_mode")
-                if running_mode == 2:  # Temperature mode
-                    power_level = self._estimate_hcalory_power_level()
-                    self._logger.debug(
-                        "Hcalory Temperature mode: estimated power level %d for fuel calculation",
-                        power_level
-                    )
+        if (power_level is None or power_level == 1) and self._protocol_mode == 7:  # Hcalory
+            running_mode = self.data.get("running_mode")
+            if running_mode == 2:  # Temperature mode
+                power_level = self._estimate_hcalory_power_level()
+                self._logger.debug(
+                    "Hcalory Temperature mode: estimated power level %d for fuel calculation", power_level
+                )
 
         if power_level is None:
             power_level = 1  # Fallback to minimum
@@ -1573,20 +1569,18 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             power_level = self._fuel_tracking_level()
 
             # Issue #47: Estimate power level for Hcalory in Temperature mode
-            if power_level is None or power_level == 1:
-                if self._protocol_mode == 7:  # Hcalory
-                    running_mode = self.data.get("running_mode")
-                    if running_mode == 2:  # Temperature mode
-                        power_level = self._estimate_hcalory_power_level()
+            if (power_level is None or power_level == 1) and self._protocol_mode == 7:  # Hcalory
+                running_mode = self.data.get("running_mode")
+                if running_mode == 2:  # Temperature mode
+                    power_level = self._estimate_hcalory_power_level()
 
             if power_level is None:
                 power_level = 1  # Fallback
 
             hourly_consumption = (
                 FUEL_CONSUMPTION_TABLE.get(power_level, 0.16)
-                if self._is_running_for_tracking() and not (
-                    self._protocol_mode == 6 and self.data.get("running_mode") == RUNNING_MODE_VENTILATION
-                )
+                if self._is_running_for_tracking()
+                and not (self._protocol_mode == 6 and self.data.get("running_mode") == RUNNING_MODE_VENTILATION)
                 else 0.0
             )
 
@@ -1596,10 +1590,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self.is_dz06_neo:
             level = self._fuel_tracking_level()
             basis = (
-                "not_running" if not self._is_running_for_tracking()
-                else "pump_frequency" if neo_pump_rate is not None
-                else "fan_rpm_estimate" if neo_fan_rate is not None
-                else "reported_level_table" if level is not None
+                "not_running"
+                if not self._is_running_for_tracking()
+                else "pump_frequency"
+                if neo_pump_rate is not None
+                else "fan_rpm_estimate"
+                if neo_fan_rate is not None
+                else "reported_level_table"
+                if level is not None
                 else "minimum_level_table_fallback"
             )
             if self._is_running_for_tracking():
@@ -1613,10 +1611,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "Neo fuel basis=%s raw_state=%s run_type=%s pump_hz=%s pump_type=%s "
                 "flow_ml_per_1000=%s cached_level=%s usable_level=%s rate_lph=%.6f "
                 "elapsed_s=%.3f interval_litres=%.8f",
-                basis, self.data.get("neo_raw_state"), self.data.get("neo_run_type"),
-                self.data.get("pump_frequency"), self.data.get("pump_type"),
+                basis,
+                self.data.get("neo_raw_state"),
+                self.data.get("neo_run_type"),
+                self.data.get("pump_frequency"),
+                self.data.get("pump_type"),
                 self._pump_delivery_ul(),
-                self.data.get("set_level"), level, hourly_consumption, elapsed_seconds, fuel_consumed,
+                self.data.get("set_level"),
+                level,
+                hourly_consumption,
+                elapsed_seconds,
+                fuel_consumed,
             )
         # Update data dictionary
         self.data["hourly_fuel_consumption"] = round(hourly_consumption, 2)
@@ -1703,10 +1708,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Save to persistent storage
         await self.async_save_data()
 
-        self._logger.info(
-            "⛽ Manual fuel level set to %.1fL (consumed: %.2fL)",
-            current_level, new_consumed
-        )
+        self._logger.info("⛽ Manual fuel level set to %.1fL (consumed: %.2fL)", current_level, new_consumed)
         self.async_set_updated_data(self.data)
 
     def _update_runtime_tracking(self, elapsed_seconds: float) -> None:
@@ -1732,9 +1734,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 liters_consumed = round(self._daily_fuel_consumed, 2)
                 self._daily_fuel_history[self._last_reset_date] = liters_consumed
                 self._logger.info(
-                    "New day detected: saved %s consumption (%.2fL) to history",
-                    self._last_reset_date,
-                    liters_consumed
+                    "New day detected: saved %s consumption (%.2fL) to history", self._last_reset_date, liters_consumed
                 )
 
                 # Import into statistics for native graphing
@@ -1744,7 +1744,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "Resetting daily fuel counter from %.2fL to 0.0L (was %s, now %s)",
                 self._daily_fuel_consumed,
                 self._last_reset_date,
-                current_date
+                current_date,
             )
 
             self._daily_fuel_consumed = 0.0
@@ -1769,7 +1769,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._logger.info(
                     "New day detected: saved %s runtime (%.2fh) to history",
                     self._last_runtime_reset_date,
-                    hours_running
+                    hours_running,
                 )
 
                 # Import into statistics for native graphing
@@ -1779,7 +1779,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "Resetting daily runtime counter from %.2fh to 0.0h (was %s, now %s)",
                 self._daily_runtime_seconds / 3600.0,
                 self._last_runtime_reset_date,
-                current_date
+                current_date,
             )
 
             self._daily_runtime_seconds = 0.0
@@ -1795,14 +1795,33 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     # Fields that represent volatile heater state (cleared on disconnect)
     _VOLATILE_FIELDS = (
-        "case_temperature", "cab_temperature", "cab_temperature_raw",
-        "supply_voltage", "running_state", "running_step", "running_mode",
-        "set_level", "set_temp", "altitude", "error_code",
-        "hourly_fuel_consumption", "co_ppm", "remain_run_time", "motor_speed", "pump_frequency",
+        "case_temperature",
+        "cab_temperature",
+        "cab_temperature_raw",
+        "supply_voltage",
+        "running_state",
+        "running_step",
+        "running_mode",
+        "set_level",
+        "set_temp",
+        "altitude",
+        "error_code",
+        "hourly_fuel_consumption",
+        "co_ppm",
+        "remain_run_time",
+        "motor_speed",
+        "pump_frequency",
         "heatgenie_priming_remaining",
-        "fire_temperature", "hot_water_temperature", "water_temperature",
-        "intake_temperature", "outlet_temperature", "pump_active", "fan_active",
-        "glow_plug_active", "cronus_external_temperature", "cronus_coolant_temperature",
+        "fire_temperature",
+        "hot_water_temperature",
+        "water_temperature",
+        "intake_temperature",
+        "outlet_temperature",
+        "pump_active",
+        "fan_active",
+        "glow_plug_active",
+        "cronus_external_temperature",
+        "cronus_coolant_temperature",
     )
 
     def _clear_sensor_values(self) -> None:
@@ -1819,9 +1838,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     def _save_valid_data(self) -> None:
         """Save current sensor values as last valid data."""
-        self._last_valid_data = {
-            key: self.data.get(key) for key in self._VOLATILE_FIELDS
-        }
+        self._last_valid_data = {key: self.data.get(key) for key in self._VOLATILE_FIELDS}
 
     def _handle_connection_failure(self, err: Exception) -> None:
         """Handle connection failure with stale data tolerance."""
@@ -1837,18 +1854,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "Update failed (attempt %d/%d), keeping last values: %s",
                 self._consecutive_failures,
                 self._max_stale_cycles,
-                err
+                err,
             )
         else:
             # Too many failures, mark disconnected and clear values
             self.data["connected"] = False
             self._clear_sensor_values()
             if self._consecutive_failures == self._max_stale_cycles + 1:
-                self._logger.warning(
-                    "Vevor Heater offline after %d attempts: %s",
-                    self._consecutive_failures,
-                    err
-                )
+                self._logger.warning("Vevor Heater offline after %d attempts: %s", self._consecutive_failures, err)
 
         # Auto-recover BT adapter at kernel level when the stall is persistent.
         # Fires once per cooldown window regardless of total failure count.
@@ -1868,19 +1881,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
         if self._consecutive_failures < self._internal_recovery_threshold:
             return False
-        if time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s:
-            return False
-        return True
+        return not time.time() - self._last_internal_recovery_at < self._internal_recovery_cooldown_s
 
-    def _resolve_local_hci_for_heater(
-        self, adapters: dict
-    ) -> tuple[int, str] | None:
+    def _resolve_local_hci_for_heater(self, adapters: dict) -> tuple[int, str] | None:
         """Resolve only the adapter recorded from the actual BLE connection."""
         from .adapter_recovery import resolve_local_hci
 
-        return resolve_local_hci(
-            adapters, getattr(self, "_recovery_connection_source", None)
-        )
+        return resolve_local_hci(adapters, getattr(self, "_recovery_connection_source", None))
 
     @ble_transaction
     async def _async_recover_internally(self) -> bool:
@@ -2063,8 +2070,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         service = client.services.get_service(blf.SERVICE)
         notify = service.get_characteristic(blf.NOTIFY) if service else None
         write = service.get_characteristic(blf.WRITE) if service else None
-        if notify is None or "notify" not in notify.properties or write is None or not (
-            {"write", "write-without-response"} & set(write.properties)
+        if (
+            notify is None
+            or "notify" not in notify.properties
+            or write is None
+            or not ({"write", "write-without-response"} & set(write.properties))
         ):
             raise blf.BLFError("BLF FFF0 service is missing its notify/write pair")
 
@@ -2089,19 +2099,24 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Publish only a complete snapshot from the current BLF session."""
         async with self._blf_lock:
             try:
+                await self._ensure_connected_with_timeout()
                 async with asyncio.timeout(20):
-                    await self._ensure_connected()
                     session = self._blf_session
                     if session is None:
                         raise blf.BLFError("BLF session was lost")
                     status = await session.status()
             except (Exception, asyncio.CancelledError) as err:
-                await self._cleanup_connection()
-                self.data["connected"] = False
+                try:
+                    await self._cleanup_connection()
+                finally:
+                    self.data["connected"] = False
+                    if not isinstance(err, asyncio.CancelledError):
+                        self._handle_connection_failure(err)
                 if isinstance(err, asyncio.CancelledError):
                     raise
                 detail = str(err) or type(err).__name__
                 raise UpdateFailed(f"BLF status failed: {detail}") from err
+            self._consecutive_failures = 0
             snapshot = {**self.data, "connected": True, "blf_status": status}
             if status.mode in status.modes:
                 preferences = dict(snapshot.get("blf_preferences", {}))
@@ -2113,8 +2128,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
     @ble_transaction
     async def async_control_blf(
-        self, *, power: bool | None = None, mode: str | None = None,
-        parameter: str | None = None, value: int | None = None,
+        self,
+        *,
+        power: bool | None = None,
+        mode: str | None = None,
+        parameter: str | None = None,
+        value: int | None = None,
     ) -> None:
         """Check live state before writing or staging settings for an explicit start."""
         async with self._blf_lock:
@@ -2157,10 +2176,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
             parameters = {}
             for key, argument in blf.parameters_for(current, requested).items():
-                if (
-                    (parameter == key or requested != current.mode)
-                    and (setting := preferences.get((requested, key))) is not None
-                ):
+                if (parameter == key or requested != current.mode) and (
+                    setting := preferences.get((requested, key))
+                ) is not None:
                     parameters[argument] = setting
 
             if current.power is False and power is not True:
@@ -2173,10 +2191,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     if (setting := getattr(confirmed, key)) is not None:
                         preferences[requested, key] = setting
 
-            self.async_set_updated_data({
-                **self.data, "blf_status": confirmed, "blf_selected_mode": requested,
-                "blf_preferences": preferences,
-            })
+            self.async_set_updated_data(
+                {
+                    **self.data,
+                    "blf_status": confirmed,
+                    "blf_selected_mode": requested,
+                    "blf_preferences": preferences,
+                }
+            )
 
     async def _disconnect_blf(self) -> None:
         """Require a fresh connection and status after losing a reply."""
@@ -2184,7 +2206,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self.async_set_updated_data({**self.data, "connected": False})
 
     async def _send_blf_control(
-        self, session: blf.Session, current: blf.Status, mode: str, **parameters: int,
+        self,
+        session: blf.Session,
+        current: blf.Status,
+        mode: str,
+        **parameters: int,
     ) -> blf.Status:
         try:
             return await session.control(current, mode, **parameters)
@@ -2218,16 +2244,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 # BCM43438 after the first poll wedges the GATT subscription.
                 await self._ensure_connected_with_timeout()
                 connected_this_update = True
-            except asyncio.TimeoutError as err:
+            except TimeoutError as err:
                 self._logger.debug(
-                    "bleak connect() hung — treating as connection failure "
-                    "so the recovery threshold can advance"
+                    "bleak connect() hung — treating as connection failure so the recovery threshold can advance"
                 )
                 self._handle_connection_failure(err)
-                raise UpdateFailed("Connect timeout — kernel BT likely wedged")
+                raise UpdateFailed("Connect timeout — kernel BT likely wedged") from err
             except Exception as err:
                 self._handle_connection_failure(err)
-                raise UpdateFailed(f"Failed to connect: {err}")
+                raise UpdateFailed(f"Failed to connect: {err}") from err
 
         status = False
         try:
@@ -2250,19 +2275,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 and not self._time_synced_this_connection
                 and (
                     self._legacy_fff0_candidate
-                    or (
-                        self._is_abba_device
-                        and self._protocol_mode == 5
-                        and not self.is_dz06_neo
-                    )
+                    or (self._is_abba_device and self._protocol_mode == 5 and not self.is_dz06_neo)
                 )
             ):
                 # AirHeaterPro retries clock initialization without telemetry.
                 # An unanswered first EA must not leave subsequent retries
                 # waiting for status before they can initialize the session.
-                abba_initialized = await asyncio.wait_for(
-                    self._initialize_abba_session(), timeout=15.0
-                )
+                abba_initialized = await asyncio.wait_for(self._initialize_abba_session(), timeout=15.0)
 
             if abba_initialized:
                 # Initialization already obtained a validated CC status.
@@ -2286,19 +2305,18 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     try:
                         async with asyncio.timeout(15.0):
                             status = await self._send_command(1, 0)
-                    except asyncio.TimeoutError:
+                    except TimeoutError:
                         self._logger.debug(
-                            "Status request hard-timeout (attempt %d/%d) — bleak "
-                            "write likely hung on wedged adapter",
-                            attempt + 1, max_retries,
+                            "Status request hard-timeout (attempt %d/%d) — bleak write likely hung on wedged adapter",
+                            attempt + 1,
+                            max_retries,
                         )
                         status = False
                     if status:
                         break
                     if attempt < max_retries - 1:
                         self._logger.debug(
-                            "Status request failed (attempt %d/%d), retrying...",
-                            attempt + 1, max_retries
+                            "Status request failed (attempt %d/%d), retrying...", attempt + 1, max_retries
                         )
                         await asyncio.sleep(1.0)
 
@@ -2312,9 +2330,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     async with asyncio.timeout(15.0):
                         status = await self._send_command(1, 0)
                 except Exception as err:
-                    self._logger.debug(
-                        "FEAA fresh-session recovery failed: %s", err
-                    )
+                    self._logger.debug("FEAA fresh-session recovery failed: %s", err)
             if status and self.is_dz06_neo and self.data.get("neo_controller_type") != "water":
                 await self._read_neo_poll_metadata()
             if status:
@@ -2412,10 +2428,30 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._handle_connection_failure(err)
             if self._consecutive_failures <= self._max_stale_cycles:
                 return self.data
-            raise UpdateFailed(f"Error updating data: {err}")
+            raise UpdateFailed(f"Error updating data: {err}") from err
+
+    async def _wait_reconnect_backoff(self) -> None:
+        """Wait between attempts without consuming a connection-attempt deadline."""
+        if self._client and self._client.is_connected:
+            return
+        # Exponential backoff: 5s, 10s, 20s, 40s
+        current_time = time.time()
+        if self._connection_attempts > 0:
+            backoff_delays = [5, 10, 20, 40]
+            delay_index = min(self._connection_attempts - 1, len(backoff_delays) - 1)
+            required_delay = backoff_delays[delay_index]
+            time_since_last = current_time - self._last_connection_attempt
+
+            if time_since_last < required_delay:
+                remaining = required_delay - time_since_last
+                self._logger.debug(
+                    "Waiting %.1fs before reconnection attempt %d", remaining, self._connection_attempts + 1
+                )
+                await asyncio.sleep(remaining)
 
     async def _ensure_connected_with_timeout(self) -> None:
         """Retain the upstream connect deadline in the owning task."""
+        await self._wait_reconnect_backoff()
         async with asyncio.timeout(20.0):
             await self._ensure_connected()
 
@@ -2439,30 +2475,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self._cleanup_connection()
         self._ble_idle_released = False
 
-        # Exponential backoff: 5s, 10s, 20s, 40s
-        current_time = time.time()
-        if self._connection_attempts > 0:
-            backoff_delays = [5, 10, 20, 40]
-            delay_index = min(self._connection_attempts - 1, len(backoff_delays) - 1)
-            required_delay = backoff_delays[delay_index]
-            time_since_last = current_time - self._last_connection_attempt
-
-            if time_since_last < required_delay:
-                remaining = required_delay - time_since_last
-                self._logger.debug(
-                    "Waiting %.1fs before reconnection attempt %d",
-                    remaining,
-                    self._connection_attempts + 1
-                )
-                await asyncio.sleep(remaining)
+        await self._wait_reconnect_backoff()
 
         self._connection_attempts += 1
         self._last_connection_attempt = time.time()
 
         self._logger.debug(
-            "Connecting to Vevor Heater at %s (attempt %d)",
-            self._ble_device.address,
-            self._connection_attempts
+            "Connecting to Vevor Heater at %s (attempt %d)", self._ble_device.address, self._connection_attempts
         )
 
         try:
@@ -2515,7 +2534,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Prefer the dedicated BD39 service. Some controllers put the
             # same Hcalory endpoints under FFE0, which AA55/AA66 also uses.
             mvp2_services = [
-                service for service in self._client.services
+                service
+                for service in self._client.services
                 if service.uuid.lower() in (HCALORY_MVP2_SERVICE_UUID, SERVICE_UUID)
             ]
             mvp2_services.sort(key=lambda service: service.uuid.lower() != HCALORY_MVP2_SERVICE_UUID)
@@ -2524,7 +2544,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 notify = characteristics.get(HCALORY_MVP2_NOTIFY_UUID)
                 write = characteristics.get(HCALORY_MVP2_WRITE_UUID)
                 if not (
-                    notify and write
+                    notify
+                    and write
                     and ("notify" in notify.properties or "indicate" in notify.properties)
                     and ("write" in write.properties or "write-without-response" in write.properties)
                 ):
@@ -2536,9 +2557,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._protocol_mode = 7
                 self._protocol = self._protocols[7]
                 # The advertised variant selects the command family independently of GATT.
-                self._protocol.set_mvp_version(
-                    hcalory_variant is None or uses_mvp2_commands(hcalory_variant)
-                )
+                self._protocol.set_mvp_version(hcalory_variant is None or uses_mvp2_commands(hcalory_variant))
                 self._protocol.set_transport(bd39=True)
                 self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
                 self._characteristic = notify
@@ -2554,12 +2573,25 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 for service in self._client.services:
                     if service.uuid.lower() != HCALORY_MVP1_SERVICE_UUID.lower():
                         continue
-                    notify = next((char for char in service.characteristics
-                                   if char.uuid.lower() == HCALORY_MVP1_NOTIFY_UUID.lower()), None)
-                    write = next((char for char in service.characteristics
-                                  if char.uuid.lower() == HCALORY_MVP1_WRITE_UUID.lower()), None)
+                    notify = next(
+                        (
+                            char
+                            for char in service.characteristics
+                            if char.uuid.lower() == HCALORY_MVP1_NOTIFY_UUID.lower()
+                        ),
+                        None,
+                    )
+                    write = next(
+                        (
+                            char
+                            for char in service.characteristics
+                            if char.uuid.lower() == HCALORY_MVP1_WRITE_UUID.lower()
+                        ),
+                        None,
+                    )
                     if not (
-                        notify and write
+                        notify
+                        and write
                         and ("notify" in notify.properties or "indicate" in notify.properties)
                         and ("write" in write.properties or "write-without-response" in write.properties)
                     ):
@@ -2573,9 +2605,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     self._protocol_mode = 7
                     self._protocol = self._protocols[7]
                     if hasattr(self._protocol, "set_mvp_version"):
-                        self._protocol.set_mvp_version(
-                            uses_mvp2_commands(hcalory_variant)
-                        )
+                        self._protocol.set_mvp_version(uses_mvp2_commands(hcalory_variant))
                     self._protocol.set_transport(bd39=False)
                     self.update_interval = timedelta(seconds=UPDATE_INTERVAL_HCALORY)
                     for char in service.characteristics:
@@ -2632,10 +2662,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         hybrid_abba = (
                             ffe1_char
                             and ffe0_char
-                            and (
-                                "write" in ffe1_char.properties
-                                or "write-without-response" in ffe1_char.properties
-                            )
+                            and ("write" in ffe1_char.properties or "write-without-response" in ffe1_char.properties)
                             and "notify" in ffe0_char.properties
                         )
 
@@ -2669,10 +2696,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             self._active_char_uuid = self._characteristic.uuid
                             self._abba_write_char = fff2_char if legacy_abba else ffe1_char
                         else:
-                            self._logger.info(
-                                "FFF0 layout does not match ABBA/HeaterCC; "
-                                "continuing protocol detection"
-                            )
+                            self._logger.info("FFF0 layout does not match ABBA/HeaterCC; continuing protocol detection")
                         break
 
             # HeatGenie uses the Environmental Sensing service only with
@@ -2713,11 +2737,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 and not self._is_heatgenie_device
                 and self.is_cronus_device
             ):
-                all_chars = [
-                    char
-                    for service in self._client.services
-                    for char in service.characteristics
-                ]
+                all_chars = [char for service in self._client.services for char in service.characteristics]
                 notify_char = next(
                     (char for char in all_chars if char.uuid.lower() == CRONUS_NOTIFY_UUID),
                     None,
@@ -2726,9 +2746,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     (char for char in all_chars if char.uuid.lower() == CRONUS_WRITE_UUID),
                     None,
                 )
-                if notify_char and write_char and (
-                    "notify" in notify_char.properties or "indicate" in notify_char.properties
-                ) and ("write" in write_char.properties or "write-without-response" in write_char.properties):
+                if (
+                    notify_char
+                    and write_char
+                    and ("notify" in notify_char.properties or "indicate" in notify_char.properties)
+                    and ("write" in write_char.properties or "write-without-response" in write_char.properties)
+                ):
                     self._is_cronus_device = True
                     self._cronus_write_char = write_char
                     self._characteristic = notify_char
@@ -2755,7 +2778,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         if service.uuid.lower() == service_uuid.lower():
                             # Log all characteristics in this service for debugging
                             char_list = [f"{c.uuid} (props: {c.properties})" for c in service.characteristics]
-                            self._logger.info("📋 Vevor/Sunster service %s characteristics: %s", service_uuid[-4:], char_list)
+                            self._logger.info(
+                                "📋 Vevor/Sunster service %s characteristics: %s", service_uuid[-4:], char_list
+                            )
 
                             for char in service.characteristics:
                                 if char.uuid.lower() == char_uuid.lower():
@@ -2765,7 +2790,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                         self._select_split_ffe0_abba(char, service.characteristics)
                                     self._logger.info(
                                         "✅ Found Vevor heater characteristic: %s (service: %s)",
-                                        char_uuid, service_uuid
+                                        char_uuid,
+                                        service_uuid,
                                     )
                             if self._characteristic:
                                 break
@@ -2775,10 +2801,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if not self._characteristic:
                 # Log available services for debugging
                 available_services = [s.uuid for s in self._client.services]
-                self._logger.error(
-                    "Could not find heater characteristic. Available services: %s",
-                    available_services
-                )
+                self._logger.error("Could not find heater characteristic. Available services: %s", available_services)
                 await self._cleanup_connection()
                 raise BleakError("Could not find heater characteristic")
 
@@ -2807,23 +2830,20 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             else:
                 self._logger.warning("Characteristic does not support notify")
 
-            if (
-                self._is_hcalory_device
-                and not self._hcalory_mvp2_device
-                and self._legacy_fff0_candidate
-            ):
+            if self._is_hcalory_device and not self._hcalory_mvp2_device and self._legacy_fff0_candidate:
                 await self._identify_legacy_fff0_response()
 
             # CRITICAL: For Hcalory MVP2, send password handshake BEFORE any other command
             # The heater requires authentication before accepting any commands
-            if (self._protocol and
-                hasattr(self._protocol, 'needs_password_handshake') and
-                self._protocol.needs_password_handshake):
+            if (
+                self._protocol
+                and hasattr(self._protocol, "needs_password_handshake")
+                and self._protocol.needs_password_handshake
+            ):
                 self._logger.info("🔐 MVP2 detected - sending password handshake before wake-up ping")
                 auth_success = await self._async_password_handshake(max_retries=3)
                 if not auth_success:
-                    self._logger.warning("⚠️ MVP2 authentication failed, but continuing anyway")
-                    # Continue anyway - will retry in _send_command if needed
+                    raise BleakError("MVP2 password authentication failed")
 
             if self.is_dz06_neo:
                 if not await self._initialize_neo_reads():
@@ -2840,15 +2860,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 if not await self._probe_split_ffe0_abba():
                     raise BleakError("No valid ABBA status on split FFE0 transport")
                 await self._initialize_abba_session()
-            elif (
-                self._is_abba_device
-                and (
-                    self._active_char_uuid.lower(),
-                    self._abba_write_char.uuid.lower(),
-                ) in (
-                    (ABBA_NOTIFY_UUID, ABBA_WRITE_UUID),
-                    (SERVICE_UUID, CHARACTERISTIC_UUID),
-                )
+            elif self._is_abba_device and (
+                self._active_char_uuid.lower(),
+                self._abba_write_char.uuid.lower(),
+            ) in (
+                (ABBA_NOTIFY_UUID, ABBA_WRITE_UUID),
+                (SERVICE_UUID, CHARACTERISTIC_UUID),
             ):
                 # Both HeaterCC apps initialize the clock after subscription,
                 # without waiting for the first status report.
@@ -2893,7 +2910,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             except Exception as err:
                 self._logger.debug("Cancelled connection setup cleanup failed: %s", err)
             raise
-        except Exception as err:
+        except Exception:
             # Clean up on any connection failure
             await self._cleanup_connection()
             raise
@@ -2939,7 +2956,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         age = now - getattr(self, "_neo_receive_at", 0)
         self._logger.debug(
             "Neo RX chunk bytes=%d buffered_before=%d age_ms=%.0f",
-            len(data), len(buffered), age * 1000,
+            len(data),
+            len(buffered),
+            age * 1000,
         )
         if age > 5:
             if buffered:
@@ -2947,9 +2966,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             buffered = bytearray()
         lengths = {0xA5: 8, 0x5A: 39, 0x5C: 24, 0x5D: 21}
         # A complete new notification supersedes a lost fragment.
-        if (buffered and len(data) >= 2 and data[0] in lengths
-                and len(data) == lengths[data[0]] == data[1] + 2
-                and len(buffered) + len(data) != (buffered[1] + 2 if len(buffered) > 1 else 0)):
+        if (
+            buffered
+            and len(data) >= 2
+            and data[0] in lengths
+            and len(data) == lengths[data[0]] == data[1] + 2
+            and len(buffered) + len(data) != (buffered[1] + 2 if len(buffered) > 1 else 0)
+        ):
             self._logger.debug("Neo RX replaced %d incomplete bytes with a full frame", len(buffered))
             buffered.clear()
         buffered.extend(data)
@@ -2977,7 +3000,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._handle_notification_frame(sender, frame)
         if discarded or buffered:
             self._logger.debug(
-                "Neo RX assembly discarded=%d buffered_after=%d", discarded, len(buffered),
+                "Neo RX assembly discarded=%d buffered_after=%d",
+                discarded,
+                len(buffered),
             )
         self._neo_receive_buffer = buffered
 
@@ -2993,24 +3018,23 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Dump only complete runtime status, never configuration/board bytes.
             self._logger.debug(
                 "Neo RX frame opcode=0x%02x bytes=%d status_hex=%s",
-                data[0], len(data), data.hex() if data[0] == 0x5A else "<metadata omitted>",
+                data[0],
+                len(data),
+                data.hex() if data[0] == 0x5A else "<metadata omitted>",
             )
             self._notification_data = bytearray(data)
             # WindMachineActivity.readSetData() sends 29 0D FF during startup.
             # Its A5 response provides the initial run type, target, and altitude
             # before the app sends an A5 09 status/control packet.
-            if (
-                len(data) >= 8
-                and data[0] == 0xA5
-                and data[1] == len(data) - 2
-            ):
+            if len(data) >= 8 and data[0] == 0xA5 and data[1] == len(data) - 2:
                 run_type = data[4] or 1
                 self.data.update(
                     {
                         "neo_run_type": run_type,
                         "set_temp": (
                             self._dz06_neo_display_temperature(data[5])
-                            if self.is_warm_drive_controller else float(data[5])
+                            if self.is_warm_drive_controller
+                            else float(data[5])
                         ),
                         "altitude": int.from_bytes(data[6:8], "big"),
                     }
@@ -3035,9 +3059,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 # this app-defined 5C16 response; do not apply that fallback
                 # to a controller that supplied a different explicit name.
                 advertised_name = self._advertised_heater_name()
-                if data[2] in (1, 2) and (
-                    self.is_warm_drive_controller or not advertised_name
-                ):
+                if data[2] in (1, 2) and (self.is_warm_drive_controller or not advertised_name):
                     controller_type = "air" if data[2] == 1 else "water"
                     if self.data.get("neo_controller_type") != controller_type:
                         self._logger.debug(
@@ -3061,10 +3083,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self.data["neo_fan_min_rpm"] = int.from_bytes(data[8:10], "big")
                 self.data["neo_fan_max_rpm"] = int.from_bytes(data[10:12], "big")
                 self._logger.debug(
-                    "Neo pump config minimum_raw=%d maximum_raw=%d fan_min_rpm=%d "
-                    "fan_max_rpm=%d pump_flow_index=%d",
-                    data[6], data[7], int.from_bytes(data[8:10], "big"),
-                    int.from_bytes(data[10:12], "big"), data[16],
+                    "Neo pump config minimum_raw=%d maximum_raw=%d fan_min_rpm=%d fan_max_rpm=%d pump_flow_index=%d",
+                    data[6],
+                    data[7],
+                    int.from_bytes(data[8:10], "big"),
+                    int.from_bytes(data[10:12], "big"),
+                    data[16],
                 )
                 if self.is_warm_drive_controller:
                     self._warm_drive_board_config = bytearray(data)
@@ -3085,21 +3109,23 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         data[16],
                     )
                 self._neo_config_received = True
-            if len(data) >= 21 and data[0] == 0x5D:
-                if data[17] in (1, 2):
-                    previous_fahrenheit = self._heater_uses_fahrenheit
-                    self._heater_uses_fahrenheit = data[17] == 2
-                    if self.is_warm_drive_controller and previous_fahrenheit != self._heater_uses_fahrenheit:
-                        # Warm Drive's measured and target wire values are whole
-                        # Celsius degrees; its display conversion truncates F.
-                        for key in (
-                            "set_temp", "cab_temperature", "fire_temperature",
-                            "hot_water_temperature", "water_temperature",
-                        ):
-                            value = self.data.get(key)
-                            if isinstance(value, (int, float)):
-                                celsius = round((value - 32) * 5 / 9) if previous_fahrenheit else value
-                                self.data[key] = self._dz06_neo_display_temperature(celsius)
+            if len(data) >= 21 and data[0] == 0x5D and data[17] in (1, 2):
+                previous_fahrenheit = self._heater_uses_fahrenheit
+                self._heater_uses_fahrenheit = data[17] == 2
+                if self.is_warm_drive_controller and previous_fahrenheit != self._heater_uses_fahrenheit:
+                    # Warm Drive's measured and target wire values are whole
+                    # Celsius degrees; its display conversion truncates F.
+                    for key in (
+                        "set_temp",
+                        "cab_temperature",
+                        "fire_temperature",
+                        "hot_water_temperature",
+                        "water_temperature",
+                    ):
+                        value = self.data.get(key)
+                        if isinstance(value, (int, float)):
+                            celsius = round((value - 32) * 5 / 9) if previous_fahrenheit else value
+                            self.data[key] = self._dz06_neo_display_temperature(celsius)
             if len(data) == 39 and data[:2] == bytearray((0x5A, 0x25)):
                 # Both APKs read the raw pump field from byte 16. The tenths-Hz
                 # scale was confirmed on Warm Drive hardware (PR #170).
@@ -3109,37 +3135,39 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     self._remember_neo_pump_frequency()
                 self._logger.debug(
                     "Neo 5A25 state=%d mode=%d rpm=%d pump_raw=%d pump_type=%s rate_lph=%s",
-                    data[3], data[34], int.from_bytes(data[7:9], "big"), data[16],
-                    self.data.get("pump_type"), self._neo_pump_fuel_rate(),
+                    data[3],
+                    data[34],
+                    int.from_bytes(data[7:9], "big"),
+                    data[16],
+                    self.data.get("pump_type"),
+                    self._neo_pump_fuel_rate(),
                 )
                 if not self.is_warm_drive_controller:
                     self._handle_legacy_dz06_neo_status(data)
                     return
                 run_type = data[34]
-                fire_temperature = self._dz06_neo_display_temperature(
-                    int.from_bytes(data[18:20], "big", signed=True)
-                )
+                fire_temperature = self._dz06_neo_display_temperature(int.from_bytes(data[18:20], "big", signed=True))
                 hot_water_temperature = self._dz06_neo_display_temperature(
                     int.from_bytes(data[20:22], "big", signed=True)
                 )
-                water_temperature = self._dz06_neo_display_temperature(
-                    int.from_bytes(data[22:24], "big", signed=True)
+                water_temperature = self._dz06_neo_display_temperature(int.from_bytes(data[22:24], "big", signed=True))
+                self.data.update(
+                    {
+                        "connected": True,
+                        "supply_voltage": int.from_bytes(data[5:7], "big") / 10.0,
+                        "error_code": (data[4] - 1) if data[4] > 1 else data[4],
+                        "motor_speed": int.from_bytes(data[7:9], "big"),
+                        "fire_temperature": fire_temperature,
+                        "hot_water_temperature": hot_water_temperature,
+                        "water_temperature": water_temperature,
+                        "set_temp": self._dz06_neo_display_temperature(data[15]),
+                        "cab_temperature": self._dz06_neo_display_temperature(
+                            int.from_bytes(data[35:36], "big", signed=True)
+                        ),
+                        "altitude": int.from_bytes(data[32:34], "big"),
+                        "neo_run_type": run_type,
+                    }
                 )
-                self.data.update({
-                    "connected": True,
-                    "supply_voltage": int.from_bytes(data[5:7], "big") / 10.0,
-                    "error_code": (data[4] - 1) if data[4] > 1 else data[4],
-                    "motor_speed": int.from_bytes(data[7:9], "big"),
-                    "fire_temperature": fire_temperature,
-                    "hot_water_temperature": hot_water_temperature,
-                    "water_temperature": water_temperature,
-                    "set_temp": self._dz06_neo_display_temperature(data[15]),
-                    "cab_temperature": self._dz06_neo_display_temperature(
-                        int.from_bytes(data[35:36], "big", signed=True)
-                    ),
-                    "altitude": int.from_bytes(data[32:34], "big"),
-                    "neo_run_type": run_type,
-                })
                 self._neo_poll_native = (run_type, data[15], int.from_bytes(data[32:34], "big"))
                 raw_state = data[3]
                 self.data["neo_raw_state"] = raw_state
@@ -3180,11 +3208,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return
 
         # Log ALL received data for debugging
-        self._logger.info(
-            "📩 Received BLE data (%d bytes): %s",
-            len(data),
-            self._packet_for_log(data)
-        )
+        self._logger.info("📩 Received BLE data (%d bytes): %s", len(data), self._packet_for_log(data))
         try:
             self._parse_response(data)
         except Exception as err:
@@ -3232,9 +3256,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._burnoff.observe_status()
         self._burnoff.schedule_abort_if_ecu_stopped()
 
-    def _detect_protocol(
-        self, data: bytearray, header: int
-    ) -> tuple[HeaterProtocol | None, bytearray | None]:
+    def _detect_protocol(self, data: bytearray, header: int) -> tuple[HeaterProtocol | None, bytearray | None]:
         """Detect protocol from BLE data and return (protocol, data_to_parse).
 
         For encrypted protocols, data_to_parse is already decrypted.
@@ -3328,19 +3350,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self._logger.debug("AA77 received (%d bytes)", len(data))
             # Enable V2.1 encrypted mode on CBFF protocol AND switch to it
             cbff_protocol = self._protocols.get(6)
-            if cbff_protocol and hasattr(cbff_protocol, 'set_v21_mode'):
+            if cbff_protocol and hasattr(cbff_protocol, "set_v21_mode"):
                 if not cbff_protocol.v21_mode:
                     self._logger.info(
-                        "🔐 Sunster V2.1 mode detected (AA77 beacon). "
-                        "Switching to CBFF encrypted protocol (mode 6)."
+                        "🔐 Sunster V2.1 mode detected (AA77 beacon). Switching to CBFF encrypted protocol (mode 6)."
                     )
                     cbff_protocol.set_v21_mode(True)
                 # CRITICAL: Switch protocol mode to CBFF so commands are encrypted
                 if self._protocol_mode != 6:
-                    self._logger.info(
-                        "📡 Protocol switch: %d -> 6 (CBFF/Sunster V2.1)",
-                        self._protocol_mode
-                    )
+                    self._logger.info("📡 Protocol switch: %d -> 6 (CBFF/Sunster V2.1)", self._protocol_mode)
                     self._protocol_mode = 6
                     self._protocol = cbff_protocol
                 self._queue_v21_handshake(cbff_protocol)
@@ -3365,9 +3383,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Detect protocol and get data to parse (may be decrypted)
         protocol, parse_data = self._detect_protocol(data, header)
         if not protocol:
-            self._logger.warning(
-                "Unknown protocol, length: %d, header: 0x%04X", len(data), header
-            )
+            self._logger.warning("Unknown protocol, length: %d, header: 0x%04X", len(data), header)
             return
 
         if isinstance(protocol, ProtocolCBFF):
@@ -3443,13 +3459,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 supports_co = variant in (HcaloryVariant.MVP2_2, HcaloryVariant.MVP2_3) and co_ppm != 0xFFFF
                 parsed["supports_co_sensor"] = supports_co
                 parsed["co_ppm"] = co_ppm if supports_co else None
-            discovery = bluetooth.async_last_service_info(
-                self.hass, self.address, connectable=True
-            )
+            discovery = bluetooth.async_last_service_info(self.hass, self.address, connectable=True)
             if discovery:
-                self._hcalory_error_extended = uses_extended_error_codes(
-                    variant, discovery.manufacturer_data
-                )
+                self._hcalory_error_extended = uses_extended_error_codes(variant, discovery.manufacturer_data)
             parsed["hcalory_error_extended"] = (
                 getattr(self, "_hcalory_error_extended", False)
                 or getattr(self, "_hcalory_variant", None) == HcaloryVariant.MVP3_3
@@ -3461,11 +3473,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "CBFF data decrypted successfully (device_sn=%s)",
                 self.address.replace(":", "").upper(),
             )
-            if (
-                isinstance(protocol, ProtocolCBFF)
-                and not protocol.v21_mode
-                and protocol.is_feaa_frame(data)
-            ):
+            if isinstance(protocol, ProtocolCBFF) and not protocol.v21_mode and protocol.is_feaa_frame(data):
                 protocol.set_v21_mode(True)
                 self._protocol_mode = protocol.protocol_mode
                 self._protocol = protocol
@@ -3478,7 +3486,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 "CBFF data appears encrypted or corrupt (protocol_version=%s, "
                 "raw=%s). Sensor values discarded — only connection state kept. "
                 "Please report this on GitHub Issue #24 with your heater model.",
-                proto_ver, self._packet_for_log(data),
+                proto_ver,
+                self._packet_for_log(data),
             )
 
             return  # Corrupt/decryption-failed bytes are not a fresh status.
@@ -3496,10 +3505,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         if isinstance(protocol, ProtocolHeatGenie):
             pending_button = self._heatgenie_pending_button
-            if pending_button is not None and (
-                parsed.get("heatgenie_last_button"),
-                parsed.get("heatgenie_last_button_nonce"),
-            ) != pending_button:
+            if (
+                pending_button is not None
+                and (
+                    parsed.get("heatgenie_last_button"),
+                    parsed.get("heatgenie_last_button_nonce"),
+                )
+                != pending_button
+            ):
                 self._logger.debug(
                     "Deferring HeatGenie report with stale button echo %s while awaiting %s",
                     (parsed.get("heatgenie_last_button"), parsed.get("heatgenie_last_button_nonce")),
@@ -3514,8 +3527,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Fault metadata belongs to this report, not a formerly selected family.
         if "error_code" in parsed:
             for field in (
-                "error_family", "error_code_raw", "error_display_raw",
-                "error_detail_raw", "hcalory_error_extended",
+                "error_family",
+                "error_code_raw",
+                "error_display_raw",
+                "error_detail_raw",
+                "hcalory_error_extended",
             ):
                 self.data.pop(field, None)
         if isinstance(protocol, ProtocolCBFF) and "remain_run_time" not in parsed:
@@ -3539,7 +3555,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self.data["set_temp"] = max(32, min(104, parsed["set_temp"]))
             self._logger.debug(
                 "Hcalory Fahrenheit mode: temps in native °F (case=%s, cab=%s, set=%s)",
-                parsed.get("case_temperature"), parsed.get("cab_temperature"), parsed.get("set_temp")
+                parsed.get("case_temperature"),
+                parsed.get("cab_temperature"),
+                parsed.get("set_temp"),
             )
 
         # Hcalory set_value memory: restore last known values when heater is OFF
@@ -3552,7 +3570,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self.data["set_level"] = self._hcalory_last_set_level
             self._logger.debug(
                 "Hcalory OFF: restored set_temp=%s, set_level=%s",
-                self._hcalory_last_set_temp, self._hcalory_last_set_level
+                self._hcalory_last_set_temp,
+                self._hcalory_last_set_level,
             )
         elif self._protocol_mode == 7 and not parsed.get("hcalory_set_value_none"):
             # Heater is ON - remember current values
@@ -3562,7 +3581,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._hcalory_last_set_level = parsed["set_level"]
             self._logger.debug(
                 "Hcalory ON: remembered set_temp=%s, set_level=%s",
-                self._hcalory_last_set_temp, self._hcalory_last_set_level
+                self._hcalory_last_set_temp,
+                self._hcalory_last_set_level,
             )
 
         # Update coordinator state from parsed data
@@ -3581,7 +3601,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             elif self._force_temp_unit == FORCE_TEMP_UNIT_FAHRENHEIT:
                 self._heater_uses_fahrenheit = True
             else:
-                self._heater_uses_fahrenheit = (parsed["temp_unit"] == 1)
+                self._heater_uses_fahrenheit = parsed["temp_unit"] == 1
             if previous_fahrenheit != self._heater_uses_fahrenheit and "set_temp" not in parsed:
                 cached_target = self.data.get("set_temp")
                 if isinstance(cached_target, (int, float)):
@@ -3609,10 +3629,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         # Log protocol change
         if old_mode != self._protocol_mode:
-            self._logger.info(
-                "Protocol mode changed: %d -> %d (%s)",
-                old_mode, self._protocol_mode, protocol.name
-            )
+            self._logger.info("Protocol mode changed: %d -> %d (%s)", old_mode, self._protocol_mode, protocol.name)
 
         # Soot/pending from this parse, then sync any live cycle with ECU cooldown.
         self._burnoff.observe_status()
@@ -3649,9 +3666,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Example: reported=18°C, heater_offset=-2°C → raw_sensor=18-(-2)=20°C
         heater_offset = self.data.get("heater_offset")
         delta_scale = 1.8 if self._heater_uses_fahrenheit else 1.0
-        raw_sensor_temp = (
-            reported_temp - heater_offset * delta_scale if heater_offset is not None else None
-        )
+        raw_sensor_temp = reported_temp - heater_offset * delta_scale if heater_offset is not None else None
         self.data["cab_temperature_raw"] = raw_sensor_temp
 
         # Get configured manual offset (default to 0.0 if not set)
@@ -3672,8 +3687,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             self.data["cab_temperature"] = calibrated_temp
 
             self._logger.debug(
-                "Applied HA display offset: reported=%s°C, ha_offset=%s°C, display=%s°C, raw_sensor=%s°C (heater_offset=%s°C)",
-                reported_temp, manual_offset, calibrated_temp, raw_sensor_temp, heater_offset
+                "Applied HA display offset: reported=%s°C, ha_offset=%s°C, display=%s°C, "
+                "raw_sensor=%s°C (heater_offset=%s°C)",
+                reported_temp,
+                manual_offset,
+                calibrated_temp,
+                raw_sensor_temp,
+                heater_offset,
             )
 
         # Note: heater_offset is now read from byte 34 of the response,
@@ -3745,9 +3765,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         - Retry: Up to max_retries attempts if timeout or auth_byte != 0x01
         - Result byte check: Byte 17 is 0x01 for successful authentication
         """
-        if not (self._protocol and
-                hasattr(self._protocol, 'needs_password_handshake') and
-                self._protocol.needs_password_handshake):
+        if not (
+            self._protocol
+            and hasattr(self._protocol, "needs_password_handshake")
+            and self._protocol.needs_password_handshake
+        ):
             return True  # Not needed for this protocol
 
         password_packet = self._protocol.build_password_handshake(self._passkey)
@@ -3755,10 +3777,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         for attempt in range(1, max_retries + 1):
             try:
-                self._logger.info(
-                    "Sending Hcalory authentication (attempt %d/%d)",
-                    attempt, max_retries
-                )
+                self._logger.info("Sending Hcalory authentication (attempt %d/%d)", attempt, max_retries)
 
                 # Clear notification buffer before sending password
                 self._hcalory_auth_response = None
@@ -3785,11 +3804,18 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             # The Hcalory app parses four PIN digits at 13-16 and
                             # the authentication result at byte 17.
                             auth_byte = self._hcalory_auth_response[17]
-                            auth_status = "authenticated ✅" if auth_byte == 0x01 else "unauthenticated ❌" if auth_byte == 0x00 else f"unknown (0x{auth_byte:02X})"
+                            auth_status = (
+                                "authenticated ✅"
+                                if auth_byte == 0x01
+                                else "unauthenticated ❌"
+                                if auth_byte == 0x00
+                                else f"unknown (0x{auth_byte:02X})"
+                            )
 
                             self._logger.info(
                                 "✅ MVP2 password handshake ACK received after %.2fs - Status: %s",
-                                i * 0.05, auth_status
+                                i * 0.05,
+                                auth_status,
                             )
                             handshake_received = True
                             break
@@ -3804,12 +3830,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 if not handshake_received:
                     self._logger.warning(
                         "⚠️ MVP2 password handshake timeout after %.2fs (attempt %d/%d)",
-                        handshake_timeout, attempt, max_retries
+                        handshake_timeout,
+                        attempt,
+                        max_retries,
                     )
                 elif auth_byte != 0x01:
                     self._logger.warning(
                         "⚠️ MVP2 authentication failed: auth_byte=0x%02X (attempt %d/%d)",
-                        auth_byte if auth_byte is not None else 0xFF, attempt, max_retries
+                        auth_byte if auth_byte is not None else 0xFF,
+                        attempt,
+                        max_retries,
                     )
 
                 # Wait a bit before retry (except on last attempt)
@@ -3818,8 +3848,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
             except Exception as err:
                 self._logger.warning(
-                    "⚠️ MVP2 password handshake exception (attempt %d/%d): %s",
-                    attempt, max_retries, err
+                    "⚠️ MVP2 password handshake exception (attempt %d/%d): %s", attempt, max_retries, err
                 )
                 if attempt < max_retries:
                     await asyncio.sleep(0.1)
@@ -3843,9 +3872,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._v21_handshake_event.clear()
         self._v21_handshake_authenticated = None
         self._logger.debug("Sending Sunster V2.1 handshake")
-        self._v21_handshake_task = self.create_background_task(
-            self._send_v21_handshake(handshake_pkt)
-        )
+        self._v21_handshake_task = self.create_background_task(self._send_v21_handshake(handshake_pkt))
 
     async def _send_v21_handshake(self, packet: bytearray) -> None:
         """Send Sunster V2.1 handshake packet asynchronously."""
@@ -3863,7 +3890,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             raise BleakError("Sunster V2.1 handshake could not be sent")
         try:
             await asyncio.wait_for(self._v21_handshake_event.wait(), timeout=5.0)
-        except asyncio.TimeoutError as err:
+        except TimeoutError as err:
             raise BleakError("Sunster V2.1 handshake timed out") from err
         if not self._v21_handshake_sent:
             raise BleakError("Sunster V2.1 handshake could not be sent")
@@ -3907,15 +3934,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             write_char = self._hcalory_write_char
             char_uuid = write_char.uuid
             protocol_name = "Hcalory"
-        elif self._abba_write_char and (
-            self._is_abba_device or self._protocol_mode == PROTOCOL_MODE_FDIK
-        ):
+        elif self._abba_write_char and (self._is_abba_device or self._protocol_mode == PROTOCOL_MODE_FDIK):
             write_char = self._abba_write_char
             char_uuid = write_char.uuid
             protocol_name = (
-                "FDIK"
-                if self._protocol_mode == PROTOCOL_MODE_FDIK or packet == ProtocolFDIK.STATUS_REQUEST
-                else "ABBA"
+                "FDIK" if self._protocol_mode == PROTOCOL_MODE_FDIK or packet == ProtocolFDIK.STATUS_REQUEST else "ABBA"
             )
         else:
             write_char = self._characteristic
@@ -3926,15 +3949,16 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # Honor acknowledged-only ABBA writers, including the legacy status
         # probe while FFF0 identity is still undecided.
         abba_write = (
-            (packet[:2] == b"\xba\xab" or self._protocol_mode == PROTOCOL_MODE_FDIK or packet == ProtocolFDIK.STATUS_REQUEST)
-            and (
-                char_uuid.lower() == ABBA_WRITE_UUID.lower()
-                or getattr(self, "_abba_split_ffe0", False)
-                or (
-                    self._is_abba_device
-                    and char_uuid.lower() == CHARACTERISTIC_UUID
-                    and (self._active_char_uuid or "").lower() == SERVICE_UUID
-                )
+            packet[:2] == b"\xba\xab"
+            or self._protocol_mode == PROTOCOL_MODE_FDIK
+            or packet == ProtocolFDIK.STATUS_REQUEST
+        ) and (
+            char_uuid.lower() == ABBA_WRITE_UUID.lower()
+            or getattr(self, "_abba_split_ffe0", False)
+            or (
+                self._is_abba_device
+                and char_uuid.lower() == CHARACTERISTIC_UUID
+                and (self._active_char_uuid or "").lower() == SERVICE_UUID
             )
         )
         hybrid_hcalory_write = (
@@ -3971,14 +3995,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self.is_dz06_neo:
             self._logger.debug(
                 "Neo TX char=%s response=%s bytes=%d packet=%s",
-                char_uuid, response, len(packet), self._packet_for_log(packet),
+                char_uuid,
+                response,
+                len(packet),
+                self._packet_for_log(packet),
             )
         async with asyncio.timeout(20):
             await self._client.write_gatt_char(write_char, packet, response=response)
-        self._logger.debug(
-            "Sent %d bytes to %s (char %s)",
-            len(packet), protocol_name, char_uuid[-4:]
-        )
+        self._logger.debug("Sent %d bytes to %s (char %s)", len(packet), protocol_name, char_uuid[-4:])
 
     def _looks_like_fdik(self) -> bool:
         """Use the captured advertisement as a probe hint only."""
@@ -4008,7 +4032,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             and {"write", "write-without-response"}.intersection(write_char.properties)
         )
 
-    async def _probe_fdik_status(self, timeout: float = 2.0, *, require_bd: bool = True) -> bool:
+    async def _probe_fdik_status(
+        self, timeout: float = 2.0, *, require_bd: bool = True, require_dd: bool = False
+    ) -> bool:
         """Request status. Discovery and power decisions require fresh BD."""
         if not self._has_fdik_transport():
             return False
@@ -4016,7 +4042,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._fdik_probe_active = True
         try:
             async with asyncio.timeout(timeout):
-                for _ in range(2 if require_bd else 1):
+                for _ in range(2 if require_bd or require_dd else 1):
                     self._notification_data = None
                     self._fdik_poll_reply = None
                     await self._write_gatt(ProtocolFDIK.STATUS_REQUEST)
@@ -4026,7 +4052,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         await asyncio.sleep(0.05)
                     if self._fdik_poll_reply is None:
                         return False
-                    if not require_bd or self._fdik_poll_reply == 0xBD:
+                    if require_dd:
+                        if self._fdik_session_verified and self._fdik_poll_reply == 0xDD:
+                            return True
+                    elif not require_bd or self._fdik_poll_reply == 0xBD:
                         return True
         except (BleakError, TimeoutError) as err:
             self._logger.debug("FDIK status probe failed: %s", err)
@@ -4090,6 +4119,26 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return await self._probe_fdik_status(require_bd=False)
             if not self._fdik_session_verified:
                 return False
+            expected = {}
+            if command in (2, 5):
+                if not await self._probe_fdik_status(require_bd=False, require_dd=True):
+                    return False
+                mode = self.data.get("running_mode")
+                if command == 2:
+                    expected = {"running_mode": argument}
+                    if mode == argument:
+                        return True
+                else:
+                    key = "set_level" if mode == RUNNING_MODE_LEVEL else "fdik_target_temperature"
+                    value = self.data.get(key)
+                    if not isinstance(value, int):
+                        return False
+                    target = value + argument
+                    if mode == RUNNING_MODE_LEVEL:
+                        target = max(1, min(6, target))
+                    expected = {"running_mode": mode, key: target}
+                    if target == value:
+                        return True
             if command == 3:
                 if not await self._probe_fdik_status():
                     return False
@@ -4108,8 +4157,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if command != 3:
             # Give the immediate command echo time to arrive before soliciting status.
             await asyncio.sleep(0.25)
-            await self._probe_fdik_status(require_bd=False)
-            return True
+            for _ in range(3):
+                if await self._probe_fdik_status(require_bd=False, require_dd=True) and all(
+                    self.data.get(key) == value for key, value in expected.items()
+                ):
+                    return True
+                await asyncio.sleep(0.25)
+            return False
 
         # Poll only for status after a toggle. Repeating the toggle could
         # reverse an operation that succeeded but reported late.
@@ -4142,21 +4196,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     @staticmethod
     def _abba_time_value(now: datetime) -> int:
         """Encode AirHeaterCC's raw local time and JavaScript weekday."""
-        return (
-            (now.hour << 24)
-            | (now.minute << 16)
-            | (now.second << 8)
-            | ((now.weekday() + 1) % 7)
-        )
+        return (now.hour << 24) | (now.minute << 16) | (now.second << 8) | ((now.weekday() + 1) % 7)
 
     async def _initialize_abba_session(self) -> bool:
         """Send the APK's clock/status sequence before requiring telemetry."""
         protocol = self._protocols[5]
         self._notification_data = None
         try:
-            await self._write_gatt(
-                protocol.build_command(10, self._abba_time_value(dt_util.now()), self._passkey)
-            )
+            await self._write_gatt(protocol.build_command(10, self._abba_time_value(dt_util.now()), self._passkey))
             await asyncio.sleep(0.5)
             # A delayed native Hcalory reply may resolve the candidate while
             # the clock write is in flight. Do not continue the ABBA sequence.
@@ -4190,13 +4237,50 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self._is_heatgenie_device:
             return
         try:
-            if self._client and (self._characteristic or self._abba_write_char or self._hcalory_write_char or self._heatgenie_write_char):
+            if self._client and (
+                self._characteristic or self._abba_write_char or self._hcalory_write_char or self._heatgenie_write_char
+            ):
                 packet = self._build_command_packet(1)
                 await self._write_gatt(packet)
                 await asyncio.sleep(0.5)
                 self._logger.debug("Wake-up ping sent")
         except Exception as err:
             self._logger.debug("Wake-up ping failed (non-critical): %s", err)
+
+    def _aa_reply_confirms_value(self, reply: bytes | bytearray, command: int, argument: int) -> bool:
+        """Check AirHeaterBLE Kc/Yc status fields, independently of the echoed opcode."""
+        extended = self._protocol_mode in (2, 4)
+        minimum = 48 if extended else 18 if self._protocol_mode == 1 else 20
+        if len(reply) < minimum:
+            return False
+        if command == 2:
+            return reply[8] == argument
+        if command == 3:
+            # The app treats raw states 1/2/3 as active on extended boards.
+            active = reply[3] in ((1, 2, 3) if extended else (1, 2))
+            return active if argument == 1 else reply[3] == 0
+        if command == 4:
+            index = 10 if extended and reply[8] == RUNNING_MODE_LEVEL else 9
+            return reply[index] == argument
+        if extended:
+            fields = {
+                11: (reply[21] << 8) | reply[22],
+                12: (reply[23] << 8) | reply[24],
+                13: reply[25],
+                14: reply[26] & 15,
+                15: reply[27] & 15,
+                16: reply[28],
+                17: reply[29],
+                18: reply[31],
+                19: reply[30] & 15,
+                20: reply[34],
+                21: reply[36],
+            }
+            if command in fields:
+                return fields[command] == (argument & 255 if command == 20 else argument)
+        # Clock writes have a separate deferred readback check; legacy settings
+        # without a field in Kc cannot be verified from a fabricated field.
+        return True
 
     def _build_command_packet(self, command: int, argument: int = 0) -> bytearray:
         """Build command packet for the heater.
@@ -4246,9 +4330,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         packet.extend(VevorHeaterCoordinator._modbus_crc16(packet))
         return packet
 
-    def _warm_drive_config_packet(
-        self, overrides: dict[int, int]
-    ) -> bytearray | None:
+    def _warm_drive_config_packet(self, overrides: dict[int, int]) -> bytearray | None:
         """Build the APK-defined 0x26 write from the cached 5C16 configuration."""
         config = self._warm_drive_board_config
         if config is None or len(config) < 17:
@@ -4303,15 +4385,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     confirmed = await self._send_dz06_neo_configuration()
                 except Exception as err:
                     self._warm_drive_board_config = None
-                    self._logger.warning(
-                        "Warm Drive %s confirmation read failed: %s", action, err
-                    )
+                    self._logger.warning("Warm Drive %s confirmation read failed: %s", action, err)
                     return False
                 if not confirmed:
                     self._warm_drive_board_config = None
-                    self._logger.warning(
-                        "Warm Drive %s write sent but 5C16 confirmation failed", action
-                    )
+                    self._logger.warning("Warm Drive %s write sent but 5C16 confirmation failed", action)
                     return False
                 config = self._warm_drive_board_config
                 if config is None or any(config[index] != value for index, value in overrides.items()):
@@ -4325,9 +4403,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         await self.async_request_refresh()
         return True
 
-    def _neo_control_settings(
-        self, use_startup_defaults: bool = False
-    ) -> tuple[int, int, int] | None:
+    def _neo_control_settings(self, use_startup_defaults: bool = False) -> tuple[int, int, int] | None:
         """Return controller settings required for a Neo packet."""
         if use_startup_defaults:
             run_type = self.data.get("neo_run_type", 1)
@@ -4382,9 +4458,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return None
         return run_type, target, altitude
 
-    async def _async_set_dz06_neo_control(
-        self, run_type: int, target: int, altitude: int
-    ) -> bool:
+    async def _async_set_dz06_neo_control(self, run_type: int, target: int, altitude: int) -> bool:
         # Send Neo's app-backed control packet and await its matching status.
         minimum = self.data.get("neo_min_target")
         maximum = self.data.get("neo_max_target")
@@ -4393,11 +4467,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             maximum = int(maximum) if maximum is not None else 36
         except (TypeError, ValueError):
             return False
-        if (
-            run_type not in (1, 2)
-            or not minimum <= target <= maximum
-            or not 0 <= altitude <= 0xFFFF
-        ):
+        if run_type not in (1, 2) or not minimum <= target <= maximum or not 0 <= altitude <= 0xFFFF:
             return False
         self._notification_data = None
         try:
@@ -4516,9 +4586,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # Keep the app's one-second spacing even if an optional reply is lost.
             loop = asyncio.get_running_loop()
             start = loop.time()
-            for offset, read in enumerate(
-                (self._send_dz06_neo_configuration, self._send_dz06_neo_board_info), 1
-            ):
+            for offset, read in enumerate((self._send_dz06_neo_configuration, self._send_dz06_neo_board_info), 1):
                 await asyncio.sleep(max(0.0, start + offset - loop.time()))
                 try:
                     async with asyncio.timeout(1.0):
@@ -4601,14 +4669,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     except Exception as err:
                         self._logger.warning("CBFF settings transaction failed: %s", err)
                         return False
-                return await self._send_command_unlocked(
-                    command, argument, timeout, max_retries
-                )
+                return await self._send_command_unlocked(command, argument, timeout, max_retries)
         if self._protocol_mode == 8:
             async with self._heatgenie_command_lock:
-                return await self._send_command_unlocked(
-                    command, argument, timeout, max_retries
-                )
+                return await self._send_command_unlocked(command, argument, timeout, max_retries)
         async with self._command_lock:
             return await self._send_command_unlocked(command, argument, timeout, max_retries)
 
@@ -4644,9 +4708,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return self.data.get("temp_unit") == argument
         return True
 
-    async def _send_heatgenie_command(
-        self, command: int, argument: int, timeout: float
-    ) -> bool:
+    async def _send_heatgenie_command(self, command: int, argument: int, timeout: float) -> bool:
         """Write one HeatGenie command and confirm it from an F2 report."""
         if self.data.get("heatgenie_raw_state") == ProtocolHeatGenie.PRIMING_STATE and (
             command == 2 or (command == 3 and argument)
@@ -4677,14 +4739,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         packet = self._build_command_packet(command, wire_argument)
         self._notification_data = None
         self._heatgenie_status_event.clear()
-        expected_button = (
-            (packet[3], packet[4]) if packet[2] == ProtocolHeatGenie._COMMAND_BUTTON else None
-        )
+        expected_button = (packet[3], packet[4]) if packet[2] == ProtocolHeatGenie._COMMAND_BUTTON else None
         self._heatgenie_pending_button = expected_button
         self._heatgenie_acknowledged_button = None
         self._logger.info(
             "Sending HeatGenie command: %s (cmd=%d, arg=%d)",
-            self._packet_for_log(packet), command, argument,
+            self._packet_for_log(packet),
+            command,
+            argument,
         )
         previous_status = self._heatgenie_last_status_at
         try:
@@ -4697,8 +4759,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     self._logger.info(
-                        "HeatGenie command was not confirmed by an F2 report "
-                        "(cmd=%d, arg=%d)", command, argument,
+                        "HeatGenie command was not confirmed by an F2 report (cmd=%d, arg=%d)",
+                        command,
+                        argument,
                     )
                     return False
                 if not await self._wait_for_heatgenie_status(remaining):
@@ -4812,13 +4875,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
                 if not self.fuel_priming_mode:
                     return standby()
-                if self.data.get("pump_active") is not False:
-                    if not await self._confirm_heatgenie_priming(
-                        client,
-                        lambda: standby() or (self.fuel_priming_mode and self.data.get("pump_active") is False),
-                        protocol.build_fuel_priming_button(start=False),
-                    ):
-                        return False
+                if self.data.get("pump_active") is not False and not await self._confirm_heatgenie_priming(
+                    client,
+                    lambda: standby() or (self.fuel_priming_mode and self.data.get("pump_active") is False),
+                    protocol.build_fuel_priming_button(start=False),
+                ):
+                    return False
                 if standby():
                     return True
                 # The app's manual-pump mode exit is the normal Off button.
@@ -4858,9 +4920,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return True
         return False
 
-    async def _send_cbff_setting_unlocked(
-        self, command: int, argument: int, timeout: float, max_retries: int
-    ) -> bool:
+    async def _send_cbff_setting_unlocked(self, command: int, argument: int, timeout: float, max_retries: int) -> bool:
         """Keep read/modify/write/readback within the FEAA transaction lock."""
         protocol = self._protocol
         if not isinstance(protocol, ProtocolCBFF):
@@ -4910,7 +4970,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                     self._notification_data = None
         return False
 
-    async def _send_command_unlocked(self, command: int, argument: int, timeout: float = 5.0, max_retries: int = 1) -> bool:
+    async def _send_command_unlocked(
+        self, command: int, argument: int, timeout: float = 5.0, max_retries: int = 1
+    ) -> bool:
         """Send command to heater with retry logic (@Xev optimizations, issue #34).
 
         Args:
@@ -4935,16 +4997,12 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 max_retries = 3  # Retry up to 3 times for stability
         if not self._client or not self._client.is_connected:
             self._logger.info(
-                "Cannot send command: heater not connected. "
-                "The integration will attempt to reconnect automatically."
+                "Cannot send command: heater not connected. The integration will attempt to reconnect automatically."
             )
             return False
 
         if not self._characteristic:
-            self._logger.error(
-                "Cannot send command: BLE characteristic not found. "
-                "Try reloading the integration."
-            )
+            self._logger.error("Cannot send command: BLE characteristic not found. Try reloading the integration.")
             return False
 
         if self._protocol_mode == PROTOCOL_MODE_FDIK:
@@ -4983,15 +5041,17 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
 
         # For Hcalory MVP2: send password handshake if not yet done
-        if (self._protocol and
-            hasattr(self._protocol, 'needs_password_handshake') and
-            self._protocol.needs_password_handshake):
+        if (
+            self._protocol
+            and hasattr(self._protocol, "needs_password_handshake")
+            and self._protocol.needs_password_handshake
+        ):
             # Use optimized handshake with retry (@Xev: 0.3s timeout, 3 retries)
             auth_success = await self._async_password_handshake(max_retries=3)
 
             if not auth_success:
-                self._logger.warning("⚠️ MVP2 authentication failed after retries, but continuing anyway")
-                # Continue anyway - some devices might not require it
+                self._logger.warning("MVP2 command refused: password authentication failed")
+                return False
 
         status_mode = self._protocol_mode if command == 1 and (
             self.release_between_polls or getattr(self, "_configuration_probe", False)
@@ -5020,12 +5080,22 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if max_retries > 1:
                 self._logger.info(
                     "📤 Sending command (attempt %d/%d): %s (cmd=%d, arg=%d, protocol=%d, timeout=%.1fs)",
-                    attempt, max_retries, self._packet_for_log(packet), command, argument, self._protocol_mode, timeout
+                    attempt,
+                    max_retries,
+                    self._packet_for_log(packet),
+                    command,
+                    argument,
+                    self._protocol_mode,
+                    timeout,
                 )
             else:
                 self._logger.info(
                     "📤 Sending command: %s (cmd=%d, arg=%d, protocol=%d, len=%d)",
-                    self._packet_for_log(packet), command, argument, self._protocol_mode, len(packet)
+                    self._packet_for_log(packet),
+                    command,
+                    argument,
+                    self._protocol_mode,
+                    len(packet),
                 )
 
             try:
@@ -5059,9 +5129,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                                 self._notification_data = None
                                 continue
                         if (
-                            self._protocol_mode == 5 and command in (0, 1, 3)
-                            and (len(self._notification_data) < 21
-                                 or self._notification_data[:4] != b"\xab\xba\x11\xcc")
+                            self._protocol_mode == 5
+                            and command in (0, 1, 3)
+                            and (
+                                len(self._notification_data) < 21 or self._notification_data[:4] != b"\xab\xba\x11\xcc"
+                            )
                         ):
                             self._notification_data = None
                             continue
@@ -5069,7 +5141,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                             reply = self._notification_data
                             if self._protocol_mode in (2, 4) and len(reply) == 48:
                                 reply = _decrypt_data(reply)
-                            if len(reply) < 3 or reply[2] != command:
+                            if (
+                                len(reply) < 3
+                                or reply[2] != command
+                                or not self._aa_reply_confirms_value(reply, command, argument)
+                            ):
                                 self._notification_data = None
                                 continue
                         if self._protocol_mode == 6 and isinstance(self._protocol, ProtocolCBFF):
@@ -5092,9 +5168,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         if self._protocol_mode == 5 and command == 3:
                             running = self.data.get("running_state")
                             cooling = self.data.get("running_step") == RUNNING_STEP_COOLDOWN
-                            if self._notification_data[4] not in ABBA_STATUS_MAP or (
-                                argument and (running != 1 or cooling)
-                            ) or (not argument and running != 0 and not cooling):
+                            if (
+                                self._notification_data[4] not in ABBA_STATUS_MAP
+                                or (argument and (running != 1 or cooling))
+                                or (not argument and running != 0 and not cooling)
+                            ):
                                 self._notification_data = None
                                 continue
                         if (
@@ -5104,22 +5182,23 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         ):
                             self._logger.debug(
                                 "ABBA mode %d not confirmed; controller still reports %s",
-                                argument, self.data.get("running_mode"),
+                                argument,
+                                self.data.get("running_mode"),
                             )
                             self._notification_data = None
                             continue
                         self._logger.info(
                             "✅ Received response after %.2fs (protocol=%d%s)",
-                            i * 0.05, self._protocol_mode,
-                            f", attempt {attempt}/{max_retries}" if max_retries > 1 else ""
+                            i * 0.05,
+                            self._protocol_mode,
+                            f", attempt {attempt}/{max_retries}" if max_retries > 1 else "",
                         )
                         return True
 
                 # No response received - retry or fail
                 if attempt < max_retries:
                     self._logger.warning(
-                        "⚠️ No response after %.1fs, retrying (%d/%d)...",
-                        timeout, attempt, max_retries
+                        "⚠️ No response after %.1fs, retrying (%d/%d)...", timeout, attempt, max_retries
                     )
                     await asyncio.sleep(0.1)  # Brief pause before retry
                 else:
@@ -5129,8 +5208,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             except Exception as err:
                 if attempt < max_retries:
                     self._logger.warning(
-                        "⚠️ Error sending command (attempt %d/%d): %s - Retrying...",
-                        attempt, max_retries, err
+                        "⚠️ Error sending command (attempt %d/%d): %s - Retrying...", attempt, max_retries, err
                     )
                     await asyncio.sleep(0.1)  # Brief pause before retry
                 else:
@@ -5145,19 +5223,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     @property
     def burnoff_enabled(self) -> bool:
         """Return whether automatic burn-off (in-run and dirty Off) is enabled."""
-        return bool(
-            self.config_entry.data.get(CONF_BURNOFF_ENABLED, DEFAULT_BURNOFF_ENABLED)
-        )
+        return bool(self.config_entry.data.get(CONF_BURNOFF_ENABLED, DEFAULT_BURNOFF_ENABLED))
 
     @property
     def burnoff_duration_minutes(self) -> int:
         """Return configured burn-off duration in minutes."""
         try:
-            value = int(
-                self.config_entry.data.get(
-                    CONF_BURNOFF_DURATION, DEFAULT_BURNOFF_DURATION
-                )
-            )
+            value = int(self.config_entry.data.get(CONF_BURNOFF_DURATION, DEFAULT_BURNOFF_DURATION))
         except (TypeError, ValueError):
             value = DEFAULT_BURNOFF_DURATION
         return max(MIN_BURNOFF_DURATION, min(MAX_BURNOFF_DURATION, value))
@@ -5166,11 +5238,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def burnoff_after_cycles(self) -> int:
         """Return in-run burn-off cycle threshold (0 = disabled)."""
         try:
-            value = int(
-                self.config_entry.data.get(
-                    CONF_BURNOFF_AFTER_CYCLES, DEFAULT_BURNOFF_AFTER_CYCLES
-                )
-            )
+            value = int(self.config_entry.data.get(CONF_BURNOFF_AFTER_CYCLES, DEFAULT_BURNOFF_AFTER_CYCLES))
         except (TypeError, ValueError):
             value = DEFAULT_BURNOFF_AFTER_CYCLES
         return max(MIN_BURNOFF_AFTER_CYCLES, min(MAX_BURNOFF_AFTER_CYCLES, value))
@@ -5179,11 +5247,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
     def burnoff_after_hours(self) -> int:
         """Return in-run burn-off hours threshold (0 = disabled)."""
         try:
-            value = int(
-                self.config_entry.data.get(
-                    CONF_BURNOFF_AFTER_HOURS, DEFAULT_BURNOFF_AFTER_HOURS
-                )
-            )
+            value = int(self.config_entry.data.get(CONF_BURNOFF_AFTER_HOURS, DEFAULT_BURNOFF_AFTER_HOURS))
         except (TypeError, ValueError):
             value = DEFAULT_BURNOFF_AFTER_HOURS
         return max(MIN_BURNOFF_AFTER_HOURS, min(MAX_BURNOFF_AFTER_HOURS, value))
@@ -5507,9 +5571,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         run_type, target, altitude = settings
         self._notification_data = None
         try:
-            await self._write_gatt(
-                self._neo_packet(0x5A if turn_on else 0x5C, run_type, target, altitude)
-            )
+            await self._write_gatt(self._neo_packet(0x5A if turn_on else 0x5C, run_type, target, altitude))
         except Exception as err:
             self._logger.warning("DZ06 Neo power write failed: %s", err)
             return False
@@ -5522,8 +5584,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if len(response) == 39 and response[:2] == bytearray((0x5A, 0x25)):
                 raw_state = response[3]
                 powered_states = (
-                    (1, 2, 3, 4, 5, 170, 171) if self.is_warm_drive_controller
-                    else (1, 2, 3, 4, 5, 160, 171)
+                    (1, 2, 3, 4, 5, 170, 171) if self.is_warm_drive_controller else (1, 2, 3, 4, 5, 160, 171)
                 )
                 off_states = (0, 6, 7, 8, 160) if self.is_warm_drive_controller else (0, 6, 7, 8)
                 if raw_state in powered_states:
@@ -5535,20 +5596,21 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         return False
 
     @ble_transaction
-    async def async_turn_on(self) -> None:
+    async def async_turn_on(self) -> bool:
         """Turn heater on."""
         if self._protocol_mode == PROTOCOL_MODE_FDIK:
-            await self.async_fdik_control(3, 1)
-            return
+            return await self.async_fdik_control(3, 1)
         if self._protocol_mode == 9:
-            if await self._async_write_cronus_record("power", bytes((1, 1))):
+            success = await self._async_write_cronus_record("power", bytes((1, 1)))
+            if success:
                 await self.async_request_refresh()
-            return
+            return success
         if self.is_dz06_neo:
             await self._burnoff.cancel(restore=False)
-            if await self._send_dz06_neo_power(True):
+            success = await self._send_dz06_neo_power(True)
+            if success:
                 await self.async_request_refresh()
-            return
+            return success
         await self._burnoff.cancel(restore=True)
         if self._protocol_mode == 5:
             success = await self._set_abba_power(True)
@@ -5556,9 +5618,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             success = await self._send_command(3, 1)
         if success:
             await self._refresh_after_control_command()
+        return success
 
     @ble_transaction
-    async def async_turn_off(self, *, immediate: bool = False) -> None:
+    async def async_turn_off(self, *, immediate: bool = False) -> bool:
         """Turn heater off.
 
         By default, when burn-off is enabled, this switches to max power for the
@@ -5566,43 +5629,38 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         real power-off command. Pass immediate=True to skip burn-off.
         """
         if self._protocol_mode == PROTOCOL_MODE_FDIK:
-            await self.async_fdik_control(3, 0)
-            return
+            return await self.async_fdik_control(3, 0)
         if self._protocol_mode == 9:
             if await self._confirm_cronus_standby():
                 return
             if await self._async_write_cronus_record("power", bytes((1, 0))):
                 await self.async_request_refresh()
-            return
+            return success
         if immediate:
             # Power Off Now: skip burn-off now and do not pending on the Off edge.
             self._burnoff.skip_pending_on_off = True
             await self._burnoff.cancel(restore=True)
             if self._protocol_mode == 5 or not self._burnoff.ecu_shutdown_observed():
-                await self._power_off()
-            return
+                return await self._power_off()
+            return True
 
         if self._burnoff.active:
             if self._burnoff.cycle.phase == BurnoffPhase.RESTORING and self._burnoff.cycle.shutdown_after:
                 if self.data.get("running_state") is not None:
                     await self._burnoff.try_snapshot_write()
-                return
-            if (
-                self._burnoff.cycle.phase == BurnoffPhase.RESTORING
-                or self._burnoff.ecu_shutdown_observed()
-            ):
+                return True
+            if self._burnoff.cycle.phase == BurnoffPhase.RESTORING or self._burnoff.ecu_shutdown_observed():
                 # Restore only; sending Off while cooling can ABBA-toggle back on.
                 await self._burnoff.cancel(restore=True)
-                return
+                return True
             # Second Off during a live cycle: skip remaining time and power off.
-            await self.async_turn_off(immediate=True)
-            return
+            return await self.async_turn_off(immediate=True)
 
         if self._burnoff.should_run_before_shutdown():
             await self.async_start_burnoff(shutdown_after=True)
-            return
+            return True
 
-        await self._power_off()
+        return await self._power_off()
 
     def _abba_reported_int(self, key: str) -> int | None:
         """Return an integer setpoint the ABBA controller last reported."""
@@ -5663,15 +5721,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """Select Level or Temperature mode with AC/AD and confirm it from status."""
         if self.data.get("running_mode") == mode:
             return True
-        self._logger.info(
-            "ABBA: switching running mode %s -> %d", self.data.get("running_mode"), mode
-        )
+        self._logger.info("ABBA: switching running mode %s -> %d", self.data.get("running_mode"), mode)
         # _send_command() accepts an ABBA mode write only once status byte 5
         # reports the requested mode.
         if not await self._send_command(2, mode):
             self._logger.warning(
                 "ABBA: controller did not confirm running mode %d (reports %s)",
-                mode, self.data.get("running_mode"),
+                mode,
+                self.data.get("running_mode"),
             )
             return False
         # The controller picks the new setpoint itself (Temperature -> Level
@@ -5709,7 +5766,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 if not await self._async_confirm_abba_level(expected):
                     self._logger.warning(
                         "ABBA: level step to %d not confirmed (last reply %s); stopping",
-                        expected, self._abba_frame_for_log(),
+                        expected,
+                        self._abba_frame_for_log(),
                     )
                     return False
                 current = expected
@@ -5790,9 +5848,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         if self.is_warm_drive_controller:
             if self.data.get("neo_controller_type") != "air":
-                self._logger.warning(
-                    "Warm Drive level control is available only on air controllers"
-                )
+                self._logger.warning("Warm Drive level control is available only on air controllers")
                 return False
             level = max(1, min(10, level))
             settings = self._neo_control_settings()
@@ -5811,9 +5867,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return await self._async_set_dz06_neo_control(1, target, altitude)
 
         if self.is_dz06_neo:
-            self._logger.warning(
-                "DZ06 Neo has no legacy gear command; use the native mode control"
-            )
+            self._logger.warning("DZ06 Neo has no legacy gear command; use the native mode control")
             return False
 
         max_level = heater_max_level(self._protocol_mode, self.data)
@@ -5838,16 +5892,10 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # AAXX protocols use SAME command (cmd 4) for both level and temperature
         if self._protocol_mode in (6, 7, 8):  # CBFF or Hcalory
             command = 5
-            self._logger.info(
-                "SET LEVEL REQUEST: level=%d, protocol=%d (cmd=5)",
-                level, self._protocol_mode
-            )
+            self._logger.info("SET LEVEL REQUEST: level=%d, protocol=%d (cmd=5)", level, self._protocol_mode)
         else:  # AAXX, ABBA
             command = 4
-            self._logger.info(
-                "SET LEVEL REQUEST: level=%d, protocol=%d (cmd=4)",
-                level, self._protocol_mode
-            )
+            self._logger.info("SET LEVEL REQUEST: level=%d, protocol=%d (cmd=4)", level, self._protocol_mode)
 
         success = await self._send_command(command, level)
         if success:
@@ -5885,9 +5933,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if record_name is None:
                 self._logger.warning("Cronus ventilation mode has no temperature setpoint")
                 return
-            if await self._async_write_cronus_record(
-                record_name, bytes((round(temperature) + 50,))
-            ):
+            if await self._async_write_cronus_record(record_name, bytes((round(temperature) + 50,))):
                 await self.async_request_refresh()
             return
 
@@ -5895,8 +5941,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if self._protocol_mode == 8:
             temperature = max(10, min(40, temperature))
             command_temp = (
-                int(round(temperature * 9 / 5 + 32))
-                if self.data.get("temp_unit") == 1 else int(round(temperature))
+                int(round(temperature * 9 / 5 + 32)) if self.data.get("temp_unit") == 1 else int(round(temperature))
             )
             unit_str = "°C"
         elif self.is_dz06_neo:
@@ -5907,11 +5952,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 maximum = int(maximum) if maximum is not None else 36
             except (TypeError, ValueError):
                 return False
-            raw_temperature = (
-                (temperature - 32) * 5 / 9
-                if self._heater_uses_fahrenheit
-                else temperature
-            )
+            raw_temperature = (temperature - 32) * 5 / 9 if self._heater_uses_fahrenheit else temperature
             command_temp = int(round(max(minimum, min(maximum, raw_temperature))))
             temperature = self._dz06_neo_display_temperature(command_temp)
             unit_str = "F" if self._heater_uses_fahrenheit else "C"
@@ -5945,7 +5986,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
 
         self._logger.debug(
             "SET TEMPERATURE: target=%.1f%s, current=%s, mode=%s, protocol=%d",
-            temperature, unit_str, current_temp, current_mode, self._protocol_mode
+            temperature,
+            unit_str,
+            current_temp,
+            current_mode,
+            self._protocol_mode,
         )
 
         # Convert to int for command (protocols expect integer temperatures)
@@ -5956,9 +6001,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             if settings is None:
                 return False
             run_type, _, altitude = settings
-            return await self._async_set_dz06_neo_control(
-                run_type, command_temp, altitude
-            )
+            return await self._async_set_dz06_neo_control(run_type, command_temp, altitude)
         if (
             self._protocol_mode == 5
             and self.data.get("running_mode") == RUNNING_MODE_TEMPERATURE
@@ -5974,10 +6017,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             new_temp = self.data.get("set_temp", "unknown")
             self._logger.info(
                 "🌡️ SET TEMPERATURE RESULT: requested=%.1f%s, heater_reports=%s%s, %s",
-                temperature, unit_str, new_temp, unit_str,
+                temperature,
+                unit_str,
+                new_temp,
+                unit_str,
                 "✅ SUCCESS"
                 if isinstance(new_temp, (int, float)) and abs(new_temp - temperature) < 1
-                else "❌ MISMATCH"
+                else "❌ MISMATCH",
             )
         else:
             self._logger.warning("🌡️ SET TEMPERATURE FAILED: command not sent successfully")
@@ -6037,8 +6083,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 running_step = self.data.get("running_step", 0)
                 if running_step not in (0, 6):  # STANDBY or VENTILATION
                     self._logger.warning(
-                        "Ventilation mode only available when heater is off (current step: %d)",
-                        running_step
+                        "Ventilation mode only available when heater is off (current step: %d)", running_step
                     )
                     return False
                 self._logger.info("Activating ventilation mode (ABBA 0xA4)")
@@ -6048,9 +6093,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return success
 
             if not (self.supports_aa66_ventilation or self.supports_cbff_ventilation):
-                self._logger.warning(
-                    "Ventilation mode is not advertised by this controller"
-                )
+                self._logger.warning("Ventilation mode is not advertised by this controller")
                 return False
 
             if self._protocol_mode == 6 and self.data.get("running_state") != 1:
@@ -6085,9 +6128,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 RUNNING_MODE_LEVEL: 1,
             }.get(mode)
             if command_mode is None:
-                self._logger.warning(
-                    "HeatGenie does not expose a controller mapping for mode %d", mode
-                )
+                self._logger.warning("HeatGenie does not expose a controller mapping for mode %d", mode)
                 return False
         self._logger.info("Setting running mode to %d", mode)
         success = await self._send_command(2, command_mode)
@@ -6109,9 +6150,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._logger.info("Setting Auto Start/Stop to %s", "enabled" if enabled else "disabled")
         if self.is_warm_drive_controller:
             if self.data.get("running_mode") != RUNNING_MODE_TEMPERATURE:
-                self._logger.warning(
-                    "Warm Drive Auto Start/Stop is available only in Temperature mode"
-                )
+                self._logger.warning("Warm Drive Auto Start/Stop is available only in Temperature mode")
                 return
             await self._async_write_warm_drive_config(
                 {14: 1 if enabled else 0},
@@ -6221,22 +6260,21 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             utc_now = dt_util.utcnow()
             success = await self._async_write_cronus_record(
                 "time",
-                bytes((
-                    utc_now.hour,
-                    utc_now.minute,
-                    utc_now.second,
-                    utc_now.day,
-                    utc_now.month,
-                    utc_now.year % 100,
-                )),
+                bytes(
+                    (
+                        utc_now.hour,
+                        utc_now.minute,
+                        utc_now.second,
+                        utc_now.day,
+                        utc_now.month,
+                        utc_now.year % 100,
+                    )
+                ),
             )
         elif self._protocol_mode == 8:
             time_value = (now.weekday() << 11) | (now.hour << 6) | now.minute
             success = await self._send_command(10, time_value)
-            self._logger.info(
-                "Syncing HeatGenie time to %02d:%02d DOW=%d",
-                now.hour, now.minute, now.weekday()
-            )
+            self._logger.info("Syncing HeatGenie time to %02d:%02d DOW=%d", now.hour, now.minute, now.weekday())
         else:
             time_value = 60 * now.hour + now.minute
             self._logger.info("Syncing heater time to %02d:%02d (value=%d)", now.hour, now.minute, time_value)
@@ -6248,7 +6286,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         elif success:
             self._logger.info(
                 "HeatGenie clock write sent; controller clock was not read back"
-                if self._protocol_mode == 8 else "Time sync successful"
+                if self._protocol_mode == 8
+                else "Time sync successful"
             )
         else:
             self._logger.warning("❌ Time sync failed")
@@ -6439,9 +6478,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         """
         if self.is_warm_drive_controller:
             if not 0 <= volume_index <= 5:
-                self._logger.warning(
-                    "Unsupported Warm Drive tank volume index %d", volume_index
-                )
+                self._logger.warning("Unsupported Warm Drive tank volume index %d", volume_index)
                 return
             await self._async_write_warm_drive_config(
                 {15: volume_index},
@@ -6567,7 +6604,6 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self.async_request_refresh()
         return success
 
-
     @ble_transaction
     async def async_set_timer_duration(self, minutes: int) -> bool:
         """Set timer duration (command 12, issue #48).
@@ -6590,7 +6626,6 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self.async_request_refresh()
         return success
 
-
     @ble_transaction
     async def async_send_raw_command(self, command: int, argument: int) -> bool:
         """Send a raw command to the heater for debugging purposes.
@@ -6605,10 +6640,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         Returns:
             True if command was sent successfully
         """
-        self._logger.info(
-            "🔧 DEBUG: Sending raw command: cmd=%d, arg=%d",
-            command, argument
-        )
+        self._logger.info("🔧 DEBUG: Sending raw command: cmd=%d, arg=%d", command, argument)
 
         success = await self._send_command(command, argument)
 
