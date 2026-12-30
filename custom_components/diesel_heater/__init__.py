@@ -12,6 +12,7 @@ import shutil
 from typing import Any
 
 import voluptuous as vol
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
 from homeassistant.core import HomeAssistant, ServiceCall
@@ -21,16 +22,15 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.service import async_register_admin_service
+from homeassistant.helpers import entity_registry as er
 
-from .ble_cleanup import finish_cleanup
 from .capabilities import async_remove_unsupported_entities
 from .const import DOMAIN, OLD_DOMAIN, PROTOCOL_MODE_FDIK
-from .coordinator import VevorHeaterCoordinator
 from .mxr_protocol import MXR_CONFIG
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+from .coordinator import VevorHeaterCoordinator
 
 
 def _normalize_heater_id(value: str) -> str:
@@ -372,7 +372,8 @@ def _async_register_heater_services(hass: HomeAssistant) -> None:
                     "Command failed for " + ", ".join(failures) + f" ({len(target_coords) - len(failures)} confirmed)"
                 )
 
-        hass.services.async_register(
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_SEND_COMMAND,
             async_send_command,
@@ -523,7 +524,8 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             hass.bus.async_fire(f"{DOMAIN}_bluetooth_recovered", {"adapters": results})
             return {"adapters": results}
 
-        hass.services.async_register(
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_RECOVER_BLUETOOTH,
             async_recover_bluetooth,
@@ -553,7 +555,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry)
     # Migrate entity unique_ids from older versions (preserves history)
     _migrate_entity_unique_ids(hass, entry)
 
-    # Get BLE device from Home Assistant's bluetooth integration
     from .bluetooth_source import ble_device_for_entry
 
     ble_device = ble_device_for_entry(hass, entry, address)
@@ -632,10 +633,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: DieselHeaterConfigEntry
     coordinator: VevorHeaterCoordinator = entry.runtime_data
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, _platforms_for(coordinator)):
         # Save fuel data before shutdown
-        try:
-            await coordinator.async_save_data()
-        finally:
-            await finish_cleanup(coordinator.async_shutdown())
+        await coordinator.async_save_data()
+        await coordinator.async_shutdown()
 
     return unload_ok
 

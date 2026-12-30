@@ -4,13 +4,11 @@ For pure-Python tests (protocol, helpers) we stub out the homeassistant
 package so that ``custom_components.diesel_heater`` can be imported without
 having Home Assistant installed.
 """
-
 from __future__ import annotations
 
-import importlib
 import sys
 import types
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timezone
 from enum import StrEnum
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -30,7 +28,6 @@ class _HAStubFinder:
         for prefix in self._PREFIXES:
             if fullname == prefix or fullname.startswith(prefix + "."):
                 from importlib.machinery import ModuleSpec
-
                 return ModuleSpec(fullname, self, is_package=True)
         return None
 
@@ -50,7 +47,7 @@ class _HAStubFinder:
         if fullname in sys.modules:
             return sys.modules[fullname]
         mod = types.ModuleType(fullname)
-        mod.__path__ = []  # make it a package
+        mod.__path__ = []          # make it a package
         mod.__loader__ = self
         mod.__spec__ = None
         # Attribute access returns MagicMock so `from x import y` works
@@ -67,28 +64,10 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "diesel_heater_ble" / "src"))
 
-# Explicit imports install stub modules for the class injections below.
-for _module_name in (
-    "homeassistant.config_entries",
-    "homeassistant.data_entry_flow",
-    "homeassistant.const",
-    "homeassistant.helpers.update_coordinator",
-    "homeassistant.helpers.entity",
-    "homeassistant.components.sensor",
-    "homeassistant.components.binary_sensor",
-    "homeassistant.components.climate",
-    "homeassistant.components.fan",
-    "homeassistant.components.switch",
-    "homeassistant.components.select",
-    "homeassistant.components.number",
-    "homeassistant.components.button",
-    "homeassistant.helpers.restore_state",
-):
-    importlib.import_module(_module_name)
-
 # Bind the Bluetooth submodule once, as Python does for the real HA package.
 # A fresh MagicMock returned by parent __getattr__ can otherwise retain a
 # deleted patched attribute and make selected-test order affect discovery.
+import importlib
 
 _bluetooth_stub = importlib.import_module("homeassistant.components.bluetooth")
 sys.modules["homeassistant.components"].bluetooth = _bluetooth_stub
@@ -113,8 +92,6 @@ _helpers_service.async_register_admin_service = _async_register_admin_service
 
 _bluetooth_stub.async_last_service_info = MagicMock(return_value=None)
 _bluetooth_stub.async_ble_device_from_address = MagicMock(return_value=None)
-_bluetooth_stub.async_scanner_devices_by_address = MagicMock(return_value=[])
-_bluetooth_stub.async_current_scanners = MagicMock(return_value=[])
 _bluetooth_stub.async_discovered_service_info = MagicMock(return_value=[])
 
 
@@ -124,7 +101,6 @@ _bluetooth_stub.async_discovered_service_info = MagicMock(return_value=[])
 # Provide real base classes so that
 #   class Foo(config_entries.ConfigFlow, domain=DOMAIN): ...
 # produces a proper class (not a MagicMock).
-
 
 class _AbortFlow(Exception):
     """Stub for homeassistant.data_entry_flow.AbortFlow."""
@@ -159,7 +135,9 @@ class _StubConfigFlow:
     def async_create_entry(self, *, title, data):
         return {"type": "create_entry", "title": title, "data": data}
 
-    def async_show_form(self, *, step_id, data_schema=None, errors=None, description_placeholders=None):
+    def async_show_form(
+        self, *, step_id, data_schema=None, errors=None, description_placeholders=None
+    ):
         return {
             "type": "form",
             "step_id": step_id,
@@ -218,7 +196,9 @@ class _StubOptionsFlow:
     def async_create_entry(self, *, title, data):
         return {"type": "create_entry", "title": title, "data": data}
 
-    def async_show_form(self, *, step_id, data_schema=None, errors=None, description_placeholders=None):
+    def async_show_form(
+        self, *, step_id, data_schema=None, errors=None, description_placeholders=None
+    ):
         return {
             "type": "form",
             "step_id": step_id,
@@ -250,6 +230,9 @@ class _StubConfigEntry:
 # Force-create the modules via our finder, then override specific attributes
 # with real classes.  This must happen BEFORE any test imports config_flow.py.
 
+import homeassistant.config_entries  # noqa: E402
+import homeassistant.data_entry_flow  # noqa: E402
+import homeassistant.const  # noqa: E402
 
 sys.modules["homeassistant.config_entries"].ConfigFlow = _StubConfigFlow
 sys.modules["homeassistant.config_entries"].OptionsFlow = _StubOptionsFlow
@@ -264,7 +247,6 @@ sys.modules["homeassistant.const"].CONF_ADDRESS = "address"
 # ---------------------------------------------------------------------------
 # Coordinator stubs
 # ---------------------------------------------------------------------------
-
 
 class _StubDataUpdateCoordinator:
     """Stub for homeassistant.helpers.update_coordinator.DataUpdateCoordinator."""
@@ -293,11 +275,11 @@ class _StubDataUpdateCoordinator:
 
 class _StubUpdateFailed(Exception):
     """Stub for homeassistant.helpers.update_coordinator.UpdateFailed."""
-
     pass
 
 
 # Inject coordinator stubs
+import homeassistant.helpers.update_coordinator  # noqa: E402
 
 sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = _StubDataUpdateCoordinator
 sys.modules["homeassistant.helpers.update_coordinator"].UpdateFailed = _StubUpdateFailed
@@ -307,10 +289,8 @@ sys.modules["homeassistant.helpers.update_coordinator"].UpdateFailed = _StubUpda
 # Entity stubs
 # ---------------------------------------------------------------------------
 
-
 class _StubEntity:
     """Stub for homeassistant.helpers.entity.Entity."""
-
     _attr_has_entity_name = False
     _attr_unique_id = None
     _attr_name = None
@@ -349,7 +329,6 @@ class _StubCoordinatorEntity(_StubEntity):
 
 class _StubSensorEntity(_StubEntity):
     """Stub for homeassistant.components.sensor.SensorEntity."""
-
     _attr_native_value = None
     _attr_native_unit_of_measurement = None
     _attr_device_class = None
@@ -366,7 +345,6 @@ class _StubSensorEntity(_StubEntity):
 
 class _StubBinarySensorEntity(_StubEntity):
     """Stub for homeassistant.components.binary_sensor.BinarySensorEntity."""
-
     _attr_is_on = None
 
     @property
@@ -376,7 +354,6 @@ class _StubBinarySensorEntity(_StubEntity):
 
 class _StubClimateEntity(_StubEntity):
     """Stub for homeassistant.components.climate.ClimateEntity."""
-
     _attr_hvac_mode = None
     _attr_hvac_modes = []
     _attr_current_temperature = None
@@ -390,14 +367,12 @@ class _StubClimateEntity(_StubEntity):
 
 class _StubFanEntity(_StubEntity):
     """Stub for homeassistant.components.fan.FanEntity."""
-
     _attr_is_on = None
     _attr_percentage = None
 
 
 class _StubSwitchEntity(_StubEntity):
     """Stub for homeassistant.components.switch.SwitchEntity."""
-
     _attr_is_on = None
 
     @property
@@ -407,14 +382,12 @@ class _StubSwitchEntity(_StubEntity):
 
 class _StubSelectEntity(_StubEntity):
     """Stub for homeassistant.components.select.SelectEntity."""
-
     _attr_current_option = None
     _attr_options = []
 
 
 class _StubNumberEntity(_StubEntity):
     """Stub for homeassistant.components.number.NumberEntity."""
-
     _attr_native_value = None
     _attr_native_min_value = 0
     _attr_native_max_value = 100
@@ -422,7 +395,6 @@ class _StubNumberEntity(_StubEntity):
 
 class _StubButtonEntity(_StubEntity):
     """Stub for homeassistant.components.button.ButtonEntity."""
-
     pass
 
 
@@ -434,6 +406,16 @@ class _StubRestoreEntity:
 
 
 # Inject entity stubs - import modules first to create them via our finder
+import homeassistant.helpers.entity  # noqa: E402
+import homeassistant.components.sensor  # noqa: E402
+import homeassistant.components.binary_sensor  # noqa: E402
+import homeassistant.components.climate  # noqa: E402
+import homeassistant.components.fan  # noqa: E402
+import homeassistant.components.switch  # noqa: E402
+import homeassistant.components.select  # noqa: E402
+import homeassistant.components.number  # noqa: E402
+import homeassistant.components.button  # noqa: E402
+import homeassistant.helpers.restore_state  # noqa: E402
 
 sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = _StubCoordinatorEntity
 sys.modules["homeassistant.helpers.entity"].Entity = _StubEntity
@@ -456,11 +438,9 @@ sys.modules["homeassistant.helpers.restore_state"].RestoreEntity = _StubRestoreE
 # as callbacks but doesn't change their behavior. We need a real function
 # instead of MagicMock to preserve method bodies.
 
-
 def _stub_callback(func):
     """Stub for homeassistant.core.callback decorator (identity function)."""
     return func
-
 
 # Ensure homeassistant.core module exists before setting callback
 if "homeassistant.core" not in sys.modules:
@@ -493,16 +473,14 @@ sys.modules["homeassistant.const"].CONF_ADDRESS = "address"
 
 import homeassistant.util.dt as _ha_dt  # noqa: E402
 
-_ha_dt.UTC = UTC
+_ha_dt.UTC = timezone.utc
 _ha_dt.now = lambda: datetime.now(UTC)
 _ha_dt.utcnow = lambda: datetime.now(UTC)
-
 
 class _UnitOfTemperature(StrEnum):
     CELSIUS = "°C"
     FAHRENHEIT = "°F"
     KELVIN = "K"
-
 
 sys.modules["homeassistant.const"].UnitOfTemperature = _UnitOfTemperature
 
@@ -512,10 +490,8 @@ sys.modules["homeassistant.const"].UnitOfTemperature = _UnitOfTemperature
 # ---------------------------------------------------------------------------
 # HA exceptions need to be real exception classes, not MagicMocks
 
-
 class _ConfigEntryNotReady(Exception):
     """Stub for homeassistant.exceptions.ConfigEntryNotReady."""
-
     pass
 
 
@@ -539,7 +515,6 @@ class _HomeAssistantError(Exception):
 
 class _ServiceValidationError(_HomeAssistantError):
     """Stub for homeassistant.exceptions.ServiceValidationError."""
-
     pass
 
 
@@ -562,10 +537,8 @@ sys.modules["homeassistant.exceptions"].ServiceValidationError = _ServiceValidat
 # ---------------------------------------------------------------------------
 # bleak.exc.BleakError needs to be a real exception class, not a MagicMock
 
-
 class _BleakError(Exception):
     """Stub for bleak.exc.BleakError."""
-
     pass
 
 
