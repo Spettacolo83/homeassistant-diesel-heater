@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 import types
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -67,7 +67,7 @@ sys.path.insert(0, str(ROOT / "diesel_heater_ble" / "src"))
 # Bind the Bluetooth submodule once, as Python does for the real HA package.
 # A fresh MagicMock returned by parent __getattr__ can otherwise retain a
 # deleted patched attribute and make selected-test order affect discovery.
-import importlib
+import importlib  # noqa: E402
 
 _bluetooth_stub = importlib.import_module("homeassistant.components.bluetooth")
 sys.modules["homeassistant.components"].bluetooth = _bluetooth_stub
@@ -230,9 +230,9 @@ class _StubConfigEntry:
 # Force-create the modules via our finder, then override specific attributes
 # with real classes.  This must happen BEFORE any test imports config_flow.py.
 
-import homeassistant.config_entries  # noqa: E402
-import homeassistant.data_entry_flow  # noqa: E402
-import homeassistant.const  # noqa: E402
+import homeassistant.config_entries  # noqa: E402, F401
+import homeassistant.const  # noqa: E402, F401
+import homeassistant.data_entry_flow  # noqa: E402, F401
 
 sys.modules["homeassistant.config_entries"].ConfigFlow = _StubConfigFlow
 sys.modules["homeassistant.config_entries"].OptionsFlow = _StubOptionsFlow
@@ -279,7 +279,7 @@ class _StubUpdateFailed(Exception):
 
 
 # Inject coordinator stubs
-import homeassistant.helpers.update_coordinator  # noqa: E402
+import homeassistant.helpers.update_coordinator  # noqa: E402, F401
 
 sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = _StubDataUpdateCoordinator
 sys.modules["homeassistant.helpers.update_coordinator"].UpdateFailed = _StubUpdateFailed
@@ -406,16 +406,16 @@ class _StubRestoreEntity:
 
 
 # Inject entity stubs - import modules first to create them via our finder
-import homeassistant.helpers.entity  # noqa: E402
-import homeassistant.components.sensor  # noqa: E402
-import homeassistant.components.binary_sensor  # noqa: E402
-import homeassistant.components.climate  # noqa: E402
-import homeassistant.components.fan  # noqa: E402
-import homeassistant.components.switch  # noqa: E402
-import homeassistant.components.select  # noqa: E402
-import homeassistant.components.number  # noqa: E402
-import homeassistant.components.button  # noqa: E402
-import homeassistant.helpers.restore_state  # noqa: E402
+import homeassistant.components.binary_sensor  # noqa: E402, F401
+import homeassistant.components.button  # noqa: E402, F401
+import homeassistant.components.climate  # noqa: E402, F401
+import homeassistant.components.fan  # noqa: E402, F401
+import homeassistant.components.number  # noqa: E402, F401
+import homeassistant.components.select  # noqa: E402, F401
+import homeassistant.components.sensor  # noqa: E402, F401
+import homeassistant.components.switch  # noqa: E402, F401
+import homeassistant.helpers.entity  # noqa: E402, F401
+import homeassistant.helpers.restore_state  # noqa: E402, F401
 
 sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = _StubCoordinatorEntity
 sys.modules["homeassistant.helpers.entity"].Entity = _StubEntity
@@ -473,7 +473,7 @@ sys.modules["homeassistant.const"].CONF_ADDRESS = "address"
 
 import homeassistant.util.dt as _ha_dt  # noqa: E402
 
-_ha_dt.UTC = timezone.utc
+_ha_dt.UTC = UTC
 _ha_dt.now = lambda: datetime.now(UTC)
 _ha_dt.utcnow = lambda: datetime.now(UTC)
 

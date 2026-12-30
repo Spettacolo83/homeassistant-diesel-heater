@@ -12,7 +12,6 @@ import shutil
 from typing import Any
 
 import voluptuous as vol
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
 from homeassistant.core import HomeAssistant, ServiceCall
@@ -22,16 +21,16 @@ from homeassistant.exceptions import (
     ServiceValidationError,
 )
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.service import async_register_admin_service
 
 from .ble_cleanup import finish_cleanup
 from .capabilities import async_remove_unsupported_entities
 from .const import DOMAIN, OLD_DOMAIN, PROTOCOL_MODE_FDIK
+from .coordinator import VevorHeaterCoordinator
 from .mxr_protocol import MXR_CONFIG
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-from .coordinator import VevorHeaterCoordinator
 
 
 def _normalize_heater_id(value: str) -> str:
