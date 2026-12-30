@@ -549,10 +549,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         if coordinator is None and not known and not neo:
             if CONF_PIN in self.config_entry.data:
                 keys.add(CONF_PIN)
-            if (
-                CONF_NEO_PASSWORD in self.config_entry.data
-                and self.config_entry.data.get("validated_neo_transport") is True
-            ):
+            if CONF_NEO_PASSWORD in self.config_entry.data:
                 keys.add(CONF_NEO_PASSWORD)
         if neo:
             keys.update((CONF_NEO_FAN_RPM_FUEL, CONF_PUMP_DELIVERY))
