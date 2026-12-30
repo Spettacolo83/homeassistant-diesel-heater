@@ -80,14 +80,22 @@ class TestShouldAutoRecover:
         c._consecutive_failures = 1
         assert c._should_auto_recover() is False
 
+    def test_default_off_returns_false(self):
+        c = create_mock_coordinator()
+        c._consecutive_failures = 2
+        c._last_internal_recovery_at = 0.0
+        assert c._should_auto_recover() is False
+
     def test_at_threshold_returns_true(self):
         c = create_mock_coordinator()
+        c.config_entry.data["automatic_adapter_recovery"] = True
         c._consecutive_failures = 2
         c._last_internal_recovery_at = 0.0
         assert c._should_auto_recover() is True
 
     def test_above_threshold_returns_true(self):
         c = create_mock_coordinator()
+        c.config_entry.data["automatic_adapter_recovery"] = True
         c._consecutive_failures = 10
         c._last_internal_recovery_at = 0.0
         assert c._should_auto_recover() is True
@@ -100,6 +108,7 @@ class TestShouldAutoRecover:
 
     def test_after_cooldown_returns_true(self):
         c = create_mock_coordinator()
+        c.config_entry.data["automatic_adapter_recovery"] = True
         c._consecutive_failures = 5
         c._last_internal_recovery_at = time.time() - 120.0
         assert c._should_auto_recover() is True
@@ -302,9 +311,21 @@ class TestHandleConnectionFailureSchedulesRecovery:
 
         c.hass.async_create_task.assert_not_called()
 
+    def test_second_failure_does_not_schedule_when_recovery_is_off(self):
+        _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
+        c = create_mock_coordinator()
+        c._consecutive_failures = 1
+        c._last_internal_recovery_at = 0.0
+        c.hass.async_create_task = MagicMock()
+
+        c._handle_connection_failure(Exception("silent-stall"))
+
+        c.hass.async_create_task.assert_not_called()
+
     def test_second_failure_schedules_recovery_once(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
+        c.config_entry.data["automatic_adapter_recovery"] = True
         c._consecutive_failures = 1
         c._last_internal_recovery_at = 0.0
 
@@ -336,6 +357,7 @@ class TestHandleConnectionFailureSchedulesRecovery:
     def test_failure_after_cooldown_schedules_again(self):
         _install_bt_stubs({"hci0": {"address": "AA:AA:AA:AA:AA:AA"}})
         c = create_mock_coordinator()
+        c.config_entry.data["automatic_adapter_recovery"] = True
         c._consecutive_failures = 10
         c._last_internal_recovery_at = time.time() - 120.0
 

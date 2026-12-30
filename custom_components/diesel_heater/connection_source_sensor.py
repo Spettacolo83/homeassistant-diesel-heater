@@ -4,6 +4,7 @@ from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import EntityCategory
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .adapter_recovery import scanner_display_name
 from .const import DOMAIN
 
 
@@ -29,11 +30,9 @@ class ConnectionSourceSensor(CoordinatorEntity, SensorEntity):
     @property
     def native_value(self):
         source = getattr(self.coordinator, "_recovery_connection_source", None)
-        if not source:
-            return source
-        from .bluetooth_source import adapter_label_for_source
-
-        return adapter_label_for_source(self.hass, source)
+        if source:
+            return scanner_display_name(self.hass, source)
+        return source
 
     @property
     def extra_state_attributes(self):

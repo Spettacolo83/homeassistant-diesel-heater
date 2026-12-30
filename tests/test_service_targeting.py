@@ -20,6 +20,15 @@ from custom_components.diesel_heater.coordinator import VevorHeaterCoordinator
 from . import conftest  # noqa: F401
 
 
+async def _run_admin_job(job, call):
+    """Execute the admin-service HassJob against a mocked Home Assistant."""
+    result = job.target(call)
+    if hasattr(result, "__await__"):
+        return await result
+    return result
+
+
+
 def _heater(address: str, protocol_mode: int = 4) -> MagicMock:
     coordinator = MagicMock()
     coordinator.__class__ = VevorHeaterCoordinator
@@ -100,10 +109,11 @@ def test_recover_schema_requires_adapter():
 async def test_recover_bluetooth_resets_only_named_adapter():
     hass = MagicMock()
     hass.services.has_service.return_value = False
+    hass.async_run_hass_job = _run_admin_job
     hass.async_add_executor_job = AsyncMock()
     handlers = {}
 
-    def capture(domain, service, handler, schema=None, supports_response=False):
+    def capture(domain, service, handler, schema=None, *args, **kwargs):
         handlers[service] = handler
 
     hass.services.async_register = capture
@@ -123,6 +133,7 @@ async def test_recover_bluetooth_resets_only_named_adapter():
 
     call = MagicMock()
     call.data = {"adapter": "hci1"}
+    call.context.user_id = None
     with patch.dict(
         sys.modules,
         {
@@ -140,10 +151,11 @@ async def test_recover_bluetooth_resets_only_named_adapter():
 async def test_recover_bluetooth_rejects_unknown_adapter():
     hass = MagicMock()
     hass.services.has_service.return_value = False
+    hass.async_run_hass_job = _run_admin_job
     hass.async_add_executor_job = AsyncMock()
     handlers = {}
 
-    def capture(domain, service, handler, schema=None, supports_response=False):
+    def capture(domain, service, handler, schema=None, *args, **kwargs):
         handlers[service] = handler
 
     hass.services.async_register = capture
@@ -159,6 +171,7 @@ async def test_recover_bluetooth_rejects_unknown_adapter():
 
     call = MagicMock()
     call.data = {"adapter": "hci9"}
+    call.context.user_id = None
     with (
         patch.dict(
             sys.modules,

@@ -30,7 +30,7 @@ async def test_recorded_source_recovery_uses_blf_cleanup_lock(monkeypatch):
     cleanup = AsyncMock()
     c._cleanup_connection = cleanup
 
-    async def recover(*args):
+    async def recover(*args, **kwargs):
         await args[-1]()
         return True
 
