@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 import pytest
 
 from custom_components.diesel_heater.ble_operation import transaction_context
-from custom_components.diesel_heater.const import CONF_CONNECTION_POLICY, CONNECTION_RELEASE
+from custom_components.diesel_heater.const import CONF_ADAPTER_RECOVERY, CONF_CONNECTION_POLICY, CONNECTION_RELEASE
 
 from .test_ble_operations import heater
 
@@ -593,7 +593,6 @@ async def test_retained_heatgenie_link_requires_new_f2_without_resending_reporti
 @pytest.mark.asyncio
 async def test_recovery_is_not_blocked_by_the_client_it_needs_to_recover():
     h, client = releasing_heater()
-    h.config_entry.data[CONF_ADAPTER_RECOVERY] = True
     h._ble_release_pending = True
     h._release_ble_connection = AsyncMock()
     async with transaction_context(h, "_async_recover_internally"):
@@ -751,6 +750,7 @@ async def test_persistent_disconnect_failure_reaches_poll_recovery_threshold(mon
     from custom_components.diesel_heater import coordinator as source
 
     h, client = releasing_heater()
+    h.config_entry.data[CONF_ADAPTER_RECOVERY] = True
     h._ble_release_pending = True
     h._internal_recovery_threshold = 2
     h._last_internal_recovery_at = 0
