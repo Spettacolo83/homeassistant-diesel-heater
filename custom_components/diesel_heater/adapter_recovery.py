@@ -53,9 +53,7 @@ def esphome_device_for_source(hass, source: str) -> Any | None:
     connection_type = dr.CONNECTION_BLUETOOTH
     if not isinstance(connection_type, str):
         connection_type = "bluetooth"
-    scanner = registry.async_get_device(
-        connections={(connection_type, source.upper())}
-    )
+    scanner = registry.async_get_device(connections={(connection_type, source.upper())})
     via_device_id = getattr(scanner, "via_device_id", None) if scanner else None
     if not via_device_id:
         return None

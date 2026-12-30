@@ -78,21 +78,23 @@ async def test_recover_proxy_presses_unique_restart_button():
     device_registry.async_get_device.return_value = scanner
     device_registry.async_get.return_value = parent
 
-    with patch(
-        "custom_components.diesel_heater.adapter_recovery.dr.async_get",
-        return_value=device_registry,
-    ), patch(
-        "custom_components.diesel_heater.adapter_recovery.er.async_get",
-        return_value=MagicMock(),
-    ), patch(
-        "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_device",
-        return_value=[button],
+    with (
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.dr.async_get",
+            return_value=device_registry,
+        ),
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.er.async_get",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_device",
+            return_value=[button],
+        ),
     ):
         assert await recover_proxy(hass, "11:22:33:44:55:66") is True
 
-    device_registry.async_get_device.assert_called_once_with(
-        connections={("bluetooth", "11:22:33:44:55:66")}
-    )
+    device_registry.async_get_device.assert_called_once_with(connections={("bluetooth", "11:22:33:44:55:66")})
     hass.services.async_call.assert_awaited_once_with(
         "button",
         "press",
@@ -111,17 +113,21 @@ async def test_recover_recorded_source_restarts_matching_proxy():
     device_registry.async_get_device.return_value = scanner
     device_registry.async_get.return_value = parent
 
-    with patch(
-        "custom_components.diesel_heater.adapter_recovery.bluetooth.async_last_service_info",
-        return_value=SimpleNamespace(time=__import__("time").monotonic()),
-    ), patch(
-        "custom_components.diesel_heater.adapter_recovery.dr.async_get",
-        return_value=device_registry,
-    ), patch(
-        "custom_components.diesel_heater.adapter_recovery.recover_proxy",
-        new_callable=AsyncMock,
-        return_value=True,
-    ) as recover:
+    with (
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.bluetooth.async_last_service_info",
+            return_value=SimpleNamespace(time=__import__("time").monotonic()),
+        ),
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.dr.async_get",
+            return_value=device_registry,
+        ),
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.recover_proxy",
+            new_callable=AsyncMock,
+            return_value=True,
+        ) as recover,
+    ):
         assert (
             await recover_recorded_source(
                 hass,

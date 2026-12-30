@@ -28,7 +28,6 @@ async def _run_admin_job(job, call):
     return result
 
 
-
 def _heater(address: str, protocol_mode: int = 4) -> MagicMock:
     coordinator = MagicMock()
     coordinator.__class__ = VevorHeaterCoordinator
