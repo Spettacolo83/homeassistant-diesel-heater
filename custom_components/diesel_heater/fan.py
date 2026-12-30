@@ -93,16 +93,14 @@ class VevorHeaterFan(FanEntity):
 
         running_mode = self.coordinator.data.get("running_mode")
         return running_mode == RUNNING_MODE_LEVEL or (
-            self.coordinator.protocol_mode == 8
-            and self.coordinator.data.get("heatgenie_raw_state") == 8
+            self.coordinator.protocol_mode == 8 and self.coordinator.data.get("heatgenie_raw_state") == 8
         )
 
     @property
     def is_on(self) -> bool:
         """Return if the heater is on."""
         return self.coordinator.data.get("running_state", 0) == 1 or (
-            self.coordinator.protocol_mode == 8
-            and self.coordinator.data.get("heatgenie_raw_state") == 8
+            self.coordinator.protocol_mode == 8 and self.coordinator.data.get("heatgenie_raw_state") == 8
         )
 
     @property

@@ -3,6 +3,7 @@
 This test ensures the standalone library and the integration's embedded copy
 produce identical results for the same input data.
 """
+
 from __future__ import annotations
 
 from diesel_heater_ble import (
@@ -36,7 +37,6 @@ from diesel_heater_ble.const import (
     RUNNING_STATE_OFF,
     RUNNING_STATE_ON,
     RUNNING_STEP_COOLDOWN,
-    RUNNING_STEP_IGNITION,
     RUNNING_STEP_RUNNING,
     RUNNING_STEP_STANDBY,
 )
@@ -101,7 +101,7 @@ class TestLibraryConstants:
         assert ABBA_STATUS_MAP[0x02] == RUNNING_STEP_COOLDOWN
 
     def test_cbff_on_states(self):
-        assert CBFF_RUN_STATE_ON == {2, 5, 6}
+        assert {2, 5, 6} == CBFF_RUN_STATE_ON
 
     def test_error_names(self):
         assert ERROR_NAMES[0] == "No fault"
@@ -139,10 +139,10 @@ class TestLibraryParity:
         data[:4] = bytes.fromhex("abba11cc")
         data[4] = 0x01  # Heating
         data[5] = 0x01  # Temperature mode
-        data[6] = 22    # 22 degrees
-        data[9] = 12    # 12V
-        data[10] = 0    # Celsius
-        data[11] = 52   # 52-30 = 22C
+        data[6] = 22  # 22 degrees
+        data[9] = 12  # 12V
+        data[10] = 0  # Celsius
+        data[11] = 52  # 52-30 = 22C
         data[12] = 0x00
         data[13] = 0x96  # case_temp = 150
 
@@ -227,10 +227,10 @@ class TestHeaterState:
         data[:4] = bytes.fromhex("abba11cc")
         data[4] = 0x01  # Heating
         data[5] = 0x01  # Temperature mode
-        data[6] = 22    # 22 degrees
-        data[9] = 12    # 12V
-        data[10] = 0    # Celsius
-        data[11] = 52   # 52-30 = 22C
+        data[6] = 22  # 22 degrees
+        data[9] = 12  # 12V
+        data[10] = 0  # Celsius
+        data[11] = 52  # 52-30 = 22C
         data[12] = 0x00
         data[13] = 0x96  # case_temp = 150
 

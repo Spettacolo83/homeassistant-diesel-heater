@@ -45,20 +45,11 @@ from diesel_heater_ble import (
 )
 
 from . import blf
-from .backlight import backlight_options
 from .adapter_recovery import connection_source, recover_recorded_source
-from .ble_cleanup import CleanupBleakClient, disconnect_client, finish_cleanup
+from .backlight import backlight_options
+from .ble_cleanup import CleanupBleakClient, disconnect_client
 from .ble_operation import BleOperationLock, ble_transaction, transaction_context
 from .burnoff import BurnoffController, BurnoffPhase
-from .temperature import convert_native_temperature
-from .hcalory import (
-    HcaloryVariant,
-    hcalory_variant_from_discovery,
-    is_abba_named_controller,
-    uses_extended_error_codes,
-    uses_mvp2_commands,
-)
-from .ble_cleanup import CleanupBleakClient, disconnect_client
 from .const import (
     AA_MAX_HEAT_MODE,
     ABBA_MAX_LEVEL,
@@ -76,11 +67,11 @@ from .const import (
     CHARACTERISTIC_UUID_ALT,
     CONF_ADAPTER_RECOVERY,
     CONF_AUTO_OFFSET_MAX,
-    CONF_CONNECTION_POLICY,
     CONF_BURNOFF_AFTER_CYCLES,
     CONF_BURNOFF_AFTER_HOURS,
     CONF_BURNOFF_DURATION,
     CONF_BURNOFF_ENABLED,
+    CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -92,10 +83,10 @@ from .const import (
     CONF_PIN,
     CONF_PUMP_DELIVERY,
     CONF_TEMPERATURE_OFFSET,
+    CONNECTION_RELEASE,
     CRONUS_FUEL_PROFILES,
     CRONUS_NOTIFY_UUID,
     CRONUS_WRITE_UUID,
-    CONNECTION_RELEASE,
     DEFAULT_AUTO_OFFSET_MAX,
     DEFAULT_BURNOFF_AFTER_CYCLES,
     DEFAULT_BURNOFF_AFTER_HOURS,
@@ -244,9 +235,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._neo_password = config_entry.data.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD)
         self._protocol_mode = 0  # Will be detected from response (1-6)
         self._protocol: HeaterProtocol | None = None  # Active protocol handler
-        force_temp_unit = config_entry.data.get(
-            CONF_FORCE_TEMP_UNIT, DEFAULT_FORCE_TEMP_UNIT
-        )
+        force_temp_unit = config_entry.data.get(CONF_FORCE_TEMP_UNIT, DEFAULT_FORCE_TEMP_UNIT)
         aa55_encrypted = ProtocolAA55Encrypted()
         aa66_encrypted = ProtocolAA66Encrypted()
         if force_temp_unit == FORCE_TEMP_UNIT_CELSIUS:
@@ -1934,9 +1923,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if not self.release_between_polls or method == "async_control_blf":
             return
         expected_protocol = self._protocol_mode
-        expected_neo = self.is_dz06_neo or (
-            expected_protocol == 0 and self.data.get("neo_raw_state") is not None
-        )
+        expected_neo = self.is_dz06_neo or (expected_protocol == 0 and self.data.get("neo_raw_state") is not None)
         previous_client = self._client
         await self._ensure_connected_with_timeout()
         if expected_protocol == 9 and not self._is_cronus_device:
@@ -1975,20 +1962,14 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # The control's follow-up poll can confirm cooldown on this link.
             # A failed disconnect is retried by the next operation, not again
             # in this operation's finalizer.
-            if not getattr(self, "_ble_release_pending", False) and (
-                not self._ble_refresh_pending or self._stopping
-            ):
+            if not getattr(self, "_ble_release_pending", False) and (not self._ble_refresh_pending or self._stopping):
                 await self._release_ble_connection(intentional=True)
 
     async def _release_failed_burnoff_poll(self) -> None:
         """Release a failed session without cancelling or restoring burn-off."""
         # Nigel James's #225/#226 report exposed the failed-poll case while
         # the healthy burn-off session is otherwise intentionally kept open.
-        if (
-            self.release_between_polls
-            and self.burnoff_active
-            and not getattr(self, "_ble_release_pending", False)
-        ):
+        if self.release_between_polls and self.burnoff_active and not getattr(self, "_ble_release_pending", False):
             try:
                 await self._release_ble_connection()
             except Exception as err:
@@ -2358,11 +2339,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 # the AA55-style command 10 time sync.
                 if self._protocol_mode == 4 and getattr(self, "_aa66_clock_confirmation", None) is not None:
                     await self._confirm_aa66_clock()
-                elif (
-                    connected_this_update
-                    and self._protocol_mode == 6
-                    and not self._time_synced_this_session
-                ):
+                elif connected_this_update and self._protocol_mode == 6 and not self._time_synced_this_session:
                     try:
                         self._logger.debug("Auto-syncing time after initial status...")
                         if await self._send_v21_time_sync(dt_util.now()):
@@ -3739,7 +3716,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         self._heatgenie_last_status_at = 0.0
         self._heatgenie_status_event.clear()
         # Reset Hcalory MVP2 password state on disconnect
-        if self._protocol and hasattr(self._protocol, 'reset_password_state'):
+        if self._protocol and hasattr(self._protocol, "reset_password_state"):
             self._protocol.reset_password_state()
         # Reset V2.1 handshake state on reconnect.
         self._v21_handshake_sent = False
@@ -5053,9 +5030,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 self._logger.warning("MVP2 command refused: password authentication failed")
                 return False
 
-        status_mode = self._protocol_mode if command == 1 and (
-            self.release_between_polls or getattr(self, "_configuration_probe", False)
-        ) else 0
+        status_mode = (
+            self._protocol_mode
+            if command == 1 and (self.release_between_polls or getattr(self, "_configuration_probe", False))
+            else 0
+        )
 
         # Retry loop for command sending (@Xev: retry on timeout)
         for attempt in range(1, max_retries + 1):
@@ -5469,12 +5448,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return False
         status = _decrypt_data(reply) if encrypted else reply
         header = b"\xaa\x55" if mode in (1, 2) else b"\xaa\x66"
-        return (
-            status[:2] == header
-            and status[2] in (0, 1)
-            and status[3] == 0
-            and status[5] == RUNNING_STEP_STANDBY
-        )
+        return status[:2] == header and status[2] in (0, 1) and status[3] == 0 and status[5] == RUNNING_STEP_STANDBY
 
     async def _confirm_native_standby(self) -> bool:
         """Check precisely defined native idle states before sending Off."""
@@ -5506,12 +5480,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if mode == 6:
             return isinstance(self._protocol, ProtocolCBFF) and self._protocol.reports_powered_off(reply)
         # Hcalory 3.3.1 q2/h.D: DPID03, status and step must both be zero.
-        return (
-            len(reply) >= 38
-            and reply[8] == 0x03
-            and reply[20] == 0
-            and sum(reply[8:-1]) & 0xFF == reply[-1]
-        )
+        return len(reply) >= 38 and reply[8] == 0x03 and reply[20] == 0 and sum(reply[8:-1]) & 0xFF == reply[-1]
 
     @ble_transaction
     async def _power_off(self) -> bool:
@@ -6314,7 +6283,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         if allow_retry:
             self._logger.warning(
                 "AA66 status reported clock setting %d instead of %d; retrying once",
-                reported, expected,
+                reported,
+                expected,
             )
             try:
                 if await self.async_sync_time() and self._aa66_clock_confirmation is not None:
@@ -6324,7 +6294,8 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         else:
             self._logger.warning(
                 "AA66 clock setting did not hold after retry (reported %d, expected %d)",
-                reported, expected,
+                reported,
+                expected,
             )
 
     @ble_transaction

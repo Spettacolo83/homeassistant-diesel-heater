@@ -1302,7 +1302,8 @@ async def test_known_water_startup_keeps_existing_read_order():
     calls = []
     for read in ("run_settings", "configuration", "board_info"):
         setattr(
-            h, "_send_dz06_neo_" + read,
+            h,
+            "_send_dz06_neo_" + read,
             AsyncMock(side_effect=lambda key=read, **_kwargs: calls.append(key) or True),
         )
     assert await h._initialize_neo_reads()

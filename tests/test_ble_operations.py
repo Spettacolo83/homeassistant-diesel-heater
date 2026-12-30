@@ -278,6 +278,7 @@ async def test_recovery_and_shutdown_wait_for_operation_without_connecting(relea
     h._blf_candidate = blf
     h._blf_lock = asyncio.Lock()
     h._ensure_connected = AsyncMock()
+
     async def assert_cleanup_lock():
         assert scheduler.owned_by_current_task()
         assert h._blf_lock.locked() is blf

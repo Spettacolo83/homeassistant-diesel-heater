@@ -35,8 +35,8 @@ protocol = ProtocolAA55()
 data = bytearray(...)  # raw BLE notification bytes
 result = protocol.parse(data)
 
-print(result["running_state"])   # 0=off, 1=on
-print(result["cab_temperature"]) # interior temperature
+print(result["running_state"])  # 0=off, 1=on
+print(result["cab_temperature"])  # interior temperature
 print(result["supply_voltage"])  # battery voltage
 
 # Build a command

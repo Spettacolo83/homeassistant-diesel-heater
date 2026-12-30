@@ -1,4 +1,5 @@
 """Select platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 import logging
@@ -9,10 +10,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import VevorHeaterConfigEntry
+from .backlight import backlight_options
 from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
-from .backlight import backlight_options
 from .const import (
+    AA_MAX_HEAT_MODE,
+    AA_MAX_HEAT_NAME,
     CBFF_LANGUAGE_OPTIONS,
     DOMAIN,
     HIGH_ALTITUDE_MODE_OPTIONS,
@@ -20,11 +23,9 @@ from .const import (
     PUMP_TYPE_OPTIONS,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MAX_HEAT,
+    RUNNING_MODE_NAMES,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
-    AA_MAX_HEAT_MODE,
-    AA_MAX_HEAT_NAME,
-    RUNNING_MODE_NAMES,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
     TANK_VOLUME_OPTIONS,
@@ -55,10 +56,12 @@ async def async_setup_entry(
     if entry.data.get(wire.MXR_CONFIG) is True:
         from .mxr_entities import MXRSelect
 
-        async_add_entities([
-            MXRSelect(entry.runtime_data, wire.MODE, "mxr_mode", ["smart", "auto"]),
-            MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3"]),
-        ])
+        async_add_entities(
+            [
+                MXRSelect(entry.runtime_data, wire.MODE, "mxr_mode", ["smart", "auto"]),
+                MXRSelect(entry.runtime_data, wire.LEVEL, "mxr_level", ["1", "2", "3"]),
+            ]
+        )
         return
 
     coordinator = entry.runtime_data
@@ -72,11 +75,7 @@ async def async_setup_entry(
     if capabilities["cronus"]:
         # ThermoConnect makes the four-mode control editable only for air.
         # Water mode is exposed as read-only telemetry instead.
-        entities: list[SelectEntity] = (
-            [CronusModeSelect(coordinator)]
-            if capabilities["cronus_air"]
-            else []
-        )
+        entities: list[SelectEntity] = [CronusModeSelect(coordinator)] if capabilities["cronus_air"] else []
     else:
         entities = [VevorHeaterModeSelect(coordinator)]
 
@@ -133,13 +132,12 @@ class CronusModeSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """Subscribe to coordinator state changes."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Refresh the entity after the record cache changes."""
         self.async_write_ha_state()
+
 
 class VevorHeaterModeSelect(SelectEntity):
     """Select entity for Vevor Heater running mode.
@@ -190,21 +188,16 @@ class VevorHeaterModeSelect(SelectEntity):
 
         # Sunster's AA66 app only exposes ventilation for explicitly
         # advertised controller revisions; do not make it a generic AA66 mode.
-        elif (
-            self.coordinator.protocol_mode in (2, 4)
-            and self.coordinator.supports_aa66_ventilation
-        ) or (
-            self.coordinator.protocol_mode == 6
-            and self.coordinator.supports_cbff_ventilation
+        elif (self.coordinator.protocol_mode in (2, 4) and self.coordinator.supports_aa66_ventilation) or (
+            self.coordinator.protocol_mode == 6 and self.coordinator.supports_cbff_ventilation
         ):
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
 
         if (
             self.coordinator.protocol_mode == 8
             and self.coordinator.data.get("heatgenie_raw_state") in (5, 8)
-            and self.coordinator.data.get(
-                "heatgenie_error_raw", self.coordinator.data.get("error_code")
-            ) in (0, 128, 512)
+            and self.coordinator.data.get("heatgenie_error_raw", self.coordinator.data.get("error_code"))
+            in (0, 128, 512)
         ):
             base_options.append(RUNNING_MODE_NAMES[RUNNING_MODE_VENTILATION])
 
@@ -249,9 +242,7 @@ class VevorHeaterModeSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -285,16 +276,10 @@ class VevorHeaterLanguageSelect(SelectEntity):
             return list(LANGUAGE_OPTIONS.values())
         mask = self.coordinator.data.get("cbff_language_mask")
         if type(mask) is int and 0 <= mask <= 0xFFFF:
-            return [
-                name for code, name in CBFF_LANGUAGE_OPTIONS.items()
-                if code == 0 or mask & (1 << (code - 1))
-            ]
+            return [name for code, name in CBFF_LANGUAGE_OPTIONS.items() if code == 0 or mask & (1 << (code - 1))]
         # Before metadata arrives, only echo a valid observed value or turn off.
         current = self.coordinator.data.get("language")
-        return [
-            name for code, name in CBFF_LANGUAGE_OPTIONS.items()
-            if code == 0 or code == current
-        ]
+        return [name for code, name in CBFF_LANGUAGE_OPTIONS.items() if code == 0 or code == current]
 
     @property
     def available(self) -> bool:
@@ -331,9 +316,7 @@ class VevorHeaterLanguageSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -367,10 +350,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
     def available(self) -> bool:
         """Return if entity is available."""
         # Not available if RF433 mode is active (pump_type will be None)
-        return (
-            self.coordinator.data.get("connected", False)
-            and self.coordinator.data.get("pump_type") is not None
-        )
+        return self.coordinator.data.get("connected", False) and self.coordinator.data.get("pump_type") is not None
 
     @property
     def current_option(self) -> str | None:
@@ -378,9 +358,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
         pump_type = self.coordinator.data.get("pump_type")
         if pump_type is not None:
             options = (
-                WARM_DRIVE_PUMP_FLOW_OPTIONS
-                if self.coordinator.is_warm_drive_controller is True
-                else PUMP_TYPE_OPTIONS
+                WARM_DRIVE_PUMP_FLOW_OPTIONS if self.coordinator.is_warm_drive_controller is True else PUMP_TYPE_OPTIONS
             )
             return options.get(pump_type, f"Type {pump_type}")
         return None
@@ -390,9 +368,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
         # Find the pump type code for the selected option
         pump_code = None
         options = (
-            WARM_DRIVE_PUMP_FLOW_OPTIONS
-            if self.coordinator.is_warm_drive_controller is True
-            else PUMP_TYPE_OPTIONS
+            WARM_DRIVE_PUMP_FLOW_OPTIONS if self.coordinator.is_warm_drive_controller is True else PUMP_TYPE_OPTIONS
         )
         for code, name in options.items():
             if name == option:
@@ -407,9 +383,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -465,9 +439,7 @@ class VevorHeaterTankVolumeSelect(SelectEntity):
         # Find the volume value for the selected option
         volume = None
         options = (
-            WARM_DRIVE_TANK_VOLUME_OPTIONS
-            if self.coordinator.is_warm_drive_controller is True
-            else TANK_VOLUME_OPTIONS
+            WARM_DRIVE_TANK_VOLUME_OPTIONS if self.coordinator.is_warm_drive_controller is True else TANK_VOLUME_OPTIONS
         )
         for vol, name in options.items():
             if name == option:
@@ -482,9 +454,7 @@ class VevorHeaterTankVolumeSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -544,9 +514,7 @@ class VevorBacklightSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -605,9 +573,7 @@ class VevorHighAltitudeModeSelect(SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""

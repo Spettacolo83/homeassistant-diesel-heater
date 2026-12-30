@@ -1771,9 +1771,11 @@ class TestAsyncCommands:
         coordinator._protocol = coordinator._protocols[8]
 
         from .test_heatgenie_priming import report
+
         async def fresh(_timeout):
             report(coordinator, state=3)
             return True
+
         coordinator._wait_for_heatgenie_status = AsyncMock(side_effect=fresh)
 
         async def write(_packet):

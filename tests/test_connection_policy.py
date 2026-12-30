@@ -241,14 +241,12 @@ async def test_options_default_roundtrip_survives_new_coordinator_policy_read():
     flow = TestOptionsFlow()._create_flow()
     flow._config_entry.runtime_data.protocol_mode = 4
     from unittest.mock import patch
+
     from custom_components.diesel_heater import config_flow
 
     with patch.object(config_flow, "section", side_effect=lambda schema, options: schema):
         form = await flow.async_step_init()
-    connection = next(
-        value for key, value in form["data_schema"].schema.items()
-        if key.schema == "connection_settings"
-    )
+    connection = next(value for key, value in form["data_schema"].schema.items() if key.schema == "connection_settings")
     field = next(k for k in connection.schema if k.schema == CONF_CONNECTION_POLICY)
     assert field.default() == CONNECTION_PERSISTENT
     await flow.async_step_init({"connection_settings": {CONF_CONNECTION_POLICY: CONNECTION_RELEASE}})
@@ -679,6 +677,7 @@ async def test_first_release_preserves_neo_identity_through_entry_setup_and_unlo
 
     h._ensure_connected_with_timeout = AsyncMock(side_effect=connect)
     h._send_command = AsyncMock(side_effect=status)
+
     async def metadata():
         assert h._client is client and client.is_connected
         return True
@@ -924,9 +923,7 @@ async def test_cbff_off_requires_fresh_powered_off_status(encrypted, state, mode
 
     h._send_command = AsyncMock(side_effect=send)
     assert await h._power_off()
-    assert [item.args for item in h._send_command.await_args_list] == (
-        [(1, 0)] if confirmed else [(1, 0), (3, 0)]
-    )
+    assert [item.args for item in h._send_command.await_args_list] == ([(1, 0)] if confirmed else [(1, 0), (3, 0)])
 
 
 @pytest.mark.asyncio

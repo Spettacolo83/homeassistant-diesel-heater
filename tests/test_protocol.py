@@ -649,7 +649,8 @@ class TestProtocolAA55Encrypted:
 
         assert self.proto.parse(data) == {
             "supports_co_sensor": True,
-            "temp_unit": 0, "supports_temp_unit": True,
+            "temp_unit": 0,
+            "supports_temp_unit": True,
             "supports_backlight": True,
             "supports_timer": True,
             "auto_start_stop": False,
