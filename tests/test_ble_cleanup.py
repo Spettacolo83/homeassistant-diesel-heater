@@ -1,4 +1,5 @@
 """Client ownership survives errors and caller cancellation."""
+
 import asyncio
 from unittest.mock import AsyncMock, MagicMock
 

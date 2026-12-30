@@ -134,9 +134,13 @@ async def test_dedicated_bd39_transport_does_not_use_legacy_probe(with_hybrid_se
     if with_hybrid_service:
         hybrid_notify = SimpleNamespace(uuid=notify.uuid, properties=notify.properties)
         hybrid_write = SimpleNamespace(uuid=write.uuid, properties=write.properties)
-        client.services.insert(0, SimpleNamespace(
-            uuid=source.SERVICE_UUID, characteristics=[hybrid_notify, hybrid_write],
-        ))
+        client.services.insert(
+            0,
+            SimpleNamespace(
+                uuid=source.SERVICE_UUID,
+                characteristics=[hybrid_notify, hybrid_write],
+            ),
+        )
     coordinator._async_password_handshake = AsyncMock(return_value=True)
     coordinator._send_wake_up_ping = AsyncMock()
     coordinator._identify_legacy_fff0_response = AsyncMock()
@@ -162,7 +166,9 @@ async def test_ffe0_hcalory_connects_using_the_bdf7_bdf8_pair(write_properties, 
     coordinator._passkey = 0
     notify = SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=["notify"])
     write = SimpleNamespace(
-        uuid=source.HCALORY_MVP2_WRITE_UUID, service_uuid=source.SERVICE_UUID, properties=write_properties,
+        uuid=source.HCALORY_MVP2_WRITE_UUID,
+        service_uuid=source.SERVICE_UUID,
+        properties=write_properties,
     )
     service_marker = SimpleNamespace(uuid=source.HCALORY_MVP2_SERVICE_UUID, properties=["read"])
     client.services = [
@@ -175,7 +181,8 @@ async def test_ffe0_hcalory_connects_using_the_bdf7_bdf8_pair(write_properties, 
         assert characteristic is write
         if packet[7:9] == bytes.fromhex("0a0c"):
             coordinator._notification_callback(
-                0, bytearray.fromhex("000300010001000B0C00000601000000000114"),
+                0,
+                bytearray.fromhex("000300010001000B0C00000601000000000114"),
             )
         elif packet[7:9] == bytes.fromhex("0a0a"):
             coordinator._notification_callback(0, status)
@@ -211,9 +218,7 @@ async def test_incomplete_bdf_pair_leaves_normal_ffe0_transport_available(notify
     write = SimpleNamespace(uuid=source.HCALORY_MVP2_WRITE_UUID, properties=["write"])
     characteristics = [normal, write]
     if notify_properties is not None:
-        characteristics.append(
-            SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=notify_properties)
-        )
+        characteristics.append(SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=notify_properties))
     client.services = [SimpleNamespace(uuid=source.SERVICE_UUID, characteristics=characteristics)]
     coordinator._send_wake_up_ping = AsyncMock()
 
@@ -322,7 +327,6 @@ async def test_confirmed_abba_reconnect_does_not_reuse_mvp1_candidate():
     assert sum(packet[:4] == bytes.fromhex("baab05ea") for packet in packets) == 2
 
 
-
 @pytest.mark.asyncio
 @pytest.mark.parametrize("bd39_writer_role", [None, "notify"])
 async def test_incomplete_bd39_uses_valid_hcalory_fff0(bd39_writer_role):
@@ -330,9 +334,7 @@ async def test_incomplete_bd39_uses_valid_hcalory_fff0(bd39_writer_role):
     notify = SimpleNamespace(uuid=source.HCALORY_MVP2_NOTIFY_UUID, properties=["notify"])
     bd39 = SimpleNamespace(uuid=source.HCALORY_MVP2_SERVICE_UUID, characteristics=[notify])
     if bd39_writer_role is not None:
-        bd39.characteristics.append(
-            SimpleNamespace(uuid=source.HCALORY_MVP2_WRITE_UUID, properties=[bd39_writer_role])
-        )
+        bd39.characteristics.append(SimpleNamespace(uuid=source.HCALORY_MVP2_WRITE_UUID, properties=[bd39_writer_role]))
     client.services.insert(0, bd39)
 
     async def respond(char, packet, response):
@@ -349,6 +351,4 @@ async def test_incomplete_bd39_uses_valid_hcalory_fff0(bd39_writer_role):
     assert coordinator.protocol_mode == 7
     assert not coordinator._hcalory_mvp2_device
     assert coordinator._hcalory_write_char is client.services[1].characteristics[1]
-    client.start_notify.assert_awaited_once_with(
-        source.HCALORY_MVP1_NOTIFY_UUID, coordinator._notification_callback
-    )
+    client.start_notify.assert_awaited_once_with(source.HCALORY_MVP1_NOTIFY_UUID, coordinator._notification_callback)

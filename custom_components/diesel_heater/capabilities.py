@@ -185,13 +185,16 @@ def controller_capabilities(coordinator: VevorHeaterCoordinator) -> dict[str, bo
         "time_sync": not cronus and coordinator.supports_time_sync is True,
         "timer": data.get("supports_timer") if aa_encrypted else False,
         "pump_frequency": (
-            True if (
+            True
+            if (
                 data.get("neo_pump_frequency_observed") is True
-                or getattr(getattr(coordinator, "config_entry", None), "data", {}).get(
-                    "neo_pump_frequency_observed"
-                ) is True
-            ) else None
-        ) if neo else False,
+                or getattr(getattr(coordinator, "config_entry", None), "data", {}).get("neo_pump_frequency_observed")
+                is True
+            )
+            else None
+        )
+        if neo
+        else False,
         "warm_drive": warm_drive,
         "warm_drive_water": warm_water,
     }

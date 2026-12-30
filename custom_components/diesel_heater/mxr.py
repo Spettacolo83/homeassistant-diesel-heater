@@ -259,6 +259,7 @@ async def async_setup_entry(hass, entry) -> bool:
         forwarding_started = True
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     except (Exception, asyncio.CancelledError):
+
         async def rollback():
             try:
                 if forwarding_started:

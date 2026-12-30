@@ -1,4 +1,5 @@
 """Passive HeatGenie reports must not postpone periodic accounting (#160)."""
+
 import time
 from unittest.mock import AsyncMock, MagicMock
 
@@ -50,7 +51,6 @@ def test_button_ack_is_not_a_new_status_update():
     coordinator._parse_response(ack)
     coordinator.async_update_listeners.assert_not_called()
     assert coordinator.last_update_success is False
-
 
 
 @pytest.mark.asyncio

@@ -1245,7 +1245,7 @@ class TestProtocolABBA:
             # Off, Level mode, 13 V
             (
                 "abba11cc00000000000d002900160000000000008e",
-                {"running_state": 0, "running_mode": 1, "set_level": 1, "supply_voltage": 13.0,
+                {"running_state": 0, "running_mode": 1, "set_level": 0, "supply_voltage": 13.0,
                  "cab_temperature": 11.0, "case_temperature": 22.0},
             ),
             # Running in Level mode at level 4

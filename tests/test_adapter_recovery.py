@@ -56,9 +56,7 @@ async def test_recover_proxy_presses_unique_restart_button():
     hass.data = {}
     entry = SimpleNamespace(
         entry_id="proxy",
-        runtime_data=SimpleNamespace(
-            device_info=SimpleNamespace(bluetooth_mac_address="11:22:33:44:55:66")
-        ),
+        runtime_data=SimpleNamespace(device_info=SimpleNamespace(bluetooth_mac_address="11:22:33:44:55:66")),
     )
     hass.config_entries.async_entries.return_value = [entry]
     button = SimpleNamespace(
@@ -73,12 +71,15 @@ async def test_recover_proxy_presses_unique_restart_button():
     hass.states.get.return_value = SimpleNamespace(state="unknown")
     hass.services.async_call = AsyncMock()
 
-    with patch(
-        "custom_components.diesel_heater.adapter_recovery.er.async_get",
-        return_value=MagicMock(),
-    ), patch(
-        "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_config_entry",
-        return_value=[button],
+    with (
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.er.async_get",
+            return_value=MagicMock(),
+        ),
+        patch(
+            "custom_components.diesel_heater.adapter_recovery.er.async_entries_for_config_entry",
+            return_value=[button],
+        ),
     ):
         assert await recover_proxy(hass, "11:22:33:44:55:66") is True
 

@@ -158,9 +158,12 @@ def test_cbff_bare_ack_cannot_confirm_ventilation_and_short_frame_has_no_runtime
 
 
 def test_cronus_rejects_connected_snapshot_with_empty_required_records():
-    assert ProtocolCronus().parse_records(
-        {"h1_available": b"\x02", "air_state": b"", "air_state_real": b"", "air_mode": b""}
-    ) is None
+    assert (
+        ProtocolCronus().parse_records(
+            {"h1_available": b"\x02", "air_state": b"", "air_state_real": b"", "air_mode": b""}
+        )
+        is None
+    )
 
 
 async def test_cronus_failed_required_record_counts_failure_and_reconnects():
@@ -224,8 +227,6 @@ def test_tracking_does_not_backfill_unobserved_hour():
     assert host._tracking_elapsed() == host.update_interval.total_seconds()
     host._handle_connection_failure(RuntimeError("offline"))
     assert host._tracking_elapsed() == 0
-
-
 
 
 async def test_auto_offset_clears_existing_correction_when_sensors_agree():

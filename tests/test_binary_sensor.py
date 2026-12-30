@@ -1,28 +1,30 @@
 """Tests for Diesel Heater binary_sensor platform."""
+
 from __future__ import annotations
 
-import pytest
 from unittest.mock import MagicMock
 
-# Import stubs first
-from . import conftest  # noqa: F401
+import pytest
 
 from custom_components.diesel_heater.binary_sensor import (
-    VevorHeaterActiveSensor,
-    VevorHeaterProblemSensor,
-    VevorHeaterConnectedSensor,
     VevorAutoStartStopSensor,
     VevorBurnoffActiveSensor,
     VevorBurnoffPendingSensor,
     VevorComponentActiveSensor,
     VevorCronusContinuousRunSensor,
     VevorCronusInterlockSensor,
+    VevorHeaterActiveSensor,
+    VevorHeaterConnectedSensor,
+    VevorHeaterProblemSensor,
     async_setup_entry,
 )
 from custom_components.diesel_heater.const import (
-    RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_LEVEL,
+    RUNNING_MODE_TEMPERATURE,
 )
+
+# Import stubs first
+from . import conftest  # noqa: F401
 
 
 def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
@@ -47,6 +49,7 @@ def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
 # ---------------------------------------------------------------------------
 # Active sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterActiveSensor:
     """Tests for Vevor heater active binary sensor."""
@@ -79,6 +82,7 @@ class TestVevorHeaterActiveSensor:
 # Problem sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterProblemSensor:
     """Tests for Vevor heater problem binary sensor."""
 
@@ -109,6 +113,7 @@ class TestVevorHeaterProblemSensor:
 # ---------------------------------------------------------------------------
 # Connected sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterConnectedSensor:
     """Tests for Vevor heater connected binary sensor."""
@@ -141,6 +146,7 @@ class TestVevorHeaterConnectedSensor:
 # Availability tests
 # ---------------------------------------------------------------------------
 
+
 class TestBinarySensorAvailability:
     """Tests for binary sensor availability."""
 
@@ -164,6 +170,7 @@ class TestBinarySensorAvailability:
 # ---------------------------------------------------------------------------
 # Async setup entry tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry."""
@@ -229,6 +236,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # Auto Start/Stop sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestHeatGenieEntitySetup:
     """Tests for HeatGenie component-state entities."""
@@ -354,6 +362,7 @@ class TestAutoStartStopAvailability:
 # Entity attribute tests
 # ---------------------------------------------------------------------------
 
+
 class TestBinarySensorAttributes:
     """Tests for binary sensor entity attributes."""
 
@@ -454,6 +463,7 @@ class TestBinarySensorAttributes:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on all binary sensor entities."""

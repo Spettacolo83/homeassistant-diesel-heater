@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from collections.abc import Awaitable, Callable
 from typing import Any
@@ -25,11 +26,7 @@ def connection_source(client) -> str | None:
             return source.upper()
     device_info = getattr(backend, "_device_info", None)
     adapter_path = device_info.get("Adapter") if isinstance(device_info, dict) else None
-    adapter = (
-        adapter_path.rsplit("/", 1)[-1]
-        if isinstance(adapter_path, str)
-        else getattr(backend, "_adapter", None)
-    )
+    adapter = adapter_path.rsplit("/", 1)[-1] if isinstance(adapter_path, str) else getattr(backend, "_adapter", None)
     if isinstance(adapter, str) and adapter.startswith("hci") and adapter[3:].isdigit():
         return adapter.upper()
     return None
@@ -68,9 +65,7 @@ async def recover_proxy(hass, source: str) -> bool:
         return False
     if not claim_recovery(hass, source):
         return False
-    await hass.services.async_call(
-        "button", "press", {"entity_id": candidates[0].entity_id}, blocking=True
-    )
+    await hass.services.async_call("button", "press", {"entity_id": candidates[0].entity_id}, blocking=True)
     return True
 
 
@@ -161,23 +156,25 @@ async def recover_recorded_source(
             "bluetooth_auto_recovery unavailable; cannot auto-recover BT: %s",
             err,
         )
+        await cleanup()
         return False
 
     try:
         adapters_mgr = _get_adapters()
         await adapters_mgr.refresh()
         adapters = adapters_mgr.adapters
+    except asyncio.CancelledError:
+        await cleanup()
+        raise
     except Exception as err:  # pragma: no cover - defensive
-        logger.warning(
-            "Could not enumerate Bluetooth adapters for auto-recovery: %s", err
-        )
+        logger.warning("Could not enumerate Bluetooth adapters for auto-recovery: %s", err)
+        await cleanup()
         return False
 
     target = resolve_local_hci(adapters, source)
     if target is None:
         logger.info(
-            "Skipping kernel BT recovery for %s: recorded source %s is not a "
-            "local HCI adapter",
+            "Skipping kernel BT recovery for %s: recorded source %s is not a local HCI adapter",
             address,
             source,
         )
@@ -189,8 +186,7 @@ async def recover_recorded_source(
         await cleanup()
         return False
     logger.info(
-        "Auto-recovering BT adapter hci%d (mac=%s) after %d consecutive "
-        "failures on heater %s",
+        "Auto-recovering BT adapter hci%d (mac=%s) after %d consecutive failures on heater %s",
         hci_idx,
         mac,
         consecutive_failures,
@@ -200,11 +196,10 @@ async def recover_recorded_source(
     try:
         recovered = bool(await recover_adapter(hci_idx, mac, True))
     except Exception as err:
-        logger.exception(
-            "Adapter recovery raised for hci%d (%s): %s", hci_idx, mac, err
-        )
+        logger.exception("Adapter recovery raised for hci%d (%s): %s", hci_idx, mac, err)
 
-    await cleanup()
+    finally:
+        await cleanup()
 
     if recovered:
         hass.bus.async_fire(

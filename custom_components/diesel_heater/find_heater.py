@@ -14,9 +14,10 @@ Usage:
 Requirements:
   pip install bleak
 """
+
 import asyncio
-import sys
 import json
+import sys
 from pathlib import Path
 
 try:
@@ -44,22 +45,22 @@ async def scan_devices():
 
 def save_scan(data: dict, filename: str):
     """Save scan results to file."""
-    with open(filename, 'w') as f:
+    with open(filename, "w") as f:
         json.dump(data, f, indent=2)
     print(f"✓ Saved to {filename}")
 
 
 def load_scan(filename: str):
     """Load scan results from file."""
-    with open(filename, 'r') as f:
+    with open(filename) as f:
         return json.load(f)
 
 
 def compare_scans(before: dict, after: dict):
     """Compare two scans and find differences."""
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print("  SCAN COMPARISON")
-    print("="*70)
+    print("=" * 70)
 
     before_addrs = set(before.keys())
     after_addrs = set(after.keys())
@@ -82,7 +83,7 @@ def compare_scans(before: dict, after: dict):
                 "name": after[addr]["name"],
                 "rssi_before": rssi_before,
                 "rssi_after": rssi_after,
-                "diff": rssi_diff
+                "diff": rssi_diff,
             }
 
     print(f"\n📊 Before scan: {len(before)} devices")
@@ -96,9 +97,9 @@ def compare_scans(before: dict, after: dict):
             print(f"\n  {addr}")
             print(f"    Name: {info['name']}")
             print(f"    RSSI: {info['rssi']}")
-            if info['services']:
+            if info["services"]:
                 print(f"    Services: {', '.join(info['services'][:3])}")
-            print(f"    ⭐ THIS COULD BE YOUR VEVOR HEATER!")
+            print("    ⭐ THIS COULD BE YOUR VEVOR HEATER!")
 
     if appeared:
         print(f"\n📱 NEW DEVICES ({len(appeared)}):")
@@ -107,12 +108,12 @@ def compare_scans(before: dict, after: dict):
             print(f"\n  {addr}")
             print(f"    Name: {info['name']}")
             print(f"    RSSI: {info['rssi']}")
-            if info['services']:
+            if info["services"]:
                 print(f"    Services: {', '.join(info['services'][:3])}")
 
     if changed:
         print(f"\n📶 DEVICES WITH RSSI CHANGES ({len(changed)}):")
-        sorted_changed = sorted(changed.items(), key=lambda x: x[1]['diff'], reverse=True)
+        sorted_changed = sorted(changed.items(), key=lambda x: x[1]["diff"], reverse=True)
         for addr, info in sorted_changed[:5]:
             print(f"\n  {addr}")
             print(f"    Name: {info['name']}")
@@ -125,11 +126,11 @@ def compare_scans(before: dict, after: dict):
         print("  • App didn't actually connect")
         print("  • Heater uses same MAC for advertising and connection")
 
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
 
 
 async def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in ['before', 'after']:
+    if len(sys.argv) != 2 or sys.argv[1] not in ["before", "after"]:
         print("Usage:")
         print("  Step 1: python3 find_heater.py before")
         print("  Step 2: Start Vevor app and CONNECT to heater")
@@ -141,9 +142,9 @@ async def main():
     after_file = "/tmp/ble_scan_after.json"
 
     if mode == "before":
-        print("="*70)
+        print("=" * 70)
         print("  STEP 1: BEFORE SCAN")
-        print("="*70)
+        print("=" * 70)
         print("\n⚠️  Make sure Vevor app is CLOSED!")
         print("⚠️  Make sure heater is ON but NOT connected\n")
 
@@ -159,9 +160,9 @@ async def main():
         print("  3. Run: python3 find_heater.py after")
 
     elif mode == "after":
-        print("="*70)
+        print("=" * 70)
         print("  STEP 2: AFTER SCAN")
-        print("="*70)
+        print("=" * 70)
         print("\n⚠️  Make sure Vevor app is CONNECTED to heater!\n")
 
         if not Path(before_file).exists():

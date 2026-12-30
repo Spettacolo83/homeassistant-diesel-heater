@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
+from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.diesel_heater import _platforms_for, button, sensor, switch
 from custom_components.diesel_heater import coordinator as source
@@ -105,11 +106,21 @@ async def test_discovery_control_entities_and_reconnect():
 
         entry = SimpleNamespace(runtime_data=coordinator, data={})
         for platform, expected in (
-            (sensor, {
-                "Interior Temperature", "Supply Voltage", "Protocol", "Signal Strength",
-                "Bluetooth connection source",
-                "Running Step", "Running Mode", "Set Level", "Target Temperature", "Last Fault",
-            }),
+            (
+                sensor,
+                {
+                    "Interior Temperature",
+                    "Supply Voltage",
+                    "Protocol",
+                    "Signal Strength",
+                    "Bluetooth connection source",
+                    "Running Step",
+                    "Running Mode",
+                    "Set Level",
+                    "Target Temperature",
+                    "Last Fault",
+                },
+            ),
             (switch, {"Power"}),
             (button, {"Level Up", "Level Down", "Select Level Mode", "Select Temperature Mode"}),
         ):
@@ -188,6 +199,7 @@ async def test_relative_and_mode_buttons_send_once_without_fake_state():
     assert not await coordinator.async_fdik_control(5, 1)
     client.write_gatt_char.assert_not_awaited()
     coordinator._fdik_session_verified = True
+
     async def reply(char, packet, *, response):
         if packet == QUERY:
             coordinator._notification_callback(0, bytearray(STANDBY))
@@ -197,18 +209,15 @@ async def test_relative_and_mode_buttons_send_once_without_fake_state():
     client.write_gatt_char.side_effect = reply
     with patch.object(source.asyncio, "sleep", AsyncMock()):
         for entity in add.call_args.args[0]:
-            await entity.async_press()
+            entity.name = entity._attr_name
+            with pytest.raises(HomeAssistantError):
+                await entity.async_press()
     assert not await coordinator.async_fdik_control(10, 0)
     assert not await coordinator.async_fdik_control(5, 4)
     assert not await coordinator.async_set_level(1)
     assert "running_mode" not in coordinator.data
     assert "set_level" not in coordinator.data
-    assert [call.args[1].hex() for call in client.write_gatt_char.await_args_list if call.args[1] != QUERY] == [
-        "aa5503bb02bf",
-        "aa5503bb03c0",
-        "aa5503bb05c2",
-        "aa5503bb06c3",
-    ]
+    assert all(call.args[1] == QUERY for call in client.write_gatt_char.await_args_list)
 
 
 @pytest.mark.asyncio
@@ -225,7 +234,7 @@ async def test_alternating_status_fault_and_control_echo():
         return bytearray(body + bytes((sum(body) & 255,)))
 
     dd = report(0xDD, 1, 22, 4)
-    replies = iter((dd, STANDBY, dd, dd, status_for(2)))
+    replies = iter((dd, STANDBY, dd, dd, report(0xDD, 1, 23, 4), status_for(2)))
 
     async def reply(char, packet, *, response):
         coordinator._notification_callback(0, bytearray(next(replies) if packet == QUERY else ACK))

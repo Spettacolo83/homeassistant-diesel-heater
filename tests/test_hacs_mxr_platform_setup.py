@@ -19,8 +19,10 @@ from custom_components.diesel_heater.mxr_entities import MXRExchanger, MXRProtoc
 @pytest.mark.parametrize("transport", [wire.A201, wire.FD50])
 async def test_mxr_platform_setup_without_generic_protocol_mode(platform, transport):
     coordinator = SimpleNamespace(
-        address="11:22:33:44:55:66", data={wire.MODE: 1, wire.LEVEL: 2},
-        async_add_listener=MagicMock(), last_update_success=True,
+        address="11:22:33:44:55:66",
+        data={wire.MODE: 1, wire.LEVEL: 2},
+        async_add_listener=MagicMock(),
+        last_update_success=True,
         session=SimpleNamespace(identity=SimpleNamespace(service=transport)),
     )
     entry = SimpleNamespace(data={wire.MXR_CONFIG: True}, runtime_data=coordinator)
@@ -34,10 +36,16 @@ async def test_mxr_platform_setup_without_generic_protocol_mode(platform, transp
         assert all(isinstance(entity, MXRSelect) for entity in entities)
         assert [entity.dp for entity in entities] == [wire.MODE, wire.LEVEL]
         assert [entity._attr_options for entity in entities] == [
-            ["smart", "auto"], ["1", "2", "3"],
+            ["smart", "auto"],
+            ["1", "2", "3"],
         ]
     else:
-        assert [type(entity) for entity in entities] == [MXRExchanger, MXRProtocol, MXRSignalStrength, ConnectionSourceSensor]
+        assert [type(entity) for entity in entities] == [
+            MXRExchanger,
+            MXRProtocol,
+            MXRSignalStrength,
+            ConnectionSourceSensor,
+        ]
         assert entities[1].native_value == "Tuya BLE"
 
 
@@ -63,12 +71,17 @@ async def test_legacy_storage_filesystem_operations_run_in_executor(tmp_path, mo
             assert threading.get_ident() != main_thread
             calls.append(function.__name__)
             return function(*args)
+
         return run
 
-    monkeypatch.setattr(diesel_heater, "os", SimpleNamespace(
-        path=SimpleNamespace(exists=checked(os.path.exists), isfile=checked(os.path.isfile), join=os.path.join),
-        listdir=checked(os.listdir),
-    ))
+    monkeypatch.setattr(
+        diesel_heater,
+        "os",
+        SimpleNamespace(
+            path=SimpleNamespace(exists=checked(os.path.exists), isfile=checked(os.path.isfile), join=os.path.join),
+            listdir=checked(os.listdir),
+        ),
+    )
     monkeypatch.setattr(diesel_heater, "shutil", SimpleNamespace(copy2=checked(shutil.copy2)))
     hass = SimpleNamespace(
         config=SimpleNamespace(path=lambda _: str(storage)),

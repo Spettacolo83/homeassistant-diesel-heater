@@ -1,19 +1,18 @@
 """Number platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
+from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime, UnitOfVolume
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
-
-from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime, UnitOfVolume
 
 from . import VevorHeaterConfigEntry
 from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
 from .const import (
     ABBA_MAX_LEVEL,
-    heater_max_level,
     DOMAIN,
     MAX_BURNOFF_AFTER_CYCLES,
     MAX_BURNOFF_AFTER_HOURS,
@@ -27,12 +26,13 @@ from .const import (
     MIN_HEATER_OFFSET,
     MIN_LEVEL,
     MIN_TEMP_CELSIUS,
+    heater_max_level,
 )
-from .temperature import NativeTemperatureMixin, temperature_bounds
 from .coordinator import VevorHeaterCoordinator
-
+from .temperature import NativeTemperatureMixin, temperature_bounds
 
 PARALLEL_UPDATES = 1
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -57,16 +57,20 @@ async def async_setup_entry(
     if capabilities["target_temperature"]:
         entities.append(VevorHeaterTemperatureNumber(coordinator))
     if capabilities["fuel"]:
-        entities.extend([
-            VevorTankCapacityNumber(coordinator),
-            VevorCurrentFuelLevelNumber(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorTankCapacityNumber(coordinator),
+                VevorCurrentFuelLevelNumber(coordinator),
+            ]
+        )
     if capabilities["burnoff"]:
-        entities.extend([
-            VevorBurnoffDurationNumber(coordinator),
-            VevorBurnoffAfterCyclesNumber(coordinator),
-            VevorBurnoffAfterHoursNumber(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorBurnoffDurationNumber(coordinator),
+                VevorBurnoffAfterCyclesNumber(coordinator),
+                VevorBurnoffAfterHoursNumber(coordinator),
+            ]
+        )
     if capabilities["heater_offset"]:
         entities.append(VevorHeaterOffsetNumber(coordinator))
 
@@ -146,11 +150,9 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
 
         # Check if in Temperature mode (RUNNING_MODE_TEMPERATURE = 1)
         from .const import RUNNING_MODE_MAX_HEAT, RUNNING_MODE_TEMPERATURE
-        running_mode = self.coordinator.data.get("running_mode")
-        if running_mode in (RUNNING_MODE_TEMPERATURE, RUNNING_MODE_MAX_HEAT):
-            return False
 
-        return True
+        running_mode = self.coordinator.data.get("running_mode")
+        return running_mode not in (RUNNING_MODE_TEMPERATURE, RUNNING_MODE_MAX_HEAT)
 
     @property
     def native_value(self) -> float:
@@ -167,10 +169,7 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
         self.async_write_ha_state()
 
 
-class VevorHeaterTemperatureNumber(
-    NativeTemperatureMixin,
-    CoordinatorEntity[VevorHeaterCoordinator], NumberEntity
-):
+class VevorHeaterTemperatureNumber(NativeTemperatureMixin, CoordinatorEntity[VevorHeaterCoordinator], NumberEntity):
     """Vevor Heater temperature number entity.
 
     Beta.37 fix for issue #43 (@Xev's analysis):
@@ -589,4 +588,3 @@ class VevorBurnoffAfterHoursNumber(CoordinatorEntity[VevorHeaterCoordinator], Nu
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
         self.async_write_ha_state()
-

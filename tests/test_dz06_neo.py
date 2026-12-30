@@ -30,7 +30,9 @@ FFF2 = "0000fff2-0000-1000-8000-00805f9b34fb"
 
 
 def neo_config_response(
-    minimum: int = 8, maximum: int = 36, device_type: int = 1,
+    minimum: int = 8,
+    maximum: int = 36,
+    device_type: int = 1,
 ) -> bytearray:
     """Build the full 0x5C/0x16 configuration frame parsed by the Neo app."""
     frame = bytearray(24)
@@ -48,9 +50,7 @@ def neo_run_settings_response(
     return bytearray((0xA5, 0x06, 0x00, raw_state, run_type, target)) + altitude.to_bytes(2, "big")
 
 
-def coordinator_for_layout(
-    neo: bool, name: str = "Air Heater"
-) -> VevorHeaterCoordinator:
+def coordinator_for_layout(neo: bool, name: str = "Air Heater") -> VevorHeaterCoordinator:
     coordinator = VevorHeaterCoordinator.__new__(VevorHeaterCoordinator)
     coordinator._stopping = False
     coordinator._command_lock = asyncio.Lock()
@@ -58,6 +58,7 @@ def coordinator_for_layout(
     coordinator._neo_poll_native = None
     coordinator._background_tasks = set()
     from custom_components.diesel_heater.ble_operation import BleOperationLock
+
     coordinator._ble_operation_lock = BleOperationLock()
     coordinator._ble_refresh_pending = False
     coordinator._release_between_polls = False
@@ -95,9 +96,7 @@ def test_direction_associates_writes_with_fff1_and_notifications_with_fff2() -> 
 
 def test_warm_drive_uses_controller_type_saved_at_discovery() -> None:
     coordinator = coordinator_for_layout(True, name=None)
-    coordinator.config_entry = SimpleNamespace(
-        data={CONF_NEO_CONTROLLER_TYPE: "air"}
-    )
+    coordinator.config_entry = SimpleNamespace(data={CONF_NEO_CONTROLLER_TYPE: "air"})
 
     assert coordinator.is_warm_drive_controller is True
 
@@ -121,9 +120,7 @@ def test_warm_drive_uses_cached_advertisement_when_live_name_is_missing() -> Non
     ("device_type", "expected"),
     [(1, "air"), (2, "water")],
 )
-def test_warm_drive_uses_manufacturer_record_when_name_is_missing(
-    device_type: int, expected: str
-) -> None:
+def test_warm_drive_uses_manufacturer_record_when_name_is_missing(device_type: int, expected: str) -> None:
     """Anonymous records cannot identify a Warm Drive controller."""
     coordinator = coordinator_for_layout(True, name=None)
     coordinator.address = "C8:17:F5:28:E7:9D"
@@ -224,9 +221,7 @@ async def test_legacy_dz06_uses_configuration_before_status_polling() -> None:
     """The generic split-FFF0 path retains the app-required 5C16 exchange."""
     coordinator = coordinator_for_layout(True, name="Sunster Neo")
     coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(
-            FFF2, neo_config_response()
-        )
+        side_effect=lambda packet: coordinator._notification_callback(FFF2, neo_config_response())
     )
 
     assert await coordinator._send_dz06_neo_configuration() is True
@@ -325,7 +320,6 @@ def test_warm_drive_telemetry_clears_after_disconnect() -> None:
     assert coordinator.data["water_temperature"] is None
 
 
-
 @pytest.mark.parametrize(
     ("raw_state", "expected_state", "expected_step"),
     [
@@ -335,7 +329,9 @@ def test_warm_drive_telemetry_clears_after_disconnect() -> None:
     ],
 )
 def test_5a25_maps_warm_drive_extended_states(
-    raw_state: int, expected_state: int, expected_step: int,
+    raw_state: int,
+    expected_state: int,
+    expected_step: int,
 ) -> None:
     coordinator = coordinator_for_layout(True)
     frame = bytearray(39)
@@ -370,9 +366,7 @@ async def test_status_poll_uses_app_startup_settings() -> None:
     coordinator._client = SimpleNamespace(is_connected=True)
     response = bytearray(39)
     response[:2] = b"Z%"
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
     assert await coordinator._send_command(1, 0) is True
     assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex("a50901000108000101fde2")
 
@@ -384,9 +378,7 @@ async def test_status_poll_preserves_warm_drive_standby_fields() -> None:
     coordinator.data.update({"neo_run_type": 160, "set_temp": 8, "altitude": 1})
     response = bytearray(39)
     response[:2] = b"Z%"
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     assert await coordinator._send_command(1, 0) is True
     packet = coordinator._write_gatt.await_args.args[0]
@@ -408,9 +400,7 @@ async def test_mode_change_uses_native_warm_drive_control() -> None:
     )
     response = bytearray(39)
     response[:2], response[15], response[34] = b"Z%", 17, 2
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     assert await coordinator.async_set_mode(RUNNING_MODE_TEMPERATURE) is True
     packet = coordinator._write_gatt.await_args.args[0]
@@ -439,9 +429,7 @@ async def test_unsupported_neo_command_fails_closed() -> None:
 async def test_startup_run_settings_matches_app_sequence() -> None:
     coordinator = coordinator_for_layout(True)
     coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(
-            FFF2, neo_run_settings_response()
-        )
+        side_effect=lambda packet: coordinator._notification_callback(FFF2, neo_run_settings_response())
     )
     assert await coordinator._send_dz06_neo_run_settings() is True
     packet = coordinator._write_gatt.await_args.args[0]
@@ -457,9 +445,7 @@ async def test_startup_run_settings_does_not_include_a_password() -> None:
     coordinator = coordinator_for_layout(True)
     coordinator._neo_password = 12345678
     coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(
-            FFF2, neo_run_settings_response()
-        )
+        side_effect=lambda packet: coordinator._notification_callback(FFF2, neo_run_settings_response())
     )
     assert await coordinator._send_dz06_neo_run_settings() is True
     assert coordinator._write_gatt.await_args.args[0][8:12] == bytearray.fromhex("00000000")
@@ -469,9 +455,7 @@ async def test_startup_run_settings_does_not_include_a_password() -> None:
 async def test_startup_run_settings_requires_an_a5_response(monkeypatch: pytest.MonkeyPatch) -> None:
     coordinator = coordinator_for_layout(True)
     coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(
-            FFF2, bytearray.fromhex("5c16")
-        )
+        side_effect=lambda packet: coordinator._notification_callback(FFF2, bytearray.fromhex("5c16"))
     )
     from itertools import count
 
@@ -499,9 +483,7 @@ async def test_power_rejects_5a25_that_reports_the_wrong_state() -> None:
     coordinator.data.update({"set_temp": 30, "neo_run_type": 1, "altitude": 1, "neo_raw_state": 1})
     response = bytearray(39)
     response[:2] = b"Z%"
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
     assert await coordinator._send_dz06_neo_power(True) is False
 
 
@@ -511,9 +493,7 @@ async def test_neo_power_preserves_reported_mode_and_altitude() -> None:
     coordinator.data.update({"set_temp": 30, "neo_run_type": 2, "altitude": 1500, "neo_raw_state": 1})
     response = bytearray(39)
     response[:2], response[3] = b"Z%", 1
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
     assert await coordinator._send_dz06_neo_power(True) is True
     assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex("a509015a021e05dc011ee7")
 
@@ -561,38 +541,28 @@ async def test_power_before_first_status_fails_closed_with_warning() -> None:
 
     assert await coordinator._send_dz06_neo_power(True) is False
     coordinator._write_gatt.assert_not_awaited()
-    coordinator._logger.warning.assert_called_once_with(
-        "DZ06 Neo control blocked until first 5A25 status frame"
-    )
+    coordinator._logger.warning.assert_called_once_with("DZ06 Neo control blocked until first 5A25 status frame")
 
 
 @pytest.mark.asyncio
 async def test_power_write_failure_is_logged() -> None:
     coordinator = coordinator_for_layout(True)
-    coordinator.data.update(
-        {"set_temp": 30, "neo_run_type": 1, "altitude": 1, "neo_raw_state": 1}
-    )
+    coordinator.data.update({"set_temp": 30, "neo_run_type": 1, "altitude": 1, "neo_raw_state": 1})
     coordinator._write_gatt = AsyncMock(side_effect=RuntimeError("write failed"))
 
     assert await coordinator._send_dz06_neo_power(True) is False
-    coordinator._logger.warning.assert_called_once_with(
-        "DZ06 Neo power write failed: %s", ANY
-    )
+    coordinator._logger.warning.assert_called_once_with("DZ06 Neo power write failed: %s", ANY)
 
 
 @pytest.mark.asyncio
 async def test_temperature_write_failure_is_logged() -> None:
     coordinator = coordinator_for_layout(True)
-    coordinator.data.update(
-        {"set_temp": 30, "neo_run_type": 1, "altitude": 1, "neo_raw_state": 1}
-    )
+    coordinator.data.update({"set_temp": 30, "neo_run_type": 1, "altitude": 1, "neo_raw_state": 1})
     coordinator._write_gatt = AsyncMock(side_effect=RuntimeError("write failed"))
 
     await coordinator.async_set_temperature(30)
 
-    coordinator._logger.warning.assert_called_once_with(
-        "DZ06 Neo control write failed: %s", ANY
-    )
+    coordinator._logger.warning.assert_called_once_with("DZ06 Neo control write failed: %s", ANY)
     coordinator.async_request_refresh.assert_not_awaited()
 
 
@@ -634,9 +604,7 @@ async def test_board_info_request_uses_warm_drive_command() -> None:
     response = bytearray(21)
     response[0], response[1] = 0x5D, len(response) - 2
     response[17] = 1
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     await coordinator._send_dz06_neo_board_info()
 
@@ -659,14 +627,10 @@ async def test_max_power_control_uses_the_app_packet_and_configured_limit() -> N
     )
     response = bytearray(39)
     response[:2], response[3], response[15], response[34] = b"Z%", 1, 36, 1
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     assert await coordinator._async_set_dz06_neo_control(1, 36, 1500) is True
-    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex(
-        "a5090151012405dc01bdae"
-    )
+    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex("a5090151012405dc01bdae")
 
 
 @pytest.mark.asyncio
@@ -684,14 +648,10 @@ async def test_burnoff_shutdown_uses_neo_app_power_off_packet() -> None:
     )
     response = bytearray(39)
     response[:2], response[3] = b"Z%", 0
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     await coordinator._power_off()
-    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex(
-        "a509015c011e00010129ea"
-    )
+    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex("a509015c011e00010129ea")
 
 
 @pytest.mark.asyncio
@@ -733,14 +693,10 @@ async def test_neo_temperature_write_accepts_stored_none_limits() -> None:
     )
     response = bytearray(39)
     response[:2], response[15], response[34] = b"Z%", 30, 2
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     assert await coordinator.async_set_temperature(30) is True
-    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex(
-        "a5090151021e05dc0165e6"
-    )
+    assert coordinator._write_gatt.await_args.args[0] == bytearray.fromhex("a5090151021e05dc0165e6")
 
 
 def test_neo_control_settings_converts_fahrenheit_display_target() -> None:
@@ -796,13 +752,12 @@ def test_neo_burnoff_snapshot_captures_the_configured_upper_limit() -> None:
 
     assert coordinator.burnoff_protocol_snapshot()["neo_max_target"] == 35
 
+
 @pytest.mark.parametrize(
     ("byte_index", "value"),
     [(13, 2), (14, 1), (15, 5), (16, 3)],
 )
-def test_warm_drive_config_write_changes_only_requested_field(
-    byte_index: int, value: int
-) -> None:
+def test_warm_drive_config_write_changes_only_requested_field(byte_index: int, value: int) -> None:
     """Warm Drive's 0x26 packet must preserve the cached 5C16 configuration."""
     coordinator = coordinator_for_layout(True)
     config = bytearray(range(24))
@@ -825,13 +780,9 @@ def test_warm_drive_config_write_preserves_observed_calibration_bytes() -> None:
     # not exposed by HA are intentionally preserved rather than interpreted or
     # rewritten: oil type, 1.5-5.5 Hz pump range, 1550-4499 RPM fan range, and
     # glow setting 5.
-    observed_write = bytes.fromhex(
-        "2612010108230f37060e1193050100000101ea86"
-    )
+    observed_write = bytes.fromhex("2612010108230f37060e1193050100000101ea86")
     coordinator = coordinator_for_layout(True)
-    coordinator._warm_drive_board_config = bytearray(
-        b"\x5c\x16" + observed_write[2:17] + b"\x00" * 7
-    )
+    coordinator._warm_drive_board_config = bytearray(b"\x5c\x16" + observed_write[2:17] + b"\x00" * 7)
 
     packet = coordinator._warm_drive_config_packet({14: 1})
 
@@ -898,6 +849,7 @@ async def test_warm_drive_config_write_refreshes_after_5c16_confirmation(applied
     coordinator._warm_drive_board_config = config
     coordinator._client = object()
     coordinator._write_gatt = AsyncMock()
+
     async def readback():
         coordinator._warm_drive_board_config = bytearray(config)
         if applied:
@@ -944,9 +896,7 @@ async def test_warm_drive_config_write_does_not_update_cache_on_failure() -> Non
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("level", "target"), [(1, 8), (3, 14), (5, 20), (10, 35)])
-async def test_warm_drive_air_level_uses_apk_target_ladder(
-    level: int, target: int
-) -> None:
+async def test_warm_drive_air_level_uses_apk_target_ladder(level: int, target: int) -> None:
     """Warm Drive presents levels as the app's 8-35°C manual target ladder."""
     coordinator = coordinator_for_layout(True)
     coordinator.data.update(
@@ -962,9 +912,7 @@ async def test_warm_drive_air_level_uses_apk_target_ladder(
     )
     response = bytearray(39)
     response[:2], response[15], response[34] = b"Z%", target, 1
-    coordinator._write_gatt = AsyncMock(
-        side_effect=lambda packet: coordinator._notification_callback(FFF2, response)
-    )
+    coordinator._write_gatt = AsyncMock(side_effect=lambda packet: coordinator._notification_callback(FFF2, response))
 
     assert await coordinator.async_set_level(level) is True
     packet = coordinator._write_gatt.await_args.args[0]
@@ -1069,13 +1017,9 @@ def test_5a25_temperature_mode_does_not_report_pump_frequency_as_level() -> None
     ("pump_type", "frequency", "litres_per_hour"),
     [(1, 1.7, 0.13464), (1, 5.5, 0.4356), (0, 5.5, 0.3168), (3, 2.0, 0.2304)],
 )
-def test_warm_drive_fuel_uses_pump_frequency_and_flow(
-    pump_type: int, frequency: float, litres_per_hour: float
-) -> None:
+def test_warm_drive_fuel_uses_pump_frequency_and_flow(pump_type: int, frequency: float, litres_per_hour: float) -> None:
     coordinator = coordinator_for_layout(True)
-    coordinator.data.update(
-        {"pump_type": pump_type, "pump_frequency": frequency, "running_step": RUNNING_STEP_RUNNING}
-    )
+    coordinator.data.update({"pump_type": pump_type, "pump_frequency": frequency, "running_step": RUNNING_STEP_RUNNING})
 
     assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(litres_per_hour)
     assert coordinator._calculate_fuel_consumption(1800) == pytest.approx(litres_per_hour / 2)
@@ -1083,18 +1027,14 @@ def test_warm_drive_fuel_uses_pump_frequency_and_flow(
 
 def test_warm_drive_fuel_counts_nothing_when_not_running() -> None:
     coordinator = coordinator_for_layout(True)
-    coordinator.data.update(
-        {"pump_type": 1, "pump_frequency": 5.5, "running_step": RUNNING_STEP_COOLDOWN}
-    )
+    coordinator.data.update({"pump_type": 1, "pump_frequency": 5.5, "running_step": RUNNING_STEP_COOLDOWN})
 
     assert coordinator._calculate_fuel_consumption(3600) == 0.0
 
 
 def test_warm_drive_fuel_falls_back_without_pump_flow() -> None:
     coordinator = coordinator_for_layout(True)
-    coordinator.data.update(
-        {"pump_frequency": 5.5, "running_step": RUNNING_STEP_RUNNING, "set_level": None}
-    )
+    coordinator.data.update({"pump_frequency": 5.5, "running_step": RUNNING_STEP_RUNNING, "set_level": None})
 
     assert coordinator._neo_pump_fuel_rate() is None
     assert coordinator._calculate_fuel_consumption(3600) == pytest.approx(0.16)
@@ -1106,9 +1046,7 @@ def test_warm_drive_hourly_rate_uses_pump_frequency() -> None:
     coordinator._daily_fuel_consumed = 0.0
     coordinator._fuel_consumed_since_reset = 0.0
     coordinator._update_fuel_remaining = MagicMock()
-    coordinator.data.update(
-        {"pump_type": 1, "pump_frequency": 5.5, "running_step": RUNNING_STEP_RUNNING}
-    )
+    coordinator.data.update({"pump_type": 1, "pump_frequency": 5.5, "running_step": RUNNING_STEP_RUNNING})
 
     coordinator._update_fuel_tracking(3600)
 
@@ -1229,7 +1167,7 @@ async def test_native_startup_read_order_and_failure(warm_drive, failed_read):
         assert await coordinator._initialize_neo_reads() is (failed_read is None)
     expected = ["config", "settings"]
     if failed_read is not None:
-        expected = expected[:expected.index(failed_read) + 1]
+        expected = expected[: expected.index(failed_read) + 1]
     assert calls == expected
 
 
@@ -1269,11 +1207,14 @@ def test_native_fragment_timeout_discards_previous_session_data(monkeypatch):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("properties,acknowledged", [
-    (["write"], True),
-    (["write", "write-without-response"], True),
-    (["write-without-response"], False),
-])
+@pytest.mark.parametrize(
+    "properties,acknowledged",
+    [
+        (["write"], True),
+        (["write", "write-without-response"], True),
+        (["write-without-response"], False),
+    ],
+)
 @pytest.mark.parametrize("name", ["Air Heater", "Sunster Neo"])
 async def test_native_writes_use_apk_acknowledgements_when_supported(properties, acknowledged, name):
     coordinator = coordinator_for_layout(True, name=name)
@@ -1397,7 +1338,6 @@ def test_neo_temperature_fallback_does_not_reuse_previous_manual_level(previous_
     assert h._calculate_fuel_consumption(3600) == pytest.approx(h._level_fuel_rate(3))
 
 
-
 def _debug_messages(h):
     return [call.args[0] % call.args[1:] for call in h._logger.debug.call_args_list]
 
@@ -1462,7 +1402,6 @@ def test_neo_complete_receive_pipeline_preserves_every_pump_byte(raw_frequency):
     assert h.data["pump_frequency"] == raw_frequency / 10
 
 
-
 def test_neo_positive_pump_evidence_survives_zero_and_persists_without_losing_options():
     h = coordinator_for_layout(True)
     h._notification_callback(FFF2, _warm_drive_status(2, 30, 0))
@@ -1472,15 +1411,18 @@ def test_neo_positive_pump_evidence_survives_zero_and_persists_without_losing_op
     h._notification_callback(FFF2, _warm_drive_status(2, 30, 0, raw_state=0))
     assert h.data["neo_pump_frequency_observed"] is True
     h.config_entry.data = {"neo_controller_type": "air", "fuel_rates": {"1": 0.12}}
+
     def update_entry(entry, *, data):
         entry.data = data
+
     update = MagicMock(side_effect=update_entry)
     h.hass = SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update))
     h._remember_neo_pump_frequency()
     h._remember_neo_pump_frequency()
     update.assert_called_once()
     assert h.config_entry.data == {
-        "neo_controller_type": "air", "fuel_rates": {"1": 0.12},
+        "neo_controller_type": "air",
+        "fuel_rates": {"1": 0.12},
         "neo_pump_frequency_observed": True,
     }
 
@@ -1570,9 +1512,7 @@ def test_neo_fan_rpm_estimate_requires_controller_bounds_and_live_rpm() -> None:
     ("rpm", "litres_per_hour"),
     [(1550, 0.1188), (3025, 0.2772), (4500, 0.4356), (1200, 0.1188), (4800, 0.4356)],
 )
-def test_neo_fan_rpm_estimate_maps_and_clamps_controller_ranges(
-    rpm: int, litres_per_hour: float
-) -> None:
+def test_neo_fan_rpm_estimate_maps_and_clamps_controller_ranges(rpm: int, litres_per_hour: float) -> None:
     coordinator = coordinator_for_layout(True)
     coordinator._notification_callback(FFF2, _htb1_config())
     coordinator._notification_callback(FFF2, _status_with_rpm(2, 20, 0, rpm))

@@ -113,6 +113,7 @@ class MXRSession:
 
     async def close(self, *, confirm: bool = False) -> None:
         """Finish owned-resource cleanup before propagating cancellation."""
+
         async def cleanup():
             self.authenticated = False
             self.updated = None

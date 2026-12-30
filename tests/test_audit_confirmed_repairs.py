@@ -1,6 +1,6 @@
 """Regressions for confirmed audit findings."""
-import pytest
 
+import pytest
 from diesel_heater_ble.protocol import ProtocolAA55, ProtocolAA66, ProtocolCronus
 
 
