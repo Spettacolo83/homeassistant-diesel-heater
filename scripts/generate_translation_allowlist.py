@@ -7,7 +7,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1] / "homeassistant-diesel-heater-i18n"
 if not REPO.is_dir():
-    REPO = Path("/mnt/d/dev/codex-work/homeassistant-diesel-heater-i18n")
+    REPO = Path("/root/codex-work/homeassistant-diesel-heater-i18n")
 TRANS = REPO / "custom_components/diesel_heater/translations"
 OUT = REPO / "tests/fixtures/translation_identical_terms.json"
 ALIASES = {"nb": "no", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW"}

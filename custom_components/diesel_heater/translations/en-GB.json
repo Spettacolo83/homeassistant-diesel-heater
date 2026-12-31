@@ -120,7 +120,7 @@
           "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
           "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
           "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on an external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware misreports the unit (see issue #64). Auto preserves the current behaviour.",
+          "force_temp_unit": "Override the heater firmware temperature unit flag. Use Celsius or Fahrenheit only if the firmware misreports the unit (see issue #64). Auto preserves the current behaviour.",
           "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
           "connection_policy": "Maintain a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
           "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
@@ -197,7 +197,7 @@
     "force_temp_unit": {
       "options": {
         "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
+        "celsius": "Celsius",
         "fahrenheit": "Force Fahrenheit"
       }
     },
@@ -464,7 +464,7 @@
         "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Remaining Burn-off"
       },
       "burnoff_cycles": {
         "name": "Heat Cycles Since Burn-off"
@@ -624,7 +624,7 @@
           "pump_32ul": "Pump 32Ul",
           "pump_flow_16ml": "Pump Flow 16Ml",
           "pump_flow_22ml": "Pump Flow 22ml",
-          "pump_flow_28ml": "Pump Flow 28ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
           "pump_flow_32ml": "Pump Flow 32Ml"
         }
       },
@@ -702,7 +702,7 @@
         "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Switch Off Now"
       },
       "run_burnoff": {
         "name": "Run Burn-off"
