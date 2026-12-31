@@ -298,7 +298,7 @@ async def test_legacy_fallback_records_identity_without_enabling_writes(monkeypa
     coordinator = install_fake(monkeypatch, client)
     with pytest.raises(UpdateFailed, match="Legacy BLF panel 0xcc"):
         await coordinator._async_update_data()
-    assert client.writes == [blf.frame(blf.IDENTITY), blf.LEGACY_IDENTITY]
+    assert client.writes == [blf.frame(blf.IDENTITY)] * 5 + [blf.LEGACY_IDENTITY]
 
 
 async def test_session_disregards_bad_crc_and_unrelated_packet():
@@ -377,3 +377,17 @@ async def test_control_read_timeout_invalidates_session(monkeypatch):
     assert not coordinator.data["connected"]
     assert coordinator._blf_session is None
     assert not any(packet[1] == blf.CONTROL for packet in client.writes)
+
+
+@pytest.mark.parametrize("product", tuple(blf.PRODUCTS))
+async def test_release_resubscribes_and_validates_each_profile(monkeypatch, product):
+    first, second = FakeClient(product), FakeClient(product)
+    coordinator = install_fake(monkeypatch, first, second)
+    coordinator._release_between_polls = True
+
+    coordinator.data = await coordinator._async_update_data()
+    assert coordinator.data["connected"]
+    assert not first.is_connected
+    await coordinator.async_control_blf(power=False)
+    assert [packet[1] for packet in second.writes[:3]] == [blf.IDENTITY, blf.WORK, blf.SENSORS]
+    assert not second.is_connected

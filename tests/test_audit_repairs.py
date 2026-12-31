@@ -186,7 +186,9 @@ async def test_toggle_switch_is_idempotent(mode, enabled):
     await coordinator.async_set_auto_start_stop(enabled)
     if mode == 7:
         assert coordinator._send_command_unlocked.await_args_list == [
-            call(1, 0), call(1, 0), call(18, int(enabled)),
+            call(1, 0),
+            call(1, 0),
+            call(18, int(enabled)),
         ]
     else:
         coordinator._send_command.assert_awaited_once_with(18, int(enabled))
@@ -336,8 +338,10 @@ async def test_unsupported_heatgenie_probe_has_no_entity():
     coordinator = create_mock_coordinator()
     coordinator._protocol_mode = 8
     coordinator.data.update(
-        intake_temperature=None, outlet_temperature=0,
-        supports_intake_temperature=False, supports_outlet_temperature=True,
+        intake_temperature=None,
+        outlet_temperature=0,
+        supports_intake_temperature=False,
+        supports_outlet_temperature=True,
     )
     entry = SimpleNamespace(runtime_data=coordinator, data={})
     collected = []
@@ -476,7 +480,10 @@ async def test_valid_neo_status_can_finish_setup_with_numeric_mode_zero(monkeypa
     entry = MagicMock(data={"address": "AA:BB:CC:DD:EE:FF"})
     monkeypatch.setattr(integration, "VevorHeaterCoordinator", MagicMock(return_value=coordinator))
     monkeypatch.setattr(integration, "_migrate_entity_unique_ids", MagicMock())
-    monkeypatch.setattr(integration.bluetooth, "async_ble_device_from_address", MagicMock(return_value=object()))
+    monkeypatch.setattr(
+        "custom_components.diesel_heater.bluetooth_source.bluetooth.async_ble_device_from_address",
+        MagicMock(return_value=object()),
+    )
     assert await integration.async_setup_entry(hass, entry) is True
     hass.config_entries.async_forward_entry_setups.assert_awaited_once()
     coordinator.async_shutdown.assert_not_awaited()

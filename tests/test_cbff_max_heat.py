@@ -1,4 +1,5 @@
 """Sunster APK-backed CBFF Max Heat command and status coverage."""
+
 from unittest.mock import AsyncMock, patch
 
 import pytest

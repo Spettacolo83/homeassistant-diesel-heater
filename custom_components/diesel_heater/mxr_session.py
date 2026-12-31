@@ -113,6 +113,7 @@ class MXRSession:
 
     async def close(self, *, confirm: bool = False) -> None:
         """Finish owned-resource cleanup before propagating cancellation."""
+
         async def cleanup():
             self.authenticated = False
             self.updated = None
@@ -228,12 +229,14 @@ class MXRSession:
                 self.changed.clear()
                 await self.changed.wait()
 
-    async def poll(self) -> None:
+    async def poll(self, *, required_dp: int | None = None) -> None:
         before = self.serial
         response = await self.request(wire.QUERY)
         if response != b"\0":
             raise wire.MXRError("The heater rejected its status query")
         await self.await_report(wire.POWER, before)
+        if required_dp is not None:
+            await self.await_report(required_dp, before)
 
     async def write(self, dp: int, value: int | bool) -> None:
         before = self.serial

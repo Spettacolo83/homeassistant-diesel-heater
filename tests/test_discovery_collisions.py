@@ -1,4 +1,5 @@
 """Cross-family discovery regressions for shared Bluetooth transports."""
+
 from types import SimpleNamespace
 
 import pytest

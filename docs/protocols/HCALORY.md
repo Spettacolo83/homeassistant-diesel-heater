@@ -50,8 +50,8 @@ modulo 256. Confirmed control commands are:
 The Hcalory app defaults MVP2 controller authentication to `0000`. The integration
 stores PINs numerically, so enter that factory value as `0`.
 
-The app and implementation both use direct levels `1` through `10`. Older
-claims that Hcalory universally exposes only six levels are incorrect. The
+MVP2 and the newer variants use direct levels `1` through `10`. Older
+claims that Hcalory universally exposes only six levels are incorrect. Legacy MVP1 uses six levels and relative up/down commands, confirmed one step at a time from fresh status; it does not use MVP2's absolute level command. The
 integration does not advertise ventilation or altitude-control packets as
 confirmed universal behavior because those commands vary by controller and lack
 equivalent protocol evidence.
@@ -90,7 +90,9 @@ Authentication replies (`0003/0B0C`) are checksum-validated and handled separate
 from telemetry. The integration retains its established handshake for nonlegacy
 controllers, including models whose credentials were required in device reports.
 The app's variant-dependent handshake shortcut is not sufficient evidence to
-remove that compatibility path from already supported heaters.
+remove that compatibility path from already supported heaters. A required handshake
+must succeed before setup completes or a control packet is written; a rejected or
+missing authentication reply is not permission to continue.
 
 On a legacy short status payload without byte37, the temperature unit defaults
 to Celsius. The trailing checksum is not an optional unit field.

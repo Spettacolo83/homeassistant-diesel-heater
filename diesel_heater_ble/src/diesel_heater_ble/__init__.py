@@ -11,6 +11,7 @@ Protocols supported:
   - ABBA/HeaterCC (21+ bytes, own command format)
   - CBFF/Sunster v2.1 (47 bytes, optional double-XOR encryption)
 """
+
 from .protocol import (
     HeaterProtocol,
     HeaterState,
@@ -18,12 +19,12 @@ from .protocol import (
     ProtocolAA55Encrypted,
     ProtocolAA66,
     ProtocolAA66Encrypted,
-    ProtocolCronus,
-    ProtocolFDIK,
-    ProtocolHeatGenie,
     ProtocolABBA,
     ProtocolCBFF,
+    ProtocolCronus,
+    ProtocolFDIK,
     ProtocolHcalory,
+    ProtocolHeatGenie,
     VevorCommandMixin,
     _decrypt_data,
     _encrypt_data,

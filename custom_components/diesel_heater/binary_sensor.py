@@ -1,4 +1,5 @@
 """Binary sensor platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import (
@@ -40,17 +41,21 @@ async def async_setup_entry(
     ]
 
     if capabilities["non_cronus"]:
-        entities.extend([
-            VevorHeaterProblemSensor(coordinator),
-            VevorBurnoffActiveSensor(coordinator),
-            VevorBurnoffPendingSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorHeaterProblemSensor(coordinator),
+                VevorBurnoffActiveSensor(coordinator),
+                VevorBurnoffPendingSensor(coordinator),
+            ]
+        )
 
     if capabilities["cronus"]:
-        entities.extend([
-            VevorCronusContinuousRunSensor(coordinator),
-            VevorCronusInterlockSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorCronusContinuousRunSensor(coordinator),
+                VevorCronusInterlockSensor(coordinator),
+            ]
+        )
 
     # Auto Start/Stop binary sensor (AA66Encrypted, ABBA, CBFF)
     if capabilities["auto_start_stop_sensor"]:
@@ -68,9 +73,7 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class VevorHeaterActiveSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorHeaterActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Vevor Heater active binary sensor."""
 
     _attr_has_entity_name = True
@@ -109,9 +112,7 @@ class VevorHeaterActiveSensor(
         self.async_write_ha_state()
 
 
-class VevorHeaterProblemSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorHeaterProblemSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Vevor Heater problem binary sensor."""
 
     _attr_has_entity_name = True
@@ -137,8 +138,7 @@ class VevorHeaterProblemSensor(
         if not isinstance(error, int) or isinstance(error, bool) or error < 0:
             return None
         return error != ERROR_NONE or (
-            self.coordinator.protocol_mode == 7
-            and self.coordinator.data.get("hcalory_status") == 15
+            self.coordinator.protocol_mode == 7 and self.coordinator.data.get("hcalory_status") == 15
         )
 
     @callback
@@ -147,9 +147,7 @@ class VevorHeaterProblemSensor(
         self.async_write_ha_state()
 
 
-class VevorHeaterConnectedSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorHeaterConnectedSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Vevor Heater connected binary sensor."""
 
     _attr_has_entity_name = True
@@ -224,9 +222,7 @@ class VevorComponentActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], Bina
         self.async_write_ha_state()
 
 
-class VevorCronusContinuousRunSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorCronusContinuousRunSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Continuous-run status reported by ThermoConnect."""
 
     _attr_has_entity_name = True
@@ -255,9 +251,8 @@ class VevorCronusContinuousRunSensor(
         """Refresh the entity after the record cache changes."""
         self.async_write_ha_state()
 
-class VevorCronusInterlockSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+
+class VevorCronusInterlockSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Interlock status reported by ThermoConnect."""
 
     _attr_has_entity_name = True
@@ -288,9 +283,7 @@ class VevorCronusInterlockSensor(
         self.async_write_ha_state()
 
 
-class VevorAutoStartStopSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorAutoStartStopSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Vevor Heater Auto Start/Stop binary sensor.
 
     Shows whether Auto Start/Stop is enabled. When enabled in Temperature mode,
@@ -337,9 +330,7 @@ class VevorAutoStartStopSensor(
         self.async_write_ha_state()
 
 
-class VevorBurnoffActiveSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorBurnoffActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Whether a max-power burn-off cycle is currently running."""
 
     _attr_has_entity_name = True
@@ -370,9 +361,7 @@ class VevorBurnoffActiveSensor(
         self.async_write_ha_state()
 
 
-class VevorBurnoffPendingSensor(
-    CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity
-):
+class VevorBurnoffPendingSensor(CoordinatorEntity[VevorHeaterCoordinator], BinarySensorEntity):
     """Whether in-run burn-off will start on the next RUNNING step."""
 
     _attr_has_entity_name = True

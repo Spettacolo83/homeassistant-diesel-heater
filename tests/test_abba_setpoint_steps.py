@@ -87,9 +87,7 @@ class FakeAbbaHeater:
             self.coordinator._notification_data = cc_frame(FAULT, 0x03)
             return
         mode = self.coordinator.data["running_mode"]
-        self.coordinator._notification_data = cc_frame(
-            0x00 if mode == RUNNING_MODE_LEVEL else 0x01, self.reported
-        )
+        self.coordinator._notification_data = cc_frame(0x00 if mode == RUNNING_MODE_LEVEL else 0x01, self.reported)
         self.coordinator.data["set_level"] = self.reported
 
     async def send(self, command: int, argument: int) -> bool:
@@ -365,9 +363,7 @@ async def test_level_without_fresh_status_sends_no_step():
 async def test_level_switches_to_level_mode_and_rereads_before_stepping():
     """Temperature -> Level lets the controller pick a level; it is read, not assumed."""
     coordinator = create_mock_coordinator()
-    heater = FakeAbbaHeater(
-        coordinator, level=15, mode=RUNNING_MODE_TEMPERATURE, level_after_mode_change=3
-    )
+    heater = FakeAbbaHeater(coordinator, level=15, mode=RUNNING_MODE_TEMPERATURE, level_after_mode_change=3)
 
     with patch(SLEEP, AsyncMock()):
         assert await coordinator.async_set_level(5) is True
@@ -386,9 +382,7 @@ async def test_level_is_not_stepped_when_mode_change_is_not_confirmed():
         assert await coordinator.async_set_level(5) is False
 
     coordinator._send_command.assert_awaited_once_with(2, RUNNING_MODE_LEVEL)
-    assert any(
-        "did not confirm running mode" in str(c.args[0]) for c in coordinator._logger.warning.call_args_list
-    )
+    assert any("did not confirm running mode" in str(c.args[0]) for c in coordinator._logger.warning.call_args_list)
 
 
 @pytest.mark.asyncio

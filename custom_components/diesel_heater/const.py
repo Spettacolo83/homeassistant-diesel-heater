@@ -1,4 +1,5 @@
 """Constants for the Diesel Heater integration."""
+
 from collections.abc import Mapping
 from typing import Any, Final
 
@@ -95,10 +96,18 @@ ABBA_STEP_STATUS_POLLS: Final = 2  # Fresh status reads before a step counts as 
 # Warm Drive reports a distinct warning code table in its 0x5A25 status frame.
 # Warm Drive's 0x26 configuration values (from the companion app).
 WARM_DRIVE_TANK_VOLUME_OPTIONS: Final = {
-    0: "5 L", 1: "7 L", 2: "9 L", 3: "10 L", 4: "15 L", 5: "20 L",
+    0: "5 L",
+    1: "7 L",
+    2: "9 L",
+    3: "10 L",
+    4: "15 L",
+    5: "20 L",
 }
 WARM_DRIVE_PUMP_FLOW_OPTIONS: Final = {
-    0: "16 mL", 1: "22 mL", 2: "28 mL", 3: "32 mL",
+    0: "16 mL",
+    1: "22 mL",
+    2: "28 mL",
+    3: "32 mL",
 }
 # Dosing-pump displacement in mL per 1000 strokes for each pump flow option.
 WARM_DRIVE_PUMP_FLOW_ML: Final = {0: 16, 1: 22, 2: 28, 3: 32}
@@ -467,6 +476,8 @@ AA_MAX_HEAT_NAME: Final = "Max Heat"
 
 def heater_max_level(protocol_mode: int, data: Mapping[str, Any]) -> int:
     """Return the confirmed level limit of the active heater protocol."""
+    if protocol_mode == 8 and data.get("heatgenie_raw_state") == 8:
+        return 5
     if protocol_mode == 5:
         return ABBA_MAX_LEVEL
     if protocol_mode == 7 and data.get("hcalory_mvp1") is True:
@@ -487,4 +498,10 @@ CONF_NEO_FAN_RPM_FUEL: Final = "neo_fan_rpm_fuel"
 CONF_PUMP_DELIVERY: Final = "pump_delivery_ul"
 DEFAULT_NEO_FAN_RPM_FUEL: Final = True
 
+# Per-device idle connection release.
+CONF_CONNECTION_POLICY: Final = "connection_policy"
+CONNECTION_PERSISTENT: Final = "persistent"
+CONNECTION_RELEASE: Final = "release_between_polls"
 CONF_ADAPTER_RECOVERY: Final = "automatic_adapter_recovery"
+CONF_BLUETOOTH_SOURCE: Final = "bluetooth_source"
+DEFAULT_BLUETOOTH_SOURCE: Final = "auto"

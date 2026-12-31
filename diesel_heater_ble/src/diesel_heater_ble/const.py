@@ -3,6 +3,7 @@
 These constants are used by the protocol parsers and command builders.
 They have no dependency on Home Assistant.
 """
+
 from typing import Final
 
 # Protocol headers
@@ -74,11 +75,11 @@ RUNNING_MODE_NAMES: Final = {
 
 # ABBA Protocol status mapping (byte 4)
 ABBA_STATUS_MAP: Final = {
-    0x00: RUNNING_STEP_STANDBY,      # Powered Off
-    0x01: RUNNING_STEP_RUNNING,      # Running/Heating
-    0x02: RUNNING_STEP_COOLDOWN,     # Cooldown
+    0x00: RUNNING_STEP_STANDBY,  # Powered Off
+    0x01: RUNNING_STEP_RUNNING,  # Running/Heating
+    0x02: RUNNING_STEP_COOLDOWN,  # Cooldown
     0x04: RUNNING_STEP_VENTILATION,  # Ventilation
-    0x06: RUNNING_STEP_STANDBY,      # Standby
+    0x06: RUNNING_STEP_STANDBY,  # Standby
 }
 
 # CBFF Protocol (Sunster/v2.1) run_state mapping (byte 10)
@@ -162,9 +163,9 @@ MIN_TEMP_CELSIUS: Final = 8
 MAX_TEMP_CELSIUS: Final = 36
 
 # Hcalory-specific temperature limits (wider range than AAXX)
-HCALORY_MIN_TEMP_CELSIUS: Final = 0   # 0°C (32°F)
+HCALORY_MIN_TEMP_CELSIUS: Final = 0  # 0°C (32°F)
 HCALORY_MAX_TEMP_CELSIUS: Final = 40  # 40°C (104°F)
-HCALORY_MIN_TEMP_FAHRENHEIT: Final = 32   # 32°F (0°C)
+HCALORY_MIN_TEMP_FAHRENHEIT: Final = 32  # 32°F (0°C)
 HCALORY_MAX_TEMP_FAHRENHEIT: Final = 104  # 104°F (40°C)
 
 # Hcalory specific limits (6 gear levels instead of 10)

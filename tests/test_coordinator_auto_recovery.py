@@ -11,12 +11,14 @@ Validates the inline recovery path added to `VevorHeaterCoordinator`:
   update loop forever (which would prevent the auto-recovery from ever
   firing — observed live on 2026-10-11).
 """
+
 from __future__ import annotations
 
 import asyncio
 import sys
 import time
 import types
+from contextlib import suppress
 from unittest.mock import AsyncMock, MagicMock, patch
 
 # Install HA stubs via project conftest
@@ -58,15 +60,11 @@ def _patch_last_service_info(source_mac_or_proxy: str | None):
     from custom_components.diesel_heater import adapter_recovery as recovery_module
 
     if source_mac_or_proxy is None:
-        return patch.object(
-            recovery_module.bluetooth, "async_last_service_info", return_value=None
-        )
+        return patch.object(recovery_module.bluetooth, "async_last_service_info", return_value=None)
     info = MagicMock()
     info.source = source_mac_or_proxy
     info.time = time.monotonic()
-    return patch.object(
-        recovery_module.bluetooth, "async_last_service_info", return_value=info
-    )
+    return patch.object(recovery_module.bluetooth, "async_last_service_info", return_value=info)
 
 
 # ---------------------------------------------------------------------------
@@ -131,10 +129,12 @@ class TestAsyncRecoverInternally:
 
     def test_recovers_only_the_adapter_serving_this_heater(self):
         """With two local HCIs, only the one HA last saw this heater on is reset."""
-        _, recover_mock = _install_bt_stubs({
-            "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
-            "hci1": {"address": "BB:BB:BB:BB:BB:BB"},
-        })
+        _, recover_mock = _install_bt_stubs(
+            {
+                "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
+                "hci1": {"address": "BB:BB:BB:BB:BB:BB"},
+            }
+        )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         c.address = "11:22:33:44:55:66"
@@ -149,9 +149,11 @@ class TestAsyncRecoverInternally:
 
     def test_skips_recovery_for_remote_proxy_source(self):
         """Issue #104: heater via ESPHome proxy must NOT trigger local reset."""
-        _, recover_mock = _install_bt_stubs({
-            "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
-        })
+        _, recover_mock = _install_bt_stubs(
+            {
+                "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
+            }
+        )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         _prepare_recovery(c, "11:22:33:44:55:66")
@@ -169,9 +171,11 @@ class TestAsyncRecoverInternally:
 
     def test_skips_recovery_when_source_unknown(self):
         """No recent advertisement → cannot determine adapter → skip."""
-        _, recover_mock = _install_bt_stubs({
-            "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
-        })
+        _, recover_mock = _install_bt_stubs(
+            {
+                "hci0": {"address": "AA:AA:AA:AA:AA:AA"},
+            }
+        )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         _prepare_recovery(c, None)
@@ -186,11 +190,13 @@ class TestAsyncRecoverInternally:
     def test_does_not_touch_unrelated_local_adapter(self):
         """Confirms the specific regression from #104: 3 local adapters, only
         the matching one gets reset — the other two are untouched."""
-        _, recover_mock = _install_bt_stubs({
-            "hci0": {"address": "AA:AA:AA:AA:AA:AA"},  # unrelated
-            "hci1": {"address": "BB:BB:BB:BB:BB:BB"},  # unrelated
-            "hci2": {"address": "CC:CC:CC:CC:CC:CC"},  # target
-        })
+        _, recover_mock = _install_bt_stubs(
+            {
+                "hci0": {"address": "AA:AA:AA:AA:AA:AA"},  # unrelated
+                "hci1": {"address": "BB:BB:BB:BB:BB:BB"},  # unrelated
+                "hci2": {"address": "CC:CC:CC:CC:CC:CC"},  # target
+            }
+        )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         _prepare_recovery(c, "CC:CC:CC:CC:CC:CC")
@@ -250,11 +256,12 @@ class TestAsyncRecoverInternally:
         assert ok is False
         c._cleanup_connection.assert_awaited_once()
 
-
     def test_toggle_off_skips_recovery(self):
-        _, recover_mock = _install_bt_stubs({
-            "hci0": {"address": "AA:BB:CC:DD:EE:FF"},
-        })
+        _, recover_mock = _install_bt_stubs(
+            {
+                "hci0": {"address": "AA:BB:CC:DD:EE:FF"},
+            }
+        )
         c = create_mock_coordinator()
         c._cleanup_connection = AsyncMock()
         _prepare_recovery(c, "AA:BB:CC:DD:EE:FF")
@@ -285,7 +292,7 @@ class TestAsyncRecoverInternally:
             ok = self._run(c._async_recover_internally())
 
         assert ok is False
-        c._cleanup_connection.assert_not_called()
+        c._cleanup_connection.assert_awaited_once()
 
 
 # ---------------------------------------------------------------------------
@@ -323,10 +330,12 @@ class TestHandleConnectionFailureSchedulesRecovery:
         c._last_internal_recovery_at = 0.0
 
         created = []
+
         def _create(coro, *a, **kw):
             created.append(coro)
             coro.close()
             return MagicMock()
+
         c.hass.async_create_task = MagicMock(side_effect=_create)
 
         c._handle_connection_failure(Exception("silent-stall"))
@@ -353,10 +362,12 @@ class TestHandleConnectionFailureSchedulesRecovery:
         c._last_internal_recovery_at = time.time() - 120.0
 
         created = []
+
         def _create(coro, *a, **kw):
             created.append(coro)
             coro.close()
             return MagicMock()
+
         c.hass.async_create_task = MagicMock(side_effect=_create)
 
         c._handle_connection_failure(Exception("still stalled"))
@@ -414,11 +425,8 @@ class TestSendCommandTimeoutWrapper:
         def fast_timeout(delay):
             return original_timeout(0.05)
 
-        with patch.object(coord_module.asyncio, "timeout", side_effect=fast_timeout):
-            try:
-                self._run(c._async_update_data())
-            except Exception:
-                pass  # UpdateFailed may propagate; irrelevant here
+        with patch.object(coord_module.asyncio, "timeout", side_effect=fast_timeout), suppress(Exception):
+            self._run(c._async_update_data())
 
         # The key assertion: _handle_connection_failure was called at least once
         # — proving that a hung _send_command does produce a failure signal
@@ -455,16 +463,11 @@ class TestSendCommandTimeoutWrapper:
         def fast_timeout(delay):
             return original_timeout(0.05)
 
-        with patch.object(coord_module.asyncio, "timeout", side_effect=fast_timeout):
-            try:
-                self._run(c._async_update_data())
-            except Exception:
-                pass  # UpdateFailed is expected
+        with patch.object(coord_module.asyncio, "timeout", side_effect=fast_timeout), suppress(Exception):
+            self._run(c._async_update_data())
 
         assert c._handle_connection_failure.called
         # The error passed must be a TimeoutError (the connect wrap converts
         # the hang into one), so downstream can log the right root cause.
         err_arg = c._handle_connection_failure.call_args.args[0]
-        assert isinstance(err_arg, asyncio.TimeoutError), (
-            f"expected TimeoutError, got {type(err_arg).__name__}"
-        )
+        assert isinstance(err_arg, asyncio.TimeoutError), f"expected TimeoutError, got {type(err_arg).__name__}"

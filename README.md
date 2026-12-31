@@ -181,6 +181,7 @@ Full control over your heater including temperature, level, and mode selection:
 - Turn it on in the heater's Bluetooth settings if you want recovery for the local adapter or the matching ESPHome proxy
 - A proxy restart can briefly disconnect the proxy's other Bluetooth devices
 - The **Bluetooth connection source** sensor shows which adapter or proxy last connected
+- **Bluetooth source** defaults to **Auto**, so Home Assistant chooses the path. Pick one adapter or proxy to keep that heater on it. Each choice shows the adapter name and its area
 
 **3. Enable Debug Logging**
 > Add this to your `configuration.yaml` to see detailed connection logs:
@@ -318,7 +319,7 @@ The common and extended entity tables below are scoped by this matrix. A control
 | Number | `number.diesel_heater_burnoff_duration` | Burn-off duration in minutes (1-30, default 10) *(Config)* |
 | Number | `number.diesel_heater_burnoff_after_cycles` | In-run burn-off after N controller heat cycles (0 = off) *(Config)* |
 | Number | `number.diesel_heater_burnoff_after_hours` | In-run burn-off after N RUNNING hours (0 = off) *(Config)* |
-| Button | Sync Time, Reset Estimated Fuel Remaining | Sync Time uses the app-defined clock path for AA55/AA66, ABBA, CBFF, nonlegacy Hcalory, HeatGenie, Warm Drive, and Cronus; fuel reset is local *(Config)* |
+| Button | Sync Time, Reset Estimated Fuel Remaining | Sync Time uses the app-defined clock path for AA55/AA66, ABBA, CBFF, nonlegacy Hcalory, HeatGenie, and Cronus; fuel reset is local *(Config)* |
 | Button | `button.diesel_heater_power_off_now` | Skip burn-off and power off immediately |
 | Button | `button.diesel_heater_run_burnoff` | Run max-power burn-off without shutting down *(Config)* |
 | Sensor | Case Temperature, Error Code, Running Step/Mode, Set Level | Air-heater status fields |
@@ -437,6 +438,8 @@ Create a nice dashboard with these cards:
 
 ### Fuel Consumption History Graph
 
+Replace the example entity IDs below with your heater's actual entity IDs. Imported daily history uses diesel_heater:<heater_mac_without_colons>_daily_fuel_consumed; select that statistic to graph days imported from storage.
+
 The integration automatically imports daily fuel consumption data into Home Assistant's **long-term statistics**, enabling native graphing without any additional cards or plugins!
 
 #### Using Built-in Statistics Graph (Recommended)
@@ -449,7 +452,7 @@ The integration automatically imports daily fuel consumption data into Home Assi
 ```yaml
 type: statistics-graph
 entities:
-  - sensor.diesel_heater_daily_fuel_consumed
+  - sensor.diesel_heater_estimated_daily_fuel_consumed
 stat_types:
   - sum
 period: day
@@ -462,7 +465,7 @@ title: Daily Fuel Consumption (Last 7 Days)
 ```yaml
 type: statistics-graph
 entities:
-  - sensor.diesel_heater_daily_fuel_consumed
+  - sensor.diesel_heater_estimated_daily_fuel_consumed
 stat_types:
   - sum
 period: day
@@ -491,7 +494,7 @@ all_series_config:
   type: column
   opacity: 0.8
 series:
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     data_generator: |
       return Object.entries(entity.attributes.history || {})
         .slice(0, 7)
@@ -521,7 +524,7 @@ all_series_config:
   stroke_width: 2
   curve: smooth
 series:
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     data_generator: |
       return Object.entries(entity.attributes.history || {})
         .reverse()
@@ -543,11 +546,11 @@ header:
   title: Fuel Consumption Trends
   show: true
 series:
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     attribute: last_7_days
     name: Last 7 Days
     type: column
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     attribute: last_30_days
     name: Last 30 Days
     type: column
@@ -566,15 +569,15 @@ yaxis:
 type: entities
 title: Fuel History
 entities:
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     type: attribute
     attribute: last_7_days
     name: Last 7 Days Total
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     type: attribute
     attribute: last_30_days
     name: Last 30 Days Total
-  - entity: sensor.diesel_heater_daily_fuel_history
+  - entity: sensor.diesel_heater_estimated_daily_fuel_history
     type: attribute
     attribute: days_tracked
     name: Days Tracked
@@ -585,7 +588,7 @@ entities:
 type: markdown
 title: Daily Fuel History
 content: |
-  {% set history = state_attr('sensor.diesel_heater_daily_fuel_history', 'history') %}
+  {% set history = state_attr('sensor.diesel_heater_estimated_daily_fuel_history', 'history') %}
   {% if history %}
   | Date | Liters |
   |------|--------|
@@ -931,7 +934,7 @@ See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-spe
 
 ### Version 1.0.7
 - **New Feature**: Historical Daily Fuel Consumption Tracking
-  - Added `sensor.diesel_heater_daily_fuel_history` to track daily fuel consumption over time
+  - Added `sensor.diesel_heater_estimated_daily_fuel_history` to track daily fuel consumption over time
   - Stores last 30 days of consumption data with automatic cleanup
   - History persists across Home Assistant restarts
   - Daily values automatically saved to history at midnight before reset

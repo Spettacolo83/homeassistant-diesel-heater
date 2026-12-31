@@ -1,27 +1,30 @@
 """Tests for Diesel Heater number platform."""
+
 from __future__ import annotations
 
-import pytest
-from unittest.mock import MagicMock, AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
-# Import stubs first
-from . import conftest  # noqa: F401
-from custom_components.diesel_heater.number import (
-    VevorHeaterLevelNumber,
-    VevorHeaterTemperatureNumber,
-    VevorHeaterOffsetNumber,
-    VevorTankCapacityNumber,
-    VevorBurnoffDurationNumber,
-    VevorBurnoffAfterCyclesNumber,
-    VevorBurnoffAfterHoursNumber,
-    VevorCurrentFuelLevelNumber,
-    async_setup_entry,
-)
+import pytest
+
 from custom_components.diesel_heater.const import (
     ABBA_MAX_LEVEL,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_TEMPERATURE,
 )
+from custom_components.diesel_heater.number import (
+    VevorBurnoffAfterCyclesNumber,
+    VevorBurnoffAfterHoursNumber,
+    VevorBurnoffDurationNumber,
+    VevorCurrentFuelLevelNumber,
+    VevorHeaterLevelNumber,
+    VevorHeaterOffsetNumber,
+    VevorHeaterTemperatureNumber,
+    VevorTankCapacityNumber,
+    async_setup_entry,
+)
+
+# Import stubs first
+from . import conftest  # noqa: F401
 
 
 def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
@@ -60,6 +63,7 @@ def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
 # ---------------------------------------------------------------------------
 # Level number tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterLevelNumber:
     """Tests for Vevor heater level number entity."""
@@ -127,6 +131,7 @@ class TestVevorHeaterLevelNumber:
 # Offset number tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterOffsetNumber:
     """Tests for Vevor heater offset number entity."""
 
@@ -157,6 +162,7 @@ class TestVevorHeaterOffsetNumber:
 # ---------------------------------------------------------------------------
 # Tank capacity number tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorTankCapacityNumber:
     """Tests for Vevor tank capacity number entity."""
@@ -204,6 +210,7 @@ class TestVevorTankCapacityNumber:
 # ---------------------------------------------------------------------------
 # Availability tests
 # ---------------------------------------------------------------------------
+
 
 class TestNumberAvailability:
     """Tests for number availability."""
@@ -269,6 +276,7 @@ class TestNumberAvailability:
 # Async setup entry tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry."""
 
@@ -318,9 +326,7 @@ class TestAsyncSetupEntry:
         coordinator.is_dz06_neo = True
         async_add_entities = MagicMock()
 
-        await async_setup_entry(
-            MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities
-        )
+        await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
 
         entities = async_add_entities.call_args[0][0]
         assert not any(isinstance(entity, VevorHeaterLevelNumber) for entity in entities)
@@ -341,7 +347,6 @@ class TestAsyncSetupEntry:
         call_args = async_add_entities.call_args[0][0]
         # Mode 1 excludes offset (7 core entities)
         assert len(call_args) == 7
-
 
     @pytest.mark.asyncio
     async def test_cronus_air_creates_only_record_backed_controls(self):
@@ -389,6 +394,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # Temperature number tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterTemperatureNumber:
     """Tests for Vevor heater temperature number entity."""
@@ -450,6 +456,7 @@ class TestVevorHeaterTemperatureNumber:
 # ---------------------------------------------------------------------------
 # Async set native value tests
 # ---------------------------------------------------------------------------
+
 
 class TestNumberAsyncSetNativeValue:
     """Tests for async_set_native_value methods."""
@@ -519,6 +526,7 @@ class TestNumberAsyncSetNativeValue:
 # Entity attribute tests
 # ---------------------------------------------------------------------------
 
+
 class TestNumberEntityAttributes:
     """Tests for number entity attributes."""
 
@@ -587,6 +595,7 @@ class TestNumberEntityAttributes:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on all number entities."""

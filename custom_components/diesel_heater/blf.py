@@ -334,12 +334,12 @@ class Session:
         if opcode == self._expected and self._pending is not None and not self._pending.done():
             self._pending.set_result(packet)
 
-    async def _exchange(self, command: bytes, opcode: int) -> bytes:
+    async def _exchange(self, command: bytes, opcode: int, *, timeout: float = 3) -> bytes:
         self._buffer.clear()
         self._expected = opcode
         self._pending = asyncio.get_running_loop().create_future()
         try:
-            async with asyncio.timeout(3):
+            async with asyncio.timeout(timeout):
                 await self._write(command)
                 return await self._pending
         finally:
@@ -350,18 +350,21 @@ class Session:
     async def identify(self) -> Identity:
         """Read the modern identity with the APK's legacy fallback."""
         async with self._lock:
-            try:
-                reply = await self._exchange(frame(IDENTITY), IDENTITY)
-            except TimeoutError as err:
+            last_error: TimeoutError | None = None
+            for _ in range(5):
                 try:
-                    legacy = await self._exchange(LEGACY_IDENTITY, 0xB1)
-                except TimeoutError:
-                    raise BLFError("No BLF identity reply") from err
-                if legacy[5] != 0xAA:
-                    raise BLFError(f"Legacy BLF panel is outside operating firmware (0x{legacy[5]:02x})") from err
-                raise BLFError(f"Legacy BLF panel 0x{legacy[3]:02x} needs a verified diesel profile") from err
-            self.identity = Identity.from_reply(reply)
-            return self.identity
+                    reply = await self._exchange(frame(IDENTITY), IDENTITY, timeout=2)
+                    self.identity = Identity.from_reply(reply)
+                    return self.identity
+                except TimeoutError as err:
+                    last_error = err
+            try:
+                legacy = await self._exchange(LEGACY_IDENTITY, 0xB1)
+            except TimeoutError:
+                raise BLFError("No BLF identity reply") from last_error
+            if legacy[5] != 0xAA:
+                raise BLFError(f"Legacy BLF panel is outside operating firmware (0x{legacy[5]:02x})")
+            raise BLFError(f"Legacy BLF panel 0x{legacy[3]:02x} needs a verified diesel profile")
 
     async def _status(self) -> Status:
         if self.identity is None:

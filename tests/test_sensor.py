@@ -1,55 +1,57 @@
 """Tests for Diesel Heater sensor platform."""
+
 from __future__ import annotations
 
-import pytest
 from unittest.mock import MagicMock
 
-# Import stubs first
-from . import conftest  # noqa: F401
+import pytest
 
-from custom_components.diesel_heater.sensor import (
-    VevorCabTemperatureSensor,
-    VevorAuxTemperatureSensor,
-    VevorCaseTemperatureSensor,
-    VevorSupplyVoltageSensor,
-    VevorRunningStepSensor,
-    VevorRunningModeSensor,
-    VevorSetLevelSensor,
-    VevorAltitudeSensor,
-    VevorErrorCodeSensor,
-    VevorHourlyFuelConsumptionSensor,
-    VevorDailyFuelConsumedSensor,
-    VevorTotalFuelConsumedSensor,
-    VevorFuelRemainingSensor,
-    VevorDailyRuntimeSensor,
-    VevorTotalRuntimeSensor,
-    VevorRawInteriorTemperatureSensor,
-    VevorHeaterOffsetSensor,
-    VevorDailyFuelHistorySensor,
-    VevorDailyRuntimeHistorySensor,
-    VevorLastRefueledSensor,
-    VevorFuelConsumedSinceResetSensor,
-    VevorCOSensor,
-    VevorHardwareVersionSensor,
-    VevorSoftwareVersionSensor,
-    VevorRemainingRunTimeSensor,
-    VevorMotorSpeedSensor,
-    VevorPumpFrequencySensor,
-    VevorStartupTempDiffSensor,
-    VevorShutdownTempDiffSensor,
-    VevorBurnoffRemainingSensor,
-    VevorBurnoffCyclesSensor,
-    VevorBurnoffHoursSensor,
-    VevorCronusAirPressureSensor,
-    VevorCronusModeSensor,
-    async_setup_entry,
-)
 from custom_components.diesel_heater.const import (
     CONF_NEO_CONTROLLER_TYPE,
     ERROR_NAMES,
     RUNNING_MODE_NAMES,
     RUNNING_STEP_NAMES,
 )
+from custom_components.diesel_heater.sensor import (
+    VevorAltitudeSensor,
+    VevorAuxTemperatureSensor,
+    VevorBurnoffCyclesSensor,
+    VevorBurnoffHoursSensor,
+    VevorBurnoffRemainingSensor,
+    VevorCabTemperatureSensor,
+    VevorCaseTemperatureSensor,
+    VevorCOSensor,
+    VevorCronusAirPressureSensor,
+    VevorCronusModeSensor,
+    VevorDailyFuelConsumedSensor,
+    VevorDailyFuelHistorySensor,
+    VevorDailyRuntimeHistorySensor,
+    VevorDailyRuntimeSensor,
+    VevorErrorCodeSensor,
+    VevorFuelConsumedSinceResetSensor,
+    VevorFuelRemainingSensor,
+    VevorHardwareVersionSensor,
+    VevorHeaterOffsetSensor,
+    VevorHourlyFuelConsumptionSensor,
+    VevorLastRefueledSensor,
+    VevorMotorSpeedSensor,
+    VevorPumpFrequencySensor,
+    VevorRawInteriorTemperatureSensor,
+    VevorRemainingRunTimeSensor,
+    VevorRunningModeSensor,
+    VevorRunningStepSensor,
+    VevorSetLevelSensor,
+    VevorShutdownTempDiffSensor,
+    VevorSoftwareVersionSensor,
+    VevorStartupTempDiffSensor,
+    VevorSupplyVoltageSensor,
+    VevorTotalFuelConsumedSensor,
+    VevorTotalRuntimeSensor,
+    async_setup_entry,
+)
+
+# Import stubs first
+from . import conftest  # noqa: F401
 
 
 def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
@@ -101,6 +103,7 @@ def create_mock_coordinator(protocol_mode: int = 0) -> MagicMock:
 # ---------------------------------------------------------------------------
 # Temperature sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestCabTemperatureSensor:
     """Tests for cabin temperature sensor."""
@@ -170,6 +173,7 @@ class TestCaseTemperatureSensor:
 # Voltage sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestSupplyVoltageSensor:
     """Tests for supply voltage sensor."""
 
@@ -192,6 +196,7 @@ class TestSupplyVoltageSensor:
 # ---------------------------------------------------------------------------
 # Running state sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestRunningStepSensor:
     """Tests for running step sensor."""
@@ -244,6 +249,7 @@ class TestRunningModeSensor:
 # Level and settings sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestSetLevelSensor:
     """Tests for set level sensor."""
 
@@ -271,6 +277,7 @@ class TestAltitudeSensor:
 # ---------------------------------------------------------------------------
 # Error sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestErrorCodeSensor:
     """Tests for error code sensor."""
@@ -307,6 +314,7 @@ class TestErrorCodeSensor:
 # ---------------------------------------------------------------------------
 # Fuel consumption sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestHourlyFuelConsumptionSensor:
     """Tests for hourly fuel consumption sensor."""
@@ -368,6 +376,7 @@ class TestFuelRemainingSensor:
 # Runtime sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestDailyRuntimeSensor:
     """Tests for daily runtime sensor."""
 
@@ -395,6 +404,7 @@ class TestTotalRuntimeSensor:
 # ---------------------------------------------------------------------------
 # Availability tests
 # ---------------------------------------------------------------------------
+
 
 class TestSensorAvailability:
     """Tests for sensor availability."""
@@ -430,6 +440,7 @@ class TestSensorAvailability:
 # Async setup entry tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry."""
 
@@ -462,15 +473,8 @@ class TestAsyncSetupEntry:
 
         await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
 
-        assert any(
-            isinstance(entity, VevorMotorSpeedSensor)
-            for entity in async_add_entities.call_args[0][0]
-        )
-        assert any(
-            isinstance(entity, VevorPumpFrequencySensor)
-            for entity in async_add_entities.call_args[0][0]
-        )
-
+        assert any(isinstance(entity, VevorMotorSpeedSensor) for entity in async_add_entities.call_args[0][0])
+        assert any(isinstance(entity, VevorPumpFrequencySensor) for entity in async_add_entities.call_args[0][0])
 
     @pytest.mark.asyncio
     async def test_async_setup_entry_adds_legacy_neo_pump_sensor(self):
@@ -482,10 +486,7 @@ class TestAsyncSetupEntry:
 
         await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator), async_add_entities)
 
-        assert any(
-            isinstance(entity, VevorPumpFrequencySensor)
-            for entity in async_add_entities.call_args[0][0]
-        )
+        assert any(isinstance(entity, VevorPumpFrequencySensor) for entity in async_add_entities.call_args[0][0])
 
     @pytest.mark.asyncio
     async def test_async_setup_entry_adds_warm_drive_water_temperatures(self):
@@ -495,9 +496,7 @@ class TestAsyncSetupEntry:
         coordinator.data["neo_controller_type"] = "water"
         async_add_entities = MagicMock()
 
-        await async_setup_entry(
-            MagicMock(), MagicMock(runtime_data=coordinator, data={}), async_add_entities
-        )
+        await async_setup_entry(MagicMock(), MagicMock(runtime_data=coordinator, data={}), async_add_entities)
 
         auxiliary_temperature_keys = {
             entity._key
@@ -519,7 +518,9 @@ class TestAsyncSetupEntry:
         async_add_entities = MagicMock()
 
         await async_setup_entry(
-            MagicMock(), MagicMock(runtime_data=coordinator, data={CONF_NEO_CONTROLLER_TYPE: "water"}), async_add_entities
+            MagicMock(),
+            MagicMock(runtime_data=coordinator, data={CONF_NEO_CONTROLLER_TYPE: "water"}),
+            async_add_entities,
         )
 
         auxiliary_temperature_keys = {
@@ -530,7 +531,6 @@ class TestAsyncSetupEntry:
         assert "fire_temperature" in auxiliary_temperature_keys
         assert "hot_water_temperature" not in auxiliary_temperature_keys
         assert "water_temperature" not in auxiliary_temperature_keys
-
 
     async def test_async_setup_entry_protocol_mode_0(self):
         """Test async_setup_entry with protocol mode 0 includes all sensors."""
@@ -572,7 +572,9 @@ class TestAsyncSetupEntry:
         """Test async_setup_entry with protocol mode 6 (CBFF)."""
         coordinator = create_mock_coordinator(protocol_mode=6)
 
-        coordinator.data.update(supports_co_sensor=True, supports_startup_temp_diff=True, supports_shutdown_temp_diff=True)
+        coordinator.data.update(
+            supports_co_sensor=True, supports_startup_temp_diff=True, supports_shutdown_temp_diff=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -590,6 +592,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # Raw interior temperature sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestHeatGenieEntitySetup:
     """Tests for HeatGenie capability-gated temperature sensors."""
@@ -664,6 +667,7 @@ class TestVevorRawInteriorTemperatureSensor:
 # Heater offset sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterOffsetSensor:
     """Tests for heater offset sensor."""
 
@@ -717,6 +721,7 @@ class TestVevorHeaterOffsetSensor:
 # ---------------------------------------------------------------------------
 # Daily fuel history sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorDailyFuelHistorySensor:
     """Tests for daily fuel history sensor."""
@@ -777,6 +782,7 @@ class TestVevorDailyFuelHistorySensor:
 # Daily runtime history sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorDailyRuntimeHistorySensor:
     """Tests for daily runtime history sensor."""
 
@@ -834,6 +840,7 @@ class TestVevorDailyRuntimeHistorySensor:
 # ---------------------------------------------------------------------------
 # Last refueled sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorLastRefueledSensor:
     """Tests for last refueled sensor."""
@@ -894,6 +901,7 @@ class TestVevorLastRefueledSensor:
 # Fuel consumed since reset sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorFuelConsumedSinceResetSensor:
     """Tests for fuel consumed since reset sensor."""
 
@@ -940,6 +948,7 @@ class TestVevorFuelConsumedSinceResetSensor:
 # ---------------------------------------------------------------------------
 # CO sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorCOSensor:
     """Tests for CO sensor."""
@@ -995,6 +1004,7 @@ class TestVevorCOSensor:
 # Hardware version sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHardwareVersionSensor:
     """Tests for hardware version sensor."""
 
@@ -1048,6 +1058,7 @@ class TestVevorHardwareVersionSensor:
 # ---------------------------------------------------------------------------
 # Software version sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorSoftwareVersionSensor:
     """Tests for software version sensor."""
@@ -1103,6 +1114,7 @@ class TestVevorSoftwareVersionSensor:
 # Remaining run time sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorRemainingRunTimeSensor:
     """Tests for remaining run time sensor."""
 
@@ -1156,6 +1168,7 @@ class TestVevorRemainingRunTimeSensor:
 # ---------------------------------------------------------------------------
 # Startup temp diff sensor tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorStartupTempDiffSensor:
     """Tests for startup temp diff sensor."""
@@ -1211,6 +1224,7 @@ class TestVevorStartupTempDiffSensor:
 # Shutdown temp diff sensor tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorShutdownTempDiffSensor:
     """Tests for shutdown temp diff sensor."""
 
@@ -1265,6 +1279,7 @@ class TestVevorShutdownTempDiffSensor:
 # Fuel remaining extra attributes tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorFuelRemainingExtraAttributes:
     """Tests for fuel remaining sensor extra attributes."""
 
@@ -1296,6 +1311,7 @@ class TestVevorFuelRemainingExtraAttributes:
 # ---------------------------------------------------------------------------
 # Entity attribute tests
 # ---------------------------------------------------------------------------
+
 
 class TestSensorEntityAttributes:
     """Tests for sensor entity attributes."""
@@ -1417,6 +1433,7 @@ class TestSensorEntityAttributes:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on sensor entities."""

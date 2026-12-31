@@ -1,4 +1,5 @@
 """Button platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity
@@ -30,14 +31,16 @@ async def async_setup_entry(
         async_add_entities(entities_for("button", coordinator))
         return
     if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
-        async_add_entities([
-            FDIKControlButton(coordinator, "level_up", "Level Up", 5, 1),
-            FDIKControlButton(coordinator, "level_down", "Level Down", 5, -1),
-            FDIKControlButton(coordinator, "level_mode", "Select Level Mode", 2, RUNNING_MODE_LEVEL),
-            FDIKControlButton(
-                coordinator, "temperature_mode", "Select Temperature Mode", 2, RUNNING_MODE_TEMPERATURE
-            ),
-        ])
+        async_add_entities(
+            [
+                FDIKControlButton(coordinator, "level_up", "Level Up", 5, 1),
+                FDIKControlButton(coordinator, "level_down", "Level Down", 5, -1),
+                FDIKControlButton(coordinator, "level_mode", "Select Level Mode", 2, RUNNING_MODE_LEVEL),
+                FDIKControlButton(
+                    coordinator, "temperature_mode", "Select Temperature Mode", 2, RUNNING_MODE_TEMPERATURE
+                ),
+            ]
+        )
         return
     capabilities = controller_capabilities(coordinator)
     entities: list[ButtonEntity] = []
@@ -46,15 +49,19 @@ async def async_setup_entry(
     if capabilities["fuel"]:
         entities.append(VevorResetFuelLevelButton(coordinator))
     if capabilities["burnoff"]:
-        entities.extend([
-            VevorPowerOffNowButton(coordinator),
-            VevorRunBurnoffButton(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorPowerOffNowButton(coordinator),
+                VevorRunBurnoffButton(coordinator),
+            ]
+        )
     if coordinator.supports_fuel_priming is True:
-        entities.extend([
-            VevorFuelPrimingButton(coordinator, start=True),
-            VevorFuelPrimingButton(coordinator, start=False),
-        ])
+        entities.extend(
+            [
+                VevorFuelPrimingButton(coordinator, start=True),
+                VevorFuelPrimingButton(coordinator, start=False),
+            ]
+        )
     if entities:
         async_add_entities(entities)
 
@@ -64,9 +71,7 @@ class FDIKControlButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity)
 
     _attr_has_entity_name = True
 
-    def __init__(
-        self, coordinator: VevorHeaterCoordinator, key: str, name: str, command: int, argument: int
-    ) -> None:
+    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str, command: int, argument: int) -> None:
         super().__init__(coordinator)
         self._attr_name = name
         self._attr_unique_id = f"{coordinator.address}_fdik_{key}"
@@ -111,10 +116,7 @@ class VevorTimeSyncButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntit
     @property
     def available(self) -> bool:
         """Return if entity is available."""
-        return (
-            self.coordinator.supports_time_sync
-            and self.coordinator.data.get("connected", False)
-        )
+        return self.coordinator.supports_time_sync and self.coordinator.data.get("connected", False)
 
     async def async_press(self) -> None:
         """Handle the button press."""

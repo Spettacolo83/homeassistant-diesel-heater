@@ -1,23 +1,25 @@
 """Tests for Diesel Heater fan platform."""
+
 from __future__ import annotations
 
+from unittest.mock import AsyncMock, MagicMock, patch
+
 import pytest
-from unittest.mock import MagicMock, AsyncMock, patch
+
+from custom_components.diesel_heater.const import (
+    RUNNING_MODE_LEVEL,
+    RUNNING_MODE_MANUAL,
+    RUNNING_MODE_TEMPERATURE,
+)
+from custom_components.diesel_heater.fan import (
+    ABBA_ORDERED_LEVELS,
+    ORDERED_LEVELS,
+    VevorHeaterFan,
+    async_setup_entry,
+)
 
 # Import stubs first
 from . import conftest  # noqa: F401
-
-from custom_components.diesel_heater.fan import (
-    ABBA_ORDERED_LEVELS,
-    VevorHeaterFan,
-    ORDERED_LEVELS,
-    async_setup_entry,
-)
-from custom_components.diesel_heater.const import (
-    RUNNING_MODE_LEVEL,
-    RUNNING_MODE_TEMPERATURE,
-    RUNNING_MODE_MANUAL,
-)
 
 
 def create_mock_coordinator() -> MagicMock:
@@ -50,6 +52,7 @@ def create_mock_coordinator() -> MagicMock:
 # ---------------------------------------------------------------------------
 # Fan entity basic tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterFan:
     """Tests for Vevor fan entity."""
@@ -153,6 +156,7 @@ class TestVevorHeaterFan:
 # Fan availability tests
 # ---------------------------------------------------------------------------
 
+
 class TestFanAvailability:
     """Tests for fan availability."""
 
@@ -226,6 +230,7 @@ class TestFanAvailability:
 # Percentage property tests
 # ---------------------------------------------------------------------------
 
+
 class TestFanPercentage:
     """Tests for fan percentage property."""
 
@@ -270,6 +275,7 @@ class TestFanPercentage:
 # ---------------------------------------------------------------------------
 # Async method tests
 # ---------------------------------------------------------------------------
+
 
 class TestFanAsyncMethods:
     """Tests for async fan methods."""
@@ -371,6 +377,7 @@ class TestFanAsyncMethods:
 # Entity lifecycle tests
 # ---------------------------------------------------------------------------
 
+
 class TestFanEntityLifecycle:
     """Tests for fan entity lifecycle."""
 
@@ -406,6 +413,7 @@ class TestFanEntityLifecycle:
 # Ordered levels constant tests
 # ---------------------------------------------------------------------------
 
+
 class TestOrderedLevels:
     """Tests for ORDERED_LEVELS constant."""
 
@@ -416,12 +424,13 @@ class TestOrderedLevels:
     def test_ordered_levels_content(self):
         """Test ORDERED_LEVELS contains string levels 1-10."""
         expected = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
-        assert ORDERED_LEVELS == expected
+        assert expected == ORDERED_LEVELS
 
 
 # ---------------------------------------------------------------------------
 # Async setup entry tests
 # ---------------------------------------------------------------------------
+
 
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry."""

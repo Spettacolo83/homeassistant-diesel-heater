@@ -65,9 +65,7 @@ def _last_seen_iso(monotonic_time: Any) -> str | None:
     return seen.replace(microsecond=0).isoformat()
 
 
-def last_advertisement_signal(
-    hass: HomeAssistant | None, address: str | None
-) -> AdvertisementSignal | None:
+def last_advertisement_signal(hass: HomeAssistant | None, address: str | None) -> AdvertisementSignal | None:
     """Return the last advertisement RSSI Home Assistant still holds for this heater."""
     if hass is None or not address:
         return None
@@ -75,9 +73,7 @@ def last_advertisement_signal(
     info = None
     for connectable in (True, False):
         try:
-            info = bluetooth.async_last_service_info(
-                hass, address, connectable=connectable
-            )
+            info = bluetooth.async_last_service_info(hass, address, connectable=connectable)
         except Exception:  # pragma: no cover - defensive HA lookup
             info = None
         if info is not None:

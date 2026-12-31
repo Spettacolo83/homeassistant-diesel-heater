@@ -4,6 +4,7 @@ These tests are pure Python — no Home Assistant dependency required.
 Each protocol class is tested with hand-crafted bytearray data that
 exercises the parser and command builder.
 """
+
 from __future__ import annotations
 
 from datetime import UTC, datetime
@@ -30,6 +31,7 @@ from diesel_heater_ble import (
 # ---------------------------------------------------------------------------
 # Helper functions
 # ---------------------------------------------------------------------------
+
 
 class TestHelpers:
     """Tests for module-level helper functions."""
@@ -78,6 +80,7 @@ class TestHelpers:
 # ---------------------------------------------------------------------------
 # VevorCommandMixin (shared AA55 command builder)
 # ---------------------------------------------------------------------------
+
 
 class TestVevorCommandMixin:
     """Tests for the AA55 8-byte command builder."""
@@ -128,6 +131,7 @@ class TestVevorCommandMixin:
 # ---------------------------------------------------------------------------
 # ProtocolAA55 (mode=1, 18-20 bytes, unencrypted)
 # ---------------------------------------------------------------------------
+
 
 def _make_aa55_data(
     running_state=0,
@@ -269,9 +273,14 @@ class TestProtocolAA55:
         data = bytearray.fromhex("aa5500010303e8030108007e00c800190000")
 
         assert self.proto.parse(data) == {
-            "running_state": 1, "error_code": 3, "running_step": 3,
-            "altitude": 1000, "running_mode": 1, "set_level": 8,
-            "supply_voltage": 12.6, "case_temperature": 200,
+            "running_state": 1,
+            "error_code": 3,
+            "running_step": 3,
+            "altitude": 1000,
+            "running_mode": 1,
+            "set_level": 8,
+            "supply_voltage": 12.6,
+            "case_temperature": 200,
             "cab_temperature": 25,
         }
 
@@ -280,10 +289,16 @@ class TestProtocolAA55:
         data = bytearray.fromhex("aa5500010003d204021704f0009cfffbff00")
 
         assert self.proto.parse(data) == {
-            "running_state": 1, "error_code": 0, "running_step": 3,
-            "altitude": 1234, "running_mode": 2, "set_temp": 23,
-            "set_level": 5, "supply_voltage": 24.0,
-            "case_temperature": -100, "cab_temperature": -5,
+            "running_state": 1,
+            "error_code": 0,
+            "running_step": 3,
+            "altitude": 1234,
+            "running_mode": 2,
+            "set_temp": 23,
+            "set_level": 5,
+            "supply_voltage": 24.0,
+            "case_temperature": -100,
+            "cab_temperature": -5,
         }
 
     def test_parse_complete_manual_status_frame(self):
@@ -291,21 +306,32 @@ class TestProtocolAA55:
         data = bytearray.fromhex("aa5500002a00000000000678000000120000")
 
         assert self.proto.parse(data) == {
-            "running_state": 0, "error_code": 42, "running_step": 0,
-            "altitude": 0, "running_mode": 0, "set_level": 7,
-            "supply_voltage": 12.0, "case_temperature": 0,
+            "running_state": 0,
+            "error_code": 42,
+            "running_step": 0,
+            "altitude": 0,
+            "running_mode": 0,
+            "set_level": 7,
+            "supply_voltage": 12.0,
+            "case_temperature": 0,
             "cab_temperature": 18,
         }
 
     def test_build_command_complete_aa55_packet_matrix(self):
         """AA55 commands retain the APK-defined eight-byte wire layout."""
         expected_packets = {
-            (0, 0): "aa550c220000002e", (1, 0): "aa550c220100002f",
-            (2, 1): "aa550c2202010031", (2, 2): "aa550c2202020032",
-            (3, 0): "aa550c2203000031", (3, 1): "aa550c2203010032",
-            (4, 25): "aa550c220419004b", (5, 7): "aa550c220507003a",
-            (10, 510): "aa550c220afe0137", (15, 1): "aa550c220f01003e",
-            (19, 1): "aa550c2213010042", (99, 0): "aa550c2263000091",
+            (0, 0): "aa550c220000002e",
+            (1, 0): "aa550c220100002f",
+            (2, 1): "aa550c2202010031",
+            (2, 2): "aa550c2202020032",
+            (3, 0): "aa550c2203000031",
+            (3, 1): "aa550c2203010032",
+            (4, 25): "aa550c220419004b",
+            (5, 7): "aa550c220507003a",
+            (10, 510): "aa550c220afe0137",
+            (15, 1): "aa550c220f01003e",
+            (19, 1): "aa550c2213010042",
+            (99, 0): "aa550c2263000091",
         }
 
         for (command, argument), expected in expected_packets.items():
@@ -321,6 +347,7 @@ class TestProtocolAA55:
 # ---------------------------------------------------------------------------
 # ProtocolAA66 (mode=3, 20 bytes, unencrypted)
 # ---------------------------------------------------------------------------
+
 
 def _make_aa66_data(
     running_state=0,
@@ -462,21 +489,37 @@ class TestProtocolAA66:
         """AA66 preserves each mode's APK-defined target and level bytes."""
         frames = {
             "aa6600010003e8030108007e00c8001900030000": {
-                "running_state": 1, "error_code": 3, "running_step": 3,
-                "altitude": 1000, "running_mode": 1, "set_level": 8,
-                "supply_voltage": 12.6, "case_temperature": 200.0,
+                "running_state": 1,
+                "error_code": 3,
+                "running_step": 3,
+                "altitude": 1000,
+                "running_mode": 1,
+                "set_level": 8,
+                "supply_voltage": 12.6,
+                "case_temperature": 200.0,
                 "cab_temperature": 25,
             },
             "aa6600010003d204021704f000c800fbff000000": {
-                "running_state": 1, "error_code": 0, "running_step": 3,
-                "altitude": 1234, "running_mode": 2, "set_temp": 23,
-                "set_level": 5, "supply_voltage": 24.0,
-                "case_temperature": 200.0, "cab_temperature": -5,
+                "running_state": 1,
+                "error_code": 0,
+                "running_step": 3,
+                "altitude": 1234,
+                "running_mode": 2,
+                "set_temp": 23,
+                "set_level": 5,
+                "supply_voltage": 24.0,
+                "case_temperature": 200.0,
+                "cab_temperature": -5,
             },
             "aa6600002a000000000006780000001200000000": {
-                "running_state": 0, "error_code": 0, "running_step": 0,
-                "altitude": 0, "running_mode": 0, "set_level": 7,
-                "supply_voltage": 12.0, "case_temperature": 0.0,
+                "running_state": 0,
+                "error_code": 0,
+                "running_step": 0,
+                "altitude": 0,
+                "running_mode": 0,
+                "set_level": 7,
+                "supply_voltage": 12.0,
+                "case_temperature": 0.0,
                 "cab_temperature": 18,
             },
         }
@@ -488,20 +531,28 @@ class TestProtocolAA66:
     def test_build_command_complete_aa55_packet_matrix(self):
         """AA66 uses the shared, unencrypted AA55 control packet."""
         expected_packets = {
-            (0, 0): "aa550c220000002e", (1, 0): "aa550c220100002f",
-            (2, 1): "aa550c2202010031", (2, 2): "aa550c2202020032",
-            (3, 0): "aa550c2203000031", (3, 1): "aa550c2203010032",
-            (4, 25): "aa550c220419004b", (5, 7): "aa550c220507003a",
-            (10, 510): "aa550c220afe0137", (15, 1): "aa550c220f01003e",
-            (19, 1): "aa550c2213010042", (99, 0): "aa550c2263000091",
+            (0, 0): "aa550c220000002e",
+            (1, 0): "aa550c220100002f",
+            (2, 1): "aa550c2202010031",
+            (2, 2): "aa550c2202020032",
+            (3, 0): "aa550c2203000031",
+            (3, 1): "aa550c2203010032",
+            (4, 25): "aa550c220419004b",
+            (5, 7): "aa550c220507003a",
+            (10, 510): "aa550c220afe0137",
+            (15, 1): "aa550c220f01003e",
+            (19, 1): "aa550c2213010042",
+            (99, 0): "aa550c2263000091",
         }
 
         for (command, argument), expected in expected_packets.items():
             assert self.proto.build_command(command, argument, 1234).hex() == expected
 
+
 # ---------------------------------------------------------------------------
 # ProtocolAA55Encrypted (mode=2, 48 bytes, pre-decrypted)
 # ---------------------------------------------------------------------------
+
 
 def _make_aa55enc_data(**overrides) -> bytearray:
     """Build a valid AA55 encrypted packet (48 bytes, pre-decrypted)."""
@@ -577,30 +628,61 @@ class TestProtocolAA55Encrypted:
     def test_parse_complete_encrypted_status_frame(self):
         """A decrypted AA55 frame exposes every encrypted-protocol field."""
         data = _make_aa55enc_data(
-            running_state=2, error_code=7, running_step=3, altitude_raw=1234,
-            running_mode=2, set_temp=26, set_level=7, voltage_raw=240,
-            case_temp_raw=-150, cab_temp_raw=-55, heater_offset=-3,
-            backlight=80, co_present=1, co_ppm_raw=300,
-            part_number_raw=0x78563412, motherboard_version=5,
+            running_state=2,
+            error_code=7,
+            running_step=3,
+            altitude_raw=1234,
+            running_mode=2,
+            set_temp=26,
+            set_level=7,
+            voltage_raw=240,
+            case_temp_raw=-150,
+            cab_temp_raw=-55,
+            heater_offset=-3,
+            backlight=80,
+            co_present=1,
+            co_ppm_raw=300,
+            part_number_raw=0x78563412,
+            motherboard_version=5,
         )
         data[19:26] = b"\x02\x3a\x01\x95\x00\x5a\x01"
 
         assert self.proto.parse(data) == {
             "supports_co_sensor": True,
+            "temp_unit": 0,
+            "supports_temp_unit": True,
             "supports_backlight": True,
             "supports_timer": True,
-            "auto_start_stop": False, "supports_auto_start_stop": True,
-            "altitude_unit": 0, "supports_altitude_unit": True, "language": 0,
-            "supports_language": True, "tank_volume": 0, "supports_tank_volume": True,
-            "pump_type": 0, "supports_pump_type": True, "rf433_enabled": None,
-            "running_state": 2, "error_code": 7, "running_step": 3,
-            "altitude": 123.4, "running_mode": 2, "set_level": 7,
-            "set_temp": 26, "supply_voltage": 24.0,
-            "case_temperature": -150, "cab_temperature": -5.5,
-            "heater_offset": -3, "backlight": 80, "co_ppm": 300.0,
-            "part_number": "78563412", "motherboard_version": 5,
-            "device_time": "09:30", "device_time_minutes": 570,
-            "timer_start_minutes": 405, "timer_duration_minutes": 90,
+            "auto_start_stop": False,
+            "supports_auto_start_stop": True,
+            "altitude_unit": 0,
+            "supports_altitude_unit": True,
+            "language": 0,
+            "supports_language": True,
+            "tank_volume": 0,
+            "supports_tank_volume": True,
+            "pump_type": 0,
+            "supports_pump_type": True,
+            "rf433_enabled": None,
+            "running_state": 2,
+            "error_code": 7,
+            "running_step": 3,
+            "altitude": 123.4,
+            "running_mode": 2,
+            "set_level": 7,
+            "set_temp": 26,
+            "supply_voltage": 24.0,
+            "case_temperature": -150,
+            "cab_temperature": -5.5,
+            "heater_offset": -3,
+            "backlight": 80,
+            "co_ppm": 300.0,
+            "part_number": "78563412",
+            "motherboard_version": 5,
+            "device_time": "09:30",
+            "device_time_minutes": 570,
+            "timer_start_minutes": 405,
+            "timer_duration_minutes": 90,
             "timer_enabled": True,
             "timer": "Start: 06:45, Duration: 90 min, Status: ON",
         }
@@ -608,12 +690,18 @@ class TestProtocolAA55Encrypted:
     def test_build_command_complete_aa55_packet_matrix(self):
         """Encrypted AA55 uses the same unencrypted control packet layout."""
         expected_packets = {
-            (0, 0): "aa550c220000002e", (1, 0): "aa550c220100002f",
-            (2, 1): "aa550c2202010031", (2, 2): "aa550c2202020032",
-            (3, 0): "aa550c2203000031", (3, 1): "aa550c2203010032",
-            (4, 25): "aa550c220419004b", (5, 7): "aa550c220507003a",
-            (10, 510): "aa550c220afe0137", (15, 1): "aa550c220f01003e",
-            (19, 1): "aa550c2213010042", (99, 0): "aa550c2263000091",
+            (0, 0): "aa550c220000002e",
+            (1, 0): "aa550c220100002f",
+            (2, 1): "aa550c2202010031",
+            (2, 2): "aa550c2202020032",
+            (3, 0): "aa550c2203000031",
+            (3, 1): "aa550c2203010032",
+            (4, 25): "aa550c220419004b",
+            (5, 7): "aa550c220507003a",
+            (10, 510): "aa550c220afe0137",
+            (15, 1): "aa550c220f01003e",
+            (19, 1): "aa550c2213010042",
+            (99, 0): "aa550c2263000091",
         }
 
         for (command, argument), expected in expected_packets.items():
@@ -701,6 +789,7 @@ class TestProtocolAA55Encrypted:
 # ---------------------------------------------------------------------------
 # ProtocolAA66Encrypted (mode=4, 48 bytes, pre-decrypted)
 # ---------------------------------------------------------------------------
+
 
 def _make_aa66enc_data(**overrides) -> bytearray:
     """Build a valid AA66 encrypted packet (48 bytes, pre-decrypted)."""
@@ -834,12 +923,28 @@ class TestProtocolAA66Encrypted:
     def test_parse_complete_encrypted_status_frame(self):
         """AA66 encrypted retains status, configuration, and timer fields."""
         data = _make_aa66enc_data(
-            running_state=2, error_code=7, running_step=3, altitude_raw=1234,
-            running_mode=2, set_temp_raw=26, set_level=7, voltage_raw=240,
-            case_temp_raw=-150, language=4, temp_unit=0, tank_volume=12,
-            pump_byte=21, altitude_unit=1, auto_start_stop=1, cab_temp_raw=-55,
-            heater_offset=-3, backlight=80, co_present=1, co_ppm_raw=300,
-            part_number_raw=0x78563412, motherboard_version=5,
+            running_state=2,
+            error_code=7,
+            running_step=3,
+            altitude_raw=1234,
+            running_mode=2,
+            set_temp_raw=26,
+            set_level=7,
+            voltage_raw=240,
+            case_temp_raw=-150,
+            language=4,
+            temp_unit=0,
+            tank_volume=12,
+            pump_byte=21,
+            altitude_unit=1,
+            auto_start_stop=1,
+            cab_temp_raw=-55,
+            heater_offset=-3,
+            backlight=80,
+            co_present=1,
+            co_ppm_raw=300,
+            part_number_raw=0x78563412,
+            motherboard_version=5,
         )
         data[19:26] = b"\x02\x3a\x01\x95\x00\x5a\x01"
 
@@ -853,18 +958,35 @@ class TestProtocolAA66Encrypted:
             "supports_language": True,
             "supports_tank_volume": False,
             "supports_altitude_unit": True,
-            "error_code_raw": 7, "error_family": "XMZ",
-            "running_state": 2, "error_code": 7, "running_step": 3,
-            "altitude": 123.4, "running_mode": 2, "set_level": 7,
-            "temp_unit": 0, "set_temp": 26, "auto_start_stop": True,
-            "language": 4, "tank_volume": 12, "pump_type": None,
-            "rf433_enabled": True, "altitude_unit": 1,
-            "supply_voltage": 24.0, "case_temperature": -150,
-            "cab_temperature": -5.5, "heater_offset": -3, "backlight": 80,
-            "co_ppm": 300.0, "part_number": "78563412",
-            "motherboard_version": 5, "device_time": "09:30",
-            "device_time_minutes": 570, "timer_start_minutes": 405,
-            "timer_duration_minutes": 90, "timer_enabled": True,
+            "error_code_raw": 7,
+            "error_family": "XMZ",
+            "running_state": 2,
+            "error_code": 7,
+            "running_step": 3,
+            "altitude": 123.4,
+            "running_mode": 2,
+            "set_level": 7,
+            "temp_unit": 0,
+            "set_temp": 26,
+            "auto_start_stop": True,
+            "language": 4,
+            "tank_volume": 12,
+            "pump_type": None,
+            "rf433_enabled": True,
+            "altitude_unit": 1,
+            "supply_voltage": 24.0,
+            "case_temperature": -150,
+            "cab_temperature": -5.5,
+            "heater_offset": -3,
+            "backlight": 80,
+            "co_ppm": 300.0,
+            "part_number": "78563412",
+            "motherboard_version": 5,
+            "device_time": "09:30",
+            "device_time_minutes": 570,
+            "timer_start_minutes": 405,
+            "timer_duration_minutes": 90,
+            "timer_enabled": True,
             "timer": "Start: 06:45, Duration: 90 min, Status: ON",
         }
 
@@ -920,6 +1042,7 @@ class TestProtocolAA66Encrypted:
 # ---------------------------------------------------------------------------
 # ProtocolABBA (mode=5, 21+ bytes)
 # ---------------------------------------------------------------------------
+
 
 def _make_abba_data(**overrides) -> bytearray:
     """Build a valid ABBA packet (21 bytes minimum)."""
@@ -1069,61 +1192,88 @@ class TestProtocolABBA:
 
     def test_parse_complete_level_status_frame(self):
         """A level-mode ABBA reply exposes every HeaterCC status field."""
-        result = self.proto.parse(bytearray.fromhex(
-            "ab ba 11 cc 01 00 07 00 01 0c 00 2e 02 bc 00 01 04 d2 00 00 00"
-        ))
+        result = self.proto.parse(bytearray.fromhex("ab ba 11 cc 01 00 07 00 01 0c 00 2e 02 bc 00 01 04 d2 00 00 00"))
 
         assert result == {
-            "connected": True, "running_state": 1, "running_step": 3,
-            "error_code": 0, "running_mode": 1, "set_level": 7,
-            "auto_start_stop": True, "supply_voltage": 12.0, "temp_unit": 0,
-            "cab_temperature": 16.0, "cab_temperature_raw": 16.0,
-            "case_temperature": 700.0, "altitude_unit": 0,
-            "high_altitude": 1, "altitude": 1234,
+            "connected": True,
+            "running_state": 1,
+            "running_step": 3,
+            "error_code": 0,
+            "running_mode": 1,
+            "set_level": 7,
+            "auto_start_stop": True,
+            "supply_voltage": 12.0,
+            "temp_unit": 0,
+            "cab_temperature": 16.0,
+            "cab_temperature_raw": 16.0,
+            "case_temperature": 700.0,
+            "altitude_unit": 0,
+            "high_altitude": 1,
+            "altitude": 1234,
         }
 
     def test_parse_complete_temperature_cooldown_status_frame(self):
         """A Fahrenheit temperature-mode reply remains active during cooldown."""
-        result = self.proto.parse(bytearray.fromhex(
-            "ab ba 11 cc 02 01 19 00 00 18 01 5f 03 20 01 00 14 a0 00 00 00"
-        ))
+        result = self.proto.parse(bytearray.fromhex("ab ba 11 cc 02 01 19 00 00 18 01 5f 03 20 01 00 14 a0 00 00 00"))
 
         assert result == {
-            "connected": True, "running_state": 1, "running_step": 4,
-            "error_code": 0, "running_mode": 2, "set_temp": 25,
-            "auto_start_stop": False, "supply_voltage": 24.0, "temp_unit": 1,
-            "cab_temperature": 73.0, "cab_temperature_raw": 73.0,
-            "case_temperature": 800.0, "altitude_unit": 1,
-            "high_altitude": 0, "altitude": 5280,
+            "connected": True,
+            "running_state": 1,
+            "running_step": 4,
+            "error_code": 0,
+            "running_mode": 2,
+            "set_temp": 25,
+            "auto_start_stop": False,
+            "supply_voltage": 24.0,
+            "temp_unit": 1,
+            "cab_temperature": 73.0,
+            "cab_temperature_raw": 73.0,
+            "case_temperature": 800.0,
+            "altitude_unit": 1,
+            "high_altitude": 0,
+            "altitude": 5280,
         }
 
     def test_parse_complete_ventilation_status_frame(self):
         """Ventilation is an active ABBA state, not an off-state reply."""
-        result = self.proto.parse(bytearray.fromhex(
-            "ab ba 11 cc 04 00 03 00 00 0c 00 32 00 c8 00 00 00 64 00 00 00"
-        ))
+        result = self.proto.parse(bytearray.fromhex("ab ba 11 cc 04 00 03 00 00 0c 00 32 00 c8 00 00 00 64 00 00 00"))
 
         assert result == {
-            "connected": True, "running_state": 1, "running_step": 6,
-            "error_code": 0, "running_mode": 1, "set_level": 3,
-            "auto_start_stop": False, "supply_voltage": 12.0, "temp_unit": 0,
-            "cab_temperature": 20.0, "cab_temperature_raw": 20.0,
-            "case_temperature": 200.0, "altitude_unit": 0,
-            "high_altitude": 0, "altitude": 100,
+            "connected": True,
+            "running_state": 1,
+            "running_step": 6,
+            "error_code": 0,
+            "running_mode": 1,
+            "set_level": 3,
+            "auto_start_stop": False,
+            "supply_voltage": 12.0,
+            "temp_unit": 0,
+            "cab_temperature": 20.0,
+            "cab_temperature_raw": 20.0,
+            "case_temperature": 200.0,
+            "altitude_unit": 0,
+            "high_altitude": 0,
+            "altitude": 100,
         }
 
     def test_parse_complete_error_status_frame(self):
         """Error replies use byte 6 as an error code, not a set point."""
-        result = self.proto.parse(bytearray.fromhex(
-            "ab ba 11 cc 06 ff 2a 00 01 0c 00 2d 01 2c 00 01 00 00 00 00 00"
-        ))
+        result = self.proto.parse(bytearray.fromhex("ab ba 11 cc 06 ff 2a 00 01 0c 00 2d 01 2c 00 01 00 00 00 00 00"))
 
         assert result == {
-            "connected": True, "running_state": 0, "running_step": 0,
-            "error_code": 42, "auto_start_stop": True, "supply_voltage": 12.0,
-            "temp_unit": 0, "cab_temperature": 15.0,
-            "cab_temperature_raw": 15.0, "case_temperature": 300.0,
-            "altitude_unit": 0, "high_altitude": 1, "altitude": 0,
+            "connected": True,
+            "running_state": 0,
+            "running_step": 0,
+            "error_code": 42,
+            "auto_start_stop": True,
+            "supply_voltage": 12.0,
+            "temp_unit": 0,
+            "cab_temperature": 15.0,
+            "cab_temperature_raw": 15.0,
+            "case_temperature": 300.0,
+            "altitude_unit": 0,
+            "high_altitude": 1,
+            "altitude": 0,
         }
 
     # --- Command building ---
@@ -1232,20 +1382,38 @@ class TestProtocolABBA:
             # Off, Level mode, 13 V
             (
                 "abba11cc00000000000d002900160000000000008e",
-                {"running_state": 0, "running_mode": 1, "set_level": 1, "supply_voltage": 13.0,
-                 "cab_temperature": 11.0, "case_temperature": 22.0},
+                {
+                    "running_state": 0,
+                    "running_mode": 1,
+                    "set_level": 0,
+                    "supply_voltage": 13.0,
+                    "cab_temperature": 11.0,
+                    "case_temperature": 22.0,
+                },
             ),
             # Running in Level mode at level 4
             (
                 "abba11cc01000405000c002400d20000000000004e",
-                {"running_state": 1, "running_mode": 1, "set_level": 4, "supply_voltage": 12.0,
-                 "cab_temperature": 6.0, "case_temperature": 210.0},
+                {
+                    "running_state": 1,
+                    "running_mode": 1,
+                    "set_level": 4,
+                    "supply_voltage": 12.0,
+                    "cab_temperature": 6.0,
+                    "case_temperature": 210.0,
+                },
             ),
             # Running in Temperature mode with a 15 °C target
             (
                 "abba11cc01010f05000c002500e20000000000006b",
-                {"running_state": 1, "running_mode": 2, "set_temp": 15, "supply_voltage": 12.0,
-                 "cab_temperature": 7.0, "case_temperature": 226.0},
+                {
+                    "running_state": 1,
+                    "running_mode": 2,
+                    "set_temp": 15,
+                    "supply_voltage": 12.0,
+                    "cab_temperature": 7.0,
+                    "case_temperature": 226.0,
+                },
             ),
         ],
     )
@@ -1260,13 +1428,19 @@ class TestProtocolABBA:
     def test_build_command_complete_heatercc_packet_matrix(self):
         """Every supported HeaterCC action emits its complete BAAB packet."""
         expected_packets = {
-            (1, 0): "baab04cc00000035", (3, 0): "baab04bba10000c5",
-            (4, 25): "baab04db1900005d", (5, 1): "baab04bba20000c6",
+            (1, 0): "baab04cc00000035",
+            (3, 0): "baab04bba10000c5",
+            (4, 25): "baab04db1900005d",
+            (5, 1): "baab04bba20000c6",
             (5, -1): "baab04bba30000c7",
-            (2, 1): "baab04bbac0000d0", (2, 2): "baab04bbad0000d1",
-            (2, 3): "baab04bba40000c8", (15, 0): "baab04bba70000cb",
-            (15, 1): "baab04bba80000cc", (19, 0): "baab04bba90000cd",
-            (19, 1): "baab04bbaa0000ce", (99, 0): "baab04bba50000c9",
+            (2, 1): "baab04bbac0000d0",
+            (2, 2): "baab04bbad0000d1",
+            (2, 3): "baab04bba40000c8",
+            (15, 0): "baab04bba70000cb",
+            (15, 1): "baab04bba80000cc",
+            (19, 0): "baab04bba90000cd",
+            (19, 1): "baab04bbaa0000ce",
+            (99, 0): "baab04bba50000c9",
             (101, 0): "baab04bba40000c8",
         }
 
@@ -1284,6 +1458,7 @@ class TestProtocolABBA:
 # ---------------------------------------------------------------------------
 # ProtocolCBFF (mode=6, 47 bytes)
 # ---------------------------------------------------------------------------
+
 
 def _make_cbff_data(**overrides) -> bytearray:
     """Build a valid CBFF packet (47 bytes)."""
@@ -1595,13 +1770,33 @@ class TestProtocolCBFF:
     def test_parse_complete_temperature_status_frame(self):
         """A CBFF temperature reply exposes every available controller field."""
         data = _make_cbff_data(
-            protocol_version=1, run_state=5, run_mode=2, run_param=25,
-            now_gear=7, run_step=3, fault_display=0xC3, temp_unit=1,
-            cab_temp=-5, altitude_unit=1, altitude=1234, voltage_raw=126,
-            case_temp_raw=1512, co_raw=110, pwr_onoff=1, hw_version=0x1234,
-            sw_version=0x5678, heater_offset=-4, language=2, tank_volume=5,
-            pump_byte=21, backlight=50, startup_temp_diff=4,
-            shutdown_temp_diff=6, wifi=1, auto_start_stop=1, heater_mode=2,
+            protocol_version=1,
+            run_state=5,
+            run_mode=2,
+            run_param=25,
+            now_gear=7,
+            run_step=3,
+            fault_display=0xC3,
+            temp_unit=1,
+            cab_temp=-5,
+            altitude_unit=1,
+            altitude=1234,
+            voltage_raw=126,
+            case_temp_raw=1512,
+            co_raw=110,
+            pwr_onoff=1,
+            hw_version=0x1234,
+            sw_version=0x5678,
+            heater_offset=-4,
+            language=2,
+            tank_volume=5,
+            pump_byte=21,
+            backlight=50,
+            startup_temp_diff=4,
+            shutdown_temp_diff=6,
+            wifi=1,
+            auto_start_stop=1,
+            heater_mode=2,
             remain_run_time=120,
         )
 
@@ -1614,28 +1809,46 @@ class TestProtocolCBFF:
             "supports_tank_volume": True,
             "supports_startup_temp_diff": True,
             "supports_shutdown_temp_diff": True,
-            "error_display_raw": 195, "error_detail_raw": 0, "error_family": "DD2",
-            "connected": True, "cbff_protocol_version": 1,
+            "error_display_raw": 195,
+            "error_detail_raw": 0,
+            "error_family": "DD2",
+            "connected": True,
+            "cbff_protocol_version": 1,
             "cbff_mainboard_type": 0,
-            "running_state": 1, "running_step": 3, "running_mode": 2,
-            "set_temp": 25, "set_level": 7, "error_code": 3,
-            "temp_unit": 1, "cab_temperature": -5.0, "altitude_unit": 1,
-            "altitude": 1234.0, "supply_voltage": 12.6,
-            "case_temperature": 151.2, "co_ppm": 11.0,
-            "heater_offset": -4, "language": 2, "tank_volume": 5,
-            "rf433_enabled": True, "pump_type": None, "pwr_onoff": 1,
-            "hardware_version": 4660, "software_version": 22136,
-            "backlight": 50, "startup_temp_diff": 4,
-            "shutdown_temp_diff": 6, "wifi_enabled": True,
-            "auto_start_stop": True, "heater_mode": 2,
+            "running_state": 1,
+            "running_step": 3,
+            "running_mode": 2,
+            "set_temp": 25,
+            "set_level": 7,
+            "error_code": 3,
+            "temp_unit": 1,
+            "cab_temperature": -5.0,
+            "altitude_unit": 1,
+            "altitude": 1234.0,
+            "supply_voltage": 12.6,
+            "case_temperature": 151.2,
+            "co_ppm": 11.0,
+            "heater_offset": -4,
+            "language": 2,
+            "tank_volume": 5,
+            "rf433_enabled": True,
+            "pump_type": None,
+            "pwr_onoff": 1,
+            "hardware_version": 4660,
+            "software_version": 22136,
+            "backlight": 50,
+            "startup_temp_diff": 4,
+            "shutdown_temp_diff": 6,
+            "wifi_enabled": True,
+            "auto_start_stop": True,
+            "heater_mode": 2,
             "remain_run_time": 120,
         }
 
     def test_parse_decrypted_captured_v21_status_frame(self):
         """The APK-decrypted #45 status capture keeps its complete state."""
         data = bytearray.fromhex(
-            "feaa00002f00800001000100000000000000130001e40c7f0000000000"
-            "6e010000000000ffff0a020201000094816d"
+            "feaa00002f00800001000100000000000000130001e40c7f00000000006e010000000000ffff0a020201000094816d"
         )
 
         assert self.proto.parse(data) == {
@@ -1647,19 +1860,39 @@ class TestProtocolCBFF:
             "supports_tank_volume": False,
             "supports_startup_temp_diff": True,
             "supports_shutdown_temp_diff": True,
-            "error_display_raw": 0, "error_detail_raw": 0, "error_family": "XMZ",
-            "connected": True, "cbff_protocol_version": 0,
+            "error_display_raw": 0,
+            "error_detail_raw": 0,
+            "error_family": "XMZ",
+            "connected": True,
+            "cbff_protocol_version": 0,
             "cbff_mainboard_type": 1,
-            "running_state": 0, "running_step": 0, "running_mode": 0,
-            "set_temp": 0, "error_code": 0, "temp_unit": 0,
-            "cab_temperature": 19.0, "altitude_unit": 1, "altitude": 330.0,
-            "supply_voltage": 12.7, "case_temperature": 0.0, "co_ppm": 0.0,
-            "heater_offset": 0, "language": 0, "pwr_onoff": 110,
-            "hardware_version": 1, "software_version": None, "tank_volume": None,
-            "pump_type": None, "rf433_enabled": None, "backlight": 10,
-            "startup_temp_diff": 2, "shutdown_temp_diff": 2,
-            "wifi_enabled": True, "auto_start_stop": False,
-            "heater_mode": 0, "remain_run_time": 33172,
+            "running_state": 0,
+            "running_step": 0,
+            "running_mode": 0,
+            "set_temp": 0,
+            "error_code": 0,
+            "temp_unit": 0,
+            "cab_temperature": 19.0,
+            "altitude_unit": 1,
+            "altitude": 330.0,
+            "supply_voltage": 12.7,
+            "case_temperature": 0.0,
+            "co_ppm": 0.0,
+            "heater_offset": 0,
+            "language": 0,
+            "pwr_onoff": 110,
+            "hardware_version": 1,
+            "software_version": None,
+            "tank_volume": None,
+            "pump_type": None,
+            "rf433_enabled": None,
+            "backlight": 10,
+            "startup_temp_diff": 2,
+            "shutdown_temp_diff": 2,
+            "wifi_enabled": True,
+            "auto_start_stop": False,
+            "heater_mode": 0,
+            "remain_run_time": 33172,
         }
 
     # --- CBFF encryption ---
@@ -1679,7 +1912,9 @@ class TestProtocolCBFF:
     def test_parse_encrypted_data(self):
         """Encrypt valid data, set device_sn, parse should succeed."""
         original = _make_cbff_data(
-            voltage_raw=120, cab_temp=23, run_state=2,
+            voltage_raw=120,
+            cab_temp=23,
+            run_state=2,
         )
         sn = "E466E5BC086D"
         encrypted = ProtocolCBFF._decrypt_cbff(original, sn)
@@ -1763,7 +1998,7 @@ class TestProtocolCBFF:
         assert pkt[6] == 0x01  # cmd_1 (control command)
         assert pkt[7] == 0x01  # cmd_2 (with payload)
         assert pkt[8] == 0x02  # run_mode: temperature
-        assert pkt[9] == 25    # run_param: temperature value
+        assert pkt[9] == 25  # run_param: temperature value
         assert pkt[-1] == sum(pkt[:-1]) & 0xFF
 
     def test_build_command_set_level(self):
@@ -1774,7 +2009,7 @@ class TestProtocolCBFF:
         assert pkt[6] == 0x01  # cmd_1 (control command)
         assert pkt[7] == 0x01  # cmd_2 (with payload)
         assert pkt[8] == 0x01  # run_mode: level
-        assert pkt[9] == 7     # run_param: level value
+        assert pkt[9] == 7  # run_param: level value
         assert pkt[-1] == sum(pkt[:-1]) & 0xFF
 
     def test_build_command_set_mode(self):
@@ -1812,7 +2047,8 @@ class TestProtocolCBFF:
     def test_build_command_complete_default_packet_matrix(self):
         """Every supported FEAA command has its APK-defined wire packet."""
         expected_packets = {
-            (0, 0): "feaa000009000000b1", (1, 0): "feaa000009000000b1",
+            (0, 0): "feaa000009000000b1",
+            (1, 0): "feaa000009000000b1",
             (3, 0): "feaa00000d0001000105ffffba",
             (3, 1): "feaa00000d0001010105ffffbb",
             (4, 25): "feaa00000d0001010219ffffd0",
@@ -1879,8 +2115,8 @@ class TestProtocolCBFF:
         assert pkt[1] == 0xAA
         assert pkt[6] == 0x06  # CMD1 for password/handshake
         assert pkt[7] == 0x00  # CMD2
-        assert pkt[8] == 34    # 1234 % 100
-        assert pkt[9] == 12    # 1234 // 100
+        assert pkt[8] == 34  # 1234 % 100
+        assert pkt[9] == 12  # 1234 // 100
 
     def test_v21_encrypt_decrypt_roundtrip(self):
         """Double-XOR encryption/decryption is symmetric."""
@@ -1928,10 +2164,10 @@ class TestProtocolCBFF:
         assert pkt[6] == 0x01  # CMD1 for control
         assert pkt[7] == 0x01  # CMD2 for power on
         # Payload: [mode, param, time_l, time_h] = [1, 5, 0xFF, 0xFF]
-        assert pkt[8] == 1     # run_mode (level)
-        assert pkt[9] == 5     # run_param (level 5)
-        assert pkt[10] == 0xFF # remain_time low
-        assert pkt[11] == 0xFF # remain_time high
+        assert pkt[8] == 1  # run_mode (level)
+        assert pkt[9] == 5  # run_param (level 5)
+        assert pkt[10] == 0xFF  # remain_time low
+        assert pkt[11] == 0xFF  # remain_time high
 
     def test_v21_power_off_no_payload(self):
         """V2.1 Power OFF is a simple command without payload."""
@@ -1951,10 +2187,10 @@ class TestProtocolCBFF:
         proto.set_v21_mode(True)
         pkt = proto.build_command(4, 25, 1234)  # Set temp to 25°C
 
-        assert pkt[8] == 2     # run_mode (temperature)
-        assert pkt[9] == 25    # run_param (25°C)
-        assert pkt[10] == 0xFF # remain_time low
-        assert pkt[11] == 0xFF # remain_time high
+        assert pkt[8] == 2  # run_mode (temperature)
+        assert pkt[9] == 25  # run_param (25°C)
+        assert pkt[10] == 0xFF  # remain_time low
+        assert pkt[11] == 0xFF  # remain_time high
 
     def test_v21_set_level_with_payload(self):
         """V2.1 set level includes mode/param/time payload."""
@@ -1962,15 +2198,16 @@ class TestProtocolCBFF:
         proto.set_v21_mode(True)
         pkt = proto.build_command(5, 7, 1234)  # Set level 7
 
-        assert pkt[8] == 1     # run_mode (level)
-        assert pkt[9] == 7     # run_param (level 7)
-        assert pkt[10] == 0xFF # remain_time low
-        assert pkt[11] == 0xFF # remain_time high
+        assert pkt[8] == 1  # run_mode (level)
+        assert pkt[9] == 7  # run_param (level 7)
+        assert pkt[10] == 0xFF  # remain_time low
+        assert pkt[11] == 0xFF  # remain_time high
 
 
 # ---------------------------------------------------------------------------
 # ProtocolHcalory (mode=7, MVP1/MVP2, variable length)
 # ---------------------------------------------------------------------------
+
 
 def _make_hcalory_response(
     device_state=0x00,  # 0=standby, 1=temp, 2=gear, 3=fan, FF=fault
@@ -2097,8 +2334,7 @@ class TestProtocolHcalory:
     def test_parse_heating_temperature_status_packet(self):
         """Parse an MVP2 status packet from issue #42."""
         data = bytearray.fromhex(
-            "00010001000100230300001EFFFF01F40000000085014602007800102C"
-            "00023000000000000100000000C9"
+            "00010001000100230300001EFFFF01F40000000085014602007800102C00023000000000000100000000C9"
         )
         result = self.proto.parse(data)
         assert result is not None
@@ -2118,8 +2354,7 @@ class TestProtocolHcalory:
     def test_parse_off_status_packet(self):
         """Parse an MVP2 off status packet from issue #42."""
         data = bytearray.fromhex(
-            "00030001000100230300001EFFFF01F40000000000000002008200049C"
-            "000262000000000001000000009D"
+            "00030001000100230300001EFFFF01F40000000000000002008200049C000262000000000001000000009D"
         )
         result = self.proto.parse(data)
         assert result is not None
@@ -2138,8 +2373,7 @@ class TestProtocolHcalory:
         """Parse captured MVP2 startup and control-state frames from issue #42."""
         frames = (
             (
-                "00010001000100230300001EFFFF01F40000000080014602008200049C"
-                "0002620000000000010000000064",
+                "00010001000100230300001EFFFF01F40000000080014602008200049C0002620000000000010000000064",
                 {
                     "running_state": 1,
                     "running_step": 0,
@@ -2152,8 +2386,7 @@ class TestProtocolHcalory:
                 },
             ),
             (
-                "00010001000100230300001EFFFF01F40000000081014602007800049C"
-                "000262000000000001000000005B",
+                "00010001000100230300001EFFFF01F40000000081014602007800049C000262000000000001000000005B",
                 {
                     "running_state": 1,
                     "running_step": 6,
@@ -2166,8 +2399,7 @@ class TestProtocolHcalory:
                 },
             ),
             (
-                "00010001000100230300001EFFFF01F40000000083014602008200049C"
-                "0002620000000000010000000067",
+                "00010001000100230300001EFFFF01F40000000083014602008200049C0002620000000000010000000067",
                 {
                     "running_state": 1,
                     "running_step": 2,
@@ -2180,8 +2412,7 @@ class TestProtocolHcalory:
                 },
             ),
             (
-                "00010001000100230300001EFFFF01F400000000850205020078000E9C"
-                "0002620000000000010000000029",
+                "00010001000100230300001EFFFF01F400000000850205020078000E9C0002620000000000010000000029",
                 {
                     "running_state": 1,
                     "running_step": 3,
@@ -2194,8 +2425,7 @@ class TestProtocolHcalory:
                 },
             ),
             (
-                "00010001000100230300001EFFFF01F400000000850156010078000E56"
-                "00026C000000000001000000003C",
+                "00010001000100230300001EFFFF01F400000000850156010078000E5600026C000000000001000000003C",
                 {
                     "running_state": 1,
                     "running_step": 3,
@@ -2221,78 +2451,42 @@ class TestProtocolHcalory:
     # --- Command builder tests ---
 
     def test_build_password_handshake_exact_packets(self):
-        assert self.proto.build_password_handshake(5678).hex().upper() == (
-            "000200010001000A0C00000501050607082C"
-        )
-        assert self.proto.build_password_handshake(9999).hex().upper() == (
-            "000200010001000A0C000005010909090936"
-        )
+        assert self.proto.build_password_handshake(5678).hex().upper() == ("000200010001000A0C00000501050607082C")
+        assert self.proto.build_password_handshake(9999).hex().upper() == ("000200010001000A0C000005010909090936")
 
     def test_build_status_query_exact_packets(self):
-        self.proto.set_query_timestamp(
-            datetime(2026, 2, 18, 8, 15, 30, tzinfo=UTC)
-        )
-        assert self.proto.build_command(1, 0, 1234).hex().upper() == (
-            "000200010001000A0A000005080F1E030047"
-        )
+        self.proto.set_query_timestamp(datetime(2026, 2, 18, 8, 15, 30, tzinfo=UTC))
+        assert self.proto.build_command(1, 0, 1234).hex().upper() == ("000200010001000A0A000005080F1E030047")
 
-        self.proto.set_query_timestamp(
-            datetime(2026, 2, 17, 18, 54, 48, tzinfo=UTC)
-        )
-        assert self.proto.build_command(1, 0, 1234).hex().upper() == (
-            "000200010001000A0A000005123630020089"
-        )
+        self.proto.set_query_timestamp(datetime(2026, 2, 17, 18, 54, 48, tzinfo=UTC))
+        assert self.proto.build_command(1, 0, 1234).hex().upper() == ("000200010001000A0A000005123630020089")
         self.proto.set_query_timestamp(None)
 
     def test_build_power_exact_packets(self):
-        assert self.proto.build_command(3, 1, 1234).hex().upper() == (
-            "000200010001000E040000090000000000000000020F"
-        )
-        assert self.proto.build_command(3, 0, 1234).hex().upper() == (
-            "000200010001000E040000090000000000000000010E"
-        )
+        assert self.proto.build_command(3, 1, 1234).hex().upper() == ("000200010001000E040000090000000000000000020F")
+        assert self.proto.build_command(3, 0, 1234).hex().upper() == ("000200010001000E040000090000000000000000010E")
 
     def test_build_temperature_exact_packets(self):
-        assert self.proto.build_command(4, 15, 1234).hex().upper() == (
-            "0002000100010007060000020F0017"
-        )
+        assert self.proto.build_command(4, 15, 1234).hex().upper() == ("0002000100010007060000020F0017")
 
         self.proto._uses_fahrenheit = True
-        assert self.proto.build_command(4, 68, 1234).hex().upper() == (
-            "00020001000100070600000244014D"
-        )
+        assert self.proto.build_command(4, 68, 1234).hex().upper() == ("00020001000100070600000244014D")
 
     def test_build_level_exact_packets(self):
-        assert self.proto.build_command(5, 1, 1234).hex().upper() == (
-            "0002000100010006070000010109"
-        )
-        assert self.proto.build_command(5, 3, 1234).hex().upper() == (
-            "000200010001000607000001030B"
-        )
-        assert self.proto.build_command(5, 6, 1234).hex().upper() == (
-            "000200010001000607000001060E"
-        )
+        assert self.proto.build_command(5, 1, 1234).hex().upper() == ("0002000100010006070000010109")
+        assert self.proto.build_command(5, 3, 1234).hex().upper() == ("000200010001000607000001030B")
+        assert self.proto.build_command(5, 6, 1234).hex().upper() == ("000200010001000607000001060E")
 
     def test_build_mode_level_exact_packet(self):
-        assert self.proto.build_command(2, 1, 1234).hex().upper() == (
-            "000200010001000E0400000900000000000000000714"
-        )
+        assert self.proto.build_command(2, 1, 1234).hex().upper() == ("000200010001000E0400000900000000000000000714")
 
     def test_build_auto_start_stop_exact_packet(self):
-        assert self.proto.build_command(22, 1, 1234).hex().upper() == (
-            "000200010001000E0400000900000000000000000512"
-        )
+        assert self.proto.build_command(22, 1, 1234).hex().upper() == ("000200010001000E0400000900000000000000000512")
 
     def test_build_unit_and_altitude_exact_packets(self):
-        assert self.proto.build_command(15, 0, 1234).hex().upper() == (
-            "000200010001000E0400000900000000000000000A17"
-        )
-        assert self.proto.build_command(15, 1, 1234).hex().upper() == (
-            "000200010001000E0400000900000000000000000B18"
-        )
-        assert self.proto.build_command(9, 0, 1234).hex().upper() == (
-            "000200010001000E0400000900000000000000000916"
-        )
+        assert self.proto.build_command(15, 0, 1234).hex().upper() == ("000200010001000E0400000900000000000000000A17")
+        assert self.proto.build_command(15, 1, 1234).hex().upper() == ("000200010001000E0400000900000000000000000B18")
+        assert self.proto.build_command(9, 0, 1234).hex().upper() == ("000200010001000E0400000900000000000000000916")
 
     def test_mvp1_query_uses_0e04_dpid(self):
         """MVP1 status query should use dpID 0E04."""

@@ -1,4 +1,5 @@
 """Config flow for Vevor Diesel Heater integration."""
+
 from __future__ import annotations
 
 import asyncio
@@ -21,6 +22,8 @@ from .blf import BLF_PROTOCOL, CONF_BLF, is_blf_name
 from .const import (
     CONF_ADAPTER_RECOVERY,
     CONF_AUTO_OFFSET_MAX,
+    CONF_BLUETOOTH_SOURCE,
+    CONF_CONNECTION_POLICY,
     CONF_CRONUS_HEATER_MODEL,
     CONF_EXTERNAL_TEMP_SENSOR,
     CONF_FORCE_TEMP_UNIT,
@@ -33,8 +36,11 @@ from .const import (
     CONF_PRESET_AWAY_TEMP,
     CONF_PRESET_COMFORT_TEMP,
     CONF_PUMP_DELIVERY,
+    CONNECTION_PERSISTENT,
+    CONNECTION_RELEASE,
     CRONUS_HEATER_MODEL_OPTIONS,
     DEFAULT_AUTO_OFFSET_MAX,
+    DEFAULT_BLUETOOTH_SOURCE,
     DEFAULT_CRONUS_HEATER_MODEL,
     DEFAULT_FORCE_TEMP_UNIT,
     DEFAULT_HCALORY_PIN,
@@ -59,19 +65,6 @@ from .const import (
 from .fuel import fuel_rate_for_level, pump_delivery_for_type
 from .hcalory import hcalory_variant_from_discovery, is_abba_named_controller
 
-_PASSWORD_SELECTOR = selector.TextSelector(
-    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
-)
-
-
-def _secret_int(minimum: int, maximum: int):
-    """Accept a hidden numeric secret from the password selector."""
-    return vol.All(
-        _PASSWORD_SELECTOR,
-        vol.Coerce(int),
-        vol.Range(min=minimum, max=maximum),
-    )
-
 _LOGGER = logging.getLogger(__name__)
 HEATGENIE_NAME_PATTERN = re.compile(r"^C1:[0-9A-F]{2}:[0-9A-F]{2}:[0-9A-F]{2}:FE:[0-9A-F]{2}$")
 
@@ -88,7 +81,7 @@ def _is_heatgenie_device(discovery_info: BluetoothServiceInfoBleak) -> bool:
 def _default_pin_for_discovery(discovery_info: BluetoothServiceInfoBleak) -> int:
     """Return the APK-defined default PIN for a discovered controller."""
     service_uuids = {uuid.lower() for uuid in discovery_info.service_uuids}
-    if HCALORY_MVP2_SERVICE_UUID.lower() in service_uuids:
+    if HCALORY_MVP2_SERVICE_UUID.lower() in service_uuids or hcalory_variant_from_discovery(discovery_info) is not None:
         return DEFAULT_HCALORY_PIN
     return DEFAULT_PIN
 
@@ -147,9 +140,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self._discovered_devices: dict[str, BluetoothServiceInfoBleak] = {}
         self._selected_credentials: dict[str, int] = {}
 
-    async def async_step_bluetooth(
-        self, discovery_info: BluetoothServiceInfoBleak
-    ) -> FlowResult:
+    async def async_step_bluetooth(self, discovery_info: BluetoothServiceInfoBleak) -> FlowResult:
         """Handle the bluetooth discovery step."""
         if not _is_likely_heater(discovery_info):
             _LOGGER.debug(
@@ -172,15 +163,20 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Validate native status on a temporary connection before saving setup."""
         from .coordinator import VevorHeaterCoordinator
 
-        device = bluetooth.async_ble_device_from_address(
-            self.hass, data[CONF_ADDRESS], connectable=True
-        )
+        device = bluetooth.async_ble_device_from_address(self.hass, data[CONF_ADDRESS], connectable=True)
         if device is None:
             return False
         entry = config_entries.ConfigEntry(
-            version=1, minor_version=1, domain=DOMAIN, title="Heater setup",
-            data=data, options={}, source="user", unique_id=device.address,
-            discovery_keys=MappingProxyType({}), subentries_data=[],
+            version=1,
+            minor_version=1,
+            domain=DOMAIN,
+            title="Heater setup",
+            data=data,
+            options={},
+            source="user",
+            unique_id=device.address,
+            discovery_keys=MappingProxyType({}),
+            subentries_data=[],
         )
         coordinator = VevorHeaterCoordinator(self.hass, device, entry)
         coordinator._configuration_probe = True
@@ -193,9 +189,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         finally:
             await coordinator.async_shutdown()
 
-    async def async_step_confirm(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_confirm(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Confirm discovery."""
         assert self._discovery_info is not None
         if wire.identity_from_advertisement(self._discovery_info) is not None:
@@ -212,22 +206,22 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 step_id="confirm",
                 description_placeholders={"name": name},
             )
-        default_pin = self._selected_credentials.get(
-            CONF_PIN, _default_pin_for_discovery(self._discovery_info)
-        )
-        default_neo_password = self._selected_credentials.get(
-            CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD
-        )
+        if _is_warm_drive_device(self._discovery_info):
+            credential = CONF_NEO_PASSWORD
+        elif _is_heatgenie_device(self._discovery_info) or "CRONUS" in (self._discovery_info.name or "").upper():
+            credential = None
+        else:
+            credential = CONF_PIN
+        default_pin = self._selected_credentials.get(CONF_PIN, _default_pin_for_discovery(self._discovery_info))
+        default_neo_password = self._selected_credentials.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD)
 
         errors = {}
         if user_input is not None:
-            data = {
-                CONF_ADDRESS: self._discovery_info.address,
-                CONF_PIN: user_input.get(CONF_PIN, default_pin),
-                CONF_NEO_PASSWORD: user_input.get(
-                    CONF_NEO_PASSWORD, default_neo_password
-                ),
-            }
+            data = {CONF_ADDRESS: self._discovery_info.address}
+            if credential == CONF_PIN:
+                data[CONF_PIN] = user_input.get(CONF_PIN, default_pin)
+            elif credential == CONF_NEO_PASSWORD:
+                data[CONF_NEO_PASSWORD] = user_input.get(CONF_NEO_PASSWORD, default_neo_password)
             if controller_type := _warm_drive_controller_type(self._discovery_info):
                 data[CONF_NEO_CONTROLLER_TYPE] = controller_type
             if variant := hcalory_variant_from_discovery(self._discovery_info):
@@ -238,36 +232,40 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     data=data,
                 )
             self._selected_credentials = {
-                CONF_PIN: data[CONF_PIN], CONF_NEO_PASSWORD: data[CONF_NEO_PASSWORD]
+                key: value for key, value in data.items() if key in (CONF_PIN, CONF_NEO_PASSWORD)
             }
-            default_pin = data[CONF_PIN]
-            default_neo_password = data[CONF_NEO_PASSWORD]
+            default_pin = data.get(CONF_PIN, default_pin)
+            default_neo_password = data.get(CONF_NEO_PASSWORD, default_neo_password)
             errors["base"] = "cannot_connect"
 
         self._set_confirm_only()
 
         return self.async_show_form(
             step_id="confirm",
-            data_schema=vol.Schema({
-                key: validator
-                for key, validator in {
-                vol.Optional(
-                    CONF_PIN,
-                    default=str(default_pin),
-                ): _secret_int(MIN_PIN, MAX_PIN),
-                vol.Optional(
-                    CONF_NEO_PASSWORD,
-                    default=str(default_neo_password),
-                ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
-                }.items()
-                if str(key) == (
-                    CONF_NEO_PASSWORD if _is_warm_drive_device(self._discovery_info) else CONF_PIN
-                )
-            }),
+            data_schema=vol.Schema(
+                {
+                    key: validator
+                    for key, validator in {
+                        vol.Optional(
+                            CONF_PIN,
+                            default=default_pin,
+                        ): vol.All(
+                            vol.Coerce(int),
+                            vol.Range(min=MIN_PIN, max=MAX_PIN),
+                        ),
+                        vol.Optional(
+                            CONF_NEO_PASSWORD,
+                            default=default_neo_password,
+                        ): vol.All(
+                            vol.Coerce(int),
+                            vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
+                        ),
+                    }.items()
+                    if str(key) == credential
+                }
+            ),
             errors=errors,
-            description_placeholders={
-                "name": f"Vevor Heater {self._discovery_info.address[-5:].replace(':', '')}"
-            },
+            description_placeholders={"name": f"Vevor Heater {self._discovery_info.address[-5:].replace(':', '')}"},
         )
 
     async def async_step_mxr(self, user_input: dict[str, Any] | None = None) -> FlowResult:
@@ -306,22 +304,20 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if getattr(self, "context", {}).get("source") == config_entries.SOURCE_BLUETOOTH:
             self._set_confirm_only()
-        password = selector.TextSelector(
-            selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
-        )
+        password = selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD))
         return self.async_show_form(
             step_id="mxr",
-            data_schema=vol.Schema({
-                vol.Optional("device_id"): str,
-                vol.Optional("local_key"): password,
-                vol.Optional("sec_key"): password,
-            }),
+            data_schema=vol.Schema(
+                {
+                    vol.Optional("device_id"): str,
+                    vol.Optional("local_key"): password,
+                    vol.Optional("sec_key"): password,
+                }
+            ),
             errors=errors,
         )
 
-    async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Handle the user step to pick discovered device."""
         if user_input is not None:
             address = user_input[CONF_ADDRESS]
@@ -333,9 +329,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if discovery_info := self._discovered_devices.get(address):
                 self._discovery_info = discovery_info
                 self._selected_credentials = {
-                    key: user_input[key]
-                    for key in (CONF_PIN, CONF_NEO_PASSWORD)
-                    if key in user_input
+                    key: user_input[key] for key in (CONF_PIN, CONF_NEO_PASSWORD) if key in user_input
                 }
                 return await self.async_step_confirm()
 
@@ -389,21 +383,20 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         # Create selection list
         devices = {
-            address: f"{info.name or 'Vevor Heater'} ({address})"
-            for address, info in self._discovered_devices.items()
+            address: f"{info.name or 'Vevor Heater'} ({address})" for address, info in self._discovered_devices.items()
         }
         devices["manual"] = "Enter a Bluetooth address manually"
 
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema({
-                vol.Required(CONF_ADDRESS): vol.In(devices),
-            }),
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_ADDRESS): vol.In(devices),
+                }
+            ),
         )
 
-    async def async_step_manual(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_manual(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Handle manual MAC address entry."""
         errors = {}
 
@@ -443,33 +436,37 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     CONF_NEO_PASSWORD: user_input.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD),
                 }
                 if await self._validate_credentials(data):
-                    return self.async_create_entry(
-                        title=f"Vevor Heater {address[-5:].replace(':', '')}", data=data
-                    )
+                    return self.async_create_entry(title=f"Vevor Heater {address[-5:].replace(':', '')}", data=data)
                 errors["base"] = "cannot_connect"
 
         return self.async_show_form(
             step_id="manual",
-            data_schema=vol.Schema({
-                key: validator for key, validator in {
-                vol.Required(CONF_ADDRESS, description="Bluetooth MAC Address (e.g., A4:C1:37:24:B8:64)"): str,
-                vol.Optional(CONF_BLF, default=False): bool,
-                vol.Optional(
-                    CONF_PIN,
-                    default=str(DEFAULT_PIN)
-                ): _secret_int(MIN_PIN, MAX_PIN),
-                vol.Optional(
-                    CONF_NEO_PASSWORD,
-                    default=str(DEFAULT_NEO_PASSWORD),
-                ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
-                }.items()
-                if str(key) in (CONF_ADDRESS, CONF_BLF, CONF_PIN, CONF_NEO_PASSWORD)
-            }),
+            data_schema=vol.Schema(
+                {
+                    key: validator
+                    for key, validator in {
+                        vol.Required(CONF_ADDRESS, description="Bluetooth MAC Address (e.g., A4:C1:37:24:B8:64)"): str,
+                        vol.Optional(CONF_BLF, default=False): bool,
+                        vol.Optional(CONF_PIN, default=DEFAULT_PIN): vol.All(
+                            vol.Coerce(int),
+                            vol.Range(min=MIN_PIN, max=MAX_PIN),
+                        ),
+                        vol.Optional(
+                            CONF_NEO_PASSWORD,
+                            default=DEFAULT_NEO_PASSWORD,
+                        ): vol.All(
+                            vol.Coerce(int),
+                            vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
+                        ),
+                    }.items()
+                    if str(key) in (CONF_ADDRESS, CONF_BLF, CONF_PIN, CONF_NEO_PASSWORD)
+                }
+            ),
             errors=errors,
             description_placeholders={
                 "info": "Enter the Bluetooth MAC address of your Vevor heater. "
-                        "You can find this in your Home Assistant Bluetooth logs or using a BLE scanner app."
-            }
+                "You can find this in your Home Assistant Bluetooth logs or using a BLE scanner app."
+            },
         )
 
     @staticmethod
@@ -514,7 +511,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or self.config_entry.data.get(CONF_BLF) is True
             or self.config_entry.data.get(wire.MXR_CONFIG) is True
         ):
-            return {CONF_ADAPTER_RECOVERY}
+            return {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
         # Use a retained validated identity when setup is temporarily unavailable.
         # Stored credential defaults alone do not identify a heater family.
         known = type(mode) is int and mode in range(1, 10)
@@ -523,7 +520,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             or (coordinator is None and self.config_entry.data.get("validated_neo_transport") is True)
             or (not known and self.config_entry.data.get(CONF_NEO_CONTROLLER_TYPE) in ("air", "water"))
         )
-        keys = {CONF_ADAPTER_RECOVERY}
+        keys = {CONF_CONNECTION_POLICY, CONF_ADAPTER_RECOVERY, CONF_BLUETOOTH_SOURCE}
         if neo:
             keys.add(CONF_NEO_PASSWORD)
         if not neo and mode in (1, 2, 3, 4, 6, 7):
@@ -543,10 +540,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         if coordinator is None and not known and not neo:
             if CONF_PIN in self.config_entry.data:
                 keys.add(CONF_PIN)
-            if (
-                CONF_NEO_PASSWORD in self.config_entry.data
-                and self.config_entry.data.get("validated_neo_transport") is True
-            ):
+            if CONF_NEO_PASSWORD in self.config_entry.data:
                 keys.add(CONF_NEO_PASSWORD)
         if neo:
             keys.update((CONF_NEO_FAN_RPM_FUEL, CONF_PUMP_DELIVERY))
@@ -558,30 +552,39 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         mode = getattr(coordinator, "protocol_mode", 0)
         maximum = heater_max_level(mode, getattr(coordinator, "data", {}))
         saved = self.config_entry.data.get(CONF_FUEL_RATES)
-        return vol.Schema({
-            vol.Optional(f"level_{level}", default=fuel_rate_for_level(level, saved)):
-                vol.All(vol.Coerce(float), vol.Range(min=0))
-            for level in range(1, maximum + 1)
-        })
+        return vol.Schema(
+            {
+                vol.Optional(f"level_{level}", default=fuel_rate_for_level(level, saved)): vol.All(
+                    vol.Coerce(float), vol.Range(min=0)
+                )
+                for level in range(1, maximum + 1)
+            }
+        )
 
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         """Manage the options."""
         applicable = self._applicable_options()
         if user_input is not None:
             user_input = dict(user_input)
             connection_values = user_input.pop("connection_settings", {})
-            user_input.update({
-                key: value for key, value in connection_values.items()
-                if key in {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
-            })
+            user_input.update(
+                {
+                    key: value
+                    for key, value in connection_values.items()
+                    if key
+                    in {
+                        CONF_CONNECTION_POLICY,
+                        CONF_PIN,
+                        CONF_NEO_PASSWORD,
+                        CONF_ADAPTER_RECOVERY,
+                        CONF_BLUETOOTH_SOURCE,
+                    }
+                }
+            )
             if CONF_NEO_FAN_RPM_FUEL in applicable:
                 fuel_values = user_input.pop(CONF_FUEL_RATES, {})
                 if isinstance(fuel_values, dict) and CONF_NEO_FAN_RPM_FUEL in fuel_values:
-                    user_input[CONF_NEO_FAN_RPM_FUEL] = bool(
-                        fuel_values[CONF_NEO_FAN_RPM_FUEL]
-                    )
+                    user_input[CONF_NEO_FAN_RPM_FUEL] = bool(fuel_values[CONF_NEO_FAN_RPM_FUEL])
                 else:
                     user_input[CONF_NEO_FAN_RPM_FUEL] = self.config_entry.data.get(
                         CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
@@ -591,12 +594,11 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             user_input = {key: value for key, value in user_input.items() if key in applicable}
             if CONF_PUMP_DELIVERY in user_input:
                 try:
-                    user_input[CONF_PUMP_DELIVERY] = _validate_pump_delivery(
-                        user_input[CONF_PUMP_DELIVERY]
-                    )
+                    user_input[CONF_PUMP_DELIVERY] = _validate_pump_delivery(user_input[CONF_PUMP_DELIVERY])
                 except vol.Invalid:
                     return self.async_show_form(
-                        step_id="init", data_schema=self._options_schema(),
+                        step_id="init",
+                        data_schema=self._options_schema(),
                         errors={CONF_FUEL_RATES: "invalid_pump_delivery"},
                     )
             if CONF_FUEL_RATES in user_input:
@@ -611,18 +613,14 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                     }
                 except vol.Invalid:
                     return self.async_show_form(
-                        step_id="init", data_schema=self._options_schema(),
+                        step_id="init",
+                        data_schema=self._options_schema(),
                         errors={CONF_FUEL_RATES: "invalid_fuel_rate"},
                     )
-            for secret in (CONF_PIN, CONF_NEO_PASSWORD):
-                if secret in user_input and user_input[secret] in ("", None):
-                    user_input.pop(secret)
-
             # Handle clearing of external sensor
             # EntitySelector returns None when cleared, store as empty string
             if CONF_EXTERNAL_TEMP_SENSOR in applicable and (
-                CONF_EXTERNAL_TEMP_SENSOR not in user_input
-                or user_input.get(CONF_EXTERNAL_TEMP_SENSOR) is None
+                CONF_EXTERNAL_TEMP_SENSOR not in user_input or user_input.get(CONF_EXTERNAL_TEMP_SENSOR) is None
             ):
                 user_input[CONF_EXTERNAL_TEMP_SENSOR] = ""
                 # Also clear auto_offset_max when sensor is cleared
@@ -638,20 +636,31 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
                     new_data[key] = value
 
             reload_fields = {
-                CONF_PIN, CONF_NEO_PASSWORD, CONF_FORCE_TEMP_UNIT,
-                CONF_EXTERNAL_TEMP_SENSOR, CONF_CRONUS_HEATER_MODEL,
+                CONF_PIN,
+                CONF_NEO_PASSWORD,
+                CONF_FORCE_TEMP_UNIT,
+                CONF_EXTERNAL_TEMP_SENSOR,
+                CONF_CRONUS_HEATER_MODEL,
+                CONF_BLUETOOTH_SOURCE,
             }
-            reload_needed = any(
-                self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields
+            reload_needed = any(self.config_entry.data.get(key) != new_data.get(key) for key in reload_fields)
+            reload_needed |= self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT) != new_data.get(
+                CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT
             )
             self.hass.config_entries.async_update_entry(self.config_entry, data=new_data)
             if reload_needed:
                 self.hass.config_entries.async_schedule_reload(self.config_entry.entry_id)
             return self.async_create_entry(title="", data={})
 
-        return self.async_show_form(
-            step_id="init", data_schema=self._options_schema()
-        )
+        return self.async_show_form(step_id="init", data_schema=self._options_schema())
+
+    def _bluetooth_source_options(self) -> list[dict[str, str]]:
+        """List Auto and the adapters or proxies that currently see this heater."""
+        from .bluetooth_source import bluetooth_source_choices
+
+        address = self.config_entry.data.get(CONF_ADDRESS)
+        current = self.config_entry.data.get(CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE)
+        return bluetooth_source_choices(getattr(self, "hass", None), address, current)
 
     def _options_schema(self) -> vol.Schema:
         """Keep advanced fuel estimates collapsed within the existing form."""
@@ -665,34 +674,55 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         # Build schema - only show auto_offset_max if external sensor is configured
         schema_dict = {
             vol.Optional(
+                CONF_CONNECTION_POLICY,
+                default=self.config_entry.data.get(CONF_CONNECTION_POLICY, CONNECTION_PERSISTENT),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=[CONNECTION_PERSISTENT, CONNECTION_RELEASE],
+                    translation_key=CONF_CONNECTION_POLICY,
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
+            vol.Optional(
                 CONF_ADAPTER_RECOVERY,
-                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False),
+                default=self.config_entry.data.get(CONF_ADAPTER_RECOVERY, True),
             ): selector.BooleanSelector(),
             vol.Optional(
-                CONF_PIN,
-                default=str(self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)),
-            ): _secret_int(MIN_PIN, MAX_PIN),
+                CONF_BLUETOOTH_SOURCE,
+                default=self.config_entry.data.get(CONF_BLUETOOTH_SOURCE, DEFAULT_BLUETOOTH_SOURCE),
+            ): selector.SelectSelector(
+                selector.SelectSelectorConfig(
+                    options=self._bluetooth_source_options(),
+                    mode=selector.SelectSelectorMode.DROPDOWN,
+                )
+            ),
+            vol.Optional(CONF_PIN, default=self.config_entry.data.get(CONF_PIN, DEFAULT_PIN)): vol.All(
+                vol.Coerce(int),
+                vol.Range(min=MIN_PIN, max=MAX_PIN),
+            ),
             vol.Optional(
                 CONF_NEO_PASSWORD,
-                default=str(self.config_entry.data.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD)),
-            ): _secret_int(MIN_NEO_PASSWORD, MAX_NEO_PASSWORD),
+                default=self.config_entry.data.get(CONF_NEO_PASSWORD, DEFAULT_NEO_PASSWORD),
+            ): vol.All(
+                vol.Coerce(int),
+                vol.Range(min=MIN_NEO_PASSWORD, max=MAX_NEO_PASSWORD),
+            ),
             vol.Optional(
                 CONF_PRESET_AWAY_TEMP,
-                default=self.config_entry.data.get(CONF_PRESET_AWAY_TEMP, DEFAULT_PRESET_AWAY_TEMP)
+                default=self.config_entry.data.get(CONF_PRESET_AWAY_TEMP, DEFAULT_PRESET_AWAY_TEMP),
             ): vol.All(
                 vol.Coerce(int),
                 vol.Range(min=8, max=36),
             ),
             vol.Optional(
                 CONF_PRESET_COMFORT_TEMP,
-                default=self.config_entry.data.get(CONF_PRESET_COMFORT_TEMP, DEFAULT_PRESET_COMFORT_TEMP)
+                default=self.config_entry.data.get(CONF_PRESET_COMFORT_TEMP, DEFAULT_PRESET_COMFORT_TEMP),
             ): vol.All(
                 vol.Coerce(int),
                 vol.Range(min=8, max=36),
             ),
             vol.Optional(
-                CONF_EXTERNAL_TEMP_SENSOR,
-                description={"suggested_value": current_external_sensor}
+                CONF_EXTERNAL_TEMP_SENSOR, description={"suggested_value": current_external_sensor}
             ): selector.EntitySelector(
                 selector.EntitySelectorConfig(
                     domain="sensor",
@@ -701,9 +731,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             ),
             vol.Optional(
                 CONF_FORCE_TEMP_UNIT,
-                default=self.config_entry.data.get(
-                    CONF_FORCE_TEMP_UNIT, DEFAULT_FORCE_TEMP_UNIT
-                ),
+                default=self.config_entry.data.get(CONF_FORCE_TEMP_UNIT, DEFAULT_FORCE_TEMP_UNIT),
             ): selector.SelectSelector(
                 selector.SelectSelectorConfig(
                     options=list(FORCE_TEMP_UNIT_OPTIONS),
@@ -713,9 +741,7 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
             ),
             vol.Optional(
                 CONF_CRONUS_HEATER_MODEL,
-                default=self.config_entry.data.get(
-                    CONF_CRONUS_HEATER_MODEL, DEFAULT_CRONUS_HEATER_MODEL
-                ),
+                default=self.config_entry.data.get(CONF_CRONUS_HEATER_MODEL, DEFAULT_CRONUS_HEATER_MODEL),
             ): selector.SelectSelector(
                 selector.SelectSelectorConfig(
                     options=list(CRONUS_HEATER_MODEL_OPTIONS),
@@ -727,28 +753,27 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
 
         # Only show auto_offset_max if external sensor is configured
         if current_external_sensor:
-            schema_dict[vol.Optional(
-                CONF_AUTO_OFFSET_MAX,
-                default=self.config_entry.data.get(CONF_AUTO_OFFSET_MAX, DEFAULT_AUTO_OFFSET_MAX)
-            )] = vol.All(
+            schema_dict[
+                vol.Optional(
+                    CONF_AUTO_OFFSET_MAX,
+                    default=self.config_entry.data.get(CONF_AUTO_OFFSET_MAX, DEFAULT_AUTO_OFFSET_MAX),
+                )
+            ] = vol.All(
                 vol.Coerce(int),
                 vol.Range(min=MIN_AUTO_OFFSET_MAX, max=MAX_AUTO_OFFSET_MAX),
             )
 
-        schema_dict = {
-            key: validator for key, validator in schema_dict.items()
-            if key.schema in applicable
-        }
+        schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema in applicable}
 
-        connection_keys = {CONF_PIN, CONF_NEO_PASSWORD, CONF_ADAPTER_RECOVERY}
-        connection_schema = {
-            key: validator for key, validator in schema_dict.items()
-            if key.schema in connection_keys
+        connection_keys = {
+            CONF_CONNECTION_POLICY,
+            CONF_PIN,
+            CONF_NEO_PASSWORD,
+            CONF_ADAPTER_RECOVERY,
+            CONF_BLUETOOTH_SOURCE,
         }
-        schema_dict = {
-            key: validator for key, validator in schema_dict.items()
-            if key.schema not in connection_keys
-        }
+        connection_schema = {key: validator for key, validator in schema_dict.items() if key.schema in connection_keys}
+        schema_dict = {key: validator for key, validator in schema_dict.items() if key.schema not in connection_keys}
         if connection_schema:
             schema_dict[vol.Optional("connection_settings")] = section(
                 vol.Schema(connection_schema), {"collapsed": True}
@@ -757,25 +782,22 @@ class VevorHeaterOptionsFlowHandler(config_entries.OptionsFlow):
         if CONF_NEO_FAN_RPM_FUEL in applicable:
             coordinator = getattr(self.config_entry, "runtime_data", None)
             pump_type = getattr(coordinator, "data", {}).get("pump_type")
-            delivery = pump_delivery_for_type(
-                pump_type, self.config_entry.data.get(CONF_PUMP_DELIVERY)
-            )
+            delivery = pump_delivery_for_type(pump_type, self.config_entry.data.get(CONF_PUMP_DELIVERY))
             schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(
-                vol.Schema({
-                    vol.Optional(
-                        CONF_PUMP_DELIVERY, **({"default": delivery} if delivery is not None else {}),
-                    ): vol.All(vol.Coerce(float), vol.Range(min=0)),
-                    vol.Optional(
-                        CONF_NEO_FAN_RPM_FUEL,
-                        default=self.config_entry.data.get(
-                            CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL
-                        ),
-                    ): bool,
-                }),
+                vol.Schema(
+                    {
+                        vol.Optional(
+                            CONF_PUMP_DELIVERY,
+                            **({"default": delivery} if delivery is not None else {}),
+                        ): vol.All(vol.Coerce(float), vol.Range(min=0)),
+                        vol.Optional(
+                            CONF_NEO_FAN_RPM_FUEL,
+                            default=self.config_entry.data.get(CONF_NEO_FAN_RPM_FUEL, DEFAULT_NEO_FAN_RPM_FUEL),
+                        ): bool,
+                    }
+                ),
                 {"collapsed": True},
             )
         elif CONF_FUEL_RATES in applicable:
-            schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(
-                self._fuel_schema(), {"collapsed": True}
-            )
+            schema_dict[vol.Optional(CONF_FUEL_RATES)] = section(self._fuel_schema(), {"collapsed": True})
         return vol.Schema(schema_dict)

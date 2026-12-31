@@ -42,8 +42,7 @@ async def test_mvp1_confirms_relative_steps(target, levels, steps, success):
     with patch.object(source.asyncio, "sleep", AsyncMock()):
         assert await heater.async_set_level(target) is success
 
-    packets = {3: "000200010001000e0400000900000000000000000310",
-               4: "000200010001000e0400000900000000000000000411"}
+    packets = {3: "000200010001000e0400000900000000000000000310", 4: "000200010001000e0400000900000000000000000411"}
     assert [c.args[0].hex() for c in heater._write_gatt.await_args_list] == [packets[s] for s in steps]
 
 

@@ -1,4 +1,5 @@
 """Sensor platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -10,7 +11,6 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import (
     EntityCategory,
-    PERCENTAGE,
     UnitOfElectricPotential,
     UnitOfFrequency,
     UnitOfTemperature,
@@ -27,19 +27,16 @@ from .capabilities import controller_capabilities
 from .connection_source_sensor import ConnectionSourceSensor
 from .const import (
     DOMAIN,
-    RUNNING_MODE_MANUAL,
-    RUNNING_STEP_RUNNING,
-    AA_MAX_HEAT_MODE,
-    AA_MAX_HEAT_NAME,
-    RUNNING_MODE_NAMES,
     PROTOCOL_MODE_FDIK,
+    RUNNING_MODE_MANUAL,
+    RUNNING_MODE_NAMES,
+    RUNNING_STEP_RUNNING,
 )
 from .coordinator import VevorHeaterCoordinator
 from .faults import error_name
 from .operating_state import reported_running_mode, reported_running_step
 from .signal_strength import SignalStrengthSensorMixin
 from .temperature import NativeTemperatureMixin
-
 
 try:
     from homeassistant.const import UnitOfRatio
@@ -50,6 +47,7 @@ else:
 
 
 PARALLEL_UPDATES = 1
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -65,22 +63,26 @@ async def async_setup_entry(
     if entry.data.get(wire.MXR_CONFIG) is True:
         from .mxr_entities import MXRExchanger, MXRProtocol, MXRSignalStrength
 
-        async_add_entities([
-            MXRExchanger(entry.runtime_data),
-            MXRProtocol(entry.runtime_data),
-            MXRSignalStrength(entry.runtime_data),
-            ConnectionSourceSensor(entry.runtime_data),
-        ])
+        async_add_entities(
+            [
+                MXRExchanger(entry.runtime_data),
+                MXRProtocol(entry.runtime_data),
+                MXRSignalStrength(entry.runtime_data),
+                ConnectionSourceSensor(entry.runtime_data),
+            ]
+        )
         return
 
     coordinator = entry.runtime_data
     if coordinator.protocol_mode == BLF_PROTOCOL:
         from .blf_entities import entities_for
 
-        async_add_entities([
-            *entities_for("sensor", coordinator),
-            ConnectionSourceSensor(coordinator),
-        ])
+        async_add_entities(
+            [
+                *entities_for("sensor", coordinator),
+                ConnectionSourceSensor(coordinator),
+            ]
+        )
         return
     capabilities = controller_capabilities(coordinator)
 
@@ -94,11 +96,15 @@ async def async_setup_entry(
     ]
 
     if coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
-        entities.extend((
-            VevorRunningStepSensor(coordinator), VevorRunningModeSensor(coordinator),
-            VevorSetLevelSensor(coordinator), FDIKTargetTemperatureSensor(coordinator),
-            FDIKFaultSensor(coordinator),
-        ))
+        entities.extend(
+            (
+                VevorRunningStepSensor(coordinator),
+                VevorRunningModeSensor(coordinator),
+                VevorSetLevelSensor(coordinator),
+                FDIKTargetTemperatureSensor(coordinator),
+                FDIKFaultSensor(coordinator),
+            )
+        )
         async_add_entities(entities)
         return
 
@@ -106,14 +112,16 @@ async def async_setup_entry(
         entities.append(VevorSetLevelSensor(coordinator))
 
     if capabilities["non_cronus"]:
-        entities.extend([
-            VevorErrorCodeSensor(coordinator),
-            VevorRunningStepSensor(coordinator),
-            VevorRunningModeSensor(coordinator),
-            VevorBurnoffRemainingSensor(coordinator),
-            VevorBurnoffCyclesSensor(coordinator),
-            VevorBurnoffHoursSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorErrorCodeSensor(coordinator),
+                VevorRunningStepSensor(coordinator),
+                VevorRunningModeSensor(coordinator),
+                VevorBurnoffRemainingSensor(coordinator),
+                VevorBurnoffCyclesSensor(coordinator),
+                VevorBurnoffHoursSensor(coordinator),
+            ]
+        )
 
     if capabilities["case_temperature"]:
         entities.append(VevorCaseTemperatureSensor(coordinator))
@@ -121,26 +129,30 @@ async def async_setup_entry(
     # These are integration-local estimates. Cronus exposes them only after a
     # matching, user-selected model profile supplies the documented fuel curve.
     if capabilities["fuel"]:
-        entities.extend([
-            VevorHourlyFuelConsumptionSensor(coordinator),
-            VevorDailyFuelConsumedSensor(coordinator),
-            VevorTotalFuelConsumedSensor(coordinator),
-            VevorDailyFuelHistorySensor(coordinator),
-            VevorDailyRuntimeSensor(coordinator),
-            VevorTotalRuntimeSensor(coordinator),
-            VevorDailyRuntimeHistorySensor(coordinator),
-            VevorFuelRemainingSensor(coordinator),
-            VevorLastRefueledSensor(coordinator),
-            VevorFuelConsumedSinceResetSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorHourlyFuelConsumptionSensor(coordinator),
+                VevorDailyFuelConsumedSensor(coordinator),
+                VevorTotalFuelConsumedSensor(coordinator),
+                VevorDailyFuelHistorySensor(coordinator),
+                VevorDailyRuntimeSensor(coordinator),
+                VevorTotalRuntimeSensor(coordinator),
+                VevorDailyRuntimeHistorySensor(coordinator),
+                VevorFuelRemainingSensor(coordinator),
+                VevorLastRefueledSensor(coordinator),
+                VevorFuelConsumedSinceResetSensor(coordinator),
+            ]
+        )
 
     if capabilities["cronus"]:
-        entities.extend([
-            VevorAuxTemperatureSensor(coordinator, "cronus_external_temperature", "External Temperature"),
-            VevorAuxTemperatureSensor(coordinator, "cronus_coolant_temperature", "Coolant Temperature"),
-            VevorCronusDurationSensor(coordinator, "cronus_duration", "Configured Run Duration"),
-            VevorCronusDurationSensor(coordinator, "cronus_max_duration", "Maximum Run Duration"),
-        ])
+        entities.extend(
+            [
+                VevorAuxTemperatureSensor(coordinator, "cronus_external_temperature", "External Temperature"),
+                VevorAuxTemperatureSensor(coordinator, "cronus_coolant_temperature", "Coolant Temperature"),
+                VevorCronusDurationSensor(coordinator, "cronus_duration", "Configured Run Duration"),
+                VevorCronusDurationSensor(coordinator, "cronus_max_duration", "Maximum Run Duration"),
+            ]
+        )
         if capabilities["cronus_water"]:
             entities.append(VevorCronusModeSensor(coordinator))
         if capabilities["cronus_air"]:
@@ -152,40 +164,44 @@ async def async_setup_entry(
 
     # Extended sensors (encrypted protocols + CBFF: heater_offset, CO, raw temp)
     if capabilities["heater_offset"]:
-        entities.extend([
-            VevorRawInteriorTemperatureSensor(coordinator),
-            VevorHeaterOffsetSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorRawInteriorTemperatureSensor(coordinator),
+                VevorHeaterOffsetSensor(coordinator),
+            ]
+        )
     if capabilities["co_sensor"]:
         entities.append(VevorCOSensor(coordinator))
 
     # CBFF-only sensors (HW/SW version, remaining run time, temp diff)
     if capabilities["cbff"]:
-        entities.extend([
-            VevorHardwareVersionSensor(coordinator),
-            VevorSoftwareVersionSensor(coordinator),
-            VevorRemainingRunTimeSensor(coordinator),
-        ])
+        entities.extend(
+            [
+                VevorHardwareVersionSensor(coordinator),
+                VevorSoftwareVersionSensor(coordinator),
+                VevorRemainingRunTimeSensor(coordinator),
+            ]
+        )
 
     if capabilities["startup_temp_diff"]:
         entities.append(VevorStartupTempDiffSensor(coordinator))
     if capabilities["shutdown_temp_diff"]:
         entities.append(VevorShutdownTempDiffSensor(coordinator))
     if capabilities["warm_drive"]:
-        entities.extend([
-            VevorMotorSpeedSensor(coordinator),
-            VevorAuxTemperatureSensor(coordinator, "fire_temperature", "Fire Temperature"),
-        ])
+        entities.extend(
+            [
+                VevorMotorSpeedSensor(coordinator),
+                VevorAuxTemperatureSensor(coordinator, "fire_temperature", "Fire Temperature"),
+            ]
+        )
 
     if capabilities["warm_drive_water"]:
-        entities.extend([
-            VevorAuxTemperatureSensor(
-                coordinator, "hot_water_temperature", "Hot Water Temperature"
-            ),
-            VevorAuxTemperatureSensor(
-                coordinator, "water_temperature", "Water Temperature"
-            ),
-        ])
+        entities.extend(
+            [
+                VevorAuxTemperatureSensor(coordinator, "hot_water_temperature", "Hot Water Temperature"),
+                VevorAuxTemperatureSensor(coordinator, "water_temperature", "Water Temperature"),
+            ]
+        )
 
     # A HeatGenie frame omits each probe that the controller marks unsupported.
     if capabilities["intake_temperature"]:
@@ -197,6 +213,7 @@ async def async_setup_entry(
         entities.append(VevorPumpFrequencySensor(coordinator))
 
     if coordinator.is_dz06_neo is True:
+
         @callback
         def add_observed_pump_sensor() -> None:
             nonlocal pump_added
@@ -273,9 +290,7 @@ class VevorCaseTemperatureSensor(NativeTemperatureMixin, VevorSensorBase):
         super().__init__(coordinator, "case_temp", "Case Temperature")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
-            UnitOfTemperature.FAHRENHEIT
-            if coordinator._heater_uses_fahrenheit
-            else UnitOfTemperature.CELSIUS
+            UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
         )
 
     @property
@@ -298,9 +313,7 @@ class VevorCabTemperatureSensor(NativeTemperatureMixin, VevorSensorBase):
         super().__init__(coordinator, "cab_temp", "Interior Temperature")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
-            UnitOfTemperature.FAHRENHEIT
-            if coordinator._heater_uses_fahrenheit
-            else UnitOfTemperature.CELSIUS
+            UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
         )
 
     @property
@@ -396,9 +409,7 @@ class VevorRawInteriorTemperatureSensor(NativeTemperatureMixin, VevorSensorBase)
         super().__init__(coordinator, "cab_temp_raw", "Interior Temperature (Raw)")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
-            UnitOfTemperature.FAHRENHEIT
-            if coordinator._heater_uses_fahrenheit
-            else UnitOfTemperature.CELSIUS
+            UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
         )
 
     @property
@@ -590,8 +601,14 @@ class FDIKFaultSensor(VevorSensorBase):
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _faults = {
-        2: "Voltage", 3: "Glow plug", 4: "Fuel pump", 5: "Overheating",
-        6: "Fan", 8: "Flameout", 9: "Temperature sensor", 10: "Ignition failed",
+        2: "Voltage",
+        3: "Glow plug",
+        4: "Fuel pump",
+        5: "Overheating",
+        6: "Fan",
+        8: "Flameout",
+        9: "Temperature sensor",
+        10: "Ignition failed",
     }
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -624,6 +641,7 @@ class VevorErrorCodeSensor(VevorSensorBase):
 
 # Fuel consumption sensors
 
+
 class VevorHourlyFuelConsumptionSensor(VevorSensorBase):
     """Estimated hourly fuel consumption sensor (instantaneous rate)."""
 
@@ -641,7 +659,6 @@ class VevorHourlyFuelConsumptionSensor(VevorSensorBase):
     def native_value(self) -> float | None:
         """Return the state."""
         return self.coordinator.data.get("hourly_fuel_consumption")
-
 
     @property
     def extra_state_attributes(self) -> dict | None:
@@ -688,7 +705,6 @@ class VevorTotalFuelConsumedSensor(VevorSensorBase):
     def native_value(self) -> float | None:
         """Return the state."""
         return self.coordinator.data.get("total_fuel_consumed")
-
 
     @property
     def extra_state_attributes(self) -> dict | None:
@@ -740,14 +756,13 @@ class VevorDailyFuelHistorySensor(VevorSensorBase):
             "history": sorted_history,
             "days_tracked": len(sorted_history),
             "total_in_history": round(sum(sorted_history.values()), 2),
-            "last_7_days": round(
-                sum(v for k, v in list(sorted_history.items())[:7]), 2
-            ),
+            "last_7_days": round(sum(v for k, v in list(sorted_history.items())[:7]), 2),
             "last_30_days": round(sum(sorted_history.values()), 2),
         }
 
 
 # Runtime tracking sensors
+
 
 class VevorDailyRuntimeSensor(VevorSensorBase):
     """Daily runtime sensor."""
@@ -821,14 +836,13 @@ class VevorDailyRuntimeHistorySensor(VevorSensorBase):
             "history": sorted_history,
             "days_tracked": len(sorted_history),
             "total_hours_in_history": round(sum(sorted_history.values()), 2),
-            "last_7_days_hours": round(
-                sum(v for k, v in list(sorted_history.items())[:7]), 2
-            ),
+            "last_7_days_hours": round(sum(v for k, v in list(sorted_history.items())[:7]), 2),
             "last_30_days_hours": round(sum(sorted_history.values()), 2),
         }
 
 
 # Fuel level tracking
+
 
 class VevorFuelRemainingSensor(VevorSensorBase):
     """Estimated fuel remaining sensor.
@@ -959,6 +973,7 @@ class VevorCOSensor(VevorSensorBase):
 
 
 # CBFF extended info sensors
+
 
 class VevorHardwareVersionSensor(VevorSensorBase):
     """Hardware version sensor (CBFF protocol only)."""

@@ -1,4 +1,5 @@
 """Options must follow validated heater capabilities and preserve hidden data."""
+
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -19,17 +20,20 @@ def flow(mode, neo=False, data=None):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("mode,expected", [
-    (1, COMMON | OFFSET | {"pin"}),
-    (2, COMMON | OFFSET | {"pin"}),
-    (3, COMMON | OFFSET | {"pin"}),
-    (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
-    (5, COMMON | {"force_temp_unit"}),
-    (6, COMMON | OFFSET | {"pin", "force_temp_unit"}),
-    (7, COMMON | {"pin", "force_temp_unit"}),
-    (8, COMMON),
-    (9, {"cronus_heater_model"}),
-])
+@pytest.mark.parametrize(
+    "mode,expected",
+    [
+        (1, COMMON | OFFSET | {"pin"}),
+        (2, COMMON | OFFSET | {"pin"}),
+        (3, COMMON | OFFSET | {"pin"}),
+        (4, COMMON | OFFSET | {"pin", "force_temp_unit"}),
+        (5, COMMON | {"force_temp_unit"}),
+        (6, COMMON | OFFSET | {"pin", "force_temp_unit"}),
+        (7, COMMON | {"pin", "force_temp_unit"}),
+        (8, COMMON),
+        (9, {"cronus_heater_model"}),
+    ],
+)
 async def test_detected_family_options(mode, expected):
     f = flow(mode)
     form = await f.async_step_init()
@@ -112,6 +116,8 @@ async def test_unloaded_validated_neo_does_not_expose_aa_options():
         "neo_fan_rpm_fuel",
         "pump_delivery_ul",
         "automatic_adapter_recovery",
+        "connection_policy",
+        "bluetooth_source",
     }
 
 
@@ -121,3 +127,28 @@ async def test_retry_without_family_can_repair_stored_pin():
     f._config_entry.runtime_data = None
     form = await f.async_step_init()
     assert {k.schema for k in form["data_schema"].schema} == {"connection_settings"}
+
+
+def test_connection_settings_section_has_field_labels():
+    """Home Assistant reads Connection settings labels from the section."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "custom_components" / "diesel_heater"
+    for name in ("strings.json", "translations/en.json"):
+        data = json.loads((root / name).read_text(encoding="utf-8"))
+        step = data["options"]["step"]["init"]
+        section = step["sections"]["connection_settings"]
+        expected = {
+            key: step["data"][key]
+            for key in (
+                "connection_policy",
+                "automatic_adapter_recovery",
+                "pin",
+                "neo_password",
+                "bluetooth_source",
+            )
+            if key in step["data"]
+        }
+        assert expected
+        assert section.get("data") == expected

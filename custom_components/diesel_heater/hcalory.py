@@ -1,4 +1,5 @@
 """Hcalory controller identification from the Air Heater app advertisement format."""
+
 from __future__ import annotations
 
 import re
@@ -72,11 +73,14 @@ def hcalory_variant_from_discovery(
     if is_abba_named_controller(discovery_info.name):
         return None
     service_uuids = {uuid.lower() for uuid in discovery_info.service_uuids}
-    if not service_uuids.intersection(
-        {HCALORY_MVP1_SERVICE_UUID, HCALORY_MVP2_SERVICE_UUID}
-    ):
-        return None
-    return classify_hcalory_manufacturer_data(discovery_info.manufacturer_data)
+    variant = classify_hcalory_manufacturer_data(discovery_info.manufacturer_data)
+    if service_uuids.intersection({HCALORY_MVP1_SERVICE_UUID, HCALORY_MVP2_SERVICE_UUID}):
+        return variant
+    # The app also accepts BDF7/BDF8 endpoints under FFE0. Only a complete
+    # versioned manufacturer record identifies that otherwise shared service.
+    if "0000ffe0-0000-1000-8000-00805f9b34fb" in service_uuids and variant is not HcaloryVariant.MVP1:
+        return variant
+    return None
 
 
 def uses_mvp2_commands(variant: HcaloryVariant) -> bool:
@@ -84,12 +88,9 @@ def uses_mvp2_commands(variant: HcaloryVariant) -> bool:
     return variant is not HcaloryVariant.MVP1
 
 
-def uses_extended_error_codes(
-    variant: HcaloryVariant | None, manufacturer_data: Mapping[int, bytes]
-) -> bool:
+def uses_extended_error_codes(variant: HcaloryVariant | None, manufacturer_data: Mapping[int, bytes]) -> bool:
     """Match Hcalory3.3.1 w8/b.d: MVP3_3 or advertisement hex[12:16]=05BD."""
     raw = b"".join(
-        company_id.to_bytes(2, "little") + bytes(payload)
-        for company_id, payload in sorted(manufacturer_data.items())
+        company_id.to_bytes(2, "little") + bytes(payload) for company_id, payload in sorted(manufacturer_data.items())
     )
     return variant == HcaloryVariant.MVP3_3 or (len(raw) >= 16 and raw[6:8] == b"\x05\xbd")

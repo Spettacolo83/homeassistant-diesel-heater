@@ -170,3 +170,57 @@ async def test_aa66_ffe1_write_with_response(mode, characteristic, properties, r
     await coordinator._write_gatt(status_query)
 
     coordinator._client.write_gatt_char.assert_awaited_once_with(char, status_query, response=response)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", [1, 4])
+async def test_airheaterble_cadence_covers_startup_power_and_readback(mode):
+    heater = create_mock_coordinator()
+    heater._characteristic = SimpleNamespace(uuid=source.CHARACTERISTIC_UUID, properties=["write"])
+    heater._protocol_mode = 0
+    clock = 10.0
+    writes = []
+
+    async def sleep(delay):
+        nonlocal clock
+        clock += delay
+
+    async def write(_characteristic, packet, *, response):
+        writes.append((clock, packet[4], response))
+
+    heater._client = SimpleNamespace(write_gatt_char=write)
+    protocol = heater._protocols[4]
+    with patch.object(source.time, "monotonic", lambda: clock), patch.object(source.asyncio, "sleep", sleep):
+        await heater._write_gatt(protocol.build_command(1, 0, 1234))
+        heater._protocol_mode = mode
+        clock += 0.25
+        await heater._write_gatt(protocol.build_command(10, 720, 1234))
+        await heater._write_gatt(protocol.build_command(3, 0, 1234))
+        await heater._write_gatt(protocol.build_command(1, 0, 1234))
+
+    if mode == 4:
+        assert writes == [(10, 1, True), (11, 10, True), (12, 3, True), (13, 1, True)]
+    else:
+        assert writes == [(10, 1, True), (10.25, 10, False), (10.25, 3, False), (10.25, 1, False)]
+
+
+@pytest.mark.asyncio
+async def test_airheaterble_does_not_write_after_unload_during_pacing():
+    heater = create_mock_coordinator()
+    heater._characteristic = SimpleNamespace(uuid=source.CHARACTERISTIC_UUID, properties=["write"])
+    heater._protocol_mode = 4
+    heater._client = SimpleNamespace(write_gatt_char=AsyncMock())
+    packet = heater._protocols[4].build_command(1, 0, 1234)
+
+    async def stop_during_delay(_delay):
+        heater._stopping = True
+
+    with patch.object(source.time, "monotonic", return_value=10.0):
+        await heater._write_gatt(packet)
+        with (
+            patch.object(source.asyncio, "sleep", stop_during_delay),
+            pytest.raises(source.BleakError, match="session ended"),
+        ):
+            await heater._write_gatt(packet)
+
+    heater._client.write_gatt_char.assert_awaited_once()

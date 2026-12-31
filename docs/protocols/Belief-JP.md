@@ -33,3 +33,10 @@ additional evidence before they can be used to control a diesel heater.
 
 [Belief Bluetooth guide](https://www.beliefparkingheater.com/downloads/Bluetooth.pdf) ·
 [JP Heater technical support](https://jpheater.com/en/technical-support/)
+
+### Identity retry
+
+JP/Belief 1.074 `FirstActivity` retries the read-only modern identity up to
+five times at two-second intervals before legacy fallback. The integration
+uses that retry on each new session for all six verified diesel profiles.
+It does not repeat control writes and does not enable unknown legacy profiles.

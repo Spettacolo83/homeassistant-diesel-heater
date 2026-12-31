@@ -1,8 +1,8 @@
 """Fan platform for Vevor Diesel Heater."""
+
 from __future__ import annotations
 
 import logging
-import math
 from typing import Any
 
 from homeassistant.components.fan import FanEntity, FanEntityFeature
@@ -55,11 +55,7 @@ class VevorHeaterFan(FanEntity):
     _attr_has_entity_name = True
     _attr_name = "Heater Level"
     _attr_icon = "mdi:fire"
-    _attr_supported_features = (
-        FanEntityFeature.SET_SPEED
-        | FanEntityFeature.TURN_ON
-        | FanEntityFeature.TURN_OFF
-    )
+    _attr_supported_features = FanEntityFeature.SET_SPEED | FanEntityFeature.TURN_ON | FanEntityFeature.TURN_OFF
     _attr_speed_count = MAX_LEVEL
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -82,7 +78,7 @@ class VevorHeaterFan(FanEntity):
     @property
     def _ordered_levels(self) -> list[str]:
         """Return the controller's app-backed level range."""
-        return ORDERED_LEVELS[:self.speed_count]
+        return ORDERED_LEVELS[: self.speed_count]
 
     @property
     def available(self) -> bool:
@@ -96,12 +92,16 @@ class VevorHeaterFan(FanEntity):
             return False
 
         running_mode = self.coordinator.data.get("running_mode")
-        return running_mode == RUNNING_MODE_LEVEL
+        return running_mode == RUNNING_MODE_LEVEL or (
+            self.coordinator.protocol_mode == 8 and self.coordinator.data.get("heatgenie_raw_state") == 8
+        )
 
     @property
     def is_on(self) -> bool:
         """Return if the heater is on."""
-        return self.coordinator.data.get("running_state", 0) == 1
+        return self.coordinator.data.get("running_state", 0) == 1 or (
+            self.coordinator.protocol_mode == 8 and self.coordinator.data.get("heatgenie_raw_state") == 8
+        )
 
     @property
     def percentage(self) -> int | None:
@@ -147,9 +147,7 @@ class VevorHeaterFan(FanEntity):
 
     async def async_added_to_hass(self) -> None:
         """When entity is added to hass."""
-        self.async_on_remove(
-            self.coordinator.async_add_listener(self._handle_coordinator_update)
-        )
+        self.async_on_remove(self.coordinator.async_add_listener(self._handle_coordinator_update))
 
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""

@@ -1,21 +1,23 @@
 """Tests for Diesel Heater select platform."""
+
 from __future__ import annotations
 
-import pytest
-from unittest.mock import MagicMock, AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
-# Import stubs first
-from . import conftest  # noqa: F401
+import pytest
 
 from custom_components.diesel_heater.select import (
     CronusModeSelect,
-    VevorHeaterModeSelect,
+    VevorBacklightSelect,
     VevorHeaterLanguageSelect,
+    VevorHeaterModeSelect,
     VevorHeaterPumpTypeSelect,
     VevorHeaterTankVolumeSelect,
-    VevorBacklightSelect,
     async_setup_entry,
 )
+
+# Import stubs first
+from . import conftest  # noqa: F401
 
 
 def create_mock_coordinator(protocol_mode: int = 1) -> MagicMock:
@@ -55,6 +57,7 @@ def create_mock_coordinator(protocol_mode: int = 1) -> MagicMock:
 # ---------------------------------------------------------------------------
 # Mode select tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterModeSelect:
     """Tests for Vevor heater mode select entity."""
@@ -262,6 +265,7 @@ class TestVevorHeaterModeSelect:
 # Language select tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterLanguageSelect:
     """Tests for Vevor heater language select entity."""
 
@@ -377,6 +381,7 @@ class TestVevorHeaterLanguageSelect:
 # ---------------------------------------------------------------------------
 # Pump type select tests
 # ---------------------------------------------------------------------------
+
 
 class TestVevorHeaterPumpTypeSelect:
     """Tests for Vevor heater pump type select entity."""
@@ -503,6 +508,7 @@ class TestVevorHeaterPumpTypeSelect:
 # Tank volume select tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorHeaterTankVolumeSelect:
     """Tests for Vevor heater tank volume select entity."""
 
@@ -618,20 +624,21 @@ class TestVevorHeaterTankVolumeSelect:
 # Backlight select tests
 # ---------------------------------------------------------------------------
 
+
 class TestVevorBacklightSelect:
     """Tests for Vevor backlight select entity."""
 
     def test_current_option_off(self):
         """Test current_option returns Off."""
-        coordinator = create_mock_coordinator()
-        coordinator.data["backlight"] = 0  # Off
+        coordinator = create_mock_coordinator(protocol_mode=4)
+        coordinator.data["backlight"] = 255  # Off
         select = VevorBacklightSelect(coordinator)
 
         assert select.current_option == "Off"
 
     def test_current_option_level_3(self):
         """Test current_option returns level 3."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 3
         select = VevorBacklightSelect(coordinator)
 
@@ -639,7 +646,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_10(self):
         """Test current_option returns level 10."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 10
         select = VevorBacklightSelect(coordinator)
 
@@ -647,7 +654,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_50(self):
         """Test current_option returns level 50."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 50
         select = VevorBacklightSelect(coordinator)
 
@@ -655,7 +662,7 @@ class TestVevorBacklightSelect:
 
     def test_current_option_level_100(self):
         """Test current_option returns level 100."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 100
         select = VevorBacklightSelect(coordinator)
 
@@ -663,30 +670,30 @@ class TestVevorBacklightSelect:
 
     def test_current_option_none_when_no_data(self):
         """Test current_option returns None when no backlight."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = None
         select = VevorBacklightSelect(coordinator)
 
         assert select.current_option is None
 
     def test_current_option_unknown_value(self):
-        """Test current_option with non-standard value shows raw number."""
-        coordinator = create_mock_coordinator()
+        """Test current_option with an unsupported value remains unset."""
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 15  # Not in options
         select = VevorBacklightSelect(coordinator)
 
-        assert select.current_option == "15"
+        assert select.current_option is None
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
-        assert len(select._attr_options) > 0
+        assert len(select.options) > 0
 
     def test_unique_id(self):
         """Test unique_id format."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         assert "_backlight" in select.unique_id
@@ -694,17 +701,17 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_off(self):
         """Test selecting Off."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("Off")
 
-        coordinator.async_set_backlight.assert_called_once_with(0)
+        coordinator.async_set_backlight.assert_called_once_with(255)
 
     @pytest.mark.asyncio
     async def test_async_select_option_level_5(self):
         """Test selecting level 5."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("5")
@@ -714,7 +721,7 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_level_50(self):
         """Test selecting level 50."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("50")
@@ -724,7 +731,7 @@ class TestVevorBacklightSelect:
     @pytest.mark.asyncio
     async def test_async_select_option_unknown(self):
         """Test selecting unknown option does nothing."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
         await select.async_select_option("Unknown")
@@ -733,7 +740,7 @@ class TestVevorBacklightSelect:
 
     def test_available_when_backlight_set(self):
         """Test available when backlight is set."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = 5
         select = VevorBacklightSelect(coordinator)
 
@@ -741,7 +748,7 @@ class TestVevorBacklightSelect:
 
     def test_unavailable_when_backlight_none(self):
         """Test unavailable when backlight is None."""
-        coordinator = create_mock_coordinator()
+        coordinator = create_mock_coordinator(protocol_mode=4)
         coordinator.data["backlight"] = None
         select = VevorBacklightSelect(coordinator)
 
@@ -751,6 +758,7 @@ class TestVevorBacklightSelect:
 # ---------------------------------------------------------------------------
 # Availability tests
 # ---------------------------------------------------------------------------
+
 
 class TestSelectAvailability:
     """Tests for select availability."""
@@ -793,6 +801,7 @@ class TestSelectAvailability:
 # ---------------------------------------------------------------------------
 # Entity attributes tests
 # ---------------------------------------------------------------------------
+
 
 class TestSelectEntityAttributes:
     """Tests for select entity attributes."""
@@ -872,6 +881,7 @@ class TestSelectEntityAttributes:
 # async_setup_entry tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncSetupEntry:
     """Tests for async_setup_entry with different protocol modes."""
 
@@ -938,7 +948,9 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator()
         coordinator.protocol_mode = 4
 
-        coordinator.data.update(supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True)
+        coordinator.data.update(
+            supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -976,7 +988,9 @@ class TestAsyncSetupEntry:
         coordinator = create_mock_coordinator()
         coordinator.protocol_mode = 6
 
-        coordinator.data.update(supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True)
+        coordinator.data.update(
+            supports_language=True, supports_pump_type=True, supports_tank_volume=True, supports_backlight=True
+        )
 
         entry = MagicMock()
         entry.runtime_data = coordinator
@@ -1016,6 +1030,7 @@ class TestAsyncSetupEntry:
 # ---------------------------------------------------------------------------
 # _handle_coordinator_update tests
 # ---------------------------------------------------------------------------
+
 
 class TestHandleCoordinatorUpdate:
     """Tests for _handle_coordinator_update on all select entities."""
@@ -1075,6 +1090,7 @@ class TestHandleCoordinatorUpdate:
 # Additional async_added_to_hass tests
 # ---------------------------------------------------------------------------
 
+
 class TestAsyncAddedToHass:
     """Tests for async_added_to_hass on all select entities."""
 
@@ -1130,6 +1146,7 @@ class TestAsyncAddedToHass:
 # ---------------------------------------------------------------------------
 # Edge cases for current_option
 # ---------------------------------------------------------------------------
+
 
 class TestCurrentOptionEdgeCases:
     """Tests for edge cases in current_option properties."""
@@ -1188,6 +1205,7 @@ class TestCurrentOptionEdgeCases:
 # Device info tests
 # ---------------------------------------------------------------------------
 
+
 class TestDeviceInfo:
     """Tests for device_info on all select entities."""
 
@@ -1222,6 +1240,7 @@ class TestDeviceInfo:
 
         assert select._attr_device_info is not None
         assert "identifiers" in select._attr_device_info
+
 
 class TestCronusModeSelect:
     """Tests for the ThermoConnect air-controller selector."""

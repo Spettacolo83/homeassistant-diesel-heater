@@ -64,3 +64,13 @@ CO probe still reports a valid reading when its concentration is zero.
 AA66 encrypted controllers use the AA-family command envelope in
 [AA55](AA55.md). The integration selects this mode only when decrypting a
 48-byte notification produces a valid `AA 66` status frame.
+
+## Packed display settings
+
+AirHeaterBLE 2.2.000 shares these settings with extended AA55. Language (26),
+temperature unit (27), and altitude unit (30) use the low nibble as value and
+the high nibble as capability (15 means not writable). A fixed Fahrenheit
+unit still determines target encoding; measured temperatures stay Celsius.
+Backlight uses the separate AA Off=255 or encoded Off=200 tables documented
+in [extended AA55](AA55_ENCRYPTED.md#display-settings-airheaterble-22000),
+not CBFF's Off=0 table.

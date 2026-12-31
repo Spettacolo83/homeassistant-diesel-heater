@@ -11,6 +11,7 @@ History:
   the first 3 characters`. Reported in #86 by @Emmpunkt. The string-level
   check added in #87 is now backed by a call to the real HA validator here.
 """
+
 from __future__ import annotations
 
 import json
@@ -18,10 +19,7 @@ from pathlib import Path
 
 import pytest
 
-
-MANIFEST_PATH = (
-    Path(__file__).parents[1] / "custom_components" / "diesel_heater" / "manifest.json"
-)
+MANIFEST_PATH = Path(__file__).parents[1] / "custom_components" / "diesel_heater" / "manifest.json"
 
 
 def _load_manifest() -> dict:
@@ -38,12 +36,8 @@ def test_bluetooth_local_name_matchers_have_fixed_prefixes():
     for matcher in _load_manifest()["bluetooth"]:
         local_name = matcher.get("local_name")
         if local_name:
-            assert "*" not in local_name[:3], (
-                f"local_name {local_name!r} has wildcard in first 3 chars"
-            )
-            assert "[" not in local_name[:3], (
-                f"local_name {local_name!r} has char-class in first 3 chars"
-            )
+            assert "*" not in local_name[:3], f"local_name {local_name!r} has wildcard in first 3 chars"
+            assert "[" not in local_name[:3], f"local_name {local_name!r} has char-class in first 3 chars"
 
 
 def test_heatgenie_discovery_uses_valid_name_matchers():
@@ -84,9 +78,7 @@ def test_each_local_name_matcher_passes_ha_startup_validator():
         try:
             _local_name_to_index_key(local_name)
         except ValueError as err:
-            pytest.fail(
-                f"HA bluetooth validator rejects local_name={local_name!r}: {err}"
-            )
+            pytest.fail(f"HA bluetooth validator rejects local_name={local_name!r}: {err}")
 
 
 def test_manifest_json_is_valid_json_and_has_required_fields():
@@ -109,10 +101,9 @@ def test_manifest_requirement_pin_is_concrete():
     """
     for req in _load_manifest()["requirements"]:
         assert any(op in req for op in (">=", "==", "~=")), (
-            f"requirement {req!r} has no version constraint — "
-            "pin it to the exact version published on PyPI"
+            f"requirement {req!r} has no version constraint — pin it to the exact version published on PyPI"
         )
 
 
 def test_manifest_requires_protocol_release():
-    assert "diesel-heater-ble>=0.3.16" in _load_manifest()["requirements"]
+    assert "diesel-heater-ble>=0.3.17" in _load_manifest()["requirements"]

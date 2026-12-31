@@ -82,7 +82,7 @@ def test_warm_drive_mapping_is_unchanged(error):
     coordinator.data["error_code"] = error
     coordinator.is_dz06_neo = True
     coordinator.data["neo_controller_type"] = "air"
-    expected = (f"E{error:02d} - {WARM_DRIVE_ERROR_NAMES[error]}" if error else "No fault")
+    expected = f"E{error:02d} - {WARM_DRIVE_ERROR_NAMES[error]}" if error else "No fault"
     assert VevorErrorCodeSensor(coordinator).native_value == expected
 
 
