@@ -15,39 +15,31 @@ from .blf import BLF_PROTOCOL
 from .capabilities import controller_capabilities
 from .const import (
     AA_MAX_HEAT_MODE,
-    AA_MAX_HEAT_NAME,
     CBFF_LANGUAGE_OPTIONS,
     DOMAIN,
-    HIGH_ALTITUDE_MODE_OPTIONS,
-    LANGUAGE_OPTIONS,
-    PUMP_TYPE_OPTIONS,
     RUNNING_MODE_LEVEL,
     RUNNING_MODE_MAX_HEAT,
-    RUNNING_MODE_NAMES,
     RUNNING_MODE_TEMPERATURE,
     RUNNING_MODE_VENTILATION,
     RUNNING_STEP_STANDBY,
     RUNNING_STEP_VENTILATION,
-    TANK_VOLUME_OPTIONS,
-    WARM_DRIVE_PUMP_FLOW_OPTIONS,
-    WARM_DRIVE_TANK_VOLUME_OPTIONS,
 )
 from .coordinator import VevorHeaterCoordinator
 from .state_keys import (
-    RUNNING_MODE_STATE_KEYS,
-    code_for_option_key,
-    language_option_keys,
-    mode_key_to_int,
-    option_keys_for_mapping,
-    reported_running_mode,
     CBFF_LANGUAGE_OPTION_KEYS,
     CRONUS_MODE_OPTION_KEYS,
     HIGH_ALTITUDE_MODE_OPTION_KEYS,
     LANGUAGE_OPTION_KEYS,
     PUMP_TYPE_OPTION_KEYS,
+    RUNNING_MODE_STATE_KEYS,
     TANK_VOLUME_OPTION_KEYS,
     WARM_DRIVE_PUMP_FLOW_OPTION_KEYS,
     WARM_DRIVE_TANK_VOLUME_OPTION_KEYS,
+    code_for_option_key,
+    language_option_keys,
+    mode_key_to_int,
+    option_keys_for_mapping,
+    reported_running_mode,
 )
 
 PARALLEL_UPDATES = 1
@@ -118,7 +110,7 @@ class CronusModeSelect(SelectEntity):
     @property
     def options(self) -> list[str]:
         return list(CRONUS_MODE_OPTION_KEYS.values())
-    
+
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the ThermoConnect mode selector."""
         self.coordinator = coordinator
@@ -276,7 +268,7 @@ class VevorHeaterLanguageSelect(SelectEntity):
     _attr_translation_key = "language"
     _attr_icon = "mdi:translate"
     _attr_entity_category = EntityCategory.CONFIG
-    
+
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the select entity."""
         self.coordinator = coordinator
@@ -295,7 +287,11 @@ class VevorHeaterLanguageSelect(SelectEntity):
             return option_keys_for_mapping(LANGUAGE_OPTION_KEYS)
         mask = self.coordinator.data.get("cbff_language_mask")
         if type(mask) is int and 0 <= mask <= 0xFFFF:
-            return [CBFF_LANGUAGE_OPTION_KEYS[code] for code in CBFF_LANGUAGE_OPTIONS if code == 0 or mask & (1 << (code - 1))]
+            return [
+                CBFF_LANGUAGE_OPTION_KEYS[code]
+                for code in CBFF_LANGUAGE_OPTIONS
+                if code == 0 or mask & (1 << (code - 1))
+            ]
         # Before metadata arrives, only echo a valid observed value or turn off.
         current = self.coordinator.data.get("language")
         return [CBFF_LANGUAGE_OPTION_KEYS[code] for code in CBFF_LANGUAGE_OPTIONS if code == 0 or code == current]
@@ -351,7 +347,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
     _attr_translation_key = "pump_type"
     _attr_icon = "mdi:pump"
     _attr_entity_category = EntityCategory.CONFIG
-    
+
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the select entity."""
         self.coordinator = coordinator
@@ -426,7 +422,7 @@ class VevorHeaterTankVolumeSelect(SelectEntity):
     _attr_translation_key = "tank_volume_select"
     _attr_icon = "mdi:gas-station"
     _attr_entity_category = EntityCategory.CONFIG
-    
+
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the select entity."""
         self.coordinator = coordinator

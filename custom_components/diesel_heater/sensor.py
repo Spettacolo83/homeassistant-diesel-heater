@@ -33,12 +33,12 @@ from .const import (
 )
 from .coordinator import VevorHeaterCoordinator
 from .operating_state import reported_running_mode, reported_running_step
+from .signal_strength import SignalStrengthSensorMixin
 from .state_keys import (
     fault_state_key,
     fdik_fault_state_key,
     running_mode_state_key,
 )
-from .signal_strength import SignalStrengthSensorMixin
 from .temperature import NativeTemperatureMixin
 
 try:
