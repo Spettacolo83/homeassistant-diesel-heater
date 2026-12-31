@@ -5,12 +5,12 @@
 <h1 align="center">Diesel Heater - Home Assistant Integration</h1>
 
 <p align="center">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS"></a>
+  <a href="https://www.home-assistant.io/integrations/"><img src="https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg" alt="Home Assistant Marketplace"></a>
   <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater/releases"><img src="https://img.shields.io/github/release/Spettacolo83/homeassistant-diesel-heater.svg" alt="GitHub release"></a>
   <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Spettacolo83/homeassistant-diesel-heater.svg" alt="License"></a>
 </p>
 
-> This is a maintained fork of the original [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), enhanced with HACS 2.0+ compatibility, multi-brand support, and additional improvements.
+> This is a maintained fork of the original [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), enhanced with Community Store marketplace distribution, multi-brand support, and additional improvements.
 
 Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, Webasto ThermoConnect Cronus, FDIK A5.0, Belief/JP, and MaXpeedingRods controllers.
 
@@ -113,16 +113,16 @@ Full control over your heater including temperature, level, and mode selection:
 
 ## Installation
 
-### HACS (Recommended)
+### Home Assistant Marketplace (recommended)
 
-1. Open HACS in Home Assistant
-2. Go to "Integrations"
-3. Click the three dots menu → "Custom repositories"
-4. Add this repository: `https://github.com/Spettacolo83/homeassistant-diesel-heater`
-5. Category: "Integration"
-6. Click "Add"
-7. Search for "Diesel Heater" and install
-8. Restart Home Assistant
+**Diesel Heater** is on the default Community Store marketplace. You do not need to add a custom repository for normal installs.
+
+1. In Home Assistant, open **Community Store** (Marketplace) in the sidebar.
+2. Open **Integrations**, search for **Diesel Heater**, and install the latest release.
+3. Restart Home Assistant if prompted.
+4. Go to **Settings** → **Devices & services** → **Add integration**, search for **Diesel Heater**, and complete setup.
+
+**Pre-releases or forks:** If you need a build that is not in the marketplace yet, use **Integrations** → menu (⋮) → **Custom repositories**, add `https://github.com/Spettacolo83/homeassistant-diesel-heater`, category **Integration**, then install from **Integrations**.
 
 ### Manual Installation
 
@@ -478,7 +478,7 @@ title: Daily Fuel Consumption (Last 30 Days)
 
 #### Using ApexCharts Card (Alternative)
 
-Install [ApexCharts Card](https://github.com/RomRider/apexcharts-card) via HACS for beautiful historical graphs:
+Install [ApexCharts Card](https://github.com/RomRider/apexcharts-card) from the Community Store marketplace for beautiful historical graphs:
 
 **Bar Chart - Last 7 Days:**
 ```yaml
@@ -760,7 +760,7 @@ See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-spe
   - **Automatic migration**: Storage files and entity history are preserved when upgrading
   - New domain: `diesel_heater`, new service: `diesel_heater.send_command`
   - Entity IDs will be regenerated with new domain prefix (e.g., `sensor.diesel_heater_interior_temperature`)
-  - HACS users: Remove old integration, add new repository URL, install fresh
+  - Marketplace users upgrading from `vevor_heater`: remove the old integration entry, then install **Diesel Heater** from **Integrations** in the Community Store
 - **Repository renamed** to `homeassistant-diesel-heater`
 - **PyPI Library**: Protocol code extracted to standalone `diesel-heater-ble` package on PyPI
 
@@ -994,12 +994,12 @@ See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-spe
 - Compatible with all protocol variants (AA55/AA66, encrypted/unencrypted)
 
 ### Version 1.0.2 (Fork)
-- Fixed HACS icon display by adding logo URL to hacs.json
+- Fixed marketplace icon display by adding a logo URL to the integration store manifest
 
 ### Version 1.0.1 (Fork)
-- Fixed HACS 2.0+ compatibility by restructuring repository
+- Improved Community Store marketplace compatibility by restructuring the repository layout
 - Moved integration files to `custom_components/vevor_heater/`
-- Added `hacs.json` configuration file
+- Added integration store manifest for marketplace distribution
 - Added VEVOR brand icon for better visual identification
 - Updated repository URLs and metadata
 - Maintained full compatibility with original integration
