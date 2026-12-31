@@ -713,10 +713,6 @@ See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-spe
 
 ## Changelog
 
-### Unreleased
-- **Translations**: Entity names, states, select options, config/options flow, services, and error messages are translated into all 65 Home Assistant languages (Polish from the community, other locales machine-translated for the first release; wording fixes welcome as issues).
-- **BREAKING (state values)**: Sensor and select state values are now stable keys instead of English display text — for example running step `Standby` → `standby`, running mode `Level` → `level`, language `English` → `english`, backlight `Off` → `backlight_off`. The displayed text is translated as before, but automations, scripts, and dashboards that match the old English state or option text must be updated to the new keys. Entity unique IDs are unchanged.
-
 ### Version 2.1.5-beta.1
 - **Automatic burn-off**: Run at maximum power to burn soot, then restore the previous heating mode and setpoint
   - **Tested only on AA55 Encrypted devices.** Behavior on other protocols is unverified.
