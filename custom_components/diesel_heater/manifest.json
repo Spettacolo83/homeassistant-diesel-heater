@@ -152,5 +152,5 @@
   "requirements": [
     "diesel-heater-ble>=0.3.17"
   ],
-  "version": "2.1.5.4"
+  "version": "2.1.5.5"
 }
