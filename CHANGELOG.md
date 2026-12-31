@@ -1,5 +1,18 @@
 # Changelog
 
+### Unreleased
+- **Translations** (opens with [PR #235](https://github.com/Spettacolo83/homeassistant-diesel-heater/pull/235)): Entity names, states, select options, config and options flows, services, and error messages in all 65 Home Assistant UI languages (Polish from the community; other locales machine-translated for the first release — wording fixes welcome as issues).
+- **BREAKING (state values)**: Sensor and select **state** values use stable keys instead of English display text (for example running step `Standby` → `standby`, running mode `Level` → `level`, language `English` → `english`, backlight `Off` → `backlight_off`). Display text is translated as before, but automations, scripts, and dashboards that matched the old English state or option text must use the new keys. Entity unique IDs are unchanged.
+
+### Version 2.1.5.5 (Latest)
+Stable release combining the former #202, #224, #227, #230, and #232 bundle, plus ABBA high-altitude toggle follow-up. Pins `diesel-heater-ble>=0.3.17`.
+- **Connection policy**: Optional Release between polls per heater (Persistent Bluetooth remains the default).
+- **Bluetooth source**: Per-heater Auto, one BLE adapter, or one ESPHome proxy.
+- **AA55 / AA66 Encrypted**: Confirm mode, power, setpoint, timer, offset, backlight, tank, pump, and auto settings from reported status; dedicated backlight encoding; ventilation when the board supports it; closes #228 (sync time acknowledged but panel clock unchanged).
+- **ABBA / HeaterCC**: Skip high-altitude toggle when already matched; preserve reported zero level for relative level math.
+- **HeatGenie, Hcalory, Belief/JP, FDIK, Neo**: HeatGenie fan-only and five-speed control; Hcalory password handshake before control; Belief identity retries; FDIK requires solicited feedback for mode changes; Neo connection-code validation and password repair paths.
+- **Lifecycle**: Reconnect backoff no longer consumed by the connect deadline; shutdown finishes if fuel save fails; failed power writes surface to climate/switch actions.
+
 ### Version 2.1.5-beta.1
 - **Automatic burn-off**: Run at maximum power to burn soot, then restore the previous heating mode and setpoint
   - **Tested only on AA55 Encrypted devices.** Behavior on other protocols is unverified.
@@ -19,7 +32,7 @@
   - The saved mode and setpoint are kept if restore writes fail. An in-progress cycle survives Home Assistant restart and waits for a live ECU status before completing
   - **Limitation:** Home Assistant cannot intercept an external Off already in progress. That Off is deferred to the next heat. The LCD is not locked during burn-off
 
-### Version 2.1.4 (Latest)
+### Version 2.1.4
 - **Hcalory Protocol Improvements** (95% completion)
   - Fixed MVP1/MVP2 command routing for all Hcalory heaters
   - Fixed Auto Start/Stop toggle (HCALORY_POWER_AUTO_TOGGLE)

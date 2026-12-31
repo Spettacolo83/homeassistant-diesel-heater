@@ -35,6 +35,7 @@ Maintained fork of [@MSDATDE](https://github.com/MSDATDE)'s [homeassistant-vevor
 - **Fuel estimates** — optional local consumption estimates for established air-heater protocols ([how it works](docs/protocols/FUEL.md))
 - **Smart entities** — timers, unit switches, tank/pump settings, and burn-off only appear when your protocol supports them
 - **Persistence** — fuel totals and integration state survive restarts
+- **Translations** — Full Home Assistant UI language coverage when [PR #235](https://github.com/Spettacolo83/homeassistant-diesel-heater/pull/235) ships ([Unreleased notes](CHANGELOG.md))
 
 After setup, use **Configure** on the integration for Bluetooth source, connection policy, fuel calibration, and other options. Entity lists vary by protocol: [configuration guide](docs/CONFIGURATION.md).
 
