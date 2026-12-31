@@ -58,15 +58,16 @@ def bing(text: str, lang: str) -> str:
 
     if not text.strip():
         return text
-    for _ in range(2):
-        try:
-            r = ts.translate_text(
-                text, translator="bing", from_language="en", to_language=lang
-            )
-            if r:
-                return str(r)
-        except Exception:
-            time.sleep(0.3)
+    for name in ("bing", "google", "alibaba"):
+        for _ in range(2):
+            try:
+                r = ts.translate_text(
+                    text, translator=name, from_language="en", to_language=lang
+                )
+                if r and str(r) != text:
+                    return str(r)
+            except Exception:
+                time.sleep(0.3)
     return text
 
 
