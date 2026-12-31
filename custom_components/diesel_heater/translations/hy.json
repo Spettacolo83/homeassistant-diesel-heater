@@ -239,7 +239,17 @@
           "ignition": "Բացառում",
           "running": "Բավականություն",
           "cooldown": "Սառեցում",
-          "ventilation": "Շնչառություն"
+          "ventilation": "Շնչառություն",
+          "heatgenie_resetting": "Վեռնականացում",
+          "heatgenie_ignition": "Բացառում",
+          "heatgenie_temperature_control": "温度 հսկողություն",
+          "heatgenie_manual_control": "Ձեռնակերտ կառավարում",
+          "heatgenie_cooldown": "Սառեցում",
+          "heatgenie_standby": "Սպասման ռեժիմ",
+          "heatgenie_error": "Սխալ",
+          "heatgenie_manual_fuel_pump": "Ձեռքի վառելիքի պոմպ",
+          "heatgenie_ventilation": "Շնչառություն",
+          "heatgenie_start_stop_mode": "Սկսել/կասեցնել ռեժիմը"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Նշված ջերմաստիճան"
       },
-      "aux_temp": {
-        "name": "Օժանդակ ջերմաստիճան"
-      },
       "cronus_air_pressure": {
         "name": "Օդային ճնշում"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Շնոլիկի հաճախականություն"
+      },
+      "cronus_external_temperature": {
+        "name": "Արտաքին ջերմաստիճան"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Սառեցնող հեղուկի ջերմաստիճան"
+      },
+      "cronus_max_duration": {
+        "name": "Առավելագույն վազքի տևողություն"
+      },
+      "fire_temperature": {
+        "name": "Կրակի ջերմաստիճան"
+      },
+      "hot_water_temperature": {
+        "name": "Շոգջուր ջրի ջերմաստիճան"
+      },
+      "water_temperature": {
+        "name": "Ջրի ջերմաստիճան"
+      },
+      "intake_temperature": {
+        "name": "Մուտքի ջերմաստիճան"
+      },
+      "outlet_temperature": {
+        "name": "Ելքի ջերմաստիճան"
+      },
+      "blf_running_mode": {
+        "name": "Աշխատող վիճակ",
+        "state": {
+          "temperature": "Ջերմաստիճան",
+          "level": "Շրջանակ",
+          "ventilation": "Շնչառություն",
+          "coolant_heat": "Սառեցնող հեղուկի ջերմություն",
+          "air_heat": "Օդային ջերմություն",
+          "water_heat": "Ջրի ջերմություն",
+          "air_and_water_heat": "Օդի և ջրի ջերմություն",
+          "standby": "Սպասման ռեժիմ",
+          "cooldown": "Սառեցում",
+          "priming": "Առաջատրմանում",
+          "cooking": "Խոհարարություն"
+        }
+      },
+      "blf_error": {
+        "name": "Սխալ",
+        "state": {
+          "no_fault": "Առանց սխալի",
+          "fault": "Բացթողում",
+          "alarm": "Ալարմ"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Շարունակական التشغيل"
+      },
+      "pump_active": {
+        "name": "Բենզինային պոմպ"
+      },
+      "fan_active": {
+        "name": "Արագատիչ"
+      },
+      "glow_plug_active": {
+        "name": "Բացարձակիչ մոմ"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Նշված ջերմաստիճան"
       },
-      "heater_offset_number": {
-        "name": "Տեմպերատուրային տեղաշարժ"
-      },
       "tank_capacity": {
         "name": "Բաքի հզորություն"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Տեմպերատուրային տեղաշարժ"
+      },
+      "room_target": {
+        "name": "Նպատված սենյակի ջերմաստիճան"
+      },
+      "water_target": {
+        "name": "Նպատված ջրի ջերմաստիճան"
+      },
+      "target_coolant_temperature": {
+        "name": "Նպատված սառցացնող հեղուկի ջերմաստիճան"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35Լ",
           "tank_40l": "40լ",
           "tank_45l": "45Լ",
-          "tank_50l": "50լ"
+          "tank_50l": "50լ",
+          "tank_4l": "4լ",
+          "tank_7l": "7լ",
+          "tank_9l": "9լ"
         }
       },
       "backlight_select": {
-        "name": "Հետադարձ լուսավորում"
+        "name": "Հետադարձ լուսավորում",
+        "state": {
+          "backlight_off": "Անջատ"
+        }
       },
       "high_altitude_mode": {
         "name": "Բարձր Վերելքի ռեժիմ",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Շնչառություն",
           "cronus_boost": "Բարձրացնել",
           "cronus_eco": "Էկո"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Ջրի ջերմաստիճանի նախնական կարգավորվածություն",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Բարձրացնել"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Շարժման ռեժիմ",
+        "state": {
+          "temperature": "Ջերմաստիճան",
+          "level": "Շրջանակ",
+          "ventilation": "Շնչառություն",
+          "coolant_heat": "Սառեցնող հեղուկի ջերմություն",
+          "air_heat": "Օդային ջերմություն",
+          "water_heat": "Ջրի ջերմություն",
+          "air_and_water_heat": "Օդի և ջրի ջերմություն",
+          "standby": "Սպասման ռեժիմ",
+          "cooldown": "Սառեցում",
+          "priming": "Առաջատրմանում",
+          "cooking": "Խոհարարություն"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Բարնիֆի վազք"
       },
-      "fdik_temperature_mode": {
-        "name": "Ընտրել ջերմաստիճանի ռեժիմը"
-      },
       "stop_fuel_priming": {
         "name": "Կանգ տարել վառելիքի նախապատրաստումը"
-      },
-      "fdik_level_down": {
-        "name": "Բարձրությունը իջեցնել"
-      },
-      "fdik_level_mode": {
-        "name": "Ընտրել մակարդակի ռեժիմը"
       },
       "start_fuel_priming": {
         "name": "Առաջնային վառելիքի պոմպ"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Բարձրացնել մակարդակը"
+      },
+      "level_down": {
+        "name": "Բարձրությունը իջեցնել"
+      },
+      "level_mode": {
+        "name": "Ընտրել մակարդակի ռեժիմը"
+      },
+      "temperature_mode": {
+        "name": "Ընտրել ջերմաստիճանի ռեժիմը"
+      },
+      "stop": {
+        "name": "Դադարեցրիր"
       }
     }
   },

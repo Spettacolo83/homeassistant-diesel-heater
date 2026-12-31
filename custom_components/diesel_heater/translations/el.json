@@ -239,7 +239,17 @@
           "ignition": "Εκκίνηση",
           "running": "Τρέξιμο",
           "cooldown": "Χρόνος Ψύξης",
-          "ventilation": "Εξαερισμός"
+          "ventilation": "Εξαερισμός",
+          "heatgenie_resetting": "Επαναφορά",
+          "heatgenie_ignition": "Εκκίνηση",
+          "heatgenie_temperature_control": "Έλεγχος θερμοκρασίας",
+          "heatgenie_manual_control": "Χειροκίνητος Έλεγχος",
+          "heatgenie_cooldown": "Χρόνος Ψύξης",
+          "heatgenie_standby": "Ετοιμότητα",
+          "heatgenie_error": "Σφάλμα",
+          "heatgenie_manual_fuel_pump": "Χειροκίνητη Αντλία Καυσίμου",
+          "heatgenie_ventilation": "Εξαερισμός",
+          "heatgenie_start_stop_mode": "Λειτουργία Εκκίνησης/Διακοπής"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Στοχευμένη Θερμοκρασία"
       },
-      "aux_temp": {
-        "name": "Επικουρική Θερμοκρασία"
-      },
       "cronus_air_pressure": {
         "name": "Ατμοσφαιρική πίεση"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Συχνότητα Αντλίας"
+      },
+      "cronus_external_temperature": {
+        "name": "Εξωτερική Θερμοκρασία"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Θερμοκρασία Ψυκτικού Υγρού"
+      },
+      "cronus_max_duration": {
+        "name": "Μέγιστη Διάρκεια Εκτέλεσης"
+      },
+      "fire_temperature": {
+        "name": "Θερμοκρασία Πυρός"
+      },
+      "hot_water_temperature": {
+        "name": "Θερμοκρασία Ζεστού Νερού"
+      },
+      "water_temperature": {
+        "name": "Θερμοκρασία νερού"
+      },
+      "intake_temperature": {
+        "name": "Θερμοκρασία Εισαγωγής"
+      },
+      "outlet_temperature": {
+        "name": "Θερμοκρασία εξόδου"
+      },
+      "blf_running_mode": {
+        "name": "Κατάσταση λειτουργίας",
+        "state": {
+          "temperature": "Θερμοκρασία",
+          "level": "Επίπεδο",
+          "ventilation": "Εξαερισμός",
+          "coolant_heat": "Θερμότητα ψυκτικού",
+          "air_heat": "Θερμότητα αέρα",
+          "water_heat": "Θέρμανση νερού",
+          "air_and_water_heat": "Θέρμανση με αέρα και νερό",
+          "standby": "Ετοιμότητα",
+          "cooldown": "Χρόνος Ψύξης",
+          "priming": "Επινόηση",
+          "cooking": "Μαγείρεμα"
+        }
+      },
+      "blf_error": {
+        "name": "Σφάλμα",
+        "state": {
+          "no_fault": "Χωρίς ενοχή",
+          "fault": "Σφάλμα",
+          "alarm": "Συναγερμός"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Συνεχής Λειτουργία"
+      },
+      "pump_active": {
+        "name": "αντλία καυσίμου"
+      },
+      "fan_active": {
+        "name": "Οπαδός"
+      },
+      "glow_plug_active": {
+        "name": "Γλόου Πλαγκ"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Στοχευμένη Θερμοκρασία"
       },
-      "heater_offset_number": {
-        "name": "Μετατόπιση Θερμοκρασίας"
-      },
       "tank_capacity": {
         "name": "Χωρητικότητα Ρεζερβουάρ"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Μετατόπιση Θερμοκρασίας"
+      },
+      "room_target": {
+        "name": "Στοχευμένη θερμοκρασία δωματίου"
+      },
+      "water_target": {
+        "name": "Στοχευμένη θερμοκρασία νερού"
+      },
+      "target_coolant_temperature": {
+        "name": "Στοχευμένη θερμοκρασία ψυκτικού υγρού"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35Λ",
           "tank_40l": "40Λ",
           "tank_45l": "45Λ",
-          "tank_50l": "50Λ"
+          "tank_50l": "50Λ",
+          "tank_4l": "4Λ",
+          "tank_7l": "7Λ",
+          "tank_9l": "9Λ"
         }
       },
       "backlight_select": {
-        "name": "Οπίσθιος φωτισμός"
+        "name": "Οπίσθιος φωτισμός",
+        "state": {
+          "backlight_off": "Εκτός"
+        }
       },
       "high_altitude_mode": {
         "name": "Λειτουργία Υψηλού Υψομέτρου",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Εξαερισμός",
           "cronus_boost": "Ενίσχυση",
           "cronus_eco": "Οικο"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Προεπιλεγμένη θερμοκρασία νερού",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Ενίσχυση"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Λειτουργία τρεξίματος",
+        "state": {
+          "temperature": "Θερμοκρασία",
+          "level": "Επίπεδο",
+          "ventilation": "Εξαερισμός",
+          "coolant_heat": "Θερμότητα ψυκτικού",
+          "air_heat": "Θερμότητα αέρα",
+          "water_heat": "Θέρμανση νερού",
+          "air_and_water_heat": "Θέρμανση με αέρα και νερό",
+          "standby": "Ετοιμότητα",
+          "cooldown": "Χρόνος Ψύξης",
+          "priming": "Επινόηση",
+          "cooking": "Μαγείρεμα"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Εκτέλεση Καύσης"
       },
-      "fdik_temperature_mode": {
-        "name": "Επιλέξτε Λειτουργία Θερμοκρασίας"
-      },
       "stop_fuel_priming": {
         "name": "Σταματήστε την προπέψη καυσίμου"
-      },
-      "fdik_level_down": {
-        "name": "Επίπεδο Κάτω"
-      },
-      "fdik_level_mode": {
-        "name": "Επιλέξτε Λειτουργία Επίπεδου"
       },
       "start_fuel_priming": {
         "name": "Αντλία Καυσίμου Πριμ"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Ανεβαίνω επίπεδο"
+      },
+      "level_down": {
+        "name": "Επίπεδο Κάτω"
+      },
+      "level_mode": {
+        "name": "Επιλέξτε Λειτουργία Επίπεδου"
+      },
+      "temperature_mode": {
+        "name": "Επιλέξτε Λειτουργία Θερμοκρασίας"
+      },
+      "stop": {
+        "name": "Σταμάτα"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "הצתה",
           "running": "ריצה",
           "cooldown": "קירור",
-          "ventilation": "אוורור"
+          "ventilation": "אוורור",
+          "heatgenie_resetting": "איפוס",
+          "heatgenie_ignition": "הצתה",
+          "heatgenie_temperature_control": "בקרת טמפרטורה",
+          "heatgenie_manual_control": "שליטה ידנית",
+          "heatgenie_cooldown": "קירור",
+          "heatgenie_standby": "ממתין",
+          "heatgenie_error": "שגיאה",
+          "heatgenie_manual_fuel_pump": "משאבת דלק ידנית",
+          "heatgenie_ventilation": "אוורור",
+          "heatgenie_start_stop_mode": "מצב התחלה/עצירה"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "טמפרטורה יעד"
       },
-      "aux_temp": {
-        "name": "טמפרטורה עזר"
-      },
       "cronus_air_pressure": {
         "name": "לחץ אוויר"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "תדירות משאבה"
+      },
+      "cronus_external_temperature": {
+        "name": "טמפרטורה חיצונית"
+      },
+      "cronus_coolant_temperature": {
+        "name": "טמפרטורת נוזל קירור"
+      },
+      "cronus_max_duration": {
+        "name": "משך ריצה מקסימלי"
+      },
+      "fire_temperature": {
+        "name": "טמפרטורת אש"
+      },
+      "hot_water_temperature": {
+        "name": "טמפרטורת מים חמים"
+      },
+      "water_temperature": {
+        "name": "טמפרטורת מים"
+      },
+      "intake_temperature": {
+        "name": "טמפרטורת כניסה"
+      },
+      "outlet_temperature": {
+        "name": "טמפרטורת יציאה"
+      },
+      "blf_running_mode": {
+        "name": "מצב ריצה",
+        "state": {
+          "temperature": "טמפרטורה",
+          "level": "רמה",
+          "ventilation": "אוורור",
+          "coolant_heat": "חום נוזל הקירור",
+          "air_heat": "חום אוויר",
+          "water_heat": "חום מים",
+          "air_and_water_heat": "חימום אוויר ומים",
+          "standby": "ממתין",
+          "cooldown": "קירור",
+          "priming": "העמדה מוקדמת",
+          "cooking": "בישול"
+        }
+      },
+      "blf_error": {
+        "name": "שגיאה",
+        "state": {
+          "no_fault": "ללא אשמה",
+          "fault": "אשמה",
+          "alarm": "אזעקה"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "רצף רציף"
+      },
+      "pump_active": {
+        "name": "משאבת דלק"
+      },
+      "fan_active": {
+        "name": "מאוורר"
+      },
+      "glow_plug_active": {
+        "name": "פלאג נחושת"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "טמפרטורה יעד"
       },
-      "heater_offset_number": {
-        "name": "הטיית טמפרטורה"
-      },
       "tank_capacity": {
         "name": "קיבולת המיכל"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "הטיית טמפרטורה"
+      },
+      "room_target": {
+        "name": "טמפרטורת החדר המיועדת"
+      },
+      "water_target": {
+        "name": "טמפרטורת מים יעד"
+      },
+      "target_coolant_temperature": {
+        "name": "טמפרטורת נוזל קירור יעד"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35ליטר",
           "tank_40l": "40 ליטר",
           "tank_45l": "45ליטר",
-          "tank_50l": "50 ליטר"
+          "tank_50l": "50 ליטר",
+          "tank_4l": "4ל'",
+          "tank_7l": "7ל'",
+          "tank_9l": "9ל'"
         }
       },
       "backlight_select": {
-        "name": "תאורת רקע"
+        "name": "תאורת רקע",
+        "state": {
+          "backlight_off": "כבוי"
+        }
       },
       "high_altitude_mode": {
         "name": "מצב גובה רב",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "אוורור",
           "cronus_boost": "תגבור",
           "cronus_eco": "אקולוגי"
+        }
+      },
+      "blf_water_preset": {
+        "name": "טמפרטורת מים שהוגדרה מראש",
+        "state": {
+          "preset_40c": "40 מעלות צלזיוס",
+          "preset_60c": "60 מעלות צלזיוס",
+          "boost": "תגבור"
+        }
+      },
+      "blf_running_mode": {
+        "name": "מצב ריצה",
+        "state": {
+          "temperature": "טמפרטורה",
+          "level": "רמה",
+          "ventilation": "אוורור",
+          "coolant_heat": "חום נוזל הקירור",
+          "air_heat": "חום אוויר",
+          "water_heat": "חום מים",
+          "air_and_water_heat": "חימום אוויר ומים",
+          "standby": "ממתין",
+          "cooldown": "קירור",
+          "priming": "העמדה מוקדמת",
+          "cooking": "בישול"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "הרץ צחנה"
       },
-      "fdik_temperature_mode": {
-        "name": "בחר מצב טמפרטורה"
-      },
       "stop_fuel_priming": {
         "name": "עצור ניעור דלק"
-      },
-      "fdik_level_down": {
-        "name": "ירידה ברמה"
-      },
-      "fdik_level_mode": {
-        "name": "בחר מצב רמה"
       },
       "start_fuel_priming": {
         "name": "משאבת דלק ראשית"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "שדרג רמה"
+      },
+      "level_down": {
+        "name": "ירידה ברמה"
+      },
+      "level_mode": {
+        "name": "בחר מצב רמה"
+      },
+      "temperature_mode": {
+        "name": "בחר מצב טמפרטורה"
+      },
+      "stop": {
+        "name": "עצור"
       }
     }
   },

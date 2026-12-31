@@ -239,7 +239,17 @@
           "ignition": "点火",
           "running": "走ること",
           "cooldown": "クールダウン",
-          "ventilation": "換気"
+          "ventilation": "換気",
+          "heatgenie_resetting": "リセット中",
+          "heatgenie_ignition": "点火",
+          "heatgenie_temperature_control": "温度調節",
+          "heatgenie_manual_control": "手動制御",
+          "heatgenie_cooldown": "クールダウン",
+          "heatgenie_standby": "待機",
+          "heatgenie_error": "エラー",
+          "heatgenie_manual_fuel_pump": "手動燃料ポンプ",
+          "heatgenie_ventilation": "換気",
+          "heatgenie_start_stop_mode": "スタート/ストップモード"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "目標温度"
       },
-      "aux_temp": {
-        "name": "補助温度"
-      },
       "cronus_air_pressure": {
         "name": "気圧"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "ポンプ周波数"
+      },
+      "cronus_external_temperature": {
+        "name": "外気温"
+      },
+      "cronus_coolant_temperature": {
+        "name": "冷却液温度"
+      },
+      "cronus_max_duration": {
+        "name": "最大実行時間"
+      },
+      "fire_temperature": {
+        "name": "火の温度"
+      },
+      "hot_water_temperature": {
+        "name": "温水の温度"
+      },
+      "water_temperature": {
+        "name": "水温"
+      },
+      "intake_temperature": {
+        "name": "吸気温度"
+      },
+      "outlet_temperature": {
+        "name": "出口温度"
+      },
+      "blf_running_mode": {
+        "name": "稼働状態",
+        "state": {
+          "temperature": "温度",
+          "level": "レベル",
+          "ventilation": "換気",
+          "coolant_heat": "冷却液の熱",
+          "air_heat": "空気熱",
+          "water_heat": "水の熱",
+          "air_and_water_heat": "空気と水の熱",
+          "standby": "待機",
+          "cooldown": "クールダウン",
+          "priming": "プライミング",
+          "cooking": "料理"
+        }
+      },
+      "blf_error": {
+        "name": "エラー",
+        "state": {
+          "no_fault": "過失なし",
+          "fault": "故障",
+          "alarm": "アラーム"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "連続運転"
+      },
+      "pump_active": {
+        "name": "燃料ポンプ"
+      },
+      "fan_active": {
+        "name": "ファン"
+      },
+      "glow_plug_active": {
+        "name": "グロープラグ"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "目標温度"
       },
-      "heater_offset_number": {
-        "name": "温度オフセット"
-      },
       "tank_capacity": {
         "name": "タンク容量"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "温度オフセット"
+      },
+      "room_target": {
+        "name": "目標室温"
+      },
+      "water_target": {
+        "name": "目標水温"
+      },
+      "target_coolant_temperature": {
+        "name": "目標冷却水温度"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35リットル",
           "tank_40l": "40リットル",
           "tank_45l": "45L",
-          "tank_50l": "50リットル"
+          "tank_50l": "50リットル",
+          "tank_4l": "4リットル",
+          "tank_7l": "7リットル",
+          "tank_9l": "9リットル"
         }
       },
       "backlight_select": {
-        "name": "バックライト"
+        "name": "バックライト",
+        "state": {
+          "backlight_off": "オフ"
+        }
       },
       "high_altitude_mode": {
         "name": "高高度モード",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "換気",
           "cronus_boost": "ブースト",
           "cronus_eco": "エコ"
+        }
+      },
+      "blf_water_preset": {
+        "name": "水温プリセット",
+        "state": {
+          "preset_40c": "40℃",
+          "preset_60c": "60°C",
+          "boost": "ブースト"
+        }
+      },
+      "blf_running_mode": {
+        "name": "ランニングモード",
+        "state": {
+          "temperature": "温度",
+          "level": "レベル",
+          "ventilation": "換気",
+          "coolant_heat": "冷却液の熱",
+          "air_heat": "空気熱",
+          "water_heat": "水の熱",
+          "air_and_water_heat": "空気と水の熱",
+          "standby": "待機",
+          "cooldown": "クールダウン",
+          "priming": "プライミング",
+          "cooking": "料理"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "バーンオフを実行"
       },
-      "fdik_temperature_mode": {
-        "name": "温度モードを選択"
-      },
       "stop_fuel_priming": {
         "name": "燃料プライミングを停止"
-      },
-      "fdik_level_down": {
-        "name": "レベルダウン"
-      },
-      "fdik_level_mode": {
-        "name": "レベルモードを選択"
       },
       "start_fuel_priming": {
         "name": "プライム燃料ポンプ"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "レベルアップ"
+      },
+      "level_down": {
+        "name": "レベルダウン"
+      },
+      "level_mode": {
+        "name": "レベルモードを選択"
+      },
+      "temperature_mode": {
+        "name": "温度モードを選択"
+      },
+      "stop": {
+        "name": "止まれ"
       }
     }
   },

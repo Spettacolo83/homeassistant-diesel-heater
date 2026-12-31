@@ -239,7 +239,17 @@
           "ignition": "გადატყორცნა",
           "running": "რბენა",
           "cooldown": "გადამისამართება",
-          "ventilation": "ვენტილაცია"
+          "ventilation": "ვენტილაცია",
+          "heatgenie_resetting": "გადაყენება",
+          "heatgenie_ignition": "გადატყორცნა",
+          "heatgenie_temperature_control": "ტემპერატურის კონტროლი",
+          "heatgenie_manual_control": "მანუალური კონტროლი",
+          "heatgenie_cooldown": "გადამისამართება",
+          "heatgenie_standby": "Თავსება",
+          "heatgenie_error": "შეცდომა",
+          "heatgenie_manual_fuel_pump": "მექანიკური საწვავის პომპა",
+          "heatgenie_ventilation": "ვენტილაცია",
+          "heatgenie_start_stop_mode": "სტარტი/სტოპი რეჟიმი"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "სამიზნე ტემპერატურა"
       },
-      "aux_temp": {
-        "name": "დამხმარე ტემპერატურა"
-      },
       "cronus_air_pressure": {
         "name": "ჰაერის წნევა"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "ტუმბოს სიხშირე"
+      },
+      "cronus_external_temperature": {
+        "name": "გარე ტემპერატურა"
+      },
+      "cronus_coolant_temperature": {
+        "name": "გადამცემი სითხის ტემპერატურა"
+      },
+      "cronus_max_duration": {
+        "name": "მაქსიმალური დასწრების ხანგრძლივობა"
+      },
+      "fire_temperature": {
+        "name": "ცეცხლის ტემპერატურა"
+      },
+      "hot_water_temperature": {
+        "name": "ცხელი წყლის ტემპერატურა"
+      },
+      "water_temperature": {
+        "name": "წყლის ტემპერატურა"
+      },
+      "intake_temperature": {
+        "name": "შესაყვანი ტემპერატურა"
+      },
+      "outlet_temperature": {
+        "name": "გამოტანის ტემპერატურა"
+      },
+      "blf_running_mode": {
+        "name": "გადაცემის მდგომარეობა",
+        "state": {
+          "temperature": "ტემპერატურა",
+          "level": "საფეხური",
+          "ventilation": "ვენტილაცია",
+          "coolant_heat": "გაგრილების სითბო",
+          "air_heat": "ჰაერის სითბო",
+          "water_heat": "წყლის გათბობა",
+          "air_and_water_heat": "ჰაერის და წყლის სითბო",
+          "standby": "Თავსება",
+          "cooldown": "გადამისამართება",
+          "priming": "პრაიმინგი",
+          "cooking": "სამზარეულო"
+        }
+      },
+      "blf_error": {
+        "name": "შეცდომა",
+        "state": {
+          "no_fault": "არავინ დაასაჯო",
+          "fault": "დაფიქრება",
+          "alarm": "გაფრთხილება"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "უწყვეტი გაშვება"
+      },
+      "pump_active": {
+        "name": "საწვავის წამყვანი პომპა"
+      },
+      "fan_active": {
+        "name": "ფანი"
+      },
+      "glow_plug_active": {
+        "name": "გლო პლაგი"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "სამიზნე ტემპერატურა"
       },
-      "heater_offset_number": {
-        "name": "ტემპერატურის სხვაობა"
-      },
       "tank_capacity": {
         "name": "ტანკის მოცულობა"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "ტემპერატურის სხვაობა"
+      },
+      "room_target": {
+        "name": "სამიზნე ოთახის ტემპერატურა"
+      },
+      "water_target": {
+        "name": "სამიზნე წყლის ტემპერატურა"
+      },
+      "target_coolant_temperature": {
+        "name": "სამიზნე საყინულე სითხის ტემპერატურა"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35ლ",
           "tank_40l": "40ლ",
           "tank_45l": "45ლ",
-          "tank_50l": "50ლ"
+          "tank_50l": "50ლ",
+          "tank_4l": "4 ლ",
+          "tank_7l": "7 ლ",
+          "tank_9l": "9 ლ"
         }
       },
       "backlight_select": {
-        "name": "უკანა განათება"
+        "name": "უკანა განათება",
+        "state": {
+          "backlight_off": "გამორთვა"
+        }
       },
       "high_altitude_mode": {
         "name": "მაღალმთიანი რეჟიმი",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "ვენტილაცია",
           "cronus_boost": "გადახტომა",
           "cronus_eco": "ეკო"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Ბანის წყლის ტემპერატურის წინასწარ დაყენება",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "გადახტომა"
+        }
+      },
+      "blf_running_mode": {
+        "name": "ᨆარბიტების რეჟიმი",
+        "state": {
+          "temperature": "ტემპერატურა",
+          "level": "საფეხური",
+          "ventilation": "ვენტილაცია",
+          "coolant_heat": "გაგრილების სითბო",
+          "air_heat": "ჰაერის სითბო",
+          "water_heat": "წყლის გათბობა",
+          "air_and_water_heat": "ჰაერის და წყლის სითბო",
+          "standby": "Თავსება",
+          "cooldown": "გადამისამართება",
+          "priming": "პრაიმინგი",
+          "cooking": "სამზარეულო"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "გარბენი წვის მოსაშორებლად"
       },
-      "fdik_temperature_mode": {
-        "name": "აირჩიეთ ტემპერატურის რეჟიმი"
-      },
       "stop_fuel_priming": {
         "name": "გასაჩერებელია საწვავის მომზადება"
-      },
-      "fdik_level_down": {
-        "name": "გადმოსვლა ერთ დონეზე"
-      },
-      "fdik_level_mode": {
-        "name": "აირჩიე დონე აპარატი"
       },
       "start_fuel_priming": {
         "name": "პრაიმ საწვავის პომპა"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "გადადგი ნაბიჯი მაღლა"
+      },
+      "level_down": {
+        "name": "გადმოსვლა ერთ დონეზე"
+      },
+      "level_mode": {
+        "name": "აირჩიე დონე აპარატი"
+      },
+      "temperature_mode": {
+        "name": "აირჩიეთ ტემპერატურის რეჟიმი"
+      },
+      "stop": {
+        "name": "გაჩერდი"
       }
     }
   },

@@ -228,7 +228,7 @@ class VevorFuelPrimingButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEn
         """Initialize the press action for this heater."""
         super().__init__(coordinator)
         self._start = start
-        self._attr_translation_key = "start_fuel_priming" if start else "Stop Fuel Priming"
+        self._attr_translation_key = "start_fuel_priming" if start else "stop_fuel_priming"
         self._attr_unique_id = f"{coordinator.address}_{'start' if start else 'stop'}_fuel_priming"
         self._attr_device_info = {"identifiers": {(DOMAIN, coordinator.address)}}
 

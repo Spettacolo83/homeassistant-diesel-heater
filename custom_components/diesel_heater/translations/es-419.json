@@ -239,7 +239,17 @@
           "ignition": "Encendido",
           "running": "Corriendo",
           "cooldown": "Enfriamiento",
-          "ventilation": "Ventilación"
+          "ventilation": "Ventilación",
+          "heatgenie_resetting": "Restableciendo",
+          "heatgenie_ignition": "Encendido",
+          "heatgenie_temperature_control": "Control de temperatura",
+          "heatgenie_manual_control": "Control Manual",
+          "heatgenie_cooldown": "Enfriamiento",
+          "heatgenie_standby": "En espera",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Bomba de combustible manual",
+          "heatgenie_ventilation": "Ventilación",
+          "heatgenie_start_stop_mode": "Modo de Inicio/Parada"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Temperatura objetivo"
       },
-      "aux_temp": {
-        "name": "Temperatura auxiliar"
-      },
       "cronus_air_pressure": {
         "name": "Presión del aire"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frecuencia de la bomba"
+      },
+      "cronus_external_temperature": {
+        "name": "Temperatura externa"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Temperatura del refrigerante"
+      },
+      "cronus_max_duration": {
+        "name": "Duración máxima de ejecución"
+      },
+      "fire_temperature": {
+        "name": "Temperatura del fuego"
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura del agua caliente"
+      },
+      "water_temperature": {
+        "name": "Temperatura del agua"
+      },
+      "intake_temperature": {
+        "name": "Temperatura de entrada"
+      },
+      "outlet_temperature": {
+        "name": "Temperatura de salida"
+      },
+      "blf_running_mode": {
+        "name": "Estado en ejecución",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Nivel",
+          "ventilation": "Ventilación",
+          "coolant_heat": "Calor del refrigerante",
+          "air_heat": "Calor del aire",
+          "water_heat": "Calor del agua",
+          "air_and_water_heat": "Calor de aire y agua",
+          "standby": "En espera",
+          "cooldown": "Enfriamiento",
+          "priming": "Preparación",
+          "cooking": "Cocinar"
+        }
+      },
+      "blf_error": {
+        "name": "Error",
+        "state": {
+          "no_fault": "Sin culpa",
+          "fault": "Falla",
+          "alarm": "Alarma"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Ejecución continua"
+      },
+      "pump_active": {
+        "name": "Bomba de combustible"
+      },
+      "fan_active": {
+        "name": "Ventilador"
+      },
+      "glow_plug_active": {
+        "name": "Bujía de precalentamiento"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Temperatura objetivo"
       },
-      "heater_offset_number": {
-        "name": "Desplazamiento de temperatura"
-      },
       "tank_capacity": {
         "name": "Capacidad del tanque"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Desplazamiento de temperatura"
+      },
+      "room_target": {
+        "name": "Temperatura ambiente objetivo"
+      },
+      "water_target": {
+        "name": "Temperatura del agua objetivo"
+      },
+      "target_coolant_temperature": {
+        "name": "Temperatura objetivo del refrigerante"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Retroiluminación"
+        "name": "Retroiluminación",
+        "state": {
+          "backlight_off": "Off"
+        }
       },
       "high_altitude_mode": {
         "name": "Modo de gran altitud",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilación",
           "cronus_boost": "Impulso",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Temperatura del agua preajustada",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Impulso"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Modo de funcionamiento",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Nivel",
+          "ventilation": "Ventilación",
+          "coolant_heat": "Calor del refrigerante",
+          "air_heat": "Calor del aire",
+          "water_heat": "Calor del agua",
+          "air_and_water_heat": "Calor de aire y agua",
+          "standby": "En espera",
+          "cooldown": "Enfriamiento",
+          "priming": "Preparación",
+          "cooking": "Cocinar"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Ejecutar eliminación de quemado"
       },
-      "fdik_temperature_mode": {
-        "name": "Seleccionar modo de temperatura"
-      },
       "stop_fuel_priming": {
         "name": "Detener cebado de combustible"
-      },
-      "fdik_level_down": {
-        "name": "Bajar de nivel"
-      },
-      "fdik_level_mode": {
-        "name": "Seleccionar modo de nivel"
       },
       "start_fuel_priming": {
         "name": "Bomba de combustible de cebado"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Subir de nivel"
+      },
+      "level_down": {
+        "name": "Bajar de nivel"
+      },
+      "level_mode": {
+        "name": "Seleccionar modo de nivel"
+      },
+      "temperature_mode": {
+        "name": "Seleccionar modo de temperatura"
+      },
+      "stop": {
+        "name": "Detener"
       }
     }
   },

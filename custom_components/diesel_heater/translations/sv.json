@@ -239,7 +239,17 @@
           "ignition": "Tändning",
           "running": "Springa",
           "cooldown": "Nedkylning",
-          "ventilation": "Ventilation"
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Återställning",
+          "heatgenie_ignition": "Tändning",
+          "heatgenie_temperature_control": "Temperaturkontroll",
+          "heatgenie_manual_control": "Manuell kontroll",
+          "heatgenie_cooldown": "Nedkylning",
+          "heatgenie_standby": "Vänteläge",
+          "heatgenie_error": "Fel",
+          "heatgenie_manual_fuel_pump": "Manuell bränslepump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stopp-läge"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Måltemperatur"
       },
-      "aux_temp": {
-        "name": "Bihjälptemperatur"
-      },
       "cronus_air_pressure": {
         "name": "Lufttryck"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpfrekvens"
+      },
+      "cronus_external_temperature": {
+        "name": "Extern temperatur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Kylvätsketemperatur"
+      },
+      "cronus_max_duration": {
+        "name": "Maximal körtid"
+      },
+      "fire_temperature": {
+        "name": "Brandtemperatur"
+      },
+      "hot_water_temperature": {
+        "name": "Varmvattentemperatur"
+      },
+      "water_temperature": {
+        "name": "Vattentemperatur"
+      },
+      "intake_temperature": {
+        "name": "Insugningstemperatur"
+      },
+      "outlet_temperature": {
+        "name": "Utgångstemperatur"
+      },
+      "blf_running_mode": {
+        "name": "Körstatus",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Nivå",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Kylvätskevärme",
+          "air_heat": "Luftvärme",
+          "water_heat": "Värme för vatten",
+          "air_and_water_heat": "Luft- och vattenvärme",
+          "standby": "Vänteläge",
+          "cooldown": "Nedkylning",
+          "priming": "Priming",
+          "cooking": "Matlagning"
+        }
+      },
+      "blf_error": {
+        "name": "Fel",
+        "state": {
+          "no_fault": "Ingen skuld",
+          "fault": "Fel",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Kontinuerlig körning"
+      },
+      "pump_active": {
+        "name": "Bränslepump"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Glödspole"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Måltemperatur"
       },
-      "heater_offset_number": {
-        "name": "Temperaturförskjutning"
-      },
       "tank_capacity": {
         "name": "Tankkapacitet"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturförskjutning"
+      },
+      "room_target": {
+        "name": "Målrums-temperatur"
+      },
+      "water_target": {
+        "name": "Målvattentemperatur"
+      },
+      "target_coolant_temperature": {
+        "name": "Målkylvätsketemperatur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Bakgrundsbelysning"
+        "name": "Bakgrundsbelysning",
+        "state": {
+          "backlight_off": "Av"
+        }
       },
       "high_altitude_mode": {
         "name": "Hög höjd-läge",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilation",
           "cronus_boost": "Öka",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Förinställd vattentemperatur",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Öka"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Körläge",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Nivå",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Kylvätskevärme",
+          "air_heat": "Luftvärme",
+          "water_heat": "Värme för vatten",
+          "air_and_water_heat": "Luft- och vattenvärme",
+          "standby": "Vänteläge",
+          "cooldown": "Nedkylning",
+          "priming": "Priming",
+          "cooking": "Matlagning"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Kör avbränning"
       },
-      "fdik_temperature_mode": {
-        "name": "Välj temperaturläge"
-      },
       "stop_fuel_priming": {
         "name": "Stoppa bränsleprimering"
-      },
-      "fdik_level_down": {
-        "name": "Nedgradera"
-      },
-      "fdik_level_mode": {
-        "name": "Välj nivåläge"
       },
       "start_fuel_priming": {
         "name": "Primär bränslepump"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Nivå upp"
+      },
+      "level_down": {
+        "name": "Nedgradera"
+      },
+      "level_mode": {
+        "name": "Välj nivåläge"
+      },
+      "temperature_mode": {
+        "name": "Välj temperaturläge"
+      },
+      "stop": {
+        "name": "Stopp"
       }
     }
   },

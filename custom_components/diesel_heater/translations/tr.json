@@ -239,7 +239,17 @@
           "ignition": "Ateşleme",
           "running": "Koşmak",
           "cooldown": "Bekleme süresi",
-          "ventilation": "Havalandırma"
+          "ventilation": "Havalandırma",
+          "heatgenie_resetting": "Sıfırlanıyor",
+          "heatgenie_ignition": "Ateşleme",
+          "heatgenie_temperature_control": "Sıcaklık Kontrolü",
+          "heatgenie_manual_control": "Manuel Kontrol",
+          "heatgenie_cooldown": "Bekleme süresi",
+          "heatgenie_standby": "Beklemede",
+          "heatgenie_error": "Hata",
+          "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
+          "heatgenie_ventilation": "Havalandırma",
+          "heatgenie_start_stop_mode": "Başlat/Durdur Modu"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Hedef Sıcaklık"
       },
-      "aux_temp": {
-        "name": "Yardımcı Sıcaklık"
-      },
       "cronus_air_pressure": {
         "name": "Hava Basıncı"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pompa Frekansı"
+      },
+      "cronus_external_temperature": {
+        "name": "Dış Sıcaklık"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Soğutma Suyu Sıcaklığı"
+      },
+      "cronus_max_duration": {
+        "name": "Azami Çalışma Süresi"
+      },
+      "fire_temperature": {
+        "name": "Ateş Sıcaklığı"
+      },
+      "hot_water_temperature": {
+        "name": "Sıcak Su Sıcaklığı"
+      },
+      "water_temperature": {
+        "name": "Su Sıcaklığı"
+      },
+      "intake_temperature": {
+        "name": "Giriş Sıcaklığı"
+      },
+      "outlet_temperature": {
+        "name": "Çıkış Sıcaklığı"
+      },
+      "blf_running_mode": {
+        "name": "Çalışma durumu",
+        "state": {
+          "temperature": "Sıcaklık",
+          "level": "Seviye",
+          "ventilation": "Havalandırma",
+          "coolant_heat": "Soğutucu ısısı",
+          "air_heat": "Hava ısısı",
+          "water_heat": "Su ısısı",
+          "air_and_water_heat": "Hava ve su ısıtması",
+          "standby": "Beklemede",
+          "cooldown": "Bekleme süresi",
+          "priming": "Hazırlama",
+          "cooking": "Yemek pişirme"
+        }
+      },
+      "blf_error": {
+        "name": "Hata",
+        "state": {
+          "no_fault": "Suç yok",
+          "fault": "Hata",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Sürekli Çalışma"
+      },
+      "pump_active": {
+        "name": "Yakıt Pompası"
+      },
+      "fan_active": {
+        "name": "Vantilatör"
+      },
+      "glow_plug_active": {
+        "name": "Bujiyi Isıtıcı"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Hedef Sıcaklık"
       },
-      "heater_offset_number": {
-        "name": "Sıcaklık Ofseti"
-      },
       "tank_capacity": {
         "name": "Tank Kapasitesi"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Sıcaklık Ofseti"
+      },
+      "room_target": {
+        "name": "Hedef oda sıcaklığı"
+      },
+      "water_target": {
+        "name": "Hedef su sıcaklığı"
+      },
+      "target_coolant_temperature": {
+        "name": "Hedef soğutma sıvısı sıcaklığı"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Arka ışık"
+        "name": "Arka ışık",
+        "state": {
+          "backlight_off": "Kapalı"
+        }
       },
       "high_altitude_mode": {
         "name": "Yüksek İrtifa Modu",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Havalandırma",
           "cronus_boost": "Artırmak",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Su sıcaklığı ön ayarı",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Artırmak"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Çalışma modu",
+        "state": {
+          "temperature": "Sıcaklık",
+          "level": "Seviye",
+          "ventilation": "Havalandırma",
+          "coolant_heat": "Soğutucu ısısı",
+          "air_heat": "Hava ısısı",
+          "water_heat": "Su ısısı",
+          "air_and_water_heat": "Hava ve su ısıtması",
+          "standby": "Beklemede",
+          "cooldown": "Bekleme süresi",
+          "priming": "Hazırlama",
+          "cooking": "Yemek pişirme"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Yakma işlemini çalıştır"
       },
-      "fdik_temperature_mode": {
-        "name": "Sıcaklık Modunu Seç"
-      },
       "stop_fuel_priming": {
         "name": "Yakıt Hazırlamayı Durdur"
-      },
-      "fdik_level_down": {
-        "name": "Seviye Düşür"
-      },
-      "fdik_level_mode": {
-        "name": "Seviye Modunu Seç"
       },
       "start_fuel_priming": {
         "name": "Yakıt Pompasını Önceden Çalıştır"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Seviye Atla"
+      },
+      "level_down": {
+        "name": "Seviye Düşür"
+      },
+      "level_mode": {
+        "name": "Seviye Modunu Seç"
+      },
+      "temperature_mode": {
+        "name": "Sıcaklık Modunu Seç"
+      },
+      "stop": {
+        "name": "Dur"
       }
     }
   },

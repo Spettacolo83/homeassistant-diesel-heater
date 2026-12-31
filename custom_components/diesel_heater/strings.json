@@ -239,7 +239,17 @@
           "ignition": "Ignition",
           "running": "Running",
           "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Target Temperature"
       },
-      "aux_temp": {
-        "name": "Auxiliary Temperature"
-      },
       "cronus_air_pressure": {
         "name": "Air Pressure"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pump Frequency"
+      },
+      "cronus_external_temperature": {
+        "name": "External Temperature"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Coolant Temperature"
+      },
+      "cronus_max_duration": {
+        "name": "Maximum Run Duration"
+      },
+      "fire_temperature": {
+        "name": "Fire Temperature"
+      },
+      "hot_water_temperature": {
+        "name": "Hot Water Temperature"
+      },
+      "water_temperature": {
+        "name": "Water Temperature"
+      },
+      "intake_temperature": {
+        "name": "Intake Temperature"
+      },
+      "outlet_temperature": {
+        "name": "Outlet Temperature"
+      },
+      "blf_running_mode": {
+        "name": "Running state",
+        "state": {
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
+        }
+      },
+      "blf_error": {
+        "name": "Error",
+        "state": {
+          "no_fault": "No fault",
+          "fault": "Fault",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Continuous Run"
+      },
+      "pump_active": {
+        "name": "Fuel Pump"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Glow Plug"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Target Temperature"
       },
-      "heater_offset_number": {
-        "name": "Temperature Offset"
-      },
       "tank_capacity": {
         "name": "Tank Capacity"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperature Offset"
+      },
+      "room_target": {
+        "name": "Target room temperature"
+      },
+      "water_target": {
+        "name": "Target water temperature"
+      },
+      "target_coolant_temperature": {
+        "name": "Target coolant temperature"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Backlight",
+        "state": {
+          "backlight_off": "Off"
+        }
       },
       "high_altitude_mode": {
         "name": "High Altitude Mode",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilation",
           "cronus_boost": "Boost",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Water temperature preset",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Boost"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Running mode",
+        "state": {
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Run Burn-off"
       },
-      "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
-      },
       "stop_fuel_priming": {
         "name": "Stop Fuel Priming"
-      },
-      "fdik_level_down": {
-        "name": "Level Down"
-      },
-      "fdik_level_mode": {
-        "name": "Select Level Mode"
       },
       "start_fuel_priming": {
         "name": "Prime Fuel Pump"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Level Up"
+      },
+      "level_down": {
+        "name": "Level Down"
+      },
+      "level_mode": {
+        "name": "Select Level Mode"
+      },
+      "temperature_mode": {
+        "name": "Select Temperature Mode"
+      },
+      "stop": {
+        "name": "Stop"
       }
     }
   },

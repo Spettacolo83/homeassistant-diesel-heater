@@ -239,7 +239,17 @@
           "ignition": "Uždegimas",
           "running": "Bėgimas",
           "cooldown": "Atvėsimas",
-          "ventilation": "Vėdinimas"
+          "ventilation": "Vėdinimas",
+          "heatgenie_resetting": "Atstatymas",
+          "heatgenie_ignition": "Uždegimas",
+          "heatgenie_temperature_control": "Temperatūros kontrolė",
+          "heatgenie_manual_control": "Rankinė kontrolė",
+          "heatgenie_cooldown": "Atvėsimas",
+          "heatgenie_standby": "Budėjimas",
+          "heatgenie_error": "Klaida",
+          "heatgenie_manual_fuel_pump": "Rankinė kuro pompa",
+          "heatgenie_ventilation": "Vėdinimas",
+          "heatgenie_start_stop_mode": "Paleisti/Stabdyti režimą"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Tikslinė temperatūra"
       },
-      "aux_temp": {
-        "name": "Pagalbinė temperatūra"
-      },
       "cronus_air_pressure": {
         "name": "Oro slėgis"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Siurblio dažnis"
+      },
+      "cronus_external_temperature": {
+        "name": "Išorinė temperatūra"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Aušinimo skysčio temperatūra"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimalus veikimo laikas"
+      },
+      "fire_temperature": {
+        "name": "Ugnies temperatūra"
+      },
+      "hot_water_temperature": {
+        "name": "Karšto vandens temperatūra"
+      },
+      "water_temperature": {
+        "name": "Vandens temperatūra"
+      },
+      "intake_temperature": {
+        "name": "Įsiurbimo temperatūra"
+      },
+      "outlet_temperature": {
+        "name": "Išleidimo temperatūra"
+      },
+      "blf_running_mode": {
+        "name": "Veikiančioji būsena",
+        "state": {
+          "temperature": "Temperatūra",
+          "level": "Lygis",
+          "ventilation": "Vėdinimas",
+          "coolant_heat": "Aušinimo skysčio šiluma",
+          "air_heat": "Oro šiluma",
+          "water_heat": "Vandens šiluma",
+          "air_and_water_heat": "Oro ir vandens šiluma",
+          "standby": "Budėjimas",
+          "cooldown": "Atvėsimas",
+          "priming": "Paruošimas",
+          "cooking": "Gaminimas"
+        }
+      },
+      "blf_error": {
+        "name": "Klaida",
+        "state": {
+          "no_fault": "Be kaltės",
+          "fault": "Klaida",
+          "alarm": "Signalas"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Nuolatinis veikimas"
+      },
+      "pump_active": {
+        "name": "Kuro siurblys"
+      },
+      "fan_active": {
+        "name": "Gerbėjas"
+      },
+      "glow_plug_active": {
+        "name": "Šildymo žvakė"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Tikslinė temperatūra"
       },
-      "heater_offset_number": {
-        "name": "Temperatūros nuokrypis"
-      },
       "tank_capacity": {
         "name": "Bako talpa"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperatūros nuokrypis"
+      },
+      "room_target": {
+        "name": "Tikslinė kambario temperatūra"
+      },
+      "water_target": {
+        "name": "Tikslinė vandens temperatūra"
+      },
+      "target_coolant_temperature": {
+        "name": "Tikslinė aušinimo skysčio temperatūra"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45 l",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4 l",
+          "tank_7l": "7 l",
+          "tank_9l": "9 l"
         }
       },
       "backlight_select": {
-        "name": "Foninis apšvietimas"
+        "name": "Foninis apšvietimas",
+        "state": {
+          "backlight_off": "Išjungta"
+        }
       },
       "high_altitude_mode": {
         "name": "Aukšto aukščio režimas",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Vėdinimas",
           "cronus_boost": "Padidinti",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Vandens temperatūros išankstinis nustatymas",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Padidinti"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Bėgimo režimas",
+        "state": {
+          "temperature": "Temperatūra",
+          "level": "Lygis",
+          "ventilation": "Vėdinimas",
+          "coolant_heat": "Aušinimo skysčio šiluma",
+          "air_heat": "Oro šiluma",
+          "water_heat": "Vandens šiluma",
+          "air_and_water_heat": "Oro ir vandens šiluma",
+          "standby": "Budėjimas",
+          "cooldown": "Atvėsimas",
+          "priming": "Paruošimas",
+          "cooking": "Gaminimas"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Paleisti deginimą"
       },
-      "fdik_temperature_mode": {
-        "name": "Pasirinkite temperatūros režimą"
-      },
       "stop_fuel_priming": {
         "name": "Sustabdyti kuro paruošimą"
-      },
-      "fdik_level_down": {
-        "name": "Sumažinti lygį"
-      },
-      "fdik_level_mode": {
-        "name": "Pasirinkite lygio režimą"
       },
       "start_fuel_priming": {
         "name": "Pirminė kuro siurblys"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Pakilti lygiu"
+      },
+      "level_down": {
+        "name": "Sumažinti lygį"
+      },
+      "level_mode": {
+        "name": "Pasirinkite lygio režimą"
+      },
+      "temperature_mode": {
+        "name": "Pasirinkite temperatūros režimą"
+      },
+      "stop": {
+        "name": "Sustok"
       }
     }
   },

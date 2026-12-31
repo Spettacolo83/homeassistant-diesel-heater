@@ -239,7 +239,17 @@
           "ignition": "점화",
           "running": "달리기",
           "cooldown": "쿨타임",
-          "ventilation": "환기"
+          "ventilation": "환기",
+          "heatgenie_resetting": "재설정 중",
+          "heatgenie_ignition": "점화",
+          "heatgenie_temperature_control": "온도 조절",
+          "heatgenie_manual_control": "수동 제어",
+          "heatgenie_cooldown": "쿨타임",
+          "heatgenie_standby": "대기",
+          "heatgenie_error": "오류",
+          "heatgenie_manual_fuel_pump": "수동 연료 펌프",
+          "heatgenie_ventilation": "환기",
+          "heatgenie_start_stop_mode": "시작/정지 모드"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "목표 온도"
       },
-      "aux_temp": {
-        "name": "보조 온도"
-      },
       "cronus_air_pressure": {
         "name": "기압"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "펌프 주파수"
+      },
+      "cronus_external_temperature": {
+        "name": "외부 온도"
+      },
+      "cronus_coolant_temperature": {
+        "name": "냉각수 온도"
+      },
+      "cronus_max_duration": {
+        "name": "최대 실행 시간"
+      },
+      "fire_temperature": {
+        "name": "화염 온도"
+      },
+      "hot_water_temperature": {
+        "name": "온수 온도"
+      },
+      "water_temperature": {
+        "name": "수온"
+      },
+      "intake_temperature": {
+        "name": "흡입 온도"
+      },
+      "outlet_temperature": {
+        "name": "출구 온도"
+      },
+      "blf_running_mode": {
+        "name": "실행 상태",
+        "state": {
+          "temperature": "온도",
+          "level": "레벨",
+          "ventilation": "환기",
+          "coolant_heat": "냉각수 열",
+          "air_heat": "공기열",
+          "water_heat": "물 열",
+          "air_and_water_heat": "공기 및 물 열",
+          "standby": "대기",
+          "cooldown": "쿨타임",
+          "priming": "프라이밍",
+          "cooking": "요리"
+        }
+      },
+      "blf_error": {
+        "name": "오류",
+        "state": {
+          "no_fault": "과실 없음",
+          "fault": "결함",
+          "alarm": "알람"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "연속 실행"
+      },
+      "pump_active": {
+        "name": "연료 펌프"
+      },
+      "fan_active": {
+        "name": "팬"
+      },
+      "glow_plug_active": {
+        "name": "글로 플러그"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "목표 온도"
       },
-      "heater_offset_number": {
-        "name": "온도 오프셋"
-      },
       "tank_capacity": {
         "name": "탱크 용량"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "온도 오프셋"
+      },
+      "room_target": {
+        "name": "목표 실내 온도"
+      },
+      "water_target": {
+        "name": "목표 수온"
+      },
+      "target_coolant_temperature": {
+        "name": "목표 냉각수 온도"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35리터",
           "tank_40l": "40리터",
           "tank_45l": "45리터",
-          "tank_50l": "50리터"
+          "tank_50l": "50리터",
+          "tank_4l": "4리터",
+          "tank_7l": "7리터",
+          "tank_9l": "9리터"
         }
       },
       "backlight_select": {
-        "name": "백라이트"
+        "name": "백라이트",
+        "state": {
+          "backlight_off": "꺼짐"
+        }
       },
       "high_altitude_mode": {
         "name": "고고도 모드",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "환기",
           "cronus_boost": "향상시키다",
           "cronus_eco": "에코"
+        }
+      },
+      "blf_water_preset": {
+        "name": "물 온도 사전 설정",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "향상시키다"
+        }
+      },
+      "blf_running_mode": {
+        "name": "실행 모드",
+        "state": {
+          "temperature": "온도",
+          "level": "레벨",
+          "ventilation": "환기",
+          "coolant_heat": "냉각수 열",
+          "air_heat": "공기열",
+          "water_heat": "물 열",
+          "air_and_water_heat": "공기 및 물 열",
+          "standby": "대기",
+          "cooldown": "쿨타임",
+          "priming": "프라이밍",
+          "cooking": "요리"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "번오프 실행"
       },
-      "fdik_temperature_mode": {
-        "name": "온도 모드 선택"
-      },
       "stop_fuel_priming": {
         "name": "연료 프라임 중지"
-      },
-      "fdik_level_down": {
-        "name": "레벨 다운"
-      },
-      "fdik_level_mode": {
-        "name": "레벨 모드 선택"
       },
       "start_fuel_priming": {
         "name": "프라임 연료 펌프"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "레벨 업"
+      },
+      "level_down": {
+        "name": "레벨 다운"
+      },
+      "level_mode": {
+        "name": "레벨 모드 선택"
+      },
+      "temperature_mode": {
+        "name": "온도 모드 선택"
+      },
+      "stop": {
+        "name": "멈추다"
       }
     }
   },

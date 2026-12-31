@@ -239,7 +239,17 @@
           "ignition": "Sytytys",
           "running": "Juokseminen",
           "cooldown": "Jäähdytys",
-          "ventilation": "Ilmanvaihto"
+          "ventilation": "Ilmanvaihto",
+          "heatgenie_resetting": "Nollaus",
+          "heatgenie_ignition": "Sytytys",
+          "heatgenie_temperature_control": "Lämpötilan säätö",
+          "heatgenie_manual_control": "Manuaalinen ohjaus",
+          "heatgenie_cooldown": "Jäähdytys",
+          "heatgenie_standby": "Valmiustila",
+          "heatgenie_error": "Virhe",
+          "heatgenie_manual_fuel_pump": "Manuaalinen polttoainepumppu",
+          "heatgenie_ventilation": "Ilmanvaihto",
+          "heatgenie_start_stop_mode": "Käynnistys/Pysäytys-tila"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Kohdelämpötila"
       },
-      "aux_temp": {
-        "name": "Apulämpötila"
-      },
       "cronus_air_pressure": {
         "name": "Ilmanpaine"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpun taajuus"
+      },
+      "cronus_external_temperature": {
+        "name": "Ulkolämpötila"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Jäähdytysnesteen lämpötila"
+      },
+      "cronus_max_duration": {
+        "name": "Suurin ajoaika"
+      },
+      "fire_temperature": {
+        "name": "Tulen lämpötila"
+      },
+      "hot_water_temperature": {
+        "name": "Kuuman veden lämpötila"
+      },
+      "water_temperature": {
+        "name": "Veden lämpötila"
+      },
+      "intake_temperature": {
+        "name": "Imuilman lämpötila"
+      },
+      "outlet_temperature": {
+        "name": "Ulostulolämpötila"
+      },
+      "blf_running_mode": {
+        "name": "Käynnissä oleva tila",
+        "state": {
+          "temperature": "Lämpötila",
+          "level": "Taso",
+          "ventilation": "Ilmanvaihto",
+          "coolant_heat": "Jäähdytysnesteen lämpö",
+          "air_heat": "Ilma lämpö",
+          "water_heat": "Vesilämpö",
+          "air_and_water_heat": "Ilma- ja vesilämpö",
+          "standby": "Valmiustila",
+          "cooldown": "Jäähdytys",
+          "priming": "Esivalmistelu",
+          "cooking": "Ruoanlaitto"
+        }
+      },
+      "blf_error": {
+        "name": "Virhe",
+        "state": {
+          "no_fault": "Ei syytä",
+          "fault": "Vika",
+          "alarm": "Hälytys"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Jatkuva ajo"
+      },
+      "pump_active": {
+        "name": "Polttoainepumppu"
+      },
+      "fan_active": {
+        "name": "Fani"
+      },
+      "glow_plug_active": {
+        "name": "Sytytystulppa"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Kohdelämpötila"
       },
-      "heater_offset_number": {
-        "name": "Lämpötilan siirto"
-      },
       "tank_capacity": {
         "name": "Säiliön tilavuus"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Lämpötilan siirto"
+      },
+      "room_target": {
+        "name": "Tavoitelämpötila huoneessa"
+      },
+      "water_target": {
+        "name": "Tavoitelämpötila vedelle"
+      },
+      "target_coolant_temperature": {
+        "name": "Kohdelämpötila jäähdytysnesteelle"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50 l"
+          "tank_50l": "50 l",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Taustavalo"
+        "name": "Taustavalo",
+        "state": {
+          "backlight_off": "Pois"
+        }
       },
       "high_altitude_mode": {
         "name": "Korkean korkeuden tila",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ilmanvaihto",
           "cronus_boost": "Tehostaa",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Veden lämpötila-asetus",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Tehostaa"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Juoksutila",
+        "state": {
+          "temperature": "Lämpötila",
+          "level": "Taso",
+          "ventilation": "Ilmanvaihto",
+          "coolant_heat": "Jäähdytysnesteen lämpö",
+          "air_heat": "Ilma lämpö",
+          "water_heat": "Vesilämpö",
+          "air_and_water_heat": "Ilma- ja vesilämpö",
+          "standby": "Valmiustila",
+          "cooldown": "Jäähdytys",
+          "priming": "Esivalmistelu",
+          "cooking": "Ruoanlaitto"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Suorita palaminen"
       },
-      "fdik_temperature_mode": {
-        "name": "Valitse lämpötilatila"
-      },
       "stop_fuel_priming": {
         "name": "Pysäytä polttoaineen esitäyttö"
-      },
-      "fdik_level_down": {
-        "name": "Taso alaspäin"
-      },
-      "fdik_level_mode": {
-        "name": "Valitse tason tila"
       },
       "start_fuel_priming": {
         "name": "Syöttöpumppu"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Taso Ylös"
+      },
+      "level_down": {
+        "name": "Taso alaspäin"
+      },
+      "level_mode": {
+        "name": "Valitse tason tila"
+      },
+      "temperature_mode": {
+        "name": "Valitse lämpötilatila"
+      },
+      "stop": {
+        "name": "Pysähtyä"
       }
     }
   },

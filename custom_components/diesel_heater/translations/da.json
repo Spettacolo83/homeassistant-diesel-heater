@@ -239,7 +239,17 @@
           "ignition": "Tænding",
           "running": "Løb",
           "cooldown": "Nedkøling",
-          "ventilation": "Ventilation"
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Nulstilling",
+          "heatgenie_ignition": "Tænding",
+          "heatgenie_temperature_control": "Temperaturkontrol",
+          "heatgenie_manual_control": "Manuel kontrol",
+          "heatgenie_cooldown": "Nedkøling",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Fejl",
+          "heatgenie_manual_fuel_pump": "Manuel brændstofpumpe",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop-tilstand"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Måltemperatur"
       },
-      "aux_temp": {
-        "name": "Hjælpe Temperatur"
-      },
       "cronus_air_pressure": {
         "name": "Lufttryk"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpefrekvens"
+      },
+      "cronus_external_temperature": {
+        "name": "Udendørstemperatur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Kølevæsketemperatur"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimal køretid"
+      },
+      "fire_temperature": {
+        "name": "Ildtemperatur"
+      },
+      "hot_water_temperature": {
+        "name": "Varmtvandstemperatur"
+      },
+      "water_temperature": {
+        "name": "Vandtemperatur"
+      },
+      "intake_temperature": {
+        "name": "Indløbstemperatur"
+      },
+      "outlet_temperature": {
+        "name": "Udgangstemperatur"
+      },
+      "blf_running_mode": {
+        "name": "Kørende tilstand",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Niveau",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Kølevæskens varme",
+          "air_heat": "Luftvarme",
+          "water_heat": "Vand varme",
+          "air_and_water_heat": "Luft- og vandvarme",
+          "standby": "Standby",
+          "cooldown": "Nedkøling",
+          "priming": "Priming",
+          "cooking": "Madlavning"
+        }
+      },
+      "blf_error": {
+        "name": "Fejl",
+        "state": {
+          "no_fault": "Ingen skyld",
+          "fault": "Fejl",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Kontinuerlig kørsel"
+      },
+      "pump_active": {
+        "name": "Brændstofpumpe"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Gløderør"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Måltemperatur"
       },
-      "heater_offset_number": {
-        "name": "Temperaturforskydning"
-      },
       "tank_capacity": {
         "name": "Tankkapacitet"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturforskydning"
+      },
+      "room_target": {
+        "name": "Målerumtemperatur"
+      },
+      "water_target": {
+        "name": "Mål-vandtemperatur"
+      },
+      "target_coolant_temperature": {
+        "name": "Målcoolanttemperatur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Baggrundsbelysning"
+        "name": "Baggrundsbelysning",
+        "state": {
+          "backlight_off": "Fra"
+        }
       },
       "high_altitude_mode": {
         "name": "Højdestrømsfunktion",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilation",
           "cronus_boost": "Forøg",
           "cronus_eco": "Øko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Forudindstillet vandtemperatur",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Forøg"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Kørselstilstand",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Niveau",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Kølevæskens varme",
+          "air_heat": "Luftvarme",
+          "water_heat": "Vand varme",
+          "air_and_water_heat": "Luft- og vandvarme",
+          "standby": "Standby",
+          "cooldown": "Nedkøling",
+          "priming": "Priming",
+          "cooking": "Madlavning"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Kør forbrænding"
       },
-      "fdik_temperature_mode": {
-        "name": "Vælg temperaturtilstand"
-      },
       "stop_fuel_priming": {
         "name": "Stop brændstofopfyldning"
-      },
-      "fdik_level_down": {
-        "name": "Nedgradering"
-      },
-      "fdik_level_mode": {
-        "name": "Vælg niveauindstilling"
       },
       "start_fuel_priming": {
         "name": "Prime brændstofpumpe"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Opgrader"
+      },
+      "level_down": {
+        "name": "Nedgradering"
+      },
+      "level_mode": {
+        "name": "Vælg niveauindstilling"
+      },
+      "temperature_mode": {
+        "name": "Vælg temperaturtilstand"
+      },
+      "stop": {
+        "name": "Stop"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "Ndizje",
           "running": "Drejtimi",
           "cooldown": "Ftohje",
-          "ventilation": "Ventilim"
+          "ventilation": "Ventilim",
+          "heatgenie_resetting": "Rivendosje",
+          "heatgenie_ignition": "Ndizje",
+          "heatgenie_temperature_control": "Kontrolli i Temperaturës",
+          "heatgenie_manual_control": "Kontroll Manual",
+          "heatgenie_cooldown": "Ftohje",
+          "heatgenie_standby": "Në gatishmëri",
+          "heatgenie_error": "Gabim",
+          "heatgenie_manual_fuel_pump": "Pompa manuale e karburantit",
+          "heatgenie_ventilation": "Ventilim",
+          "heatgenie_start_stop_mode": "Modaliteti Start/Stop"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Temperatura e synuar"
       },
-      "aux_temp": {
-        "name": "Temperatura Ndihmëse"
-      },
       "cronus_air_pressure": {
         "name": "Presioni i ajrit"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frekuenca e pompës"
+      },
+      "cronus_external_temperature": {
+        "name": "Temperatura e jashtme"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Temperatura e ftohësit"
+      },
+      "cronus_max_duration": {
+        "name": "Kohëzgjatja Maksimale e Vrapimit"
+      },
+      "fire_temperature": {
+        "name": "Temperatura e zjarrit"
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura e ujit të nxehtë"
+      },
+      "water_temperature": {
+        "name": "Temperatura e ujit"
+      },
+      "intake_temperature": {
+        "name": "Temperatura e Marrjes"
+      },
+      "outlet_temperature": {
+        "name": "Temperatura e daljes"
+      },
+      "blf_running_mode": {
+        "name": "Gjendja e funksionimit",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Niveli",
+          "ventilation": "Ventilim",
+          "coolant_heat": "Nxehtësia e ftohësit",
+          "air_heat": "Nxehtësi ajri",
+          "water_heat": "Nxehtësi uji",
+          "air_and_water_heat": "Ngrohja me ajër dhe ujë",
+          "standby": "Në gatishmëri",
+          "cooldown": "Ftohje",
+          "priming": "Nxitje",
+          "cooking": "Gatim"
+        }
+      },
+      "blf_error": {
+        "name": "Gabim",
+        "state": {
+          "no_fault": "Pa faj",
+          "fault": "Faj",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Vrapim i vazhdueshëm"
+      },
+      "pump_active": {
+        "name": "Pompa e Karburantit"
+      },
+      "fan_active": {
+        "name": "Adhurues"
+      },
+      "glow_plug_active": {
+        "name": "Bujrumi"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Temperatura e synuar"
       },
-      "heater_offset_number": {
-        "name": "Zhvendosja e Temperaturës"
-      },
       "tank_capacity": {
         "name": "Kapaciteti i tenkut"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Zhvendosja e Temperaturës"
+      },
+      "room_target": {
+        "name": "Temperatura e synuar e dhomës"
+      },
+      "water_target": {
+        "name": "Temperatura e synuar e ujit"
+      },
+      "target_coolant_temperature": {
+        "name": "Temperatura e synuar e ftohësit"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Ndriçim i pasmë"
+        "name": "Ndriçim i pasmë",
+        "state": {
+          "backlight_off": "Fikur"
+        }
       },
       "high_altitude_mode": {
         "name": "Modaliteti i Lartësisë së Madhe",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilim",
           "cronus_boost": "Rritje",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Temperatura e paracaktuar e ujit",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Rritje"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Modaliteti i vrapimit",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Niveli",
+          "ventilation": "Ventilim",
+          "coolant_heat": "Nxehtësia e ftohësit",
+          "air_heat": "Nxehtësi ajri",
+          "water_heat": "Nxehtësi uji",
+          "air_and_water_heat": "Ngrohja me ajër dhe ujë",
+          "standby": "Në gatishmëri",
+          "cooldown": "Ftohje",
+          "priming": "Nxitje",
+          "cooking": "Gatim"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Drejtimi i djegies"
       },
-      "fdik_temperature_mode": {
-        "name": "Zgjidh Modalitetin e Temperaturës"
-      },
       "stop_fuel_priming": {
         "name": "Ndalo Mbushjen e Karburantit"
-      },
-      "fdik_level_down": {
-        "name": "Ul nivelin"
-      },
-      "fdik_level_mode": {
-        "name": "Zgjidh Modalitetin e Nivelit"
       },
       "start_fuel_priming": {
         "name": "Pompa Kryesore e Karburantit"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Ngrihu një nivel"
+      },
+      "level_down": {
+        "name": "Ul nivelin"
+      },
+      "level_mode": {
+        "name": "Zgjidh Modalitetin e Nivelit"
+      },
+      "temperature_mode": {
+        "name": "Zgjidh Modalitetin e Temperaturës"
+      },
+      "stop": {
+        "name": "Ndalo"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "దహనం",
           "running": "పరుగెత్తడం",
           "cooldown": "తణువు తగ్గడం",
-          "ventilation": "వెంటిలేషన్"
+          "ventilation": "వెంటిలేషన్",
+          "heatgenie_resetting": "పునరుద్ధరించడం",
+          "heatgenie_ignition": "దహనం",
+          "heatgenie_temperature_control": "తాపన నియంత్రణ",
+          "heatgenie_manual_control": "మాన్యువల్ నియంత్రణ",
+          "heatgenie_cooldown": "తణువు తగ్గడం",
+          "heatgenie_standby": "బహిరంగంగా తంతూ ఉండడం",
+          "heatgenie_error": "లోపం",
+          "heatgenie_manual_fuel_pump": "మాన్యువల్ ఇంధన పంప్",
+          "heatgenie_ventilation": "వెంటిలేషన్",
+          "heatgenie_start_stop_mode": "ప్రారంభించు/నిరోధించు మోడ్"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "లక్ష్య ఉష్ణోగ్రత"
       },
-      "aux_temp": {
-        "name": "సాయపదార్థ ఉష్ణోగ్రత"
-      },
       "cronus_air_pressure": {
         "name": "గాలి పీడనం"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "పంప్ ఫ్రీక్వెన్సీ"
+      },
+      "cronus_external_temperature": {
+        "name": "బహ్య ఉష్ణోగ్రత"
+      },
+      "cronus_coolant_temperature": {
+        "name": "కూలెంట్ ఉష్ణోగ్రత"
+      },
+      "cronus_max_duration": {
+        "name": "గరిష్ట పరుగుమీద వ్యవధి"
+      },
+      "fire_temperature": {
+        "name": "అగ్ని ఉష్ణోగ్రత"
+      },
+      "hot_water_temperature": {
+        "name": "గరంవేయబడిన నీటి ఉష్ణోగ్రత"
+      },
+      "water_temperature": {
+        "name": "నీటి ఉష్ణోగ్రత"
+      },
+      "intake_temperature": {
+        "name": "ఇంటేక్ ఉష్ణోగ్రత"
+      },
+      "outlet_temperature": {
+        "name": "అవుట్‌లెట్ ఉష్ణోగ్రత"
+      },
+      "blf_running_mode": {
+        "name": "పరుగుబెట్టి ఉన్న స్థితి",
+        "state": {
+          "temperature": "తాపన స్థాయిని",
+          "level": "స్థాయి",
+          "ventilation": "వెంటిలేషన్",
+          "coolant_heat": "కూలెంట్ వేడి",
+          "air_heat": "గాలి వేడి",
+          "water_heat": "నీటి ఉష్ణత",
+          "air_and_water_heat": "గాలి మరియు నీటి వేడి",
+          "standby": "బహిరంగంగా తంతూ ఉండడం",
+          "cooldown": "తణువు తగ్గడం",
+          "priming": "ప్రైమింగ్",
+          "cooking": "వంట"
+        }
+      },
+      "blf_error": {
+        "name": "లోపం",
+        "state": {
+          "no_fault": "పొరపాటు లేదు",
+          "fault": "దోషం",
+          "alarm": "అలారం"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "అవ్యవధాన పరిమాణం"
+      },
+      "pump_active": {
+        "name": "ఇంధన పంప్"
+      },
+      "fan_active": {
+        "name": "ఫ్యాన్"
+      },
+      "glow_plug_active": {
+        "name": "గ్లో ప్లగ్"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "లక్ష్య ఉష్ణోగ్రత"
       },
-      "heater_offset_number": {
-        "name": "తాపన తేడా"
-      },
       "tank_capacity": {
         "name": "ట్యాంక్ సామర్థ్యం"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "తాపన తేడా"
+      },
+      "room_target": {
+        "name": "లక్ష్య గదీ ఉష్ణోగ్రత"
+      },
+      "water_target": {
+        "name": "లక్ష్య జల ఉష్ణోగ్రత"
+      },
+      "target_coolant_temperature": {
+        "name": "లక్ష్య కూలాంట్ ఉష్ణోగ్రత"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35లీ",
           "tank_40l": "40ల",
           "tank_45l": "45ఎల్",
-          "tank_50l": "50ల్"
+          "tank_50l": "50ల్",
+          "tank_4l": "4ఎల్",
+          "tank_7l": "7ఎల్",
+          "tank_9l": "9ఎల్"
         }
       },
       "backlight_select": {
-        "name": "బాక్‌లైట్"
+        "name": "బాక్‌లైట్",
+        "state": {
+          "backlight_off": "ఆఫ్"
+        }
       },
       "high_altitude_mode": {
         "name": "ఎత్తైన ఎత్తు మోడ్",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "వెంటిలేషన్",
           "cronus_boost": "బూస్ట్",
           "cronus_eco": "ఎకో"
+        }
+      },
+      "blf_water_preset": {
+        "name": "నీటి ఉష్ణోగ్రత ముందస్తుగా సెట్ చేయబడింది",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °సి",
+          "boost": "బూస్ట్"
+        }
+      },
+      "blf_running_mode": {
+        "name": "పరుగుబెట్టు మోడ్",
+        "state": {
+          "temperature": "తాపన స్థాయిని",
+          "level": "స్థాయి",
+          "ventilation": "వెంటిలేషన్",
+          "coolant_heat": "కూలెంట్ వేడి",
+          "air_heat": "గాలి వేడి",
+          "water_heat": "నీటి ఉష్ణత",
+          "air_and_water_heat": "గాలి మరియు నీటి వేడి",
+          "standby": "బహిరంగంగా తంతూ ఉండడం",
+          "cooldown": "తణువు తగ్గడం",
+          "priming": "ప్రైమింగ్",
+          "cooking": "వంట"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "దహనం ఆగమనం"
       },
-      "fdik_temperature_mode": {
-        "name": "తాపమానం మోడ్‌ను ఎంచుకోండి"
-      },
       "stop_fuel_priming": {
         "name": "ఇంధన ప్రైమింగ్ ఆపు"
-      },
-      "fdik_level_down": {
-        "name": "స్థాయి తగ్గించు"
-      },
-      "fdik_level_mode": {
-        "name": "స్థాయి మోడ్ ని ఎంచుకోండి"
       },
       "start_fuel_priming": {
         "name": "ప్రైమ్ ఇంధన పంప్"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "స్థాయిని మెరుగుపరచు"
+      },
+      "level_down": {
+        "name": "స్థాయి తగ్గించు"
+      },
+      "level_mode": {
+        "name": "స్థాయి మోడ్ ని ఎంచుకోండి"
+      },
+      "temperature_mode": {
+        "name": "తాపమానం మోడ్‌ను ఎంచుకోండి"
+      },
+      "stop": {
+        "name": "ఆపు"
       }
     }
   },

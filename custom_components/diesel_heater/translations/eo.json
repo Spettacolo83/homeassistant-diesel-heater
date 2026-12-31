@@ -4,7 +4,7 @@
       "message": "Neniu kongrua hejtilo trovita por aparato: {device_id}"
     },
     "command_failed": {
-      "message": "Malsukcesis sendi komandon al hejtilo {adreso}: {eraro}"
+      "message": "Malsukcesis sendi komandon al hejtilo {address}: {error}"
     },
     "heater_target_required": {
       "message": "Specifu device_id kiam pli ol unu hejtilo estas agordita ({count} hejtiloj trovitaj)"
@@ -22,7 +22,7 @@
       "message": "Nevalida tempigilo komenca tempo {time}. Uzu 24-horan HH:MM."
     },
     "timer_set_failed": {
-      "message": "Malsukcesis agordi la tempigilon ĉe hejtilo {adreso}: {eraro}"
+      "message": "Malsukcesis agordi la tempigilon ĉe hejtilo {address}: {error}"
     }
   },
   "config": {
@@ -239,7 +239,17 @@
           "ignition": "Ekbruligo",
           "running": "Kurante",
           "cooldown": "Malvarmigo",
-          "ventilation": "Ventolado"
+          "ventilation": "Ventolado",
+          "heatgenie_resetting": "Restarigi",
+          "heatgenie_ignition": "Ekbruligo",
+          "heatgenie_temperature_control": "Kontrolo de Temperaturo",
+          "heatgenie_manual_control": "Mana Kontrolo",
+          "heatgenie_cooldown": "Malvarmigo",
+          "heatgenie_standby": "Antaŭd",
+          "heatgenie_error": "Eraro",
+          "heatgenie_manual_fuel_pump": "Mana Fuelpumpilo",
+          "heatgenie_ventilation": "Ventolado",
+          "heatgenie_start_stop_mode": "Komencu/Haltigi Reĝimon"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Cela Temperaturo"
       },
-      "aux_temp": {
-        "name": "Helpa Temperaturo"
-      },
       "cronus_air_pressure": {
         "name": "Aera Premo"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpila Ofteco"
+      },
+      "cronus_external_temperature": {
+        "name": "Ekstera Temperaturo"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Fridiga Temperaturo"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimuma Kura Daŭro"
+      },
+      "fire_temperature": {
+        "name": "Fajra Temperaturo"
+      },
+      "hot_water_temperature": {
+        "name": "Temperaturo de Varma Akvo"
+      },
+      "water_temperature": {
+        "name": "Akva Temperaturo"
+      },
+      "intake_temperature": {
+        "name": "Enprena Temperaturo"
+      },
+      "outlet_temperature": {
+        "name": "Elira Temperaturo"
+      },
+      "blf_running_mode": {
+        "name": "Kuranta stato",
+        "state": {
+          "temperature": "Temperaturo",
+          "level": "Nivelo",
+          "ventilation": "Ventolado",
+          "coolant_heat": "Fridiga varmo",
+          "air_heat": "Aera varmo",
+          "water_heat": "Akva varmo",
+          "air_and_water_heat": "Aero kaj akvo varmigas",
+          "standby": "Antaŭd",
+          "cooldown": "Malvarmigo",
+          "priming": "Priming",
+          "cooking": "Kuirado"
+        }
+      },
+      "blf_error": {
+        "name": "Eraro",
+        "state": {
+          "no_fault": "Neniu kulpo",
+          "fault": "Kulpo",
+          "alarm": "Alarmo"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Daŭra Kuro"
+      },
+      "pump_active": {
+        "name": "Karburaĵa Pumpilo"
+      },
+      "fan_active": {
+        "name": "Fano"
+      },
+      "glow_plug_active": {
+        "name": "Ardŝtopilo"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Cela Temperaturo"
       },
-      "heater_offset_number": {
-        "name": "Temperaturo Offset"
-      },
       "tank_capacity": {
         "name": "Tanka Kapacito"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturo Offset"
+      },
+      "room_target": {
+        "name": "Cela ĉambra temperaturo"
+      },
+      "water_target": {
+        "name": "Celita akvotemperaturo"
+      },
+      "target_coolant_temperature": {
+        "name": "Celo de malvarmiga temperaturo"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Kontraŭlumo"
+        "name": "Kontraŭlumo",
+        "state": {
+          "backlight_off": "Malŝaltita"
+        }
       },
       "high_altitude_mode": {
         "name": "Alta Altituda Reĝimo",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventolado",
           "cronus_boost": "Akcelo",
           "cronus_eco": "Eco:"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Akva temperaturo antaŭfiksita",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Akcelo"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Kuranta reĝimo",
+        "state": {
+          "temperature": "Temperaturo",
+          "level": "Nivelo",
+          "ventilation": "Ventolado",
+          "coolant_heat": "Fridiga varmo",
+          "air_heat": "Aera varmo",
+          "water_heat": "Akva varmo",
+          "air_and_water_heat": "Aero kaj akvo varmigas",
+          "standby": "Antaŭd",
+          "cooldown": "Malvarmigo",
+          "priming": "Priming",
+          "cooking": "Kuirado"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Kuru Burn-off"
       },
-      "fdik_temperature_mode": {
-        "name": "Elektu Temperaturreĝimon"
-      },
       "stop_fuel_priming": {
         "name": "Ĉesu Fuel Priming"
-      },
-      "fdik_level_down": {
-        "name": "Nivelo Malsupren"
-      },
-      "fdik_level_mode": {
-        "name": "Elektu Nivelan Reĝimon"
       },
       "start_fuel_priming": {
         "name": "Ĉefa Fuelpumpilo"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Nivelo Supre"
+      },
+      "level_down": {
+        "name": "Nivelo Malsupren"
+      },
+      "level_mode": {
+        "name": "Elektu Nivelan Reĝimon"
+      },
+      "temperature_mode": {
+        "name": "Elektu Temperaturreĝimon"
+      },
+      "stop": {
+        "name": "Haltu"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "Зажигание",
           "running": "Бег",
           "cooldown": "Время восстановления",
-          "ventilation": "Вентиляция"
+          "ventilation": "Вентиляция",
+          "heatgenie_resetting": "Сброс",
+          "heatgenie_ignition": "Зажигание",
+          "heatgenie_temperature_control": "Контроль температуры",
+          "heatgenie_manual_control": "Ручное управление",
+          "heatgenie_cooldown": "Время восстановления",
+          "heatgenie_standby": "В режиме ожидания",
+          "heatgenie_error": "Ошибка",
+          "heatgenie_manual_fuel_pump": "Ручной топливный насос",
+          "heatgenie_ventilation": "Вентиляция",
+          "heatgenie_start_stop_mode": "Режим старт/стоп"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Целевая температура"
       },
-      "aux_temp": {
-        "name": "Вспомогательная температура"
-      },
       "cronus_air_pressure": {
         "name": "Атмосферное давление"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Частота насоса"
+      },
+      "cronus_external_temperature": {
+        "name": "Внешняя температура"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Температура охлаждающей жидкости"
+      },
+      "cronus_max_duration": {
+        "name": "Максимальная продолжительность запуска"
+      },
+      "fire_temperature": {
+        "name": "Температура огня"
+      },
+      "hot_water_temperature": {
+        "name": "Температура горячей воды"
+      },
+      "water_temperature": {
+        "name": "Температура воды"
+      },
+      "intake_temperature": {
+        "name": "Температура всасываемого воздуха"
+      },
+      "outlet_temperature": {
+        "name": "Температура на выходе"
+      },
+      "blf_running_mode": {
+        "name": "Рабочее состояние",
+        "state": {
+          "temperature": "Температура",
+          "level": "Уровень",
+          "ventilation": "Вентиляция",
+          "coolant_heat": "Тепло охлаждающей жидкости",
+          "air_heat": "Воздушное тепло",
+          "water_heat": "Нагрев воды",
+          "air_and_water_heat": "Воздушное и водяное тепло",
+          "standby": "В режиме ожидания",
+          "cooldown": "Время восстановления",
+          "priming": "Подготовка",
+          "cooking": "Приготовление еды"
+        }
+      },
+      "blf_error": {
+        "name": "Ошибка",
+        "state": {
+          "no_fault": "Без вины",
+          "fault": "Вина",
+          "alarm": "Будильник"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Непрерывная работа"
+      },
+      "pump_active": {
+        "name": "Топливный насос"
+      },
+      "fan_active": {
+        "name": "Вентилятор"
+      },
+      "glow_plug_active": {
+        "name": "Свеча накаливания"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Целевая температура"
       },
-      "heater_offset_number": {
-        "name": "Коррекция температуры"
-      },
       "tank_capacity": {
         "name": "Вместимость бака"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Коррекция температуры"
+      },
+      "room_target": {
+        "name": "Целевая температура в комнате"
+      },
+      "water_target": {
+        "name": "Целевая температура воды"
+      },
+      "target_coolant_temperature": {
+        "name": "Целевая температура охлаждающей жидкости"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35л",
           "tank_40l": "40 л",
           "tank_45l": "45 л",
-          "tank_50l": "50Л"
+          "tank_50l": "50Л",
+          "tank_4l": "4л",
+          "tank_7l": "7л",
+          "tank_9l": "9л"
         }
       },
       "backlight_select": {
-        "name": "Подсветка"
+        "name": "Подсветка",
+        "state": {
+          "backlight_off": "Выкл"
+        }
       },
       "high_altitude_mode": {
         "name": "Режим высокой высоты",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Вентиляция",
           "cronus_boost": "Усилить",
           "cronus_eco": "Эко"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Предустановленная температура воды",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Усилить"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Режим работы",
+        "state": {
+          "temperature": "Температура",
+          "level": "Уровень",
+          "ventilation": "Вентиляция",
+          "coolant_heat": "Тепло охлаждающей жидкости",
+          "air_heat": "Воздушное тепло",
+          "water_heat": "Нагрев воды",
+          "air_and_water_heat": "Воздушное и водяное тепло",
+          "standby": "В режиме ожидания",
+          "cooldown": "Время восстановления",
+          "priming": "Подготовка",
+          "cooking": "Приготовление еды"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Запустить сжигание"
       },
-      "fdik_temperature_mode": {
-        "name": "Выберите режим температуры"
-      },
       "stop_fuel_priming": {
         "name": "Прекратить прокачку топлива"
-      },
-      "fdik_level_down": {
-        "name": "Понизить уровень"
-      },
-      "fdik_level_mode": {
-        "name": "Выбрать режим уровня"
       },
       "start_fuel_priming": {
         "name": "Основной топливный насос"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Повышение уровня"
+      },
+      "level_down": {
+        "name": "Понизить уровень"
+      },
+      "level_mode": {
+        "name": "Выбрать режим уровня"
+      },
+      "temperature_mode": {
+        "name": "Выберите режим температуры"
+      },
+      "stop": {
+        "name": "Стоп"
       }
     }
   },

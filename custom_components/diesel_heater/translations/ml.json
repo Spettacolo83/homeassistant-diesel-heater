@@ -239,7 +239,17 @@
           "ignition": "ഇഗ്നിഷൻ",
           "running": "ഓടുന്നത്",
           "cooldown": "കൂള്ഡൗൺ",
-          "ventilation": "വാതിലേറ്റലിനം"
+          "ventilation": "വാതിലേറ്റലിനം",
+          "heatgenie_resetting": "പുനഃസജ്ജീകരിക്കൽ",
+          "heatgenie_ignition": "ഇഗ്നിഷൻ",
+          "heatgenie_temperature_control": "താപനില നിയന്ത്രണം",
+          "heatgenie_manual_control": "മാനുവല്‍ നിയന്ത്രണം",
+          "heatgenie_cooldown": "കൂള്ഡൗൺ",
+          "heatgenie_standby": "സദ്യാസ്ഥിതിയിൽ",
+          "heatgenie_error": "പിഴവ്",
+          "heatgenie_manual_fuel_pump": "മാനുവല്‍ ഇന്ധന പമ്പ്",
+          "heatgenie_ventilation": "വാതിലേറ്റലിനം",
+          "heatgenie_start_stop_mode": "ആരംഭിക്കുക/നിര്‍ത്തുക മോഡ്"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "ലക്ഷ്യ താപനില"
       },
-      "aux_temp": {
-        "name": "സഹായക താപനില"
-      },
       "cronus_air_pressure": {
         "name": "വാതകമർദ്ദം"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "പമ്പ് ആവൃത്തി"
+      },
+      "cronus_external_temperature": {
+        "name": "ബാഹ്യ താപനില"
+      },
+      "cronus_coolant_temperature": {
+        "name": "കൂളന്റിന്റെ താപനില"
+      },
+      "cronus_max_duration": {
+        "name": "പരമാവധി ഓട്ടകാലം"
+      },
+      "fire_temperature": {
+        "name": "അഗ്നിയുടെ താപനില"
+      },
+      "hot_water_temperature": {
+        "name": "ചൂടുള്ള വെള്ളത്തിന്റെ താപനില"
+      },
+      "water_temperature": {
+        "name": "ജല താപനില"
+      },
+      "intake_temperature": {
+        "name": "ഇൻടേക്ക് താപനില"
+      },
+      "outlet_temperature": {
+        "name": "ഔട്ട്ലെറ്റ് താപനില"
+      },
+      "blf_running_mode": {
+        "name": "ചലനാവസ്ഥ",
+        "state": {
+          "temperature": "താപനില",
+          "level": "നില",
+          "ventilation": "വാതിലേറ്റലിനം",
+          "coolant_heat": "കൂളന്റിന്റെ ചൂട്",
+          "air_heat": "വാതക താപം",
+          "water_heat": "ജല ചൂട്",
+          "air_and_water_heat": "വായു കത്താനും വെള്ളം ചൂടാകാനും",
+          "standby": "സദ്യാസ്ഥിതിയിൽ",
+          "cooldown": "കൂള്ഡൗൺ",
+          "priming": "പ്രൈമിങ്ങ്",
+          "cooking": "ചൂടാക്കുക"
+        }
+      },
+      "blf_error": {
+        "name": "പിഴവ്",
+        "state": {
+          "no_fault": "പിഴവില്ല",
+          "fault": "ദോഷം",
+          "alarm": "അലാറം"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "നിരന്തര ഓട്ടം"
+      },
+      "pump_active": {
+        "name": "ഇന്ധന പമ്പ്"
+      },
+      "fan_active": {
+        "name": "ചൂടുപിടിപ്പിക്കാനുള്ള പമ്പ്"
+      },
+      "glow_plug_active": {
+        "name": "ഗ്ലോ പ്ലഗ്"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "ലക്ഷ്യ താപനില"
       },
-      "heater_offset_number": {
-        "name": "താപനില മാറ്റം"
-      },
       "tank_capacity": {
         "name": "ടാങ്ക് ശേഷി"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "താപനില മാറ്റം"
+      },
+      "room_target": {
+        "name": "ലക്ഷ്യമിട്ടിരുന്ന മുറിയുടെ താപനില"
+      },
+      "water_target": {
+        "name": "ലക്ഷ്യമിട്ട വെള്ളത്തിന്റെ താപനില"
+      },
+      "target_coolant_temperature": {
+        "name": "ടാർഗെറ്റ് കൂളന്റ് താപനില"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35എൽ",
           "tank_40l": "40ലิตร",
           "tank_45l": "45എൽ",
-          "tank_50l": "50ലിറ്റർ"
+          "tank_50l": "50ലിറ്റർ",
+          "tank_4l": "4ല",
+          "tank_7l": "7ല",
+          "tank_9l": "9ല"
         }
       },
       "backlight_select": {
-        "name": "ബാക്ക്‌ലൈറ്റ്"
+        "name": "ബാക്ക്‌ലൈറ്റ്",
+        "state": {
+          "backlight_off": "ഓഫ്"
+        }
       },
       "high_altitude_mode": {
         "name": "ഉയരം കൂടിയ മോഡ്",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "വാതിലേറ്റലിനം",
           "cronus_boost": "വളർത്തുക",
           "cronus_eco": "പരിസ്ഥിതി"
+        }
+      },
+      "blf_water_preset": {
+        "name": "ജലത്തിന്റെ താപനില മുമ്പ് പരിധിയടുത്തത്",
+        "state": {
+          "preset_40c": "40 ഡിഗ്രി സെൽഷ്യസ്",
+          "preset_60c": "60 °സി",
+          "boost": "വളർത്തുക"
+        }
+      },
+      "blf_running_mode": {
+        "name": "ഓടുന്ന രീതി",
+        "state": {
+          "temperature": "താപനില",
+          "level": "നില",
+          "ventilation": "വാതിലേറ്റലിനം",
+          "coolant_heat": "കൂളന്റിന്റെ ചൂട്",
+          "air_heat": "വാതക താപം",
+          "water_heat": "ജല ചൂട്",
+          "air_and_water_heat": "വായു കത്താനും വെള്ളം ചൂടാകാനും",
+          "standby": "സദ്യാസ്ഥിതിയിൽ",
+          "cooldown": "കൂള്ഡൗൺ",
+          "priming": "പ്രൈമിങ്ങ്",
+          "cooking": "ചൂടാക്കുക"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "റൺ ബേൺ ഓഫ്"
       },
-      "fdik_temperature_mode": {
-        "name": "താപനില മോഡ് തിരഞ്ഞെടുക്കൂ"
-      },
       "stop_fuel_priming": {
         "name": "ഇന്ധന പ്രൈമിംഗ് நிறുത്തുക"
-      },
-      "fdik_level_down": {
-        "name": "നില താഴ്ത്തുക"
-      },
-      "fdik_level_mode": {
-        "name": "ലെവൽ മോഡ് തിരഞ്ഞെടുക്കൂ"
       },
       "start_fuel_priming": {
         "name": "പ്രൈം ഇന്ധന പമ്പ്"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "നില മാറ്റുക"
+      },
+      "level_down": {
+        "name": "നില താഴ്ത്തുക"
+      },
+      "level_mode": {
+        "name": "ലെവൽ മോഡ് തിരഞ്ഞെടുക്കൂ"
+      },
+      "temperature_mode": {
+        "name": "താപനില മോഡ് തിരഞ്ഞെടുക്കൂ"
+      },
+      "stop": {
+        "name": "നിര്‍ത്തുക"
       }
     }
   },

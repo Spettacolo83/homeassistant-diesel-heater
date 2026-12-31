@@ -239,7 +239,17 @@
           "ignition": "Vžig",
           "running": "Tek",
           "cooldown": "Ohlajanje",
-          "ventilation": "Prezračevanje"
+          "ventilation": "Prezračevanje",
+          "heatgenie_resetting": "Ponastavljanje",
+          "heatgenie_ignition": "Vžig",
+          "heatgenie_temperature_control": "Nadzor temperature",
+          "heatgenie_manual_control": "Ročno upravljanje",
+          "heatgenie_cooldown": "Ohlajanje",
+          "heatgenie_standby": "Pripravljenost",
+          "heatgenie_error": "Napaka",
+          "heatgenie_manual_fuel_pump": "Ročna črpalka za gorivo",
+          "heatgenie_ventilation": "Prezračevanje",
+          "heatgenie_start_stop_mode": "Način za zagon/ustavitev"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Ciljna temperatura"
       },
-      "aux_temp": {
-        "name": "Pomožna temperatura"
-      },
       "cronus_air_pressure": {
         "name": "Zračni tlak"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frekvenca črpalke"
+      },
+      "cronus_external_temperature": {
+        "name": "Zunanja temperatura"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Temperatura hladilne tekočine"
+      },
+      "cronus_max_duration": {
+        "name": "Največja dolžina teka"
+      },
+      "fire_temperature": {
+        "name": "Temperatura ognja"
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura vroče vode"
+      },
+      "water_temperature": {
+        "name": "Temperatura vode"
+      },
+      "intake_temperature": {
+        "name": "Vstopna temperatura"
+      },
+      "outlet_temperature": {
+        "name": "Izhodna temperatura"
+      },
+      "blf_running_mode": {
+        "name": "Tečeče stanje",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Raven",
+          "ventilation": "Prezračevanje",
+          "coolant_heat": "Toplota hladilne tekočine",
+          "air_heat": "Toplota zraka",
+          "water_heat": "Toplota vode",
+          "air_and_water_heat": "Toplota zraka in vode",
+          "standby": "Pripravljenost",
+          "cooldown": "Ohlajanje",
+          "priming": "Priprava",
+          "cooking": "Kuhanje"
+        }
+      },
+      "blf_error": {
+        "name": "Napaka",
+        "state": {
+          "no_fault": "Brez krivde",
+          "fault": "Napaka",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Neprekinjeno delovanje"
+      },
+      "pump_active": {
+        "name": "Bencinska črpalka"
+      },
+      "fan_active": {
+        "name": "Oboževalec"
+      },
+      "glow_plug_active": {
+        "name": "Svečica za segrevanje"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Ciljna temperatura"
       },
-      "heater_offset_number": {
-        "name": "Temperaturni odmik"
-      },
       "tank_capacity": {
         "name": "Prostornina rezervoarja"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturni odmik"
+      },
+      "room_target": {
+        "name": "Ciljna sobna temperatura"
+      },
+      "water_target": {
+        "name": "Ciljna temperatura vode"
+      },
+      "target_coolant_temperature": {
+        "name": "Ciljna temperatura hladilne tekočine"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Osvetlitev ozadja"
+        "name": "Osvetlitev ozadja",
+        "state": {
+          "backlight_off": "Izklopljeno"
+        }
       },
       "high_altitude_mode": {
         "name": "Način velike višine",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Prezračevanje",
           "cronus_boost": "Okrepiti",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Prednastavljena temperatura vode",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Okrepiti"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Način delovanja",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Raven",
+          "ventilation": "Prezračevanje",
+          "coolant_heat": "Toplota hladilne tekočine",
+          "air_heat": "Toplota zraka",
+          "water_heat": "Toplota vode",
+          "air_and_water_heat": "Toplota zraka in vode",
+          "standby": "Pripravljenost",
+          "cooldown": "Ohlajanje",
+          "priming": "Priprava",
+          "cooking": "Kuhanje"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Zaženi sežig"
       },
-      "fdik_temperature_mode": {
-        "name": "Izberite temperaturni način"
-      },
       "stop_fuel_priming": {
         "name": "Ustavi predčrpavanje goriva"
-      },
-      "fdik_level_down": {
-        "name": "Znižaj raven"
-      },
-      "fdik_level_mode": {
-        "name": "Izberite način stopnje"
       },
       "start_fuel_priming": {
         "name": "Črpalka za osnovno gorivo"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Nadgradi se"
+      },
+      "level_down": {
+        "name": "Znižaj raven"
+      },
+      "level_mode": {
+        "name": "Izberite način stopnje"
+      },
+      "temperature_mode": {
+        "name": "Izberite temperaturni način"
+      },
+      "stop": {
+        "name": "Ustavi"
       }
     }
   },

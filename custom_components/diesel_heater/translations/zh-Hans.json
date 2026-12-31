@@ -239,7 +239,17 @@
           "ignition": "点火",
           "running": "跑步",
           "cooldown": "冷却",
-          "ventilation": "通风"
+          "ventilation": "通风",
+          "heatgenie_resetting": "重置中",
+          "heatgenie_ignition": "点火",
+          "heatgenie_temperature_control": "温度控制",
+          "heatgenie_manual_control": "手动控制",
+          "heatgenie_cooldown": "冷却",
+          "heatgenie_standby": "待命",
+          "heatgenie_error": "错误",
+          "heatgenie_manual_fuel_pump": "手动燃油泵",
+          "heatgenie_ventilation": "通风",
+          "heatgenie_start_stop_mode": "启动/停止模式"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "目标温度"
       },
-      "aux_temp": {
-        "name": "辅助温度"
-      },
       "cronus_air_pressure": {
         "name": "气压"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "泵频率"
+      },
+      "cronus_external_temperature": {
+        "name": "外部温度"
+      },
+      "cronus_coolant_temperature": {
+        "name": "冷却液温度"
+      },
+      "cronus_max_duration": {
+        "name": "最大运行时长"
+      },
+      "fire_temperature": {
+        "name": "火温"
+      },
+      "hot_water_temperature": {
+        "name": "热水温度"
+      },
+      "water_temperature": {
+        "name": "水温"
+      },
+      "intake_temperature": {
+        "name": "进口温度"
+      },
+      "outlet_temperature": {
+        "name": "出口温度"
+      },
+      "blf_running_mode": {
+        "name": "运行状态",
+        "state": {
+          "temperature": "温度",
+          "level": "等级",
+          "ventilation": "通风",
+          "coolant_heat": "冷却液热量",
+          "air_heat": "空气热",
+          "water_heat": "水热",
+          "air_and_water_heat": "空气和水热",
+          "standby": "待命",
+          "cooldown": "冷却",
+          "priming": "启动",
+          "cooking": "烹饪"
+        }
+      },
+      "blf_error": {
+        "name": "错误",
+        "state": {
+          "no_fault": "无过错",
+          "fault": "故障",
+          "alarm": "警报"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "连续运行"
+      },
+      "pump_active": {
+        "name": "燃油泵"
+      },
+      "fan_active": {
+        "name": "风扇"
+      },
+      "glow_plug_active": {
+        "name": "发热塞"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "目标温度"
       },
-      "heater_offset_number": {
-        "name": "温度偏移"
-      },
       "tank_capacity": {
         "name": "油箱容量"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "温度偏移"
+      },
+      "room_target": {
+        "name": "目标室温"
+      },
+      "water_target": {
+        "name": "目标水温"
+      },
+      "target_coolant_temperature": {
+        "name": "目标冷却液温度"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35升",
           "tank_40l": "40升",
           "tank_45l": "45升",
-          "tank_50l": "50升"
+          "tank_50l": "50升",
+          "tank_4l": "4升",
+          "tank_7l": "7升",
+          "tank_9l": "9升"
         }
       },
       "backlight_select": {
-        "name": "背光"
+        "name": "背光",
+        "state": {
+          "backlight_off": "关闭"
+        }
       },
       "high_altitude_mode": {
         "name": "高海拔模式",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "通风",
           "cronus_boost": "提升",
           "cronus_eco": "生态"
+        }
+      },
+      "blf_water_preset": {
+        "name": "水温预设",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "提升"
+        }
+      },
+      "blf_running_mode": {
+        "name": "运行模式",
+        "state": {
+          "temperature": "温度",
+          "level": "等级",
+          "ventilation": "通风",
+          "coolant_heat": "冷却液热量",
+          "air_heat": "空气热",
+          "water_heat": "水热",
+          "air_and_water_heat": "空气和水热",
+          "standby": "待命",
+          "cooldown": "冷却",
+          "priming": "启动",
+          "cooking": "烹饪"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "跑步燃脂"
       },
-      "fdik_temperature_mode": {
-        "name": "选择温度模式"
-      },
       "stop_fuel_priming": {
         "name": "停止燃油预泵"
-      },
-      "fdik_level_down": {
-        "name": "降低等级"
-      },
-      "fdik_level_mode": {
-        "name": "选择等级模式"
       },
       "start_fuel_priming": {
         "name": "启动燃油泵"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "升级"
+      },
+      "level_down": {
+        "name": "降低等级"
+      },
+      "level_mode": {
+        "name": "选择等级模式"
+      },
+      "temperature_mode": {
+        "name": "选择温度模式"
+      },
+      "stop": {
+        "name": "停"
       }
     }
   },

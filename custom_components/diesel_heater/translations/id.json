@@ -239,7 +239,17 @@
           "ignition": "Pengapian",
           "running": "Berlari",
           "cooldown": "Pendinginan",
-          "ventilation": "Ventilasi"
+          "ventilation": "Ventilasi",
+          "heatgenie_resetting": "Mengatur ulang",
+          "heatgenie_ignition": "Pengapian",
+          "heatgenie_temperature_control": "Kontrol Suhu",
+          "heatgenie_manual_control": "Kontrol Manual",
+          "heatgenie_cooldown": "Pendinginan",
+          "heatgenie_standby": "Siaga",
+          "heatgenie_error": "Kesalahan",
+          "heatgenie_manual_fuel_pump": "Pompa Bahan Bakar Manual",
+          "heatgenie_ventilation": "Ventilasi",
+          "heatgenie_start_stop_mode": "Mode Mulai/Berhenti"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Suhu Target"
       },
-      "aux_temp": {
-        "name": "Suhu Bantuan"
-      },
       "cronus_air_pressure": {
         "name": "Tekanan Udara"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frekuensi Pompa"
+      },
+      "cronus_external_temperature": {
+        "name": "Suhu Eksternal"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Suhu Pendingin"
+      },
+      "cronus_max_duration": {
+        "name": "Durasi Lari Maksimum"
+      },
+      "fire_temperature": {
+        "name": "Suhu Api"
+      },
+      "hot_water_temperature": {
+        "name": "Suhu Air Panas"
+      },
+      "water_temperature": {
+        "name": "Suhu Air"
+      },
+      "intake_temperature": {
+        "name": "Suhu Masuk"
+      },
+      "outlet_temperature": {
+        "name": "Suhu Outlet"
+      },
+      "blf_running_mode": {
+        "name": "Keadaan berjalan",
+        "state": {
+          "temperature": "Suhu",
+          "level": "Level",
+          "ventilation": "Ventilasi",
+          "coolant_heat": "Panas pendingin",
+          "air_heat": "Panas udara",
+          "water_heat": "Pemanasan air",
+          "air_and_water_heat": "Pemanas udara dan air",
+          "standby": "Siaga",
+          "cooldown": "Pendinginan",
+          "priming": "Pemicu",
+          "cooking": "Memasak"
+        }
+      },
+      "blf_error": {
+        "name": "Kesalahan",
+        "state": {
+          "no_fault": "Tanpa kesalahan",
+          "fault": "Kesalahan",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Jalankan Terus"
+      },
+      "pump_active": {
+        "name": "Pompa Bahan Bakar"
+      },
+      "fan_active": {
+        "name": "Kipas"
+      },
+      "glow_plug_active": {
+        "name": "Busi Pemanas"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Suhu Target"
       },
-      "heater_offset_number": {
-        "name": "Offset Suhu"
-      },
       "tank_capacity": {
         "name": "Kapasitas Tangki"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Offset Suhu"
+      },
+      "room_target": {
+        "name": "Suhu ruangan target"
+      },
+      "water_target": {
+        "name": "Suhu air yang ditargetkan"
+      },
+      "target_coolant_temperature": {
+        "name": "Suhu pendingin target"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Lampu latar"
+        "name": "Lampu latar",
+        "state": {
+          "backlight_off": "Mati"
+        }
       },
       "high_altitude_mode": {
         "name": "Mode Ketinggian Tinggi",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilasi",
           "cronus_boost": "Dorongan",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Suhu air yang telah ditetapkan",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Dorongan"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Mode berjalan",
+        "state": {
+          "temperature": "Suhu",
+          "level": "Level",
+          "ventilation": "Ventilasi",
+          "coolant_heat": "Panas pendingin",
+          "air_heat": "Panas udara",
+          "water_heat": "Pemanasan air",
+          "air_and_water_heat": "Pemanas udara dan air",
+          "standby": "Siaga",
+          "cooldown": "Pendinginan",
+          "priming": "Pemicu",
+          "cooking": "Memasak"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Jalankan Pembakaran"
       },
-      "fdik_temperature_mode": {
-        "name": "Pilih Mode Suhu"
-      },
       "stop_fuel_priming": {
         "name": "Berhenti Memompa Bahan Bakar"
-      },
-      "fdik_level_down": {
-        "name": "Turun Level"
-      },
-      "fdik_level_mode": {
-        "name": "Pilih Mode Level"
       },
       "start_fuel_priming": {
         "name": "Pompa Bahan Bakar Primer"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Naik Level"
+      },
+      "level_down": {
+        "name": "Turun Level"
+      },
+      "level_mode": {
+        "name": "Pilih Mode Level"
+      },
+      "temperature_mode": {
+        "name": "Pilih Mode Suhu"
+      },
+      "stop": {
+        "name": "Berhenti"
       }
     }
   },

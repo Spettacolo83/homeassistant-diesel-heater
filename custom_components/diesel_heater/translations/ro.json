@@ -239,7 +239,17 @@
           "ignition": "Aprindere",
           "running": "Alergând",
           "cooldown": "Răcire",
-          "ventilation": "Ventilație"
+          "ventilation": "Ventilație",
+          "heatgenie_resetting": "Resetare",
+          "heatgenie_ignition": "Aprindere",
+          "heatgenie_temperature_control": "Controlul temperaturii",
+          "heatgenie_manual_control": "Control manual",
+          "heatgenie_cooldown": "Răcire",
+          "heatgenie_standby": "În așteptare",
+          "heatgenie_error": "Eroare",
+          "heatgenie_manual_fuel_pump": "Pompa de combustibil manuală",
+          "heatgenie_ventilation": "Ventilație",
+          "heatgenie_start_stop_mode": "Mod Pornire/Oprire"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Temperatura țintă"
       },
-      "aux_temp": {
-        "name": "Temperatură auxiliară"
-      },
       "cronus_air_pressure": {
         "name": "Presiunea aerului"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frecvența pompei"
+      },
+      "cronus_external_temperature": {
+        "name": "Temperatura exterioară"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Temperatura lichidului de răcire"
+      },
+      "cronus_max_duration": {
+        "name": "Durata maximă de rulare"
+      },
+      "fire_temperature": {
+        "name": "Temperatura focului"
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura apei fierbinți"
+      },
+      "water_temperature": {
+        "name": "Temperatura apei"
+      },
+      "intake_temperature": {
+        "name": "Temperatura de admisie"
+      },
+      "outlet_temperature": {
+        "name": "Temperatura de ieșire"
+      },
+      "blf_running_mode": {
+        "name": "Stare de rulare",
+        "state": {
+          "temperature": "Temperatură",
+          "level": "Nivel",
+          "ventilation": "Ventilație",
+          "coolant_heat": "Căldură a lichidului de răcire",
+          "air_heat": "Căldură aeriană",
+          "water_heat": "Căldură apă",
+          "air_and_water_heat": "Căldură de aer și apă",
+          "standby": "În așteptare",
+          "cooldown": "Răcire",
+          "priming": "Pregătire",
+          "cooking": "Gătit"
+        }
+      },
+      "blf_error": {
+        "name": "Eroare",
+        "state": {
+          "no_fault": "Fără vină",
+          "fault": "Vină",
+          "alarm": "Alarmă"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Funcționare continuă"
+      },
+      "pump_active": {
+        "name": "Pompa de combustibil"
+      },
+      "fan_active": {
+        "name": "Ventilator"
+      },
+      "glow_plug_active": {
+        "name": "Bujie de încălzire"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Temperatura țintă"
       },
-      "heater_offset_number": {
-        "name": "Compensație de temperatură"
-      },
       "tank_capacity": {
         "name": "Capacitatea rezervorului"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Compensație de temperatură"
+      },
+      "room_target": {
+        "name": "Temperatura țintă a camerei"
+      },
+      "water_target": {
+        "name": "Temperatura țintă a apei"
+      },
+      "target_coolant_temperature": {
+        "name": "Temperatura țintă a lichidului de răcire"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Iluminare de fundal"
+        "name": "Iluminare de fundal",
+        "state": {
+          "backlight_off": "Oprit"
+        }
       },
       "high_altitude_mode": {
         "name": "Mod de altitudine mare",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilație",
           "cronus_boost": "Impuls",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Temperatura apei presetată",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Impuls"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Mod de rulare",
+        "state": {
+          "temperature": "Temperatură",
+          "level": "Nivel",
+          "ventilation": "Ventilație",
+          "coolant_heat": "Căldură a lichidului de răcire",
+          "air_heat": "Căldură aeriană",
+          "water_heat": "Căldură apă",
+          "air_and_water_heat": "Căldură de aer și apă",
+          "standby": "În așteptare",
+          "cooldown": "Răcire",
+          "priming": "Pregătire",
+          "cooking": "Gătit"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Curățare prin ardere"
       },
-      "fdik_temperature_mode": {
-        "name": "Selectați modul de temperatură"
-      },
       "stop_fuel_priming": {
         "name": "Opriți aprinderea combustibilului"
-      },
-      "fdik_level_down": {
-        "name": "Scadere de nivel"
-      },
-      "fdik_level_mode": {
-        "name": "Selectați modul nivel"
       },
       "start_fuel_priming": {
         "name": "Pompa de combustibil principală"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Crește nivelul"
+      },
+      "level_down": {
+        "name": "Scadere de nivel"
+      },
+      "level_mode": {
+        "name": "Selectați modul nivel"
+      },
+      "temperature_mode": {
+        "name": "Selectați modul de temperatură"
+      },
+      "stop": {
+        "name": "Oprire"
       }
     }
   },

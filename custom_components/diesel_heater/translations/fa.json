@@ -239,7 +239,17 @@
           "ignition": "احتراق",
           "running": "دویدن",
           "cooldown": "زمان خنک شدن",
-          "ventilation": "تهویه"
+          "ventilation": "تهویه",
+          "heatgenie_resetting": "بازنشانی",
+          "heatgenie_ignition": "احتراق",
+          "heatgenie_temperature_control": "کنترل دما",
+          "heatgenie_manual_control": "کنترل دستی",
+          "heatgenie_cooldown": "زمان خنک شدن",
+          "heatgenie_standby": "آماده باش",
+          "heatgenie_error": "خطا",
+          "heatgenie_manual_fuel_pump": "پمپ سوخت دستی",
+          "heatgenie_ventilation": "تهویه",
+          "heatgenie_start_stop_mode": "حالت شروع/توقف"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "دمای هدف"
       },
-      "aux_temp": {
-        "name": "دمای کمکی"
-      },
       "cronus_air_pressure": {
         "name": "فشار هوا"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "فرکانس پمپ"
+      },
+      "cronus_external_temperature": {
+        "name": "دمای خارجی"
+      },
+      "cronus_coolant_temperature": {
+        "name": "دمای مایع خنک‌کننده"
+      },
+      "cronus_max_duration": {
+        "name": "حداکثر مدت اجرا"
+      },
+      "fire_temperature": {
+        "name": "دمای آتش"
+      },
+      "hot_water_temperature": {
+        "name": "دمای آب گرم"
+      },
+      "water_temperature": {
+        "name": "دمای آب"
+      },
+      "intake_temperature": {
+        "name": "دمای ورودی"
+      },
+      "outlet_temperature": {
+        "name": "دمای خروجی"
+      },
+      "blf_running_mode": {
+        "name": "وضعیت در حال اجرا",
+        "state": {
+          "temperature": "دما",
+          "level": "سطح",
+          "ventilation": "تهویه",
+          "coolant_heat": "حرارت خنک‌کننده",
+          "air_heat": "گرمای هوا",
+          "water_heat": "گرمای آب",
+          "air_and_water_heat": "گرمایش هوا و آب",
+          "standby": "آماده باش",
+          "cooldown": "زمان خنک شدن",
+          "priming": "آماده‌سازی",
+          "cooking": "پخت و پز"
+        }
+      },
+      "blf_error": {
+        "name": "خطا",
+        "state": {
+          "no_fault": "بدون تقصیر",
+          "fault": "خطا",
+          "alarm": "هشدار"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "اجرای مداوم"
+      },
+      "pump_active": {
+        "name": "پمپ سوخت"
+      },
+      "fan_active": {
+        "name": "پنکه"
+      },
+      "glow_plug_active": {
+        "name": "شمعک گرم‌کننده"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "دمای هدف"
       },
-      "heater_offset_number": {
-        "name": "افست دما"
-      },
       "tank_capacity": {
         "name": "ظرفیت تانک"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "افست دما"
+      },
+      "room_target": {
+        "name": "دمای هدف اتاق"
+      },
+      "water_target": {
+        "name": "دمای هدف آب"
+      },
+      "target_coolant_temperature": {
+        "name": "دمای هدف خنک‌کننده"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "۳۵ لیتر",
           "tank_40l": "۴۰ لیتر",
           "tank_45l": "۴۵لیتر",
-          "tank_50l": "۵۰ لیتر"
+          "tank_50l": "۵۰ لیتر",
+          "tank_4l": "۴ لیتر",
+          "tank_7l": "۷ لیتر",
+          "tank_9l": "۹ لیتر"
         }
       },
       "backlight_select": {
-        "name": "نور پس‌زمینه"
+        "name": "نور پس‌زمینه",
+        "state": {
+          "backlight_off": "خاموش"
+        }
       },
       "high_altitude_mode": {
         "name": "حالت ارتفاع بالا",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "تهویه",
           "cronus_boost": "تقویت",
           "cronus_eco": "اکو"
+        }
+      },
+      "blf_water_preset": {
+        "name": "دمای آب پیش‌تنظیم شده",
+        "state": {
+          "preset_40c": "۴۰ درجه سانتی‌گراد",
+          "preset_60c": "۶۰ درجه سانتی‌گراد",
+          "boost": "تقویت"
+        }
+      },
+      "blf_running_mode": {
+        "name": "حالت اجرا",
+        "state": {
+          "temperature": "دما",
+          "level": "سطح",
+          "ventilation": "تهویه",
+          "coolant_heat": "حرارت خنک‌کننده",
+          "air_heat": "گرمای هوا",
+          "water_heat": "گرمای آب",
+          "air_and_water_heat": "گرمایش هوا و آب",
+          "standby": "آماده باش",
+          "cooldown": "زمان خنک شدن",
+          "priming": "آماده‌سازی",
+          "cooking": "پخت و پز"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "اجرای سوختن"
       },
-      "fdik_temperature_mode": {
-        "name": "حالت دما را انتخاب کنید"
-      },
       "stop_fuel_priming": {
         "name": "توقف آماده‌سازی سوخت"
-      },
-      "fdik_level_down": {
-        "name": "پایین آمدن سطح"
-      },
-      "fdik_level_mode": {
-        "name": "انتخاب حالت سطح"
       },
       "start_fuel_priming": {
         "name": "پمپ سوخت اولیه"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "ارتقا یافتن"
+      },
+      "level_down": {
+        "name": "پایین آمدن سطح"
+      },
+      "level_mode": {
+        "name": "انتخاب حالت سطح"
+      },
+      "temperature_mode": {
+        "name": "حالت دما را انتخاب کنید"
+      },
+      "stop": {
+        "name": "توقف"
       }
     }
   },

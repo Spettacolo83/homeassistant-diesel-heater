@@ -239,7 +239,17 @@
           "ignition": "Süüte",
           "running": "Jooksmine",
           "cooldown": "Jahutusaeg",
-          "ventilation": "Ventilatsioon"
+          "ventilation": "Ventilatsioon",
+          "heatgenie_resetting": "Lähtestamine",
+          "heatgenie_ignition": "Süüte",
+          "heatgenie_temperature_control": "Temperatuuri kontroll",
+          "heatgenie_manual_control": "Käsitsi juhtimine",
+          "heatgenie_cooldown": "Jahutusaeg",
+          "heatgenie_standby": "Valmisolek",
+          "heatgenie_error": "Viga",
+          "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
+          "heatgenie_ventilation": "Ventilatsioon",
+          "heatgenie_start_stop_mode": "Käivita/Peata režiim"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Sihttemperatuur"
       },
-      "aux_temp": {
-        "name": "Abi temperatuur"
-      },
       "cronus_air_pressure": {
         "name": "Õhurõhk"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumba sagedus"
+      },
+      "cronus_external_temperature": {
+        "name": "Väline temperatuur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Jahutusvedeliku temperatuur"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimaalne jooksu kestus"
+      },
+      "fire_temperature": {
+        "name": "Tule temperatuur"
+      },
+      "hot_water_temperature": {
+        "name": "Kuuma vee temperatuur"
+      },
+      "water_temperature": {
+        "name": "Veetemperatuur"
+      },
+      "intake_temperature": {
+        "name": "Sissevõtu temperatuur"
+      },
+      "outlet_temperature": {
+        "name": "Väljalaske temperatuuri"
+      },
+      "blf_running_mode": {
+        "name": "Jooksev seisund",
+        "state": {
+          "temperature": "Temperatuur",
+          "level": "Tase",
+          "ventilation": "Ventilatsioon",
+          "coolant_heat": "Jahutusvedeliku kuumus",
+          "air_heat": "Õkuumus",
+          "water_heat": "Vee soojus",
+          "air_and_water_heat": "Õhu- ja veesoojendus",
+          "standby": "Valmisolek",
+          "cooldown": "Jahutusaeg",
+          "priming": "Eelhäälestus",
+          "cooking": "Kokkamine"
+        }
+      },
+      "blf_error": {
+        "name": "Viga",
+        "state": {
+          "no_fault": "Süütu",
+          "fault": "Süü",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Jätkuv jooks"
+      },
+      "pump_active": {
+        "name": "Kütusepump"
+      },
+      "fan_active": {
+        "name": "Fänn"
+      },
+      "glow_plug_active": {
+        "name": "Küüdeplokk"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Sihttemperatuur"
       },
-      "heater_offset_number": {
-        "name": "Temperatuuri nihe"
-      },
       "tank_capacity": {
         "name": "Paagi maht"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperatuuri nihe"
+      },
+      "room_target": {
+        "name": "Sihttoatemperatuur"
+      },
+      "water_target": {
+        "name": "Sihtveetemperatuur"
+      },
+      "target_coolant_temperature": {
+        "name": "Sihtjahutusvedeliku temperatuur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Taustvalgus"
+        "name": "Taustvalgus",
+        "state": {
+          "backlight_off": "Väljas"
+        }
       },
       "high_altitude_mode": {
         "name": "Suurkõrguse režiim",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilatsioon",
           "cronus_boost": "Suurendama",
           "cronus_eco": "Öko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Veetemperatuuri eelhäälestus",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Suurendama"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Jooksurežiim",
+        "state": {
+          "temperature": "Temperatuur",
+          "level": "Tase",
+          "ventilation": "Ventilatsioon",
+          "coolant_heat": "Jahutusvedeliku kuumus",
+          "air_heat": "Õkuumus",
+          "water_heat": "Vee soojus",
+          "air_and_water_heat": "Õhu- ja veesoojendus",
+          "standby": "Valmisolek",
+          "cooldown": "Jahutusaeg",
+          "priming": "Eelhäälestus",
+          "cooking": "Kokkamine"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Käivita põlemine"
       },
-      "fdik_temperature_mode": {
-        "name": "Vali temperatüüri režiim"
-      },
       "stop_fuel_priming": {
         "name": "Peata kütuse eelkäivitamine"
-      },
-      "fdik_level_down": {
-        "name": "Tasemelt alla"
-      },
-      "fdik_level_mode": {
-        "name": "Vali taseme režiim"
       },
       "start_fuel_priming": {
         "name": "Esmane kütusepump"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Tõuse tasemele"
+      },
+      "level_down": {
+        "name": "Tasemelt alla"
+      },
+      "level_mode": {
+        "name": "Vali taseme režiim"
+      },
+      "temperature_mode": {
+        "name": "Vali temperatüüri režiim"
+      },
+      "stop": {
+        "name": "Peatu"
       }
     }
   },

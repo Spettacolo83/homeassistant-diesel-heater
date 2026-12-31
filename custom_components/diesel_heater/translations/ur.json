@@ -239,7 +239,17 @@
           "ignition": "انجن اسٹارٹ کرنا",
           "running": "دوڑنا",
           "cooldown": "ٹھنڈا ہونا",
-          "ventilation": "ہوا کی آمد و رفت"
+          "ventilation": "ہوا کی آمد و رفت",
+          "heatgenie_resetting": "ری سیٹ کر رہا ہے",
+          "heatgenie_ignition": "انجن اسٹارٹ کرنا",
+          "heatgenie_temperature_control": "درجہ حرارت کنٹرول",
+          "heatgenie_manual_control": "دستی کنٹرول",
+          "heatgenie_cooldown": "ٹھنڈا ہونا",
+          "heatgenie_standby": "تیار رہیں",
+          "heatgenie_error": "خرابی",
+          "heatgenie_manual_fuel_pump": "دستی فیول پمپ",
+          "heatgenie_ventilation": "ہوا کی آمد و رفت",
+          "heatgenie_start_stop_mode": "شروع/روک موڈ"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "ہدف درجہ حرارت"
       },
-      "aux_temp": {
-        "name": "ضمنی درجہ حرارت"
-      },
       "cronus_air_pressure": {
         "name": "فضائی دباؤ"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "پمپ کی فریکوئنسی"
+      },
+      "cronus_external_temperature": {
+        "name": "بیرونی درجہ حرارت"
+      },
+      "cronus_coolant_temperature": {
+        "name": "کولنٹ کا درجہ حرارت"
+      },
+      "cronus_max_duration": {
+        "name": "زیادہ سے زیادہ رن کی مدت"
+      },
+      "fire_temperature": {
+        "name": "آگ کا درجہ حرارت"
+      },
+      "hot_water_temperature": {
+        "name": "گرم پانی کا درجہ حرارت"
+      },
+      "water_temperature": {
+        "name": "پانی کا درجہ حرارت"
+      },
+      "intake_temperature": {
+        "name": "انٹیک درجہ حرارت"
+      },
+      "outlet_temperature": {
+        "name": "آؤٹ لیٹ درجہ حرارت"
+      },
+      "blf_running_mode": {
+        "name": "چلتی ہوئی حالت",
+        "state": {
+          "temperature": "درجہ حرارت",
+          "level": "سطح",
+          "ventilation": "ہوا کی آمد و رفت",
+          "coolant_heat": "کولنٹ کی حرارت",
+          "air_heat": "ہوا کی حرارت",
+          "water_heat": "پانی گرم کریں",
+          "air_and_water_heat": "ہوا اور پانی کی حرارت",
+          "standby": "تیار رہیں",
+          "cooldown": "ٹھنڈا ہونا",
+          "priming": "پرائم کرنا",
+          "cooking": "کھانا پکانا"
+        }
+      },
+      "blf_error": {
+        "name": "خرابی",
+        "state": {
+          "no_fault": "کوئی غلطی نہیں",
+          "fault": "خرابی",
+          "alarm": "الارم"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "مسلسل دوڑ"
+      },
+      "pump_active": {
+        "name": "ایندھن پمپ"
+      },
+      "fan_active": {
+        "name": "پنکھا"
+      },
+      "glow_plug_active": {
+        "name": "گلو پلگ"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "ہدف درجہ حرارت"
       },
-      "heater_offset_number": {
-        "name": "درجہ حرارت کا فرق"
-      },
       "tank_capacity": {
         "name": "ٹینک کی گنجائش"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "درجہ حرارت کا فرق"
+      },
+      "room_target": {
+        "name": "ہدف کمرے کا درجہ حرارت"
+      },
+      "water_target": {
+        "name": "ہدف پانی کا درجہ حرارت"
+      },
+      "target_coolant_temperature": {
+        "name": "ہدف کولنٹ درجہ حرارت"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35 لیٹر",
           "tank_40l": "40 لیٹر",
           "tank_45l": "45 لیٹر",
-          "tank_50l": "50 لیٹر"
+          "tank_50l": "50 لیٹر",
+          "tank_4l": "4 لیٹر",
+          "tank_7l": "7 لیٹر",
+          "tank_9l": "9 لیٹر"
         }
       },
       "backlight_select": {
-        "name": "پس منظر روشنی"
+        "name": "پس منظر روشنی",
+        "state": {
+          "backlight_off": "بند"
+        }
       },
       "high_altitude_mode": {
         "name": "اعلیٰ بلندی کا موڈ",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "ہوا کی آمد و رفت",
           "cronus_boost": "بڑھانا",
           "cronus_eco": "ماحول دوست"
+        }
+      },
+      "blf_water_preset": {
+        "name": "پانی کا درجہ حرارت پہلے سے طے شدہ",
+        "state": {
+          "preset_40c": "۴۰ °سی",
+          "preset_60c": "60 °C",
+          "boost": "بڑھانا"
+        }
+      },
+      "blf_running_mode": {
+        "name": "دوڑنے کا طریقہ",
+        "state": {
+          "temperature": "درجہ حرارت",
+          "level": "سطح",
+          "ventilation": "ہوا کی آمد و رفت",
+          "coolant_heat": "کولنٹ کی حرارت",
+          "air_heat": "ہوا کی حرارت",
+          "water_heat": "پانی گرم کریں",
+          "air_and_water_heat": "ہوا اور پانی کی حرارت",
+          "standby": "تیار رہیں",
+          "cooldown": "ٹھنڈا ہونا",
+          "priming": "پرائم کرنا",
+          "cooking": "کھانا پکانا"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "دوڑ جلانا"
       },
-      "fdik_temperature_mode": {
-        "name": "درجہ حرارت کا موڈ منتخب کریں"
-      },
       "stop_fuel_priming": {
         "name": "ایندھن کی ترسیل بند کریں"
-      },
-      "fdik_level_down": {
-        "name": "سطح کم کریں"
-      },
-      "fdik_level_mode": {
-        "name": "سطح کا طریقہ منتخب کریں"
       },
       "start_fuel_priming": {
         "name": "پرائم فیول پمپ"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "سطح بڑھائیں"
+      },
+      "level_down": {
+        "name": "سطح کم کریں"
+      },
+      "level_mode": {
+        "name": "سطح کا طریقہ منتخب کریں"
+      },
+      "temperature_mode": {
+        "name": "درجہ حرارت کا موڈ منتخب کریں"
+      },
+      "stop": {
+        "name": "رک جاؤ"
       }
     }
   },

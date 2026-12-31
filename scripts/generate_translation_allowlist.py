@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Build translation_identical_terms.json from en-identical leaves per locale."""
+"""Build translation_identical_terms.json from en-identical leaves per locale.
+
+Buckets are translation file stems (nb, zh-Hans, ...), matching what
+tests/test_translation_completion.py looks up. Run from anywhere:
+
+    python3 scripts/generate_translation_allowlist.py
+"""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[1] / "homeassistant-diesel-heater-i18n"
-if not REPO.is_dir():
-    REPO = Path("/root/codex-work/homeassistant-diesel-heater-i18n")
+REPO = Path(__file__).resolve().parents[1]
 TRANS = REPO / "custom_components/diesel_heater/translations"
 OUT = REPO / "tests/fixtures/translation_identical_terms.json"
-ALIASES = {"nb": "no", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW"}
 
 
 def flat(d: dict, p: str = "") -> dict[str, str]:
@@ -40,14 +43,10 @@ def main() -> None:
                     "reason": "Loanword/brand retained in machine translation",
                 }
         if exemptions:
-            bucket = ALIASES.get(code, code)
-            allowlist.setdefault(bucket, {}).update(exemptions)
+            allowlist[code] = exemptions
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(allowlist, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    canonical_ok = set(allowlist) <= {
-        p.stem for p in TRANS.glob("*.json") if p.stem != "en" and p.stem not in ALIASES
-    }
-    print(f"wrote {OUT} ({len(allowlist)} locale buckets, canonical_ok={canonical_ok})")
+    print(f"wrote {OUT} ({len(allowlist)} locale buckets)")
 
 
 if __name__ == "__main__":

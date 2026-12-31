@@ -12,7 +12,6 @@ class ConnectionSourceSensor(CoordinatorEntity, SensorEntity):
     """Retain the last confirmed transport while polling releases its link."""
 
     _attr_has_entity_name = True
-    _attr_name = "Bluetooth connection source"
     _attr_translation_key = "bluetooth_connection_source"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:bluetooth-connect"

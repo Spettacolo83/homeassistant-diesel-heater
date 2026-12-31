@@ -239,7 +239,17 @@
           "ignition": "Igeldura",
           "running": "Korrika eginez",
           "cooldown": "Berotze ondorena",
-          "ventilation": "Birmoldaketa"
+          "ventilation": "Birmoldaketa",
+          "heatgenie_resetting": "Berrezartzen",
+          "heatgenie_ignition": "Igeldura",
+          "heatgenie_temperature_control": "Tenperatura Kontrola",
+          "heatgenie_manual_control": "Eskuzko Kontrola",
+          "heatgenie_cooldown": "Berotze ondorena",
+          "heatgenie_standby": "Itxaron",
+          "heatgenie_error": "Errorea",
+          "heatgenie_manual_fuel_pump": "Eskuzko erregai-pompa",
+          "heatgenie_ventilation": "Birmoldaketa",
+          "heatgenie_start_stop_mode": "Hasi/Gelditu Modua"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Helburu Tenperatura"
       },
-      "aux_temp": {
-        "name": "Laguntza-tenperatura"
-      },
       "cronus_air_pressure": {
         "name": "Aire Presioa"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Ponparen maiztasuna"
+      },
+      "cronus_external_temperature": {
+        "name": "Kanpoko Tenperatura"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Hoztagailuaren tenperatura"
+      },
+      "cronus_max_duration": {
+        "name": "Iragarkiaren iraupen maximoa"
+      },
+      "fire_temperature": {
+        "name": "Sute-tenperatura"
+      },
+      "hot_water_temperature": {
+        "name": "Ur beroaren tenperatura"
+      },
+      "water_temperature": {
+        "name": "Uraren tenperatura"
+      },
+      "intake_temperature": {
+        "name": "Sarrerako Tenperatura"
+      },
+      "outlet_temperature": {
+        "name": "Irteerako Tenperatura"
+      },
+      "blf_running_mode": {
+        "name": "Martxan dagoen egoera",
+        "state": {
+          "temperature": "Tenperatura",
+          "level": "Maila",
+          "ventilation": "Birmoldaketa",
+          "coolant_heat": "Hoztagailuaren beroa",
+          "air_heat": "Aire beroa",
+          "water_heat": "Uraren beroa",
+          "air_and_water_heat": "Aire eta ur berogailua",
+          "standby": "Itxaron",
+          "cooldown": "Berotze ondorena",
+          "priming": "Priming",
+          "cooking": "Sukaldaritza"
+        }
+      },
+      "blf_error": {
+        "name": "Errorea",
+        "state": {
+          "no_fault": "Ez da inoren errua",
+          "fault": "Akatsa",
+          "alarm": "Alarma"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Etengabeko korrika"
+      },
+      "pump_active": {
+        "name": "Erregai-pompa"
+      },
+      "fan_active": {
+        "name": "Bomboi"
+      },
+      "glow_plug_active": {
+        "name": "Berotze pizgailua"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Helburu Tenperatura"
       },
-      "heater_offset_number": {
-        "name": "Tenperatura Desbiderapena"
-      },
       "tank_capacity": {
         "name": "Ontziaren edukiera"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Tenperatura Desbiderapena"
+      },
+      "room_target": {
+        "name": "Helburu gela-tenperatura"
+      },
+      "water_target": {
+        "name": "Helburu uraren tenperatura"
+      },
+      "target_coolant_temperature": {
+        "name": "Helburu hozten duen tenperatura"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Atzeargiko argia"
+        "name": "Atzeargiko argia",
+        "state": {
+          "backlight_off": "Itzalita"
+        }
       },
       "high_altitude_mode": {
         "name": "Goi-altuerako modua",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Birmoldaketa",
           "cronus_boost": "Bultzatu",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Uraren tenperatura aurrez ezarrita",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Bultzatu"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Korrika modua",
+        "state": {
+          "temperature": "Tenperatura",
+          "level": "Maila",
+          "ventilation": "Birmoldaketa",
+          "coolant_heat": "Hoztagailuaren beroa",
+          "air_heat": "Aire beroa",
+          "water_heat": "Uraren beroa",
+          "air_and_water_heat": "Aire eta ur berogailua",
+          "standby": "Itxaron",
+          "cooldown": "Berotze ondorena",
+          "priming": "Priming",
+          "cooking": "Sukaldaritza"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Korrika Kendu"
       },
-      "fdik_temperature_mode": {
-        "name": "Hautatu Tenperatura Modua"
-      },
       "stop_fuel_priming": {
         "name": "Gelditu erregaien priming-a"
-      },
-      "fdik_level_down": {
-        "name": "Maila Jeitsi"
-      },
-      "fdik_level_mode": {
-        "name": "Hautatu Maila Modua"
       },
       "start_fuel_priming": {
         "name": "Bono Fuel Ponpa"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Maila igo"
+      },
+      "level_down": {
+        "name": "Maila Jeitsi"
+      },
+      "level_mode": {
+        "name": "Hautatu Maila Modua"
+      },
+      "temperature_mode": {
+        "name": "Hautatu Tenperatura Modua"
+      },
+      "stop": {
+        "name": "Gelditu"
       }
     }
   },

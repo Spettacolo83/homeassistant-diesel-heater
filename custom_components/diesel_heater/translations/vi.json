@@ -239,7 +239,17 @@
           "ignition": "Sự đánh lửa",
           "running": "Chạy",
           "cooldown": "Thời gian hồi chiêu",
-          "ventilation": "Thông gió"
+          "ventilation": "Thông gió",
+          "heatgenie_resetting": "Đang đặt lại",
+          "heatgenie_ignition": "Sự đánh lửa",
+          "heatgenie_temperature_control": "Kiểm soát nhiệt độ",
+          "heatgenie_manual_control": "Điều khiển thủ công",
+          "heatgenie_cooldown": "Thời gian hồi chiêu",
+          "heatgenie_standby": "Chờ",
+          "heatgenie_error": "Lỗi",
+          "heatgenie_manual_fuel_pump": "Bơm nhiên liệu bằng tay",
+          "heatgenie_ventilation": "Thông gió",
+          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Nhiệt độ mục tiêu"
       },
-      "aux_temp": {
-        "name": "Nhiệt độ phụ trợ"
-      },
       "cronus_air_pressure": {
         "name": "Áp suất không khí"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Tần số bơm"
+      },
+      "cronus_external_temperature": {
+        "name": "Nhiệt độ bên ngoài"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Nhiệt độ làm mát"
+      },
+      "cronus_max_duration": {
+        "name": "Thời lượng Chạy Tối đa"
+      },
+      "fire_temperature": {
+        "name": "Nhiệt độ lửa"
+      },
+      "hot_water_temperature": {
+        "name": "Nhiệt độ nước nóng"
+      },
+      "water_temperature": {
+        "name": "Nhiệt độ nước"
+      },
+      "intake_temperature": {
+        "name": "Nhiệt độ đầu vào"
+      },
+      "outlet_temperature": {
+        "name": "Nhiệt độ đầu ra"
+      },
+      "blf_running_mode": {
+        "name": "Trạng thái đang chạy",
+        "state": {
+          "temperature": "Nhiệt độ",
+          "level": "Cấp độ",
+          "ventilation": "Thông gió",
+          "coolant_heat": "Nhiệt độ làm mát",
+          "air_heat": "Nhiệt không khí",
+          "water_heat": "Nhiệt nước",
+          "air_and_water_heat": "Nhiệt khí và nước",
+          "standby": "Chờ",
+          "cooldown": "Thời gian hồi chiêu",
+          "priming": "Kích hoạt",
+          "cooking": "Nấu ăn"
+        }
+      },
+      "blf_error": {
+        "name": "Lỗi",
+        "state": {
+          "no_fault": "Không có lỗi",
+          "fault": "Lỗi",
+          "alarm": "Báo động"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Chạy liên tục"
+      },
+      "pump_active": {
+        "name": "Bơm nhiên liệu"
+      },
+      "fan_active": {
+        "name": "Người hâm mộ"
+      },
+      "glow_plug_active": {
+        "name": "Bugi sấy"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Nhiệt độ mục tiêu"
       },
-      "heater_offset_number": {
-        "name": "Bù nhiệt độ"
-      },
       "tank_capacity": {
         "name": "Dung tích bồn chứa"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Bù nhiệt độ"
+      },
+      "room_target": {
+        "name": "Nhiệt độ phòng mục tiêu"
+      },
+      "water_target": {
+        "name": "Nhiệt độ nước mục tiêu"
+      },
+      "target_coolant_temperature": {
+        "name": "Nhiệt độ làm mát mục tiêu"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Đèn nền"
+        "name": "Đèn nền",
+        "state": {
+          "backlight_off": "Tắt"
+        }
       },
       "high_altitude_mode": {
         "name": "Chế độ Độ cao Cao",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Thông gió",
           "cronus_boost": "Tăng cường",
           "cronus_eco": "Sinh thái"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Nhiệt độ nước đặt sẵn",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Tăng cường"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Chế độ chạy",
+        "state": {
+          "temperature": "Nhiệt độ",
+          "level": "Cấp độ",
+          "ventilation": "Thông gió",
+          "coolant_heat": "Nhiệt độ làm mát",
+          "air_heat": "Nhiệt không khí",
+          "water_heat": "Nhiệt nước",
+          "air_and_water_heat": "Nhiệt khí và nước",
+          "standby": "Chờ",
+          "cooldown": "Thời gian hồi chiêu",
+          "priming": "Kích hoạt",
+          "cooking": "Nấu ăn"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Chạy đốt cháy"
       },
-      "fdik_temperature_mode": {
-        "name": "Chọn Chế Độ Nhiệt Độ"
-      },
       "stop_fuel_priming": {
         "name": "Dừng mồi nhiên liệu"
-      },
-      "fdik_level_down": {
-        "name": "Giảm cấp"
-      },
-      "fdik_level_mode": {
-        "name": "Chọn Chế Độ Cấp Độ"
       },
       "start_fuel_priming": {
         "name": "Bơm nhiên liệu mồi"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Thăng cấp"
+      },
+      "level_down": {
+        "name": "Giảm cấp"
+      },
+      "level_mode": {
+        "name": "Chọn Chế Độ Cấp Độ"
+      },
+      "temperature_mode": {
+        "name": "Chọn Chế Độ Nhiệt Độ"
+      },
+      "stop": {
+        "name": "Dừng lại"
       }
     }
   },

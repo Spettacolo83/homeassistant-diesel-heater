@@ -8,6 +8,10 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_5l": {
       "text": "5L",
       "reason": "Loanword/brand retained in machine translation"
@@ -48,6 +52,26 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -57,9 +81,21 @@
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
       "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
     }
   },
   "bs": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
       "reason": "Loanword/brand retained in machine translation"
@@ -104,6 +140,26 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -120,6 +176,10 @@
     },
     "entity.sensor.mxr_protocol.name": {
       "text": "Protocol",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_error": {
+      "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.state.heatgenie_error": {
@@ -140,6 +200,10 @@
     },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.name": {
+      "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
@@ -182,12 +246,32 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -208,8 +292,28 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -266,8 +370,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -293,6 +417,14 @@
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_step.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
@@ -328,8 +460,28 @@
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
@@ -384,6 +536,18 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
@@ -392,8 +556,32 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.switch.timer.name": {
       "text": "Timer",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -432,6 +620,18 @@
     },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.level": {
+      "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
@@ -486,8 +686,36 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.level": {
+      "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
@@ -500,6 +728,16 @@
     },
     "services.recover_bluetooth.fields.adapter.name": {
       "text": "Adapter",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "el": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -962,6 +1200,46 @@
     },
     "entity.sensor.running_step.state.ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_resetting": {
+      "text": "Resetting",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_ignition": {
+      "text": "Ignition",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_temperature_control": {
+      "text": "Temperature Control",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_manual_control": {
+      "text": "Manual Control",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_cooldown": {
+      "text": "Cooldown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_error": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_manual_fuel_pump": {
+      "text": "Manual Fuel Pump",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_start_stop_mode": {
+      "text": "Start/Stop Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.name": {
@@ -1684,10 +1962,6 @@
       "text": "Target Temperature",
       "reason": "Loanword/brand retained in machine translation"
     },
-    "entity.sensor.aux_temp.name": {
-      "text": "Auxiliary Temperature",
-      "reason": "Loanword/brand retained in machine translation"
-    },
     "entity.sensor.cronus_air_pressure.name": {
       "text": "Air Pressure",
       "reason": "Loanword/brand retained in machine translation"
@@ -1698,6 +1972,102 @@
     },
     "entity.sensor.pump_frequency.name": {
       "text": "Pump Frequency",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.cronus_external_temperature.name": {
+      "text": "External Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.cronus_coolant_temperature.name": {
+      "text": "Coolant Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.cronus_max_duration.name": {
+      "text": "Maximum Run Duration",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.fire_temperature.name": {
+      "text": "Fire Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.hot_water_temperature.name": {
+      "text": "Hot Water Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.water_temperature.name": {
+      "text": "Water Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.intake_temperature.name": {
+      "text": "Intake Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.outlet_temperature.name": {
+      "text": "Outlet Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.name": {
+      "text": "Running state",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.temperature": {
+      "text": "Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.level": {
+      "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.coolant_heat": {
+      "text": "Coolant heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.air_heat": {
+      "text": "Air heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.water_heat": {
+      "text": "Water heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.air_and_water_heat": {
+      "text": "Air and water heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.cooldown": {
+      "text": "Cooldown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.cooking": {
+      "text": "Cooking",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.name": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.no_fault": {
+      "text": "No fault",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.fault": {
+      "text": "Fault",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.active.name": {
@@ -1732,6 +2102,18 @@
       "text": "Continuous Run",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.binary_sensor.pump_active.name": {
+      "text": "Fuel Pump",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.glow_plug_active.name": {
+      "text": "Glow Plug",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.climate.climate.name": {
       "text": "Heater",
       "reason": "Loanword/brand retained in machine translation"
@@ -1746,10 +2128,6 @@
     },
     "entity.number.target_temp.name": {
       "text": "Target Temperature",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.number.heater_offset_number.name": {
-      "text": "Temperature Offset",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.number.tank_capacity.name": {
@@ -1774,6 +2152,18 @@
     },
     "entity.number.heater_offset.name": {
       "text": "Temperature Offset",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.number.room_target.name": {
+      "text": "Target room temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.number.water_target.name": {
+      "text": "Target water temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.number.target_coolant_temperature.name": {
+      "text": "Target coolant temperature",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.name": {
@@ -1944,8 +2334,24 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.backlight_select.name": {
       "text": "Backlight",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.backlight_select.state.backlight_off": {
+      "text": "Off",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.high_altitude_mode.name": {
@@ -1982,6 +2388,70 @@
     },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.name": {
+      "text": "Water temperature preset",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.boost": {
+      "text": "Boost",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.name": {
+      "text": "Running mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.temperature": {
+      "text": "Temperature",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.level": {
+      "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.coolant_heat": {
+      "text": "Coolant heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.air_heat": {
+      "text": "Air heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.water_heat": {
+      "text": "Water heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.air_and_water_heat": {
+      "text": "Air and water heat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.cooldown": {
+      "text": "Cooldown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.cooking": {
+      "text": "Cooking",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.power.name": {
@@ -2028,28 +2498,32 @@
       "text": "Run Burn-off",
       "reason": "Loanword/brand retained in machine translation"
     },
-    "entity.button.fdik_temperature_mode.name": {
-      "text": "Select Temperature Mode",
-      "reason": "Loanword/brand retained in machine translation"
-    },
     "entity.button.stop_fuel_priming.name": {
       "text": "Stop Fuel Priming",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.button.fdik_level_down.name": {
-      "text": "Level Down",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.button.fdik_level_mode.name": {
-      "text": "Select Level Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.button.start_fuel_priming.name": {
       "text": "Prime Fuel Pump",
       "reason": "Loanword/brand retained in machine translation"
     },
-    "entity.button.fdik_level_up.name": {
+    "entity.button.level_up.name": {
       "text": "Level Up",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.level_down.name": {
+      "text": "Level Down",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.level_mode.name": {
+      "text": "Select Level Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.temperature_mode.name": {
+      "text": "Select Temperature Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.name": {
@@ -2126,6 +2600,10 @@
     }
   },
   "eo": {
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_5l": {
       "text": "5L",
       "reason": "Loanword/brand retained in machine translation"
@@ -2164,6 +2642,30 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -2172,6 +2674,10 @@
       "text": "Air Top Evo 55 Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.heatgenie_error": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.off": {
       "text": "Off",
       "reason": "Loanword/brand retained in machine translation"
@@ -2193,6 +2699,10 @@
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.heatgenie_error": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.name": {
       "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
@@ -2292,8 +2802,32 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.backlight_select.state.backlight_off": {
+      "text": "Off",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -2302,6 +2836,10 @@
       "text": "Air Top Evo 55 Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.heatgenie_error": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.off": {
       "text": "Off",
       "reason": "Loanword/brand retained in machine translation"
@@ -2323,6 +2861,10 @@
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.heatgenie_error": {
+      "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.name": {
       "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
@@ -2422,12 +2964,40 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.backlight_select.state.backlight_off": {
+      "text": "Off",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "et": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.pump_type.state.pump_16ul": {
       "text": "Pump 16Ul",
       "reason": "Loanword/brand retained in machine translation"
@@ -2484,6 +3054,26 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -2508,6 +3098,10 @@
     },
     "selector.cronus_heater_model.options.thermo_top_evo_5_diesel": {
       "text": "Thermo Top Evo 5 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -2548,6 +3142,30 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -2603,6 +3221,26 @@
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
       "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
     }
   },
   "fr": {
@@ -2634,6 +3272,10 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.heatgenie_ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
@@ -2660,6 +3302,10 @@
     },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.active.name": {
@@ -2714,11 +3360,35 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.cronus_mode.state.cronus_ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
@@ -2742,6 +3412,10 @@
     },
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.auto_start_stop_sensor.name": {
@@ -2788,8 +3462,36 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.switch.auto_start_stop.name": {
       "text": "Auto Start/Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -2804,6 +3506,10 @@
   "ga": {
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -2844,6 +3550,26 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -2900,8 +3626,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -2924,6 +3670,14 @@
     },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
@@ -2970,8 +3724,32 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
@@ -2987,7 +3765,17 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "hi": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "hr": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
       "reason": "Loanword/brand retained in machine translation"
@@ -3030,6 +3818,26 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -3082,8 +3890,38 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.recover_bluetooth.fields.adapter.name": {
       "text": "Adapter",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "hy": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3114,6 +3952,14 @@
     },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.level": {
+      "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.number.level.name": {
@@ -3168,12 +4014,36 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.level": {
+      "text": "Level",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3216,6 +4086,26 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3288,8 +4178,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
@@ -3300,6 +4210,26 @@
   "ja": {
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "ka": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "ko": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3324,12 +4254,24 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.auto_start_stop_sensor.name": {
       "text": "Auto Start/Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.auto": {
@@ -3376,12 +4318,40 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.switch.auto_start_stop.name": {
       "text": "Auto Start/Stop",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
       "text": "Timer",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.send_command.fields.argument.name": {
@@ -3420,6 +4390,14 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3468,8 +4446,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3477,9 +4475,17 @@
     "entity.select.tank_volume_select.state.tank_40l": {
       "text": "40L",
       "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
     }
   },
-  "no": {
+  "ms": {
     "selector.cronus_heater_model.options.air_top_evo_40_diesel": {
       "text": "Air Top Evo 40 Diesel",
       "reason": "Loanword/brand retained in machine translation"
@@ -3496,24 +4502,8 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
-    "entity.sensor.running_step.state.standby": {
-      "text": "Standby",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.sensor.running_mode.state.heatgenie_standby": {
-      "text": "Standby",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.sensor.error_code.state.standby": {
-      "text": "Standby",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.sensor.error_code.state.heatgenie_standby": {
-      "text": "Standby",
-      "reason": "Loanword/brand retained in machine translation"
-    },
-    "entity.binary_sensor.problem.name": {
-      "text": "Problem",
+    "entity.select.mxr_mode.state.smart": {
+      "text": "Manual",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3554,6 +4544,144 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "nb": {
+    "selector.cronus_heater_model.options.air_top_evo_40_diesel": {
+      "text": "Air Top Evo 40 Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "selector.cronus_heater_model.options.air_top_evo_55_diesel": {
+      "text": "Air Top Evo 55 Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "selector.cronus_heater_model.options.thermo_top_evo_4_diesel": {
+      "text": "Thermo Top Evo 4 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "selector.cronus_heater_model.options.thermo_top_evo_5_diesel": {
+      "text": "Thermo Top Evo 5 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.error_code.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.error_code.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.problem.name": {
+      "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_5l": {
+      "text": "5L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_10l": {
+      "text": "10L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_15l": {
+      "text": "15L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_20l": {
+      "text": "20L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_25l": {
+      "text": "25L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_30l": {
+      "text": "30L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_35l": {
+      "text": "35L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_40l": {
+      "text": "40L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_45l": {
+      "text": "45L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_50l": {
+      "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.standby": {
+      "text": "Standby",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
@@ -3598,6 +4726,10 @@
       "text": "Standby",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.heatgenie_standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.heatgenie_standby": {
       "text": "Standby",
       "reason": "Loanword/brand retained in machine translation"
@@ -3618,8 +4750,24 @@
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.auto_start_stop_sensor.name": {
       "text": "Auto Start/Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3662,12 +4810,40 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.auto_start_stop.name": {
@@ -3682,6 +4858,10 @@
       "text": "Run Burn-off",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.button.stop.name": {
+      "text": "Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -3692,6 +4872,14 @@
     }
   },
   "nn": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_5l": {
       "text": "5L",
       "reason": "Loanword/brand retained in machine translation"
@@ -3732,12 +4920,50 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.recover_bluetooth.fields.adapter.name": {
       "text": "Adapter",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "pl": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3798,8 +5024,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3860,8 +5106,28 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3930,12 +5196,42 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.state.cronus_eco": {
       "text": "Eco",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "ru": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -3952,6 +5248,14 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -3960,6 +5264,10 @@
   "sl": {
     "selector.cronus_heater_model.options.air_top_evo_40_diesel": {
       "text": "Air Top Evo 40 Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
@@ -4006,6 +5314,26 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
@@ -4022,6 +5350,10 @@
     },
     "selector.cronus_heater_model.options.thermo_top_evo_5_diesel": {
       "text": "Thermo Top Evo 5 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
@@ -4076,12 +5408,36 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "sr-Latn": {
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
       "reason": "Loanword/brand retained in machine translation"
@@ -4126,12 +5482,46 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "services.send_command.fields.argument.name": {
       "text": "Argument",
       "reason": "Loanword/brand retained in machine translation"
     },
     "services.recover_bluetooth.fields.adapter.name": {
       "text": "Adapter",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "sr": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -4156,6 +5546,10 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.heatgenie_ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
@@ -4176,8 +5570,24 @@
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_running_mode.state.priming": {
+      "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.binary_sensor.fan_active.name": {
+      "text": "Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.running_mode.state.ventilation": {
@@ -4240,12 +5650,40 @@
       "text": "50L",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.cronus_mode.state.cronus_ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.ventilation": {
+      "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_running_mode.state.priming": {
+      "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.switch.timer.name": {
@@ -4267,9 +5705,29 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "te": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "th": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "tr": {
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
@@ -4314,6 +5772,42 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "uk": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "ur": {
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -4372,6 +5866,46 @@
     },
     "entity.select.tank_volume_select.state.tank_50l": {
       "text": "50L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_4l": {
+      "text": "4L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_7l": {
+      "text": "7L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.tank_volume_select.state.tank_9l": {
+      "text": "9L",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "zh-Hans": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "zh-Hant": {
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   }

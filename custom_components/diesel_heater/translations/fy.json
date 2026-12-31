@@ -4,7 +4,7 @@
       "message": "Gjin oerienkommende ferwaarming fûn foar apparaat: {device_id}"
     },
     "command_failed": {
-      "message": "It mislearre om kommando nei de kachelhitter {adres} te stjoeren: {flater}"
+      "message": "It mislearre om kommando nei de kachelhitter {address} te stjoeren: {error}"
     },
     "heater_target_required": {
       "message": "Bepaal device_id as mear as ien heater ynsteld is ({count} heaters fûn)"
@@ -22,7 +22,7 @@
       "message": "Unjildige starttiid foar timer {time}. Brûk 24-oere HH:MM."
     },
     "timer_set_failed": {
-      "message": "It mislearre om de timer op de ferwaarming {adres} yn te stellen: {fout}"
+      "message": "It mislearre om de timer op de ferwaarming {address} yn te stellen: {error}"
     }
   },
   "config": {
@@ -239,7 +239,17 @@
           "ignition": "Oansteking",
           "running": "Rinnen",
           "cooldown": "Ofkuoljen",
-          "ventilation": "Fentilaasje"
+          "ventilation": "Fentilaasje",
+          "heatgenie_resetting": "Opnij ynstelle",
+          "heatgenie_ignition": "Oansteking",
+          "heatgenie_temperature_control": "Temperatuerkontrôle",
+          "heatgenie_manual_control": "Hânmjittige kontrôle",
+          "heatgenie_cooldown": "Ofkuoljen",
+          "heatgenie_standby": "Klear",
+          "heatgenie_error": "Flater",
+          "heatgenie_manual_fuel_pump": "Hânmjittige brânstofferpomp",
+          "heatgenie_ventilation": "Fentilaasje",
+          "heatgenie_start_stop_mode": "Start/Stop modus"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Doeltemperatuer"
       },
-      "aux_temp": {
-        "name": "Hulptemperatuer"
-      },
       "cronus_air_pressure": {
         "name": "Loftdruk"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pompfrekwinsje"
+      },
+      "cronus_external_temperature": {
+        "name": "Eksterne temperatuer"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Koelmiddeltemperatuer"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimale ren duorsumheid"
+      },
+      "fire_temperature": {
+        "name": "Fjoer Temperatuer"
+      },
+      "hot_water_temperature": {
+        "name": "Hite wetter temperatuer"
+      },
+      "water_temperature": {
+        "name": "Wettertemperatuer"
+      },
+      "intake_temperature": {
+        "name": "Ynfiertemperatuer"
+      },
+      "outlet_temperature": {
+        "name": "Utfiertemperatuer"
+      },
+      "blf_running_mode": {
+        "name": "Rinnende steat",
+        "state": {
+          "temperature": "Temperatuer",
+          "level": "Nivo",
+          "ventilation": "Fentilaasje",
+          "coolant_heat": "Koelmiddel waarmte",
+          "air_heat": "Loftwaarme",
+          "water_heat": "Wetterwaarmte",
+          "air_and_water_heat": "Loft en wetter where",
+          "standby": "Klear",
+          "cooldown": "Ofkuoljen",
+          "priming": "Priming",
+          "cooking": "Koken"
+        }
+      },
+      "blf_error": {
+        "name": "Flater",
+        "state": {
+          "no_fault": "Gjin skuld",
+          "fault": "Fout",
+          "alarm": "Alaarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Trochgeande Run"
+      },
+      "pump_active": {
+        "name": "Brandstofpomp"
+      },
+      "fan_active": {
+        "name": "Fann"
+      },
+      "glow_plug_active": {
+        "name": "Gloeiplug"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Doeltemperatuer"
       },
-      "heater_offset_number": {
-        "name": "Temperatuerôfwiking"
-      },
       "tank_capacity": {
         "name": "Tankkapasiteit"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperatuerôfwiking"
+      },
+      "room_target": {
+        "name": "Doelkeamertemperatuer"
+      },
+      "water_target": {
+        "name": "Doelwettertemperatuer"
+      },
+      "target_coolant_temperature": {
+        "name": "Doel koelmiddeltemperatuer"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Efterljocht"
+        "name": "Efterljocht",
+        "state": {
+          "backlight_off": "Útskeakele"
+        }
       },
       "high_altitude_mode": {
         "name": "Hege Hichte Modus",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Fentilaasje",
           "cronus_boost": "Fersterkje",
           "cronus_eco": "Ekology"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Foarôf ynstelde wettertempratuer",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Fersterkje"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Rinnende modus",
+        "state": {
+          "temperature": "Temperatuer",
+          "level": "Nivo",
+          "ventilation": "Fentilaasje",
+          "coolant_heat": "Koelmiddel waarmte",
+          "air_heat": "Loftwaarme",
+          "water_heat": "Wetterwaarmte",
+          "air_and_water_heat": "Loft en wetter where",
+          "standby": "Klear",
+          "cooldown": "Ofkuoljen",
+          "priming": "Priming",
+          "cooking": "Koken"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Rin Brân-off"
       },
-      "fdik_temperature_mode": {
-        "name": "Selektearje temperatuermodus"
-      },
       "stop_fuel_priming": {
         "name": "Stopje it oanlizzen fan brânstof"
-      },
-      "fdik_level_down": {
-        "name": "Nivo omleech"
-      },
-      "fdik_level_mode": {
-        "name": "Selektearje nivo modus"
       },
       "start_fuel_priming": {
         "name": "Primêre brânstofferpomp"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Skaaft op"
+      },
+      "level_down": {
+        "name": "Nivo omleech"
+      },
+      "level_mode": {
+        "name": "Selektearje nivo modus"
+      },
+      "temperature_mode": {
+        "name": "Selektearje temperatuermodus"
+      },
+      "stop": {
+        "name": "Stop"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "Запалювання",
           "running": "Біг",
           "cooldown": "Час відновлення",
-          "ventilation": "Вентиляція"
+          "ventilation": "Вентиляція",
+          "heatgenie_resetting": "Скидання",
+          "heatgenie_ignition": "Запалювання",
+          "heatgenie_temperature_control": "Контроль температури",
+          "heatgenie_manual_control": "Ручне керування",
+          "heatgenie_cooldown": "Час відновлення",
+          "heatgenie_standby": "Очікування",
+          "heatgenie_error": "Помилка",
+          "heatgenie_manual_fuel_pump": "Механічний паливний насос",
+          "heatgenie_ventilation": "Вентиляція",
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Цільова температура"
       },
-      "aux_temp": {
-        "name": "Допоміжна температура"
-      },
       "cronus_air_pressure": {
         "name": "Повітряний тиск"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Частота насоса"
+      },
+      "cronus_external_temperature": {
+        "name": "Зовнішня температура"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Температура охолоджуючої рідини"
+      },
+      "cronus_max_duration": {
+        "name": "Максимальна тривалість запуску"
+      },
+      "fire_temperature": {
+        "name": "Температура вогню"
+      },
+      "hot_water_temperature": {
+        "name": "Температура гарячої води"
+      },
+      "water_temperature": {
+        "name": "Температура води"
+      },
+      "intake_temperature": {
+        "name": "Температура всмоктування"
+      },
+      "outlet_temperature": {
+        "name": "Температура на виході"
+      },
+      "blf_running_mode": {
+        "name": "Робочий стан",
+        "state": {
+          "temperature": "Температура",
+          "level": "Рівень",
+          "ventilation": "Вентиляція",
+          "coolant_heat": "Тепло охолоджуючої рідини",
+          "air_heat": "Повітряне тепло",
+          "water_heat": "Нагрів води",
+          "air_and_water_heat": "Повітряне та водяне тепло",
+          "standby": "Очікування",
+          "cooldown": "Час відновлення",
+          "priming": "Праймування",
+          "cooking": "Приготування їжі"
+        }
+      },
+      "blf_error": {
+        "name": "Помилка",
+        "state": {
+          "no_fault": "Без вини",
+          "fault": "Вина",
+          "alarm": "Тривога"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Безперервний запуск"
+      },
+      "pump_active": {
+        "name": "Бензонасос"
+      },
+      "fan_active": {
+        "name": "Вітатель"
+      },
+      "glow_plug_active": {
+        "name": "Свічка розжарювання"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Цільова температура"
       },
-      "heater_offset_number": {
-        "name": "Корекція температури"
-      },
       "tank_capacity": {
         "name": "Ємність бака"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Корекція температури"
+      },
+      "room_target": {
+        "name": "Цільова температура в кімнаті"
+      },
+      "water_target": {
+        "name": "Цільова температура води"
+      },
+      "target_coolant_temperature": {
+        "name": "Цільова температура охолоджуючої рідини"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35 л",
           "tank_40l": "40 л",
           "tank_45l": "45 л",
-          "tank_50l": "50 л"
+          "tank_50l": "50 л",
+          "tank_4l": "4 л",
+          "tank_7l": "7 л",
+          "tank_9l": "9 л"
         }
       },
       "backlight_select": {
-        "name": "Підсвітка"
+        "name": "Підсвітка",
+        "state": {
+          "backlight_off": "Вимкнено"
+        }
       },
       "high_altitude_mode": {
         "name": "Режим великої висоти",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Вентиляція",
           "cronus_boost": "Підвищення",
           "cronus_eco": "Еко"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Попередньо встановлена температура води",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Підвищення"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Режим роботи",
+        "state": {
+          "temperature": "Температура",
+          "level": "Рівень",
+          "ventilation": "Вентиляція",
+          "coolant_heat": "Тепло охолоджуючої рідини",
+          "air_heat": "Повітряне тепло",
+          "water_heat": "Нагрів води",
+          "air_and_water_heat": "Повітряне та водяне тепло",
+          "standby": "Очікування",
+          "cooldown": "Час відновлення",
+          "priming": "Праймування",
+          "cooking": "Приготування їжі"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Запустити згоряння"
       },
-      "fdik_temperature_mode": {
-        "name": "Вибрати режим температури"
-      },
       "stop_fuel_priming": {
         "name": "Зупинити підкачку палива"
-      },
-      "fdik_level_down": {
-        "name": "Знизити рівень"
-      },
-      "fdik_level_mode": {
-        "name": "Вибрати режим рівня"
       },
       "start_fuel_priming": {
         "name": "Насос підкачки палива"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Підвищити рівень"
+      },
+      "level_down": {
+        "name": "Знизити рівень"
+      },
+      "level_mode": {
+        "name": "Вибрати режим рівня"
+      },
+      "temperature_mode": {
+        "name": "Вибрати режим температури"
+      },
+      "stop": {
+        "name": "Зупинитися"
       }
     }
   },

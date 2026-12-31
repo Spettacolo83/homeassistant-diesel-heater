@@ -239,7 +239,17 @@
           "ignition": "ইগনিশন",
           "running": "দৌড়ানো",
           "cooldown": "শিথিল হওয়া",
-          "ventilation": "বায়ুচলাচল"
+          "ventilation": "বায়ুচলাচল",
+          "heatgenie_resetting": "রিসেট করা",
+          "heatgenie_ignition": "ইগনিশন",
+          "heatgenie_temperature_control": "তাপমাত্রা নিয়ন্ত্রণ",
+          "heatgenie_manual_control": "ম্যানুয়াল নিয়ন্ত্রণ",
+          "heatgenie_cooldown": "শিথিল হওয়া",
+          "heatgenie_standby": "প্রস্তুত",
+          "heatgenie_error": "ত্রুটি",
+          "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
+          "heatgenie_ventilation": "বায়ুচলাচল",
+          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "লক্ষ্য তাপমাত্রা"
       },
-      "aux_temp": {
-        "name": "সহায়ক তাপমাত্রা"
-      },
       "cronus_air_pressure": {
         "name": "বায়ুচাপ"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "পাম্প ফ্রিকোয়েন্সি"
+      },
+      "cronus_external_temperature": {
+        "name": "বাইরের তাপমাত্রা"
+      },
+      "cronus_coolant_temperature": {
+        "name": "কুলেন্ট তাপমাত্রা"
+      },
+      "cronus_max_duration": {
+        "name": "সর্বোচ্চ রান সময়"
+      },
+      "fire_temperature": {
+        "name": "আগুনের তাপমাত্রা"
+      },
+      "hot_water_temperature": {
+        "name": "গরম পানির তাপমাত্রা"
+      },
+      "water_temperature": {
+        "name": "পানির তাপমাত্রা"
+      },
+      "intake_temperature": {
+        "name": "ইনটেক তাপমাত্রা"
+      },
+      "outlet_temperature": {
+        "name": "আউটলেট তাপমাত্রা"
+      },
+      "blf_running_mode": {
+        "name": "চলমান অবস্থা",
+        "state": {
+          "temperature": "তাপমাত্রা",
+          "level": "স্তর",
+          "ventilation": "বায়ুচলাচল",
+          "coolant_heat": "কুলেন্ট তাপ",
+          "air_heat": "বায়ু তাপ",
+          "water_heat": "পানির উষ্ণতা",
+          "air_and_water_heat": "বায়ু এবং জল তাপ",
+          "standby": "প্রস্তুত",
+          "cooldown": "শিথিল হওয়া",
+          "priming": "প্রাইমিং",
+          "cooking": "রান্না"
+        }
+      },
+      "blf_error": {
+        "name": "ত্রুটি",
+        "state": {
+          "no_fault": "কোনও দোষ নেই",
+          "fault": "ত্রুটি",
+          "alarm": "সতর্কবার্তা"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "নিরবিচ্ছিন্ন চালনা"
+      },
+      "pump_active": {
+        "name": "ইন্ধন পাম্প"
+      },
+      "fan_active": {
+        "name": "পাখা"
+      },
+      "glow_plug_active": {
+        "name": "গ্লো প্লাগ"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "লক্ষ্য তাপমাত্রা"
       },
-      "heater_offset_number": {
-        "name": "তাপমাত্রা স্থানচ্যুতি"
-      },
       "tank_capacity": {
         "name": "ট্যাঙ্কের ক্ষমতা"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "তাপমাত্রা স্থানচ্যুতি"
+      },
+      "room_target": {
+        "name": "লক্ষ্য কক্ষ তাপমাত্রা"
+      },
+      "water_target": {
+        "name": "লক্ষ্য পানি তাপমাত্রা"
+      },
+      "target_coolant_temperature": {
+        "name": "লক্ষ্য কুল্যান্ট তাপমাত্রা"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "৩৫এল",
           "tank_40l": "৪০ লি",
           "tank_45l": "৪৫এল",
-          "tank_50l": "৫০লিটার"
+          "tank_50l": "৫০লিটার",
+          "tank_4l": "৪ এল",
+          "tank_7l": "৭ এল",
+          "tank_9l": "৯ এল"
         }
       },
       "backlight_select": {
-        "name": "পিছনের আলো"
+        "name": "পিছনের আলো",
+        "state": {
+          "backlight_off": "বন্ধ"
+        }
       },
       "high_altitude_mode": {
         "name": "উচ্চ উচ্চতার মোড",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "বায়ুচলাচল",
           "cronus_boost": "বৃদ্ধি",
           "cronus_eco": "ইকো"
+        }
+      },
+      "blf_water_preset": {
+        "name": "পানির তাপমাত্রা পূর্বনির্ধারিত",
+        "state": {
+          "preset_40c": "৪০ °C",
+          "preset_60c": "৬০ °সে",
+          "boost": "বৃদ্ধি"
+        }
+      },
+      "blf_running_mode": {
+        "name": "চলমান মোড",
+        "state": {
+          "temperature": "তাপমাত্রা",
+          "level": "স্তর",
+          "ventilation": "বায়ুচলাচল",
+          "coolant_heat": "কুলেন্ট তাপ",
+          "air_heat": "বায়ু তাপ",
+          "water_heat": "পানির উষ্ণতা",
+          "air_and_water_heat": "বায়ু এবং জল তাপ",
+          "standby": "প্রস্তুত",
+          "cooldown": "শিথিল হওয়া",
+          "priming": "প্রাইমিং",
+          "cooking": "রান্না"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "চলুন জ্বালাই"
       },
-      "fdik_temperature_mode": {
-        "name": "তাপমাত্রা মোড নির্বাচন করুন"
-      },
       "stop_fuel_priming": {
         "name": "জ্বালানি প্রাইমিং বন্ধ করুন"
-      },
-      "fdik_level_down": {
-        "name": "স্তর হ্রাস"
-      },
-      "fdik_level_mode": {
-        "name": "লেভেল মোড নির্বাচন করুন"
       },
       "start_fuel_priming": {
         "name": "প্রাইম ফুয়েল পাম্প"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "লেভেল আপ"
+      },
+      "level_down": {
+        "name": "স্তর হ্রাস"
+      },
+      "level_mode": {
+        "name": "লেভেল মোড নির্বাচন করুন"
+      },
+      "temperature_mode": {
+        "name": "তাপমাত্রা মোড নির্বাচন করুন"
+      },
+      "stop": {
+        "name": "বন্ধ করো"
       }
     }
   },

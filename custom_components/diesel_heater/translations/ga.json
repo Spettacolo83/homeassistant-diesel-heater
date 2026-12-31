@@ -239,7 +239,17 @@
           "ignition": "Scaoileadh Dóiteáin",
           "running": "Rith",
           "cooldown": "Fuarú síos",
-          "ventilation": "Scairdháil"
+          "ventilation": "Scairdháil",
+          "heatgenie_resetting": "Ag athshocrú",
+          "heatgenie_ignition": "Scaoileadh Dóiteáin",
+          "heatgenie_temperature_control": "Rialú Teochta",
+          "heatgenie_manual_control": "Rialú Láimhe",
+          "heatgenie_cooldown": "Fuarú síos",
+          "heatgenie_standby": "Ag fanacht",
+          "heatgenie_error": "Earráid",
+          "heatgenie_manual_fuel_pump": "Scairbh Ola Láimhe",
+          "heatgenie_ventilation": "Scairdháil",
+          "heatgenie_start_stop_mode": "Modh Tosaigh/Stad"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Teocht Sprioc"
       },
-      "aux_temp": {
-        "name": "Teocht Cúnta"
-      },
       "cronus_air_pressure": {
         "name": "Brú Aeir"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Minicíocht Phumpa"
+      },
+      "cronus_external_temperature": {
+        "name": "Teocht Sheachtrach"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Teocht an Fhuaraithe"
+      },
+      "cronus_max_duration": {
+        "name": "Fad Rith Uasta"
+      },
+      "fire_temperature": {
+        "name": "Teocht Dóiteáin"
+      },
+      "hot_water_temperature": {
+        "name": "Teocht Uisce Te"
+      },
+      "water_temperature": {
+        "name": "Teocht an Uisce"
+      },
+      "intake_temperature": {
+        "name": "Teocht Ionghabhála"
+      },
+      "outlet_temperature": {
+        "name": "Teocht Asraon"
+      },
+      "blf_running_mode": {
+        "name": "Stát reatha",
+        "state": {
+          "temperature": "teocht",
+          "level": "Leibhéal",
+          "ventilation": "Scairdháil",
+          "coolant_heat": "Teas fuaraithe",
+          "air_heat": "Teas aeir",
+          "water_heat": "Teas uisce",
+          "air_and_water_heat": "Teas aeir agus uisce",
+          "standby": "Ag fanacht",
+          "cooldown": "Fuarú síos",
+          "priming": "Réamhullmhú",
+          "cooking": "Ag cócaireacht"
+        }
+      },
+      "blf_error": {
+        "name": "Earráid",
+        "state": {
+          "no_fault": "Gan locht",
+          "fault": "Locht",
+          "alarm": "Aláram"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Rith Leanúnach"
+      },
+      "pump_active": {
+        "name": "Scairdh Ola"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Plúg Gloine"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Teocht Sprioc"
       },
-      "heater_offset_number": {
-        "name": "Easnamh Teochta"
-      },
       "tank_capacity": {
         "name": "Cumas Tanca"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Easnamh Teochta"
+      },
+      "room_target": {
+        "name": "Teocht seomra sprioc"
+      },
+      "water_target": {
+        "name": "Teocht uisce sprioc"
+      },
+      "target_coolant_temperature": {
+        "name": "Teocht fuaraithe sprioc"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Fondán"
+        "name": "Fondán",
+        "state": {
+          "backlight_off": "As"
+        }
       },
       "high_altitude_mode": {
         "name": "Modh Ardaithe Airde",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Scairdháil",
           "cronus_boost": "Buille suas",
           "cronus_eco": "Éice"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Teocht uisce socraithe roimh ré",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Buille suas"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Modh rith",
+        "state": {
+          "temperature": "teocht",
+          "level": "Leibhéal",
+          "ventilation": "Scairdháil",
+          "coolant_heat": "Teas fuaraithe",
+          "air_heat": "Teas aeir",
+          "water_heat": "Teas uisce",
+          "air_and_water_heat": "Teas aeir agus uisce",
+          "standby": "Ag fanacht",
+          "cooldown": "Fuarú síos",
+          "priming": "Réamhullmhú",
+          "cooking": "Ag cócaireacht"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Rith Dó Fuaire"
       },
-      "fdik_temperature_mode": {
-        "name": "Roghnaigh Mód Teochta"
-      },
       "stop_fuel_priming": {
         "name": "Scaoil Réamhphumpáil Breosla"
-      },
-      "fdik_level_down": {
-        "name": "Leibhéal síos"
-      },
-      "fdik_level_mode": {
-        "name": "Roghnaigh Mód Leibhéal"
       },
       "start_fuel_priming": {
         "name": "Scairdhbhealaí Príomhthéimh"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Leibhéal Suas"
+      },
+      "level_down": {
+        "name": "Leibhéal síos"
+      },
+      "level_mode": {
+        "name": "Roghnaigh Mód Leibhéal"
+      },
+      "temperature_mode": {
+        "name": "Roghnaigh Mód Teochta"
+      },
+      "stop": {
+        "name": "stad"
       }
     }
   },

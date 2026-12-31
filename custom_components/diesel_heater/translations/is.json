@@ -239,7 +239,17 @@
           "ignition": "Kveikja",
           "running": "Hlaup",
           "cooldown": "Kæling",
-          "ventilation": "Loftun"
+          "ventilation": "Loftun",
+          "heatgenie_resetting": "Endurstilla",
+          "heatgenie_ignition": "Kveikja",
+          "heatgenie_temperature_control": "Hitastýring",
+          "heatgenie_manual_control": "Handstýring",
+          "heatgenie_cooldown": "Kæling",
+          "heatgenie_standby": "Biðstilling",
+          "heatgenie_error": "Villa",
+          "heatgenie_manual_fuel_pump": "Handbók eldsneytispumpa",
+          "heatgenie_ventilation": "Loftun",
+          "heatgenie_start_stop_mode": "Byrja/Stöðva Ham"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Markhita"
       },
-      "aux_temp": {
-        "name": "Aukahitastig"
-      },
       "cronus_air_pressure": {
         "name": "Loftþrýstingur"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Dælu tíðni"
+      },
+      "cronus_external_temperature": {
+        "name": "Ytri hitastig"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Kælivökva hitastig"
+      },
+      "cronus_max_duration": {
+        "name": "Hámarkstími keyrslu"
+      },
+      "fire_temperature": {
+        "name": "Eldhita"
+      },
+      "hot_water_temperature": {
+        "name": "Heitt vatn hitastig"
+      },
+      "water_temperature": {
+        "name": "Vatnshiti"
+      },
+      "intake_temperature": {
+        "name": "Inntakshiti"
+      },
+      "outlet_temperature": {
+        "name": "Úrstreymishiti"
+      },
+      "blf_running_mode": {
+        "name": "Keyrslustaða",
+        "state": {
+          "temperature": "Hitastig",
+          "level": "Stig",
+          "ventilation": "Loftun",
+          "coolant_heat": "Kælivökva hiti",
+          "air_heat": "Loft hitun",
+          "water_heat": "Vatnshiti",
+          "air_and_water_heat": "Loft- og vatnshitun",
+          "standby": "Biðstilling",
+          "cooldown": "Kæling",
+          "priming": "Undirbúningur",
+          "cooking": "Eldun"
+        }
+      },
+      "blf_error": {
+        "name": "Villa",
+        "state": {
+          "no_fault": "Engin sök",
+          "fault": "Galli",
+          "alarm": "Viðvörun"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Samfelld keyrsla"
+      },
+      "pump_active": {
+        "name": "Bensínpumpa"
+      },
+      "fan_active": {
+        "name": "aðdáandi"
+      },
+      "glow_plug_active": {
+        "name": "Glóðarkerti"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Markhita"
       },
-      "heater_offset_number": {
-        "name": "Hitastigsbili"
-      },
       "tank_capacity": {
         "name": "Tankur Rúmtak"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Hitastigsbili"
+      },
+      "room_target": {
+        "name": "Markhita í herbergi"
+      },
+      "water_target": {
+        "name": "Markhita vatns"
+      },
+      "target_coolant_temperature": {
+        "name": "Markhitastig kælivökva"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Baklýsing"
+        "name": "Baklýsing",
+        "state": {
+          "backlight_off": "Af"
+        }
       },
       "high_altitude_mode": {
         "name": "Háloftsstilling",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Loftun",
           "cronus_boost": "Auka",
           "cronus_eco": "Umhverfisvænn"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Forstillt vatnshiti",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Auka"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Keyrsluhamur",
+        "state": {
+          "temperature": "Hitastig",
+          "level": "Stig",
+          "ventilation": "Loftun",
+          "coolant_heat": "Kælivökva hiti",
+          "air_heat": "Loft hitun",
+          "water_heat": "Vatnshiti",
+          "air_and_water_heat": "Loft- og vatnshitun",
+          "standby": "Biðstilling",
+          "cooldown": "Kæling",
+          "priming": "Undirbúningur",
+          "cooking": "Eldun"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Keyra brennslu"
       },
-      "fdik_temperature_mode": {
-        "name": "Velja hitastigsstillingu"
-      },
       "stop_fuel_priming": {
         "name": "Hætta á að undirbúa eldsneyti"
-      },
-      "fdik_level_down": {
-        "name": "Falla um stig"
-      },
-      "fdik_level_mode": {
-        "name": "Velja stigsstillingu"
       },
       "start_fuel_priming": {
         "name": "Sýna eldsneytispumpu"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Hækka stig"
+      },
+      "level_down": {
+        "name": "Falla um stig"
+      },
+      "level_mode": {
+        "name": "Velja stigsstillingu"
+      },
+      "temperature_mode": {
+        "name": "Velja hitastigsstillingu"
+      },
+      "stop": {
+        "name": "Stöðva"
       }
     }
   },

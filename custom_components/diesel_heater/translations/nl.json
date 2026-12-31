@@ -239,7 +239,17 @@
           "ignition": "Ontsteking",
           "running": "Rennen",
           "cooldown": "Afkoelen",
-          "ventilation": "Ventilatie"
+          "ventilation": "Ventilatie",
+          "heatgenie_resetting": "Resetten",
+          "heatgenie_ignition": "Ontsteking",
+          "heatgenie_temperature_control": "Temperatuurregeling",
+          "heatgenie_manual_control": "Handmatige bediening",
+          "heatgenie_cooldown": "Afkoelen",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Fout",
+          "heatgenie_manual_fuel_pump": "Handmatige brandstofpomp",
+          "heatgenie_ventilation": "Ventilatie",
+          "heatgenie_start_stop_mode": "Start/Stop-modus"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Doeltemperatuur"
       },
-      "aux_temp": {
-        "name": "Hulptemperatuur"
-      },
       "cronus_air_pressure": {
         "name": "Luchtdruk"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pompfrequentie"
+      },
+      "cronus_external_temperature": {
+        "name": "Buitentemperatuur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Koelvloeistoftemperatuur"
+      },
+      "cronus_max_duration": {
+        "name": "Maximale Looptijd"
+      },
+      "fire_temperature": {
+        "name": "Vuurt temperatuur"
+      },
+      "hot_water_temperature": {
+        "name": "Heetwatertemperatuur"
+      },
+      "water_temperature": {
+        "name": "Watertemperatuur"
+      },
+      "intake_temperature": {
+        "name": "Inlaattemperatuur"
+      },
+      "outlet_temperature": {
+        "name": "Uitgangstemperatuur"
+      },
+      "blf_running_mode": {
+        "name": "Werkende toestand",
+        "state": {
+          "temperature": "Temperatuur",
+          "level": "Niveau",
+          "ventilation": "Ventilatie",
+          "coolant_heat": "Koelvloeistofwarmte",
+          "air_heat": "Luchtverwarming",
+          "water_heat": "Waterverwarming",
+          "air_and_water_heat": "Lucht- en waterwarmte",
+          "standby": "Standby",
+          "cooldown": "Afkoelen",
+          "priming": "Priming",
+          "cooking": "Koken"
+        }
+      },
+      "blf_error": {
+        "name": "Fout",
+        "state": {
+          "no_fault": "Geen schuld",
+          "fault": "Fout",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Continueer Run"
+      },
+      "pump_active": {
+        "name": "Brandstofpomp"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Gloeibougie"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Doeltemperatuur"
       },
-      "heater_offset_number": {
-        "name": "Temperatuuroffset"
-      },
       "tank_capacity": {
         "name": "Tankinhoud"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperatuuroffset"
+      },
+      "room_target": {
+        "name": "Doel kamertemperatuur"
+      },
+      "water_target": {
+        "name": "Doelwatertemperatuur"
+      },
+      "target_coolant_temperature": {
+        "name": "Doelkoelvloeistoftemperatuur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Achtergrondverlichting"
+        "name": "Achtergrondverlichting",
+        "state": {
+          "backlight_off": "Uit"
+        }
       },
       "high_altitude_mode": {
         "name": "Hoge Hoogtemodus",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilatie",
           "cronus_boost": "Versterken",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Vooraf ingestelde watertemperatuur",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Versterken"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Loopmodus",
+        "state": {
+          "temperature": "Temperatuur",
+          "level": "Niveau",
+          "ventilation": "Ventilatie",
+          "coolant_heat": "Koelvloeistofwarmte",
+          "air_heat": "Luchtverwarming",
+          "water_heat": "Waterverwarming",
+          "air_and_water_heat": "Lucht- en waterwarmte",
+          "standby": "Standby",
+          "cooldown": "Afkoelen",
+          "priming": "Priming",
+          "cooking": "Koken"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Run Burn-off"
       },
-      "fdik_temperature_mode": {
-        "name": "Selecteer temperatuursmodus"
-      },
       "stop_fuel_priming": {
         "name": "Stop brandstofprimering"
-      },
-      "fdik_level_down": {
-        "name": "Niveau verlagen"
-      },
-      "fdik_level_mode": {
-        "name": "Selecteer niveau modus"
       },
       "start_fuel_priming": {
         "name": "Prime brandstofpomp"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Level omhoog"
+      },
+      "level_down": {
+        "name": "Niveau verlagen"
+      },
+      "level_mode": {
+        "name": "Selecteer niveau modus"
+      },
+      "temperature_mode": {
+        "name": "Selecteer temperatuursmodus"
+      },
+      "stop": {
+        "name": "Stop"
       }
     }
   },

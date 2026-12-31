@@ -239,7 +239,17 @@
           "ignition": "Zapalování",
           "running": "Běh",
           "cooldown": "Chlazení",
-          "ventilation": "Ventilace"
+          "ventilation": "Ventilace",
+          "heatgenie_resetting": "Resetování",
+          "heatgenie_ignition": "Zapalování",
+          "heatgenie_temperature_control": "Ovládání teploty",
+          "heatgenie_manual_control": "Manuální ovládání",
+          "heatgenie_cooldown": "Chlazení",
+          "heatgenie_standby": "Pohotovost",
+          "heatgenie_error": "Chyba",
+          "heatgenie_manual_fuel_pump": "Manuální palivové čerpadlo",
+          "heatgenie_ventilation": "Ventilace",
+          "heatgenie_start_stop_mode": "Režim Start/Zastavení"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Cílová teplota"
       },
-      "aux_temp": {
-        "name": "Pomocná teplota"
-      },
       "cronus_air_pressure": {
         "name": "Atmosférický tlak"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Frekvence čerpadla"
+      },
+      "cronus_external_temperature": {
+        "name": "Vnější teplota"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Teplota chladicí kapaliny"
+      },
+      "cronus_max_duration": {
+        "name": "Maximální doba běhu"
+      },
+      "fire_temperature": {
+        "name": "Teplota ohně"
+      },
+      "hot_water_temperature": {
+        "name": "Teplota horké vody"
+      },
+      "water_temperature": {
+        "name": "Teplota vody"
+      },
+      "intake_temperature": {
+        "name": "Teplota nasávání"
+      },
+      "outlet_temperature": {
+        "name": "Teplota výstupního proudu"
+      },
+      "blf_running_mode": {
+        "name": "Běhový stav",
+        "state": {
+          "temperature": "Teplota",
+          "level": "Úroveň",
+          "ventilation": "Ventilace",
+          "coolant_heat": "Teplo chladicí kapaliny",
+          "air_heat": "Vzdušné teplo",
+          "water_heat": "Teplo vody",
+          "air_and_water_heat": "Vzduch a voda teplo",
+          "standby": "Pohotovost",
+          "cooldown": "Chlazení",
+          "priming": "Priming",
+          "cooking": "Vaření"
+        }
+      },
+      "blf_error": {
+        "name": "Chyba",
+        "state": {
+          "no_fault": "Bez viny",
+          "fault": "Vada",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Nepřetržitý běh"
+      },
+      "pump_active": {
+        "name": "Palivové čerpadlo"
+      },
+      "fan_active": {
+        "name": "Ventilátor"
+      },
+      "glow_plug_active": {
+        "name": "Žhavicí svíčka"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Cílová teplota"
       },
-      "heater_offset_number": {
-        "name": "Teplotní posun"
-      },
       "tank_capacity": {
         "name": "Kapacita nádrže"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Teplotní posun"
+      },
+      "room_target": {
+        "name": "Cílová teplota místnosti"
+      },
+      "water_target": {
+        "name": "Cílová teplota vody"
+      },
+      "target_coolant_temperature": {
+        "name": "Cílová teplota chladicí kapaliny"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35 l",
           "tank_40l": "40 l",
           "tank_45l": "45L",
-          "tank_50l": "50 l"
+          "tank_50l": "50 l",
+          "tank_4l": "4 l",
+          "tank_7l": "7 l",
+          "tank_9l": "9 l"
         }
       },
       "backlight_select": {
-        "name": "Podsvícení"
+        "name": "Podsvícení",
+        "state": {
+          "backlight_off": "Vypnuto"
+        }
       },
       "high_altitude_mode": {
         "name": "Režim vysoké nadmořské výšky",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilace",
           "cronus_boost": "Posílit",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Přednastavená teplota vody",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Posílit"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Běhový režim",
+        "state": {
+          "temperature": "Teplota",
+          "level": "Úroveň",
+          "ventilation": "Ventilace",
+          "coolant_heat": "Teplo chladicí kapaliny",
+          "air_heat": "Vzdušné teplo",
+          "water_heat": "Teplo vody",
+          "air_and_water_heat": "Vzduch a voda teplo",
+          "standby": "Pohotovost",
+          "cooldown": "Chlazení",
+          "priming": "Priming",
+          "cooking": "Vaření"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Spustit spálení"
       },
-      "fdik_temperature_mode": {
-        "name": "Vyberte režim teploty"
-      },
       "stop_fuel_priming": {
         "name": "Zastavit startování paliva"
-      },
-      "fdik_level_down": {
-        "name": "Snížit úroveň"
-      },
-      "fdik_level_mode": {
-        "name": "Vyberte úroveň režimu"
       },
       "start_fuel_priming": {
         "name": "Primární palivové čerpadlo"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Postoupit na vyšší úroveň"
+      },
+      "level_down": {
+        "name": "Snížit úroveň"
+      },
+      "level_mode": {
+        "name": "Vyberte úroveň režimu"
+      },
+      "temperature_mode": {
+        "name": "Vyberte režim teploty"
+      },
+      "stop": {
+        "name": "Zastav"
       }
     }
   },

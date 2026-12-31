@@ -239,7 +239,17 @@
           "ignition": "Aizdedze",
           "running": "Skriešana",
           "cooldown": "Atdzišana",
-          "ventilation": "Ventilācija"
+          "ventilation": "Ventilācija",
+          "heatgenie_resetting": "Atiestatīšana",
+          "heatgenie_ignition": "Aizdedze",
+          "heatgenie_temperature_control": "Temperatūras kontrole",
+          "heatgenie_manual_control": "Rokas vadība",
+          "heatgenie_cooldown": "Atdzišana",
+          "heatgenie_standby": "Gaida",
+          "heatgenie_error": "Kļūda",
+          "heatgenie_manual_fuel_pump": "Rokas degvielas sūknis",
+          "heatgenie_ventilation": "Ventilācija",
+          "heatgenie_start_stop_mode": "Sākums/Apstāšanās režīms"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Mērķa temperatūra"
       },
-      "aux_temp": {
-        "name": "Palīgtemperatūra"
-      },
       "cronus_air_pressure": {
         "name": "Gaisa spiediens"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Sūkņa frekvence"
+      },
+      "cronus_external_temperature": {
+        "name": "Ārējā temperatūra"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Dzesēšanas šķidruma temperatūra"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimālais darbošanās ilgums"
+      },
+      "fire_temperature": {
+        "name": "Uguns temperatūra"
+      },
+      "hot_water_temperature": {
+        "name": "Karstā ūdens temperatūra"
+      },
+      "water_temperature": {
+        "name": "Ūdens temperatūra"
+      },
+      "intake_temperature": {
+        "name": "Ieplūdes temperatūra"
+      },
+      "outlet_temperature": {
+        "name": "Izejas temperatūra"
+      },
+      "blf_running_mode": {
+        "name": "Darbojošs stāvoklis",
+        "state": {
+          "temperature": "Temperatūra",
+          "level": "Līmenis",
+          "ventilation": "Ventilācija",
+          "coolant_heat": "Dzesēšanas šķidruma siltums",
+          "air_heat": "Gaisa siltums",
+          "water_heat": "Ūdens siltums",
+          "air_and_water_heat": "Gaisa un ūdens siltums",
+          "standby": "Gaida",
+          "cooldown": "Atdzišana",
+          "priming": "Priekšapmācība",
+          "cooking": "Gatavošana"
+        }
+      },
+      "blf_error": {
+        "name": "Kļūda",
+        "state": {
+          "no_fault": "Bez vainas",
+          "fault": "Kļūda",
+          "alarm": "Trauksme"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Nepārtraukta darbība"
+      },
+      "pump_active": {
+        "name": "Degvielas sūknis"
+      },
+      "fan_active": {
+        "name": "Fani"
+      },
+      "glow_plug_active": {
+        "name": "Sildspole"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Mērķa temperatūra"
       },
-      "heater_offset_number": {
-        "name": "Temperatūras nobīde"
-      },
       "tank_capacity": {
         "name": "Tvertnes ietilpība"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperatūras nobīde"
+      },
+      "room_target": {
+        "name": "Mērķa istabas temperatūra"
+      },
+      "water_target": {
+        "name": "Mērķa ūdens temperatūra"
+      },
+      "target_coolant_temperature": {
+        "name": "Mērķa dzesēšanas šķidruma temperatūra"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Aizmugurgaismojums"
+        "name": "Aizmugurgaismojums",
+        "state": {
+          "backlight_off": "Izslēgts"
+        }
       },
       "high_altitude_mode": {
         "name": "Augsta augstuma režīms",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilācija",
           "cronus_boost": "Pastiprināt",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Ūdens temperatūras iepriekšēja iestatīšana",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Pastiprināt"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Darbošanās režīms",
+        "state": {
+          "temperature": "Temperatūra",
+          "level": "Līmenis",
+          "ventilation": "Ventilācija",
+          "coolant_heat": "Dzesēšanas šķidruma siltums",
+          "air_heat": "Gaisa siltums",
+          "water_heat": "Ūdens siltums",
+          "air_and_water_heat": "Gaisa un ūdens siltums",
+          "standby": "Gaida",
+          "cooldown": "Atdzišana",
+          "priming": "Priekšapmācība",
+          "cooking": "Gatavošana"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Skriešana Degšanai"
       },
-      "fdik_temperature_mode": {
-        "name": "Izvēlēties temperatūras režīmu"
-      },
       "stop_fuel_priming": {
         "name": "Pārtraukt degvielas iepriekšēju piegādi"
-      },
-      "fdik_level_down": {
-        "name": "Samazināt līmeni"
-      },
-      "fdik_level_mode": {
-        "name": "Atlasīt līmeņa režīmu"
       },
       "start_fuel_priming": {
         "name": "Sākotnējais degvielas sūknis"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Paaugstināt līmeni"
+      },
+      "level_down": {
+        "name": "Samazināt līmeni"
+      },
+      "level_mode": {
+        "name": "Atlasīt līmeņa režīmu"
+      },
+      "temperature_mode": {
+        "name": "Izvēlēties temperatūras režīmu"
+      },
+      "stop": {
+        "name": "Apstāties"
       }
     }
   },

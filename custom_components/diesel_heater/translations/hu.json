@@ -239,7 +239,17 @@
           "ignition": "Gyújtás",
           "running": "Futás",
           "cooldown": "Lehűlés",
-          "ventilation": "Szellőztetés"
+          "ventilation": "Szellőztetés",
+          "heatgenie_resetting": "Visszaállítás",
+          "heatgenie_ignition": "Gyújtás",
+          "heatgenie_temperature_control": "Hőmérséklet-szabályozás",
+          "heatgenie_manual_control": "Kézi vezérlés",
+          "heatgenie_cooldown": "Lehűlés",
+          "heatgenie_standby": "Készenlét",
+          "heatgenie_error": "Hiba",
+          "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
+          "heatgenie_ventilation": "Szellőztetés",
+          "heatgenie_start_stop_mode": "Indítás/Leállítás mód"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Célhőmérséklet"
       },
-      "aux_temp": {
-        "name": "Segéd hőmérséklet"
-      },
       "cronus_air_pressure": {
         "name": "Légnyomás"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Szivattyú frekvencia"
+      },
+      "cronus_external_temperature": {
+        "name": "Külső hőmérséklet"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Hűtőfolyadék hőmérséklete"
+      },
+      "cronus_max_duration": {
+        "name": "Maximális futási idő"
+      },
+      "fire_temperature": {
+        "name": "Tűz hőmérséklete"
+      },
+      "hot_water_temperature": {
+        "name": "Forró víz hőmérséklete"
+      },
+      "water_temperature": {
+        "name": "Víz hőmérséklete"
+      },
+      "intake_temperature": {
+        "name": "Bemeneti hőmérséklet"
+      },
+      "outlet_temperature": {
+        "name": "Kimeneti hőmérséklet"
+      },
+      "blf_running_mode": {
+        "name": "Futó állapot",
+        "state": {
+          "temperature": "Hőmérséklet",
+          "level": "Szint",
+          "ventilation": "Szellőztetés",
+          "coolant_heat": "Hűtőfolyadék hőmérséklete",
+          "air_heat": "Levegő hő",
+          "water_heat": "Víz hő",
+          "air_and_water_heat": "Levegő- és vízhő",
+          "standby": "Készenlét",
+          "cooldown": "Lehűlés",
+          "priming": "Alapozás",
+          "cooking": "Főzés"
+        }
+      },
+      "blf_error": {
+        "name": "Hiba",
+        "state": {
+          "no_fault": "Nincs hiba",
+          "fault": "Hiba",
+          "alarm": "Riasztás"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Folyamatos futás"
+      },
+      "pump_active": {
+        "name": "Üzemanyag-szivattyú"
+      },
+      "fan_active": {
+        "name": "Rajongó"
+      },
+      "glow_plug_active": {
+        "name": "Befecskendező izzó"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Célhőmérséklet"
       },
-      "heater_offset_number": {
-        "name": "Hőmérséklet-eltolás"
-      },
       "tank_capacity": {
         "name": "Tartály kapacitása"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Hőmérséklet-eltolás"
+      },
+      "room_target": {
+        "name": "Cél szobahőmérséklet"
+      },
+      "water_target": {
+        "name": "Célvízhőmérséklet"
+      },
+      "target_coolant_temperature": {
+        "name": "Cél hűtőfolyadék-hőmérséklet"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35 liter",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Háttérvilágítás"
+        "name": "Háttérvilágítás",
+        "state": {
+          "backlight_off": "Ki"
+        }
       },
       "high_altitude_mode": {
         "name": "Nagy Magasság Üzemmód",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Szellőztetés",
           "cronus_boost": "Fokoz",
           "cronus_eco": "Öko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Víz hőmérséklet előbeállítás",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Fokoz"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Futás mód",
+        "state": {
+          "temperature": "Hőmérséklet",
+          "level": "Szint",
+          "ventilation": "Szellőztetés",
+          "coolant_heat": "Hűtőfolyadék hőmérséklete",
+          "air_heat": "Levegő hő",
+          "water_heat": "Víz hő",
+          "air_and_water_heat": "Levegő- és vízhő",
+          "standby": "Készenlét",
+          "cooldown": "Lehűlés",
+          "priming": "Alapozás",
+          "cooking": "Főzés"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Fuss le a leégetést"
       },
-      "fdik_temperature_mode": {
-        "name": "Hőmérséklet mód kiválasztása"
-      },
       "stop_fuel_priming": {
         "name": "Állítsa le az üzemanyag-primert"
-      },
-      "fdik_level_down": {
-        "name": "Szint csökkenés"
-      },
-      "fdik_level_mode": {
-        "name": "Szint mód kiválasztása"
       },
       "start_fuel_priming": {
         "name": "Üzemanyag-szivattyú előkészítése"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Szintlépés"
+      },
+      "level_down": {
+        "name": "Szint csökkenés"
+      },
+      "level_mode": {
+        "name": "Szint mód kiválasztása"
+      },
+      "temperature_mode": {
+        "name": "Hőmérséklet mód kiválasztása"
+      },
+      "stop": {
+        "name": "Állj"
       }
     }
   },

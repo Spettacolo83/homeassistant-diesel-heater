@@ -239,7 +239,17 @@
           "ignition": "الإشعال",
           "running": "الجري",
           "cooldown": "وقت التهدئة",
-          "ventilation": "التهوية"
+          "ventilation": "التهوية",
+          "heatgenie_resetting": "إعادة الضبط",
+          "heatgenie_ignition": "الإشعال",
+          "heatgenie_temperature_control": "تحكم في درجة الحرارة",
+          "heatgenie_manual_control": "التحكم اليدوي",
+          "heatgenie_cooldown": "وقت التهدئة",
+          "heatgenie_standby": "انتظار",
+          "heatgenie_error": "خطأ",
+          "heatgenie_manual_fuel_pump": "مضخة وقود يدوية",
+          "heatgenie_ventilation": "التهوية",
+          "heatgenie_start_stop_mode": "وضع التشغيل/الإيقاف"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "درجة الحرارة المستهدفة"
       },
-      "aux_temp": {
-        "name": "درجة الحرارة المساعدة"
-      },
       "cronus_air_pressure": {
         "name": "ضغط الهواء"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "تردد المضخة"
+      },
+      "cronus_external_temperature": {
+        "name": "درجة الحرارة الخارجية"
+      },
+      "cronus_coolant_temperature": {
+        "name": "درجة حرارة المبرد"
+      },
+      "cronus_max_duration": {
+        "name": "المدة القصوى للتشغيل"
+      },
+      "fire_temperature": {
+        "name": "درجة حرارة النار"
+      },
+      "hot_water_temperature": {
+        "name": "درجة حرارة الماء الساخن"
+      },
+      "water_temperature": {
+        "name": "درجة حرارة الماء"
+      },
+      "intake_temperature": {
+        "name": "درجة حرارة المدخل"
+      },
+      "outlet_temperature": {
+        "name": "درجة حرارة المخرج"
+      },
+      "blf_running_mode": {
+        "name": "حالة التشغيل",
+        "state": {
+          "temperature": "درجة الحرارة",
+          "level": "مستوى",
+          "ventilation": "التهوية",
+          "coolant_heat": "حرارة سائل التبريد",
+          "air_heat": "حرارة الهواء",
+          "water_heat": "حرارة الماء",
+          "air_and_water_heat": "تسخين الهواء والماء",
+          "standby": "انتظار",
+          "cooldown": "وقت التهدئة",
+          "priming": "التهيئة",
+          "cooking": "الطبخ"
+        }
+      },
+      "blf_error": {
+        "name": "خطأ",
+        "state": {
+          "no_fault": "لا خطأ",
+          "fault": "خطأ",
+          "alarm": "إنذار"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "تشغيل مستمر"
+      },
+      "pump_active": {
+        "name": "مضخة الوقود"
+      },
+      "fan_active": {
+        "name": "مروحة"
+      },
+      "glow_plug_active": {
+        "name": "سلك الإشعال"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "درجة الحرارة المستهدفة"
       },
-      "heater_offset_number": {
-        "name": "إزاحة درجة الحرارة"
-      },
       "tank_capacity": {
         "name": "سعة الخزان"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "إزاحة درجة الحرارة"
+      },
+      "room_target": {
+        "name": "درجة حرارة الغرفة المستهدفة"
+      },
+      "water_target": {
+        "name": "درجة حرارة الماء المستهدفة"
+      },
+      "target_coolant_temperature": {
+        "name": "درجة حرارة سائل التبريد المستهدفة"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35 لتر",
           "tank_40l": "40 لتر",
           "tank_45l": "45 لتر",
-          "tank_50l": "50 لتر"
+          "tank_50l": "50 لتر",
+          "tank_4l": "٤ل",
+          "tank_7l": "٧ل",
+          "tank_9l": "٩ل"
         }
       },
       "backlight_select": {
-        "name": "إضاءة خلفية"
+        "name": "إضاءة خلفية",
+        "state": {
+          "backlight_off": "إيقاف"
+        }
       },
       "high_altitude_mode": {
         "name": "وضع الارتفاع العالي",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "التهوية",
           "cronus_boost": "تعزيز",
           "cronus_eco": "بيئي"
+        }
+      },
+      "blf_water_preset": {
+        "name": "درجة حرارة الماء المسبقة",
+        "state": {
+          "preset_40c": "٤٠°م",
+          "preset_60c": "60 درجة مئوية",
+          "boost": "تعزيز"
+        }
+      },
+      "blf_running_mode": {
+        "name": "وضع التشغيل",
+        "state": {
+          "temperature": "درجة الحرارة",
+          "level": "مستوى",
+          "ventilation": "التهوية",
+          "coolant_heat": "حرارة سائل التبريد",
+          "air_heat": "حرارة الهواء",
+          "water_heat": "حرارة الماء",
+          "air_and_water_heat": "تسخين الهواء والماء",
+          "standby": "انتظار",
+          "cooldown": "وقت التهدئة",
+          "priming": "التهيئة",
+          "cooking": "الطبخ"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "تشغيل الحرق"
       },
-      "fdik_temperature_mode": {
-        "name": "اختر وضع درجة الحرارة"
-      },
       "stop_fuel_priming": {
         "name": "أوقف تمهيد الوقود"
-      },
-      "fdik_level_down": {
-        "name": "انخفض المستوى"
-      },
-      "fdik_level_mode": {
-        "name": "اختر وضع المستوى"
       },
       "start_fuel_priming": {
         "name": "مضخة وقود أساسية"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "ارتقِ"
+      },
+      "level_down": {
+        "name": "انخفض المستوى"
+      },
+      "level_mode": {
+        "name": "اختر وضع المستوى"
+      },
+      "temperature_mode": {
+        "name": "اختر وضع درجة الحرارة"
+      },
+      "stop": {
+        "name": "قف"
       }
     }
   },

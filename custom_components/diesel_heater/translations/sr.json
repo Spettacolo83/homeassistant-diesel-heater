@@ -239,7 +239,17 @@
           "ignition": "Упаливање",
           "running": "Трчање",
           "cooldown": "Време хлађења",
-          "ventilation": "Вентилација"
+          "ventilation": "Вентилација",
+          "heatgenie_resetting": "Ресетовање",
+          "heatgenie_ignition": "Упаливање",
+          "heatgenie_temperature_control": "Контрола температуре",
+          "heatgenie_manual_control": "Ручна контрола",
+          "heatgenie_cooldown": "Време хлађења",
+          "heatgenie_standby": "Припремљено",
+          "heatgenie_error": "Грешка",
+          "heatgenie_manual_fuel_pump": "Ручна пумпа за гориво",
+          "heatgenie_ventilation": "Вентилација",
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Цилјна температура"
       },
-      "aux_temp": {
-        "name": "Помоћна температура"
-      },
       "cronus_air_pressure": {
         "name": "Атмосферски притисак"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Фреквенција пумпе"
+      },
+      "cronus_external_temperature": {
+        "name": "Спољна температура"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Температура хладњака"
+      },
+      "cronus_max_duration": {
+        "name": "Максимално време трајања трчања"
+      },
+      "fire_temperature": {
+        "name": "Температура ватре"
+      },
+      "hot_water_temperature": {
+        "name": "Температура топле воде"
+      },
+      "water_temperature": {
+        "name": "Температура воде"
+      },
+      "intake_temperature": {
+        "name": "Улазна температура"
+      },
+      "outlet_temperature": {
+        "name": "Температура на излазу"
+      },
+      "blf_running_mode": {
+        "name": "Радно стање",
+        "state": {
+          "temperature": "Температура",
+          "level": "Ниво",
+          "ventilation": "Вентилација",
+          "coolant_heat": "Топлота хладњачке течности",
+          "air_heat": "Врући ваздух",
+          "water_heat": "Топлота воде",
+          "air_and_water_heat": "Ваздух и вода топлота",
+          "standby": "Припремљено",
+          "cooldown": "Време хлађења",
+          "priming": "Припрема",
+          "cooking": "Кување"
+        }
+      },
+      "blf_error": {
+        "name": "Грешка",
+        "state": {
+          "no_fault": "Без кривице",
+          "fault": "Крива",
+          "alarm": "Аларм"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Континуирано покретање"
+      },
+      "pump_active": {
+        "name": "Пумпа за гориво"
+      },
+      "fan_active": {
+        "name": "Фен"
+      },
+      "glow_plug_active": {
+        "name": "Грејна свећица"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Цилјна температура"
       },
-      "heater_offset_number": {
-        "name": "Помак температуре"
-      },
       "tank_capacity": {
         "name": "Капацитет резервоара"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Помак температуре"
+      },
+      "room_target": {
+        "name": "Циљана температура у соби"
+      },
+      "water_target": {
+        "name": "Циљана температура воде"
+      },
+      "target_coolant_temperature": {
+        "name": "Циљана температура хладњака"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35Л",
           "tank_40l": "40Л",
           "tank_45l": "45л",
-          "tank_50l": "50Л"
+          "tank_50l": "50Л",
+          "tank_4l": "4л",
+          "tank_7l": "7л",
+          "tank_9l": "9л"
         }
       },
       "backlight_select": {
-        "name": "Позадинско осветљење"
+        "name": "Позадинско осветљење",
+        "state": {
+          "backlight_off": "Искључено"
+        }
       },
       "high_altitude_mode": {
         "name": "Режим велике надморске висине",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Вентилација",
           "cronus_boost": "Појачати",
           "cronus_eco": "Еко"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Унапред подешена температура воде",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Појачати"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Режим рада",
+        "state": {
+          "temperature": "Температура",
+          "level": "Ниво",
+          "ventilation": "Вентилација",
+          "coolant_heat": "Топлота хладњачке течности",
+          "air_heat": "Врући ваздух",
+          "water_heat": "Топлота воде",
+          "air_and_water_heat": "Ваздух и вода топлота",
+          "standby": "Припремљено",
+          "cooldown": "Време хлађења",
+          "priming": "Припрема",
+          "cooking": "Кување"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Покрени сагоревање"
       },
-      "fdik_temperature_mode": {
-        "name": "Одаберите режим температуре"
-      },
       "stop_fuel_priming": {
         "name": "Заустави припрему горива"
-      },
-      "fdik_level_down": {
-        "name": "Смањити ниво"
-      },
-      "fdik_level_mode": {
-        "name": "Изаберите режим нивоа"
       },
       "start_fuel_priming": {
         "name": "Приме пумпа за гориво"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Повиши ниво"
+      },
+      "level_down": {
+        "name": "Смањити ниво"
+      },
+      "level_mode": {
+        "name": "Изаберите режим нивоа"
+      },
+      "temperature_mode": {
+        "name": "Одаберите режим температуре"
+      },
+      "stop": {
+        "name": "Стани"
       }
     }
   },

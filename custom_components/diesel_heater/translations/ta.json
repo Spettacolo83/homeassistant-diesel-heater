@@ -239,7 +239,17 @@
           "ignition": "ஓட்டுப்பிடிப்பு",
           "running": "ஓட்டுதல்",
           "cooldown": "குளிர்ச்சி",
-          "ventilation": "காற்றோட்டம்"
+          "ventilation": "காற்றோட்டம்",
+          "heatgenie_resetting": "மறுசெய்தல்",
+          "heatgenie_ignition": "ஓட்டுப்பிடிப்பு",
+          "heatgenie_temperature_control": "உஷ்ணநிலை கட்டுப்பாடு",
+          "heatgenie_manual_control": "கைமுறை கட்டுப்பாடு",
+          "heatgenie_cooldown": "குளிர்ச்சி",
+          "heatgenie_standby": "காத்திருக்கவும்",
+          "heatgenie_error": "பிழை",
+          "heatgenie_manual_fuel_pump": "கை இயக்கிய எரிபொருள் பம்ப்",
+          "heatgenie_ventilation": "காற்றோட்டம்",
+          "heatgenie_start_stop_mode": "தொடக்கு/நிறுத்து முறை"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "கோரிக்கையுடைய வெப்பநிலை"
       },
-      "aux_temp": {
-        "name": "உதவி வெப்பம்"
-      },
       "cronus_air_pressure": {
         "name": "காற்றழுத்தம்"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "பம்ப் அதிர்வெண்"
+      },
+      "cronus_external_temperature": {
+        "name": "வெளிப்புற வெப்பநிலை"
+      },
+      "cronus_coolant_temperature": {
+        "name": "கூலன்ட் வெப்பநிலை"
+      },
+      "cronus_max_duration": {
+        "name": "கலிப்பின் அதிகபட்ச இயக்க நேரம்"
+      },
+      "fire_temperature": {
+        "name": "தீ வெப்பமானது"
+      },
+      "hot_water_temperature": {
+        "name": "குடிநீர் வெப்பநிலை"
+      },
+      "water_temperature": {
+        "name": "நீர் வெப்பநிலை"
+      },
+      "intake_temperature": {
+        "name": "உள்ளீட்டு வெப்பநிலை"
+      },
+      "outlet_temperature": {
+        "name": "வெளியீட்டு வெப்பநிலை"
+      },
+      "blf_running_mode": {
+        "name": "ஓடும் நிலை",
+        "state": {
+          "temperature": "உஷ்ணம்",
+          "level": "நிலை",
+          "ventilation": "காற்றோட்டம்",
+          "coolant_heat": "கூலன்ட் வெப்பம்",
+          "air_heat": "காற்று வெப்பம்",
+          "water_heat": "நீர் வெப்பம்",
+          "air_and_water_heat": "காற்று மற்றும் நீர் வெப்பம்",
+          "standby": "காத்திருக்கவும்",
+          "cooldown": "குளிர்ச்சி",
+          "priming": "முன்னொத்தம்",
+          "cooking": "சமையல்"
+        }
+      },
+      "blf_error": {
+        "name": "பிழை",
+        "state": {
+          "no_fault": "பிழை இல்லை",
+          "fault": "தவறு",
+          "alarm": "அலாரம்"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "தொடர்ச்சியான ஓட்டம்"
+      },
+      "pump_active": {
+        "name": "எரிசக்தி பல்கி"
+      },
+      "fan_active": {
+        "name": "ஊதகர்"
+      },
+      "glow_plug_active": {
+        "name": "க్లో பிளக்"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "கோரிக்கையுடைய வெப்பநிலை"
       },
-      "heater_offset_number": {
-        "name": "உஷ்ணநிலை இடைவெளை"
-      },
       "tank_capacity": {
         "name": "குடம் திறன்"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "உஷ்ணநிலை இடைவெளை"
+      },
+      "room_target": {
+        "name": "கோரிக்கையான அறை வெப்பநிலை"
+      },
+      "water_target": {
+        "name": "கோரிக்கைக்கேற்ற நீரின் வெப்பநிலை"
+      },
+      "target_coolant_temperature": {
+        "name": "கோரிக்கைக்கேற்ற குளிர்ப்பான வெப்பநிலை"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35எல்",
           "tank_40l": "40லீ",
           "tank_45l": "45L",
-          "tank_50l": "50லிட்டர்"
+          "tank_50l": "50லிட்டர்",
+          "tank_4l": "4லீ",
+          "tank_7l": "7லீ",
+          "tank_9l": "9லீ"
         }
       },
       "backlight_select": {
-        "name": "பின்விளக்கு"
+        "name": "பின்விளக்கு",
+        "state": {
+          "backlight_off": "ஓப்"
+        }
       },
       "high_altitude_mode": {
         "name": "உயரமான உயர நிலை முறை",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "காற்றோட்டம்",
           "cronus_boost": "மேம்படுத்து",
           "cronus_eco": "பசுமை"
+        }
+      },
+      "blf_water_preset": {
+        "name": "நீர் வெப்பநிலை முன்கூட்டி அமைக்கப்பட்டது",
+        "state": {
+          "preset_40c": "40 °சே",
+          "preset_60c": "60 °சி",
+          "boost": "மேம்படுத்து"
+        }
+      },
+      "blf_running_mode": {
+        "name": "ஓட்டும் முறை",
+        "state": {
+          "temperature": "உஷ்ணம்",
+          "level": "நிலை",
+          "ventilation": "காற்றோட்டம்",
+          "coolant_heat": "கூலன்ட் வெப்பம்",
+          "air_heat": "காற்று வெப்பம்",
+          "water_heat": "நீர் வெப்பம்",
+          "air_and_water_heat": "காற்று மற்றும் நீர் வெப்பம்",
+          "standby": "காத்திருக்கவும்",
+          "cooldown": "குளிர்ச்சி",
+          "priming": "முன்னொத்தம்",
+          "cooking": "சமையல்"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "ஓடு கரைக்கவும்"
       },
-      "fdik_temperature_mode": {
-        "name": "வெப்பநிலை முறையை தேர்ந்தெடு"
-      },
       "stop_fuel_priming": {
         "name": "எரிபொருள் ப்ரைமிங் நிறுத்து"
-      },
-      "fdik_level_down": {
-        "name": "நிலை குறை"
-      },
-      "fdik_level_mode": {
-        "name": "நிலை முறையை தேர்ந்தெடு"
       },
       "start_fuel_priming": {
         "name": "பிரைம் எரிபொருள் பம்ப்"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "நிலை மேம்படுத்து"
+      },
+      "level_down": {
+        "name": "நிலை குறை"
+      },
+      "level_mode": {
+        "name": "நிலை முறையை தேர்ந்தெடு"
+      },
+      "temperature_mode": {
+        "name": "வெப்பநிலை முறையை தேர்ந்தெடு"
+      },
+      "stop": {
+        "name": "நிறுத்து"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "Encès",
           "running": "Corrent",
           "cooldown": "Refredament",
-          "ventilation": "Ventilació"
+          "ventilation": "Ventilació",
+          "heatgenie_resetting": "Restablint",
+          "heatgenie_ignition": "Encès",
+          "heatgenie_temperature_control": "Control de temperatura",
+          "heatgenie_manual_control": "Control manual",
+          "heatgenie_cooldown": "Refredament",
+          "heatgenie_standby": "En espera",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Bomba de combustible manual",
+          "heatgenie_ventilation": "Ventilació",
+          "heatgenie_start_stop_mode": "Mode d'inici/aturada"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Temperatura objectiu"
       },
-      "aux_temp": {
-        "name": "Temperatura auxiliar"
-      },
       "cronus_air_pressure": {
         "name": "Pressió de l'aire"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Freqüència de la bomba"
+      },
+      "cronus_external_temperature": {
+        "name": "Temperatura externa"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Temperatura del refrigerant"
+      },
+      "cronus_max_duration": {
+        "name": "Durada màxima d'execució"
+      },
+      "fire_temperature": {
+        "name": "Temperatura del foc"
+      },
+      "hot_water_temperature": {
+        "name": "Temperatura de l'aigua calenta"
+      },
+      "water_temperature": {
+        "name": "Temperatura de l'aigua"
+      },
+      "intake_temperature": {
+        "name": "Temperatura d'entrada"
+      },
+      "outlet_temperature": {
+        "name": "Temperatura de sortida"
+      },
+      "blf_running_mode": {
+        "name": "Estat d'execució",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Nivell",
+          "ventilation": "Ventilació",
+          "coolant_heat": "Calor del líquid refrigerant",
+          "air_heat": "Calor de l'aire",
+          "water_heat": "Escalfament d'aigua",
+          "air_and_water_heat": "Calefacció d'aire i aigua",
+          "standby": "En espera",
+          "cooldown": "Refredament",
+          "priming": "Preparació",
+          "cooking": "Cuinar"
+        }
+      },
+      "blf_error": {
+        "name": "Error",
+        "state": {
+          "no_fault": "Cap culpa",
+          "fault": "Falla",
+          "alarm": "Alarma"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Funcionament continu"
+      },
+      "pump_active": {
+        "name": "Bomba de combustible"
+      },
+      "fan_active": {
+        "name": "Ventilador"
+      },
+      "glow_plug_active": {
+        "name": "Bujia d'incandescència"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Temperatura objectiu"
       },
-      "heater_offset_number": {
-        "name": "Desfasament de temperatura"
-      },
       "tank_capacity": {
         "name": "Capacitat del dipòsit"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Desfasament de temperatura"
+      },
+      "room_target": {
+        "name": "Temperatura objectiu de l'habitació"
+      },
+      "water_target": {
+        "name": "Temperatura objectiu de l'aigua"
+      },
+      "target_coolant_temperature": {
+        "name": "Temperatura objectiu del refrigerant"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40 L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Retroil·luminació"
+        "name": "Retroil·luminació",
+        "state": {
+          "backlight_off": "Apagat"
+        }
       },
       "high_altitude_mode": {
         "name": "Mode d'alta altitud",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilació",
           "cronus_boost": "Impuls",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Temperatura de l'aigua predefinida",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Impuls"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Mode de funcionament",
+        "state": {
+          "temperature": "Temperatura",
+          "level": "Nivell",
+          "ventilation": "Ventilació",
+          "coolant_heat": "Calor del líquid refrigerant",
+          "air_heat": "Calor de l'aire",
+          "water_heat": "Escalfament d'aigua",
+          "air_and_water_heat": "Calefacció d'aire i aigua",
+          "standby": "En espera",
+          "cooldown": "Refredament",
+          "priming": "Preparació",
+          "cooking": "Cuinar"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Execució de cremades"
       },
-      "fdik_temperature_mode": {
-        "name": "Selecciona el mode de temperatura"
-      },
       "stop_fuel_priming": {
         "name": "Atura la ceba de combustible"
-      },
-      "fdik_level_down": {
-        "name": "Baixar de nivell"
-      },
-      "fdik_level_mode": {
-        "name": "Selecciona el mode de nivell"
       },
       "start_fuel_priming": {
         "name": "Bomba de combustible principal"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Pujar de nivell"
+      },
+      "level_down": {
+        "name": "Baixar de nivell"
+      },
+      "level_mode": {
+        "name": "Selecciona el mode de nivell"
+      },
+      "temperature_mode": {
+        "name": "Selecciona el mode de temperatura"
+      },
+      "stop": {
+        "name": "Atura"
       }
     }
   },

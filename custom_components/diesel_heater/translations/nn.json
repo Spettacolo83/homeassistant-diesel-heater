@@ -19,7 +19,7 @@
       "message": "Ingen passende termostatkompatibel varmeovn funnet for enheten: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Ugyldig tidspunkt for oppstart {tid}. Bruk 24-timer HH:MM."
+      "message": "Ugyldig tidspunkt for oppstart {time}. Bruk 24-timer HH:MM."
     },
     "timer_set_failed": {
       "message": "Klarte ikke å stille inn timeren på varmeapparatet {address}: {error}"
@@ -37,7 +37,7 @@
         }
       },
       "confirm": {
-        "description": "Ønsker du å opprette {navn}?",
+        "description": "Ønsker du å opprette {name}?",
         "data": {
           "temperature_offset": "Temperaturforskyving (°C)",
           "pin": "PIN-kode",
@@ -239,7 +239,17 @@
           "ignition": "Tenning",
           "running": "Løping",
           "cooldown": "Avkjølingsperiode",
-          "ventilation": "Lufting"
+          "ventilation": "Lufting",
+          "heatgenie_resetting": "Nullstill",
+          "heatgenie_ignition": "Tenning",
+          "heatgenie_temperature_control": "Temperaturkontroll",
+          "heatgenie_manual_control": "Manuell kontroll",
+          "heatgenie_cooldown": "Avkjølingsperiode",
+          "heatgenie_standby": "Standy",
+          "heatgenie_error": "Feil",
+          "heatgenie_manual_fuel_pump": "Manuell drivstoffpumpe",
+          "heatgenie_ventilation": "Lufting",
+          "heatgenie_start_stop_mode": "Start/Stopp modus"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "MåltemperaturName"
       },
-      "aux_temp": {
-        "name": "Ekstra Temperatur"
-      },
       "cronus_air_pressure": {
         "name": "Lufttrykk"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpefrekvens"
+      },
+      "cronus_external_temperature": {
+        "name": "Utvendig temperatur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Kjølevæsketemperatur"
+      },
+      "cronus_max_duration": {
+        "name": "Maksimal kjøringsvarighet"
+      },
+      "fire_temperature": {
+        "name": "Branntemperatur"
+      },
+      "hot_water_temperature": {
+        "name": "Varmtvannstemperatur"
+      },
+      "water_temperature": {
+        "name": "Vanntemperatur"
+      },
+      "intake_temperature": {
+        "name": "Inntakstemperatur"
+      },
+      "outlet_temperature": {
+        "name": "Utløpstemperatur"
+      },
+      "blf_running_mode": {
+        "name": "Kjørende tilstand",
+        "state": {
+          "temperature": "Temperaturer",
+          "level": "Nivå",
+          "ventilation": "Lufting",
+          "coolant_heat": "Kjølevæske varme",
+          "air_heat": "Luftvarme",
+          "water_heat": "Vannvarme",
+          "air_and_water_heat": "Luft og vann varme",
+          "standby": "Standy",
+          "cooldown": "Avkjølingsperiode",
+          "priming": "Grunning",
+          "cooking": "Matlaging"
+        }
+      },
+      "blf_error": {
+        "name": "Feil",
+        "state": {
+          "no_fault": "Ingen feil.",
+          "fault": "Feil",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Kontinuerlig kjøring"
+      },
+      "pump_active": {
+        "name": "Drivstoffpumpe"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Glødeplugg"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "MåltemperaturName"
       },
-      "heater_offset_number": {
-        "name": "Temperaturforskyvinga"
-      },
       "tank_capacity": {
         "name": "Tankkapasitet"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturforskyvinga"
+      },
+      "room_target": {
+        "name": "Mål romtemperatur"
+      },
+      "water_target": {
+        "name": "Målvanntemperatur"
+      },
+      "target_coolant_temperature": {
+        "name": "Mål kjølevæsketemperatur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Bakgrunnsbelysning"
+        "name": "Bakgrunnsbelysning",
+        "state": {
+          "backlight_off": "Av av"
+        }
       },
       "high_altitude_mode": {
         "name": "Høghøgde",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Lufting",
           "cronus_boost": "Øke",
           "cronus_eco": "Eko"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Forhåndsinnstilt vanntemperatur",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Øke"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Køyringsmodus",
+        "state": {
+          "temperature": "Temperaturer",
+          "level": "Nivå",
+          "ventilation": "Lufting",
+          "coolant_heat": "Kjølevæske varme",
+          "air_heat": "Luftvarme",
+          "water_heat": "Vannvarme",
+          "air_and_water_heat": "Luft og vann varme",
+          "standby": "Standy",
+          "cooldown": "Avkjølingsperiode",
+          "priming": "Grunning",
+          "cooking": "Matlaging"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Køyr brenn av"
       },
-      "fdik_temperature_mode": {
-        "name": "Vel temperaturmodus"
-      },
       "stop_fuel_priming": {
         "name": "Stopp drivstoffutstyring"
-      },
-      "fdik_level_down": {
-        "name": "Nivå ned"
-      },
-      "fdik_level_mode": {
-        "name": "Velg nivåmodus"
       },
       "start_fuel_priming": {
         "name": "Drivstoffpumpe"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Oppå nivået"
+      },
+      "level_down": {
+        "name": "Nivå ned"
+      },
+      "level_mode": {
+        "name": "Velg nivåmodus"
+      },
+      "temperature_mode": {
+        "name": "Vel temperaturmodus"
+      },
+      "stop": {
+        "name": "Stoppe"
       }
     }
   },

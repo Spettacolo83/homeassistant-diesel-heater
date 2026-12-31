@@ -239,7 +239,17 @@
           "ignition": "การจุดระเบิด",
           "running": "การวิ่ง",
           "cooldown": "การเย็นตัวลง",
-          "ventilation": "การระบายอากาศ"
+          "ventilation": "การระบายอากาศ",
+          "heatgenie_resetting": "กำลังรีเซ็ต",
+          "heatgenie_ignition": "การจุดระเบิด",
+          "heatgenie_temperature_control": "การควบคุมอุณหภูมิ",
+          "heatgenie_manual_control": "การควบคุมด้วยมือ",
+          "heatgenie_cooldown": "การเย็นตัวลง",
+          "heatgenie_standby": "สแตนด์บาย",
+          "heatgenie_error": "ข้อผิดพลาด",
+          "heatgenie_manual_fuel_pump": "ปั๊มน้ำมันเชื้อเพลิงแบบแมนนวล",
+          "heatgenie_ventilation": "การระบายอากาศ",
+          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "อุณหภูมิเป้าหมาย"
       },
-      "aux_temp": {
-        "name": "อุณหภูมิช่วย"
-      },
       "cronus_air_pressure": {
         "name": "ความดันอากาศ"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "ความถี่ของปั๊ม"
+      },
+      "cronus_external_temperature": {
+        "name": "อุณหภูมิภายนอก"
+      },
+      "cronus_coolant_temperature": {
+        "name": "อุณหภูมิของน้ำหล่อเย็น"
+      },
+      "cronus_max_duration": {
+        "name": "ระยะเวลาการวิ่งสูงสุด"
+      },
+      "fire_temperature": {
+        "name": "อุณหภูมิของไฟ"
+      },
+      "hot_water_temperature": {
+        "name": "อุณหภูมิน้ำร้อน"
+      },
+      "water_temperature": {
+        "name": "อุณหภูมิน้ำ"
+      },
+      "intake_temperature": {
+        "name": "อุณหภูมิการดูดเข้า"
+      },
+      "outlet_temperature": {
+        "name": "อุณหภูมิทางออก"
+      },
+      "blf_running_mode": {
+        "name": "สถานะกำลังทำงาน",
+        "state": {
+          "temperature": "อุณหภูมิ",
+          "level": "ระดับ",
+          "ventilation": "การระบายอากาศ",
+          "coolant_heat": "ความร้อนของน้ำหล่อเย็น",
+          "air_heat": "ความร้อนจากอากาศ",
+          "water_heat": "ความร้อนของน้ำ",
+          "air_and_water_heat": "ความร้อนจากอากาศและน้ำ",
+          "standby": "สแตนด์บาย",
+          "cooldown": "การเย็นตัวลง",
+          "priming": "การเตรียมความพร้อม",
+          "cooking": "การทำอาหาร"
+        }
+      },
+      "blf_error": {
+        "name": "ข้อผิดพลาด",
+        "state": {
+          "no_fault": "ไม่มีความผิด",
+          "fault": "ข้อผิดพลาด",
+          "alarm": "สัญญาณเตือน"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "การวิ่งต่อเนื่อง"
+      },
+      "pump_active": {
+        "name": "ปั๊มน้ำมันเชื้อเพลิง"
+      },
+      "fan_active": {
+        "name": "แฟน"
+      },
+      "glow_plug_active": {
+        "name": "หัวเทียนอุ่นเครื่อง"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "อุณหภูมิเป้าหมาย"
       },
-      "heater_offset_number": {
-        "name": "การชดเชยอุณหภูมิ"
-      },
       "tank_capacity": {
         "name": "ความจุถัง"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "การชดเชยอุณหภูมิ"
+      },
+      "room_target": {
+        "name": "อุณหภูมิห้องเป้าหมาย"
+      },
+      "water_target": {
+        "name": "อุณหภูมิน้ำเป้าหมาย"
+      },
+      "target_coolant_temperature": {
+        "name": "อุณหภูมิของน้ำหล่อเย็นที่ตั้งเป้า"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35ลิตร",
           "tank_40l": "40 ลิตร",
           "tank_45l": "45ลิตร",
-          "tank_50l": "50ลิตร"
+          "tank_50l": "50ลิตร",
+          "tank_4l": "4ลิตร",
+          "tank_7l": "7ลิตร",
+          "tank_9l": "9ลิตร"
         }
       },
       "backlight_select": {
-        "name": "แบ็คไลท์"
+        "name": "แบ็คไลท์",
+        "state": {
+          "backlight_off": "ปิด"
+        }
       },
       "high_altitude_mode": {
         "name": "โหมดความสูงสูง",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "การระบายอากาศ",
           "cronus_boost": "เพิ่มพลัง",
           "cronus_eco": "อีโค่"
+        }
+      },
+      "blf_water_preset": {
+        "name": "อุณหภูมิน้ำที่ตั้งไว้ล่วงหน้า",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "เพิ่มพลัง"
+        }
+      },
+      "blf_running_mode": {
+        "name": "โหมดการวิ่ง",
+        "state": {
+          "temperature": "อุณหภูมิ",
+          "level": "ระดับ",
+          "ventilation": "การระบายอากาศ",
+          "coolant_heat": "ความร้อนของน้ำหล่อเย็น",
+          "air_heat": "ความร้อนจากอากาศ",
+          "water_heat": "ความร้อนของน้ำ",
+          "air_and_water_heat": "ความร้อนจากอากาศและน้ำ",
+          "standby": "สแตนด์บาย",
+          "cooldown": "การเย็นตัวลง",
+          "priming": "การเตรียมความพร้อม",
+          "cooking": "การทำอาหาร"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "วิ่งเผาผลาญ"
       },
-      "fdik_temperature_mode": {
-        "name": "เลือกโหมดอุณหภูมิ"
-      },
       "stop_fuel_priming": {
         "name": "หยุดการปั๊มน้ำมันเชื้อเพลิง"
-      },
-      "fdik_level_down": {
-        "name": "ลดระดับ"
-      },
-      "fdik_level_mode": {
-        "name": "เลือกโหมดระดับ"
       },
       "start_fuel_priming": {
         "name": "ปั๊มเชื้อเพลิงหลัก"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "เลเวลขึ้น"
+      },
+      "level_down": {
+        "name": "ลดระดับ"
+      },
+      "level_mode": {
+        "name": "เลือกโหมดระดับ"
+      },
+      "temperature_mode": {
+        "name": "เลือกโหมดอุณหภูมิ"
+      },
+      "stop": {
+        "name": "หยุด"
       }
     }
   },

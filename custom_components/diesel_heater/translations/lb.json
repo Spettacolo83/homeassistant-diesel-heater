@@ -239,7 +239,17 @@
           "ignition": "Zündung",
           "running": "Laafend",
           "cooldown": "Ofkillen",
-          "ventilation": "Ventilatioun"
+          "ventilation": "Ventilatioun",
+          "heatgenie_resetting": "Zrécksetzen",
+          "heatgenie_ignition": "Zündung",
+          "heatgenie_temperature_control": "Temperaturkontroll",
+          "heatgenie_manual_control": "Manuell Kontroll",
+          "heatgenie_cooldown": "Ofkillen",
+          "heatgenie_standby": "Bereetschaft",
+          "heatgenie_error": "Feeler",
+          "heatgenie_manual_fuel_pump": "Manuell Brennstoffpompel",
+          "heatgenie_ventilation": "Ventilatioun",
+          "heatgenie_start_stop_mode": "Start/Stop Modus"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Ziltemperatur"
       },
-      "aux_temp": {
-        "name": "Hëllefstemperatur"
-      },
       "cronus_air_pressure": {
         "name": "Loftdrock"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Pumpfrequenz"
+      },
+      "cronus_external_temperature": {
+        "name": "Extern Temperatur"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Kühflësstemperatur"
+      },
+      "cronus_max_duration": {
+        "name": "Maximum Dauer vum Laf"
+      },
+      "fire_temperature": {
+        "name": "Feier Temperatur"
+      },
+      "hot_water_temperature": {
+        "name": "Waarmt Waasser Temperatur"
+      },
+      "water_temperature": {
+        "name": "Waassertemperatur"
+      },
+      "intake_temperature": {
+        "name": "Aufnametemperatur"
+      },
+      "outlet_temperature": {
+        "name": "Ausgangstemperatur"
+      },
+      "blf_running_mode": {
+        "name": "Staate leeft",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Niveau",
+          "ventilation": "Ventilatioun",
+          "coolant_heat": "Kühler Hëtzt",
+          "air_heat": "Loftwaerm",
+          "water_heat": "Waasserhëtzt",
+          "air_and_water_heat": "Loft an Waasserhëtzt",
+          "standby": "Bereetschaft",
+          "cooldown": "Ofkillen",
+          "priming": "Priming",
+          "cooking": "Kachen"
+        }
+      },
+      "blf_error": {
+        "name": "Feeler",
+        "state": {
+          "no_fault": "Kee Feeler",
+          "fault": "Feeler",
+          "alarm": "Alarm"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Kontinuéierlech Laf"
+      },
+      "pump_active": {
+        "name": "Benzinpomp"
+      },
+      "fan_active": {
+        "name": "Fan"
+      },
+      "glow_plug_active": {
+        "name": "Schtrofskennung"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Ziltemperatur"
       },
-      "heater_offset_number": {
-        "name": "Temperaturoffset"
-      },
       "tank_capacity": {
         "name": "Tankkapazitéit"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Temperaturoffset"
+      },
+      "room_target": {
+        "name": "Zil-Temperatur am Raum"
+      },
+      "water_target": {
+        "name": "Zil Waassertemperatur"
+      },
+      "target_coolant_temperature": {
+        "name": "Zil Kollektorl Temperatur"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Hannerliicht"
+        "name": "Hannerliicht",
+        "state": {
+          "backlight_off": "Aus"
+        }
       },
       "high_altitude_mode": {
         "name": "Héich Altitude Modus",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Ventilatioun",
           "cronus_boost": "Steigerung",
           "cronus_eco": "Ëkologesch"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Waassertemperatur viragewise",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Steigerung"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Lafmodus",
+        "state": {
+          "temperature": "Temperatur",
+          "level": "Niveau",
+          "ventilation": "Ventilatioun",
+          "coolant_heat": "Kühler Hëtzt",
+          "air_heat": "Loftwaerm",
+          "water_heat": "Waasserhëtzt",
+          "air_and_water_heat": "Loft an Waasserhëtzt",
+          "standby": "Bereetschaft",
+          "cooldown": "Ofkillen",
+          "priming": "Priming",
+          "cooking": "Kachen"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Laf Offbrennen"
       },
-      "fdik_temperature_mode": {
-        "name": "Wielt Temperaturmodus"
-      },
       "stop_fuel_priming": {
         "name": "Stoppt Brennstoffvirbrennung"
-      },
-      "fdik_level_down": {
-        "name": "Niveau erof"
-      },
-      "fdik_level_mode": {
-        "name": "Wielt Niveaumodus"
       },
       "start_fuel_priming": {
         "name": "Prime Brennstoffpompel"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Steig erop"
+      },
+      "level_down": {
+        "name": "Niveau erof"
+      },
+      "level_mode": {
+        "name": "Wielt Niveaumodus"
+      },
+      "temperature_mode": {
+        "name": "Wielt Temperaturmodus"
+      },
+      "stop": {
+        "name": "Stop"
       }
     }
   },

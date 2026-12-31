@@ -239,7 +239,17 @@
           "ignition": "Запалване",
           "running": "Бягане",
           "cooldown": "Време за възстановяване",
-          "ventilation": "Вентилация"
+          "ventilation": "Вентилация",
+          "heatgenie_resetting": "Нулиране",
+          "heatgenie_ignition": "Запалване",
+          "heatgenie_temperature_control": "Контрол на температурата",
+          "heatgenie_manual_control": "Ръчно управление",
+          "heatgenie_cooldown": "Време за възстановяване",
+          "heatgenie_standby": "В режим на готовност",
+          "heatgenie_error": "Грешка",
+          "heatgenie_manual_fuel_pump": "Ръчна бензинова помпа",
+          "heatgenie_ventilation": "Вентилация",
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Целева температура"
       },
-      "aux_temp": {
-        "name": "Допълнителна температура"
-      },
       "cronus_air_pressure": {
         "name": "Въздушно налягане"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Честота на помпата"
+      },
+      "cronus_external_temperature": {
+        "name": "Външна температура"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Температура на охлаждащата течност"
+      },
+      "cronus_max_duration": {
+        "name": "Максимална продължителност на изпълнението"
+      },
+      "fire_temperature": {
+        "name": "Температура на огъня"
+      },
+      "hot_water_temperature": {
+        "name": "Температура на гореща вода"
+      },
+      "water_temperature": {
+        "name": "Температура на водата"
+      },
+      "intake_temperature": {
+        "name": "Входна температура"
+      },
+      "outlet_temperature": {
+        "name": "Температура на изхода"
+      },
+      "blf_running_mode": {
+        "name": "Работещо състояние",
+        "state": {
+          "temperature": "Температура",
+          "level": "Ниво",
+          "ventilation": "Вентилация",
+          "coolant_heat": "Топлина на охлаждащата течност",
+          "air_heat": "Въздушна топлина",
+          "water_heat": "Водна топлина",
+          "air_and_water_heat": "Въздух и вода топлина",
+          "standby": "В режим на готовност",
+          "cooldown": "Време за възстановяване",
+          "priming": "Подготовка",
+          "cooking": "Готвене"
+        }
+      },
+      "blf_error": {
+        "name": "Грешка",
+        "state": {
+          "no_fault": "Без вина",
+          "fault": "Вина",
+          "alarm": "Аларма"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Непрекъснато Бягане"
+      },
+      "pump_active": {
+        "name": "Горивна помпа"
+      },
+      "fan_active": {
+        "name": "Вентилатор"
+      },
+      "glow_plug_active": {
+        "name": "Свещ за подгряване"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Целева температура"
       },
-      "heater_offset_number": {
-        "name": "Корекция на температурата"
-      },
       "tank_capacity": {
         "name": "Капацитет на резервоара"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Корекция на температурата"
+      },
+      "room_target": {
+        "name": "Целева температура на стаята"
+      },
+      "water_target": {
+        "name": "Целева температура на водата"
+      },
+      "target_coolant_temperature": {
+        "name": "Целева температура на охлаждащата течност"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35л",
           "tank_40l": "40 л",
           "tank_45l": "45L",
-          "tank_50l": "50Л"
+          "tank_50l": "50Л",
+          "tank_4l": "4л",
+          "tank_7l": "7л",
+          "tank_9l": "9л"
         }
       },
       "backlight_select": {
-        "name": "Подсветка"
+        "name": "Подсветка",
+        "state": {
+          "backlight_off": "Изключено"
+        }
       },
       "high_altitude_mode": {
         "name": "Режим на висока надморска височина",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Вентилация",
           "cronus_boost": "Увеличаване",
           "cronus_eco": "Еко"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Предварително зададена температура на водата",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Увеличаване"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Режим на работа",
+        "state": {
+          "temperature": "Температура",
+          "level": "Ниво",
+          "ventilation": "Вентилация",
+          "coolant_heat": "Топлина на охлаждащата течност",
+          "air_heat": "Въздушна топлина",
+          "water_heat": "Водна топлина",
+          "air_and_water_heat": "Въздух и вода топлина",
+          "standby": "В режим на готовност",
+          "cooldown": "Време за възстановяване",
+          "priming": "Подготовка",
+          "cooking": "Готвене"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Изгаряне при работа"
       },
-      "fdik_temperature_mode": {
-        "name": "Изберете режим на температура"
-      },
       "stop_fuel_priming": {
         "name": "Спри първоначалното подаване на гориво"
-      },
-      "fdik_level_down": {
-        "name": "Намаляване на ниво"
-      },
-      "fdik_level_mode": {
-        "name": "Изберете режим на ниво"
       },
       "start_fuel_priming": {
         "name": "Основна горивна помпа"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Повиши ниво"
+      },
+      "level_down": {
+        "name": "Намаляване на ниво"
+      },
+      "level_mode": {
+        "name": "Изберете режим на ниво"
+      },
+      "temperature_mode": {
+        "name": "Изберете режим на температура"
+      },
+      "stop": {
+        "name": "Стоп"
       }
     }
   },

@@ -239,7 +239,17 @@
           "ignition": "Ffynnu",
           "running": "Rhedeg",
           "cooldown": "Oeri i lawr",
-          "ventilation": "Gwasanaethu Aer"
+          "ventilation": "Gwasanaethu Aer",
+          "heatgenie_resetting": "Ailosod",
+          "heatgenie_ignition": "Ffynnu",
+          "heatgenie_temperature_control": "Rheoli Tymheredd",
+          "heatgenie_manual_control": "Rheolaeth Law",
+          "heatgenie_cooldown": "Oeri i lawr",
+          "heatgenie_standby": "Ar aros",
+          "heatgenie_error": "Gwall",
+          "heatgenie_manual_fuel_pump": "Pwmp Tanwydd Llawlyfr",
+          "heatgenie_ventilation": "Gwasanaethu Aer",
+          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "Tymheredd Targed"
       },
-      "aux_temp": {
-        "name": "Tymheredd Cynorthwyol"
-      },
       "cronus_air_pressure": {
         "name": "Pwysedd Aer"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "Amlder Pompa"
+      },
+      "cronus_external_temperature": {
+        "name": "Tymheredd Allanol"
+      },
+      "cronus_coolant_temperature": {
+        "name": "Tymheredd Ysgafnwyr"
+      },
+      "cronus_max_duration": {
+        "name": "Hyd Rasaf Uchelaf"
+      },
+      "fire_temperature": {
+        "name": "Tymheredd Tân"
+      },
+      "hot_water_temperature": {
+        "name": "Tymheredd Dŵr Poeth"
+      },
+      "water_temperature": {
+        "name": "Tymheredd Dŵr"
+      },
+      "intake_temperature": {
+        "name": "Tymheredd Mewnbwn"
+      },
+      "outlet_temperature": {
+        "name": "Tymheredd Allbwn"
+      },
+      "blf_running_mode": {
+        "name": "Gwlad yn rhedeg",
+        "state": {
+          "temperature": "Tymheredd",
+          "level": "Lefel",
+          "ventilation": "Gwasanaethu Aer",
+          "coolant_heat": "Gwres hylwyth",
+          "air_heat": "Gwres aer",
+          "water_heat": "Gwres dŵr",
+          "air_and_water_heat": "Gwres aer a dŵr",
+          "standby": "Ar aros",
+          "cooldown": "Oeri i lawr",
+          "priming": "Brwydro",
+          "cooking": "Coginio"
+        }
+      },
+      "blf_error": {
+        "name": "Gwall",
+        "state": {
+          "no_fault": "Dim bai",
+          "fault": "Fai",
+          "alarm": "Rhybudd"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "Rhedeg Parhaus"
+      },
+      "pump_active": {
+        "name": "Pwmp Tanwydd"
+      },
+      "fan_active": {
+        "name": "Ffan"
+      },
+      "glow_plug_active": {
+        "name": "Plwg Disgleirio"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "Tymheredd Targed"
       },
-      "heater_offset_number": {
-        "name": "Diweddariad Tymheredd"
-      },
       "tank_capacity": {
         "name": "Capasiti Tanc"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "Diweddariad Tymheredd"
+      },
+      "room_target": {
+        "name": "Tymheredd ystafell darged"
+      },
+      "water_target": {
+        "name": "Tymheredd dŵr targed"
+      },
+      "target_coolant_temperature": {
+        "name": "Tymheredd hylif oer targed"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "Goleuadau Cefn"
+        "name": "Goleuadau Cefn",
+        "state": {
+          "backlight_off": "I ffwrdd"
+        }
       },
       "high_altitude_mode": {
         "name": "Modd Uchelfan",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "Gwasanaethu Aer",
           "cronus_boost": "Cynyddu",
           "cronus_eco": "Eco"
+        }
+      },
+      "blf_water_preset": {
+        "name": "Gwresogi dŵr ymlaen llaw",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Cynyddu"
+        }
+      },
+      "blf_running_mode": {
+        "name": "Modd rhedeg",
+        "state": {
+          "temperature": "Tymheredd",
+          "level": "Lefel",
+          "ventilation": "Gwasanaethu Aer",
+          "coolant_heat": "Gwres hylwyth",
+          "air_heat": "Gwres aer",
+          "water_heat": "Gwres dŵr",
+          "air_and_water_heat": "Gwres aer a dŵr",
+          "standby": "Ar aros",
+          "cooldown": "Oeri i lawr",
+          "priming": "Brwydro",
+          "cooking": "Coginio"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "Rhedwch Diffodd"
       },
-      "fdik_temperature_mode": {
-        "name": "Dewis Mod Tymheredd"
-      },
       "stop_fuel_priming": {
         "name": "Diddymu Brwsiad Tanwydd"
-      },
-      "fdik_level_down": {
-        "name": "Lefel I Lawr"
-      },
-      "fdik_level_mode": {
-        "name": "Dewis Mod Ddeuol"
       },
       "start_fuel_priming": {
         "name": "Pwmp Tanwydd Sylfaenol"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "Codi Lefel"
+      },
+      "level_down": {
+        "name": "Lefel I Lawr"
+      },
+      "level_mode": {
+        "name": "Dewis Mod Ddeuol"
+      },
+      "temperature_mode": {
+        "name": "Dewis Mod Tymheredd"
+      },
+      "stop": {
+        "name": "Stopiwch"
       }
     }
   },

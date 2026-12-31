@@ -239,7 +239,17 @@
           "ignition": "इग्निशन",
           "running": "दौड़ना",
           "cooldown": "शांत होना",
-          "ventilation": "हवादारी"
+          "ventilation": "हवादारी",
+          "heatgenie_resetting": "रीसेट कर रहा है",
+          "heatgenie_ignition": "इग्निशन",
+          "heatgenie_temperature_control": "तापमान नियंत्रण",
+          "heatgenie_manual_control": "मैनुअल नियंत्रण",
+          "heatgenie_cooldown": "शांत होना",
+          "heatgenie_standby": "स्टैंडबाय",
+          "heatgenie_error": "त्रुटि",
+          "heatgenie_manual_fuel_pump": "मैनुअल ईंधन पंप",
+          "heatgenie_ventilation": "हवादारी",
+          "heatgenie_start_stop_mode": "स्टार्ट/स्टॉप मोड"
         }
       },
       "running_mode": {
@@ -500,9 +510,6 @@
       "fdik_target_temperature": {
         "name": "लक्षित तापमान"
       },
-      "aux_temp": {
-        "name": "सहायक तापमान"
-      },
       "cronus_air_pressure": {
         "name": "वायु दाब"
       },
@@ -511,6 +518,54 @@
       },
       "pump_frequency": {
         "name": "पंप फ़्रीक्वेंसी"
+      },
+      "cronus_external_temperature": {
+        "name": "बाहरी तापमान"
+      },
+      "cronus_coolant_temperature": {
+        "name": "कूलेंट तापमान"
+      },
+      "cronus_max_duration": {
+        "name": "अधिकतम रन अवधि"
+      },
+      "fire_temperature": {
+        "name": "आग का तापमान"
+      },
+      "hot_water_temperature": {
+        "name": "गर्म पानी का तापमान"
+      },
+      "water_temperature": {
+        "name": "पानी का तापमान"
+      },
+      "intake_temperature": {
+        "name": "इन्टेक तापमान"
+      },
+      "outlet_temperature": {
+        "name": "आउटलेट तापमान"
+      },
+      "blf_running_mode": {
+        "name": "चल रहे राज्य",
+        "state": {
+          "temperature": "तापमान",
+          "level": "स्तर",
+          "ventilation": "हवादारी",
+          "coolant_heat": "कूलेंट गर्मी",
+          "air_heat": "वायु गर्मी",
+          "water_heat": "पानी की गर्मी",
+          "air_and_water_heat": "हवा और पानी की गर्मी",
+          "standby": "स्टैंडबाय",
+          "cooldown": "शांत होना",
+          "priming": "प्राइमिंग",
+          "cooking": "खाना बनाना"
+        }
+      },
+      "blf_error": {
+        "name": "त्रुटि",
+        "state": {
+          "no_fault": "कोई दोष नहीं",
+          "fault": "दोष",
+          "alarm": "अलार्म"
+        }
       }
     },
     "binary_sensor": {
@@ -537,6 +592,15 @@
       },
       "cronus_continuous_run": {
         "name": "सतत चलना"
+      },
+      "pump_active": {
+        "name": "ईंधन पंप"
+      },
+      "fan_active": {
+        "name": "पंखा"
+      },
+      "glow_plug_active": {
+        "name": "ग्लो प्लग"
       }
     },
     "climate": {
@@ -556,9 +620,6 @@
       "target_temp": {
         "name": "लक्षित तापमान"
       },
-      "heater_offset_number": {
-        "name": "तापमान ऑफ़सेट"
-      },
       "tank_capacity": {
         "name": "टैंक क्षमता"
       },
@@ -576,6 +637,15 @@
       },
       "heater_offset": {
         "name": "तापमान ऑफ़सेट"
+      },
+      "room_target": {
+        "name": "लक्षित कमरे का तापमान"
+      },
+      "water_target": {
+        "name": "लक्षित जल तापमान"
+      },
+      "target_coolant_temperature": {
+        "name": "लक्षित कूलेंट तापमान"
       }
     },
     "select": {
@@ -641,11 +711,17 @@
           "tank_35l": "35ली",
           "tank_40l": "40ली",
           "tank_45l": "45ली",
-          "tank_50l": "50ली"
+          "tank_50l": "50ली",
+          "tank_4l": "4ली",
+          "tank_7l": "7ली",
+          "tank_9l": "9ली"
         }
       },
       "backlight_select": {
-        "name": "बैकलाइट"
+        "name": "बैकलाइट",
+        "state": {
+          "backlight_off": "बंद"
+        }
       },
       "high_altitude_mode": {
         "name": "उच्च ऊँचाई मोड",
@@ -662,6 +738,30 @@
           "cronus_ventilation": "हवादारी",
           "cronus_boost": "बढ़ावा",
           "cronus_eco": "इको"
+        }
+      },
+      "blf_water_preset": {
+        "name": "पानी का तापमान पूर्वनिर्धारित",
+        "state": {
+          "preset_40c": "40 °C",
+          "preset_60c": "60 डिग्री सेल्सियस",
+          "boost": "बढ़ावा"
+        }
+      },
+      "blf_running_mode": {
+        "name": "चल रहे मोड",
+        "state": {
+          "temperature": "तापमान",
+          "level": "स्तर",
+          "ventilation": "हवादारी",
+          "coolant_heat": "कूलेंट गर्मी",
+          "air_heat": "वायु गर्मी",
+          "water_heat": "पानी की गर्मी",
+          "air_and_water_heat": "हवा और पानी की गर्मी",
+          "standby": "स्टैंडबाय",
+          "cooldown": "शांत होना",
+          "priming": "प्राइमिंग",
+          "cooking": "खाना बनाना"
         }
       }
     },
@@ -707,23 +807,26 @@
       "run_burnoff": {
         "name": "दौड़ जला देना"
       },
-      "fdik_temperature_mode": {
-        "name": "तापमान मोड चुनें"
-      },
       "stop_fuel_priming": {
         "name": "ईंधन प्राइमिंग बंद करें"
-      },
-      "fdik_level_down": {
-        "name": "स्तर घटाना"
-      },
-      "fdik_level_mode": {
-        "name": "स्तर मोड चुनें"
       },
       "start_fuel_priming": {
         "name": "प्रधान ईंधन पंप"
       },
-      "fdik_level_up": {
+      "level_up": {
         "name": "स्तर बढ़ाएँ"
+      },
+      "level_down": {
+        "name": "स्तर घटाना"
+      },
+      "level_mode": {
+        "name": "स्तर मोड चुनें"
+      },
+      "temperature_mode": {
+        "name": "तापमान मोड चुनें"
+      },
+      "stop": {
+        "name": "रुको"
       }
     }
   },
