@@ -90,7 +90,7 @@ class VevorHeaterLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberEn
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Level"
+    _attr_translation_key = "level"
     _attr_icon = "mdi:gauge"
     _attr_native_min_value = MIN_LEVEL
     _attr_native_max_value = MAX_LEVEL
@@ -183,7 +183,7 @@ class VevorHeaterTemperatureNumber(NativeTemperatureMixin, CoordinatorEntity[Vev
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Target Temperature"
+    _attr_translation_key = "target_temp"
     _attr_icon = "mdi:thermometer"
     _attr_device_class = NumberDeviceClass.TEMPERATURE
     _attr_native_step = 1
@@ -303,7 +303,7 @@ class VevorHeaterOffsetNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberE
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Temperature Offset"
+    _attr_translation_key = "heater_offset"
     _attr_icon = "mdi:thermometer-plus"
     _attr_native_unit_of_measurement = "°C"
     _attr_native_min_value = MIN_HEATER_OFFSET
@@ -366,7 +366,7 @@ class VevorTankCapacityNumber(CoordinatorEntity[VevorHeaterCoordinator], NumberE
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Tank Capacity"
+    _attr_translation_key = "tank_capacity"
     _attr_icon = "mdi:gas-station"
     _attr_native_unit_of_measurement = UnitOfVolume.LITERS
     _attr_native_min_value = 1
@@ -423,7 +423,7 @@ class VevorCurrentFuelLevelNumber(CoordinatorEntity[VevorHeaterCoordinator], Num
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Current Fuel Level"
+    _attr_translation_key = "current_fuel_level"
     _attr_icon = "mdi:fuel"
     _attr_native_unit_of_measurement = UnitOfVolume.LITERS
     _attr_native_min_value = 0
@@ -481,7 +481,7 @@ class VevorBurnoffDurationNumber(CoordinatorEntity[VevorHeaterCoordinator], Numb
     """Length of a max-power burn-off cycle, in minutes."""
 
     _attr_has_entity_name = True
-    _attr_name = "Burn-off Duration"
+    _attr_translation_key = "burnoff_duration"
     _attr_icon = "mdi:timer-sand"
     _attr_native_min_value = MIN_BURNOFF_DURATION
     _attr_native_max_value = MAX_BURNOFF_DURATION
@@ -519,7 +519,7 @@ class VevorBurnoffAfterCyclesNumber(CoordinatorEntity[VevorHeaterCoordinator], N
     """Controller heat cycles after which in-run burn-off starts (0 = off)."""
 
     _attr_has_entity_name = True
-    _attr_name = "Burn-off After Cycles"
+    _attr_translation_key = "burnoff_after_cycles"
     _attr_icon = "mdi:counter"
     _attr_native_min_value = MIN_BURNOFF_AFTER_CYCLES
     _attr_native_max_value = MAX_BURNOFF_AFTER_CYCLES
@@ -556,7 +556,7 @@ class VevorBurnoffAfterHoursNumber(CoordinatorEntity[VevorHeaterCoordinator], Nu
     """RUNNING hours after which in-run burn-off starts (0 = off)."""
 
     _attr_has_entity_name = True
-    _attr_name = "Burn-off After Hours"
+    _attr_translation_key = "burnoff_after_hours"
     _attr_icon = "mdi:timer-outline"
     _attr_native_min_value = MIN_BURNOFF_AFTER_HOURS
     _attr_native_max_value = MAX_BURNOFF_AFTER_HOURS

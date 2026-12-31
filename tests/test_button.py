@@ -246,14 +246,14 @@ class TestButtonAttributes:
         coordinator = create_mock_coordinator()
         button = VevorTimeSyncButton(coordinator)
 
-        assert button._attr_name == "Sync Time"
+        assert button._attr_translation_key == "sync_time"
 
     def test_reset_fuel_name(self):
         """Test reset fuel button name."""
         coordinator = create_mock_coordinator()
         button = VevorResetFuelLevelButton(coordinator)
 
-        assert button._attr_name == "Reset Estimated Fuel Remaining"
+        assert button._attr_translation_key == "reset_est_fuel_remaining"
 
     def test_time_sync_entity_category(self):
         """Test time sync button is in CONFIG category."""

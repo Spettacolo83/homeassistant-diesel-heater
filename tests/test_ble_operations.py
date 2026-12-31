@@ -390,12 +390,16 @@ async def test_select_direct_configuration_write_waits_for_scheduled_poll(kind, 
 
     h._send_dz06_neo_configuration = AsyncMock(side_effect=confirm_configuration)
     h._send_command = AsyncMock(side_effect=AssertionError("Must exercise direct configuration write"))
+    from custom_components.diesel_heater.state_keys import (
+        WARM_DRIVE_PUMP_FLOW_OPTION_KEYS,
+        WARM_DRIVE_TANK_VOLUME_OPTION_KEYS,
+    )
     if kind == "tank":
         entity = platform.VevorHeaterTankVolumeSelect(h)
-        option = platform.WARM_DRIVE_TANK_VOLUME_OPTIONS[2]
+        option = WARM_DRIVE_TANK_VOLUME_OPTION_KEYS[2]
     else:
         entity = platform.VevorHeaterPumpTypeSelect(h)
-        option = platform.WARM_DRIVE_PUMP_FLOW_OPTIONS[2]
+        option = WARM_DRIVE_PUMP_FLOW_OPTION_KEYS[2]
     assert h.is_warm_drive_controller
     async with scheduler.operation():
         task = asyncio.create_task(entity.async_select_option(option))

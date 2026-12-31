@@ -73,7 +73,7 @@ class FDIKControlButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntity)
 
     def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str, command: int, argument: int) -> None:
         super().__init__(coordinator)
-        self._attr_name = name
+        self._attr_translation_key = key
         self._attr_unique_id = f"{coordinator.address}_fdik_{key}"
         self._attr_device_info = {
             "identifiers": {(DOMAIN, coordinator.address)},
@@ -98,7 +98,7 @@ class VevorTimeSyncButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEntit
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Sync Time"
+    _attr_translation_key = "sync_time"
     _attr_icon = "mdi:timer-sync"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -131,7 +131,7 @@ class VevorResetFuelLevelButton(CoordinatorEntity[VevorHeaterCoordinator], Butto
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Reset Estimated Fuel Remaining"
+    _attr_translation_key = "reset_est_fuel_remaining"
     _attr_icon = "mdi:gas-station"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -164,7 +164,7 @@ class VevorPowerOffNowButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEn
     """Skip burn-off and power the heater off immediately."""
 
     _attr_has_entity_name = True
-    _attr_name = "Power Off Now"
+    _attr_translation_key = "power_off_now"
     _attr_icon = "mdi:power-off"
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -192,7 +192,7 @@ class VevorRunBurnoffButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEnt
     """Run max-power burn-off without shutting down afterwards."""
 
     _attr_has_entity_name = True
-    _attr_name = "Run Burn-off"
+    _attr_translation_key = "run_burnoff"
     _attr_icon = "mdi:fire"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -228,7 +228,7 @@ class VevorFuelPrimingButton(CoordinatorEntity[VevorHeaterCoordinator], ButtonEn
         """Initialize the press action for this heater."""
         super().__init__(coordinator)
         self._start = start
-        self._attr_name = "Prime Fuel Pump" if start else "Stop Fuel Priming"
+        self._attr_translation_key = "start_fuel_priming" if start else "Stop Fuel Priming"
         self._attr_unique_id = f"{coordinator.address}_{'start' if start else 'stop'}_fuel_priming"
         self._attr_device_info = {"identifiers": {(DOMAIN, coordinator.address)}}
 

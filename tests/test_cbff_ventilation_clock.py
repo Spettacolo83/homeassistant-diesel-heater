@@ -35,7 +35,7 @@ def test_ventilation_capability_tracks_validated_board(board, encrypted):
     h.data.update(parsed)
     assert h.supports_cbff_ventilation == (board in (1, 11, 21))
     options = VevorHeaterModeSelect(h).options
-    assert ("Ventilation" in options) == (board in (1, 11, 21))
+    assert ("ventilation" in options) == (board in (1, 11, 21))
     if board not in (1, 11, 21):
         with pytest.raises(ValueError):
             p.build_command(2, 3, 1234)
@@ -319,7 +319,7 @@ def test_cbff_ventilation_reply_updates_running_mode(subcommand, encrypted):
 
     coordinator._notification_callback(0, frame)
 
-    assert VevorHeaterModeSelect(coordinator).current_option == "Ventilation"
+    assert VevorHeaterModeSelect(coordinator).current_option == "ventilation"
     assert protocol.matches_response(frame, 2)
     assert not protocol.matches_response(frame, 1)
 
@@ -353,12 +353,12 @@ def test_invalid_cbff_ventilation_telemetry_does_not_confirm_command():
 @pytest.mark.parametrize(
     ("power", "mode", "step", "expected"),
     [
-        (1, 0, 0, "Standby"),
-        (1, 2, 0, "Temperature"),
-        (3, 0, 4, "Cooldown"),
-        (2, 2, 4, "Temperature"),
-        (5, 2, 0, "Temperature"),
-        (2, 3, 6, "Ventilation"),
+        (1, 0, 0, "standby"),
+        (1, 2, 0, "temperature"),
+        (3, 0, 4, "cooldown"),
+        (2, 2, 4, "temperature"),
+        (5, 2, 0, "temperature"),
+        (2, 3, 6, "ventilation"),
     ],
 )
 async def test_cbff_mode_select_displays_reported_operating_state(power, mode, step, expected):
@@ -375,14 +375,14 @@ async def test_cbff_mode_select_displays_reported_operating_state(power, mode, s
     assert entity.available
     assert entity.current_option == expected
     assert expected in entity.options
-    if expected in ("Standby", "Cooldown"):
+    if expected in ("standby", "cooldown"):
         await entity.async_select_option(expected)
         coordinator.async_set_mode.assert_not_awaited()
 
     coordinator.data["connected"] = False
     assert not entity.available
-    assert "Standby" not in entity.options
-    assert "Cooldown" not in entity.options
+    assert "standby" not in entity.options
+    assert "cooldown" not in entity.options
 
 
 def test_cbff_mode_select_does_not_assume_missing_status_means_standby():
@@ -392,4 +392,4 @@ def test_cbff_mode_select_does_not_assume_missing_status_means_standby():
     entity = VevorHeaterModeSelect(coordinator)
 
     assert entity.current_option is None
-    assert "Standby" not in entity.options
+    assert "standby" not in entity.options

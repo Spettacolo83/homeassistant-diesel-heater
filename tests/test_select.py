@@ -165,7 +165,7 @@ class TestVevorHeaterModeSelect:
         select = VevorHeaterModeSelect(coordinator)
 
         assert len(select.options) == 3
-        assert "Ventilation" in select.options
+        assert "ventilation" in select.options
 
     def test_abba_options_include_ventilation_when_already_ventilating(self):
         """Test ABBA protocol includes Ventilation when already ventilating."""
@@ -174,7 +174,7 @@ class TestVevorHeaterModeSelect:
         select = VevorHeaterModeSelect(coordinator)
 
         assert len(select.options) == 3
-        assert "Ventilation" in select.options
+        assert "ventilation" in select.options
 
     def test_abba_options_exclude_ventilation_when_running(self):
         """Test ABBA protocol excludes Ventilation when heater is running."""
@@ -183,7 +183,7 @@ class TestVevorHeaterModeSelect:
         select = VevorHeaterModeSelect(coordinator)
 
         assert len(select.options) == 2
-        assert "Ventilation" not in select.options
+        assert "ventilation" not in select.options
 
     def test_abba_options_exclude_ventilation_when_ignition(self):
         """Test ABBA protocol excludes Ventilation during ignition."""
@@ -192,7 +192,7 @@ class TestVevorHeaterModeSelect:
         select = VevorHeaterModeSelect(coordinator)
 
         assert len(select.options) == 2
-        assert "Ventilation" not in select.options
+        assert "ventilation" not in select.options
 
     def test_abba_options_exclude_ventilation_when_cooldown(self):
         """Test ABBA protocol excludes Ventilation during cooldown."""
@@ -201,7 +201,7 @@ class TestVevorHeaterModeSelect:
         select = VevorHeaterModeSelect(coordinator)
 
         assert len(select.options) == 2
-        assert "Ventilation" not in select.options
+        assert "ventilation" not in select.options
 
     def test_unsupported_protocols_never_show_ventilation(self):
         """Test unsupported controllers never show Ventilation."""
@@ -210,7 +210,7 @@ class TestVevorHeaterModeSelect:
             coordinator.data["running_step"] = 0  # Standby
             select = VevorHeaterModeSelect(coordinator)
 
-            assert "Ventilation" not in select.options
+            assert "ventilation" not in select.options
 
     def test_aa66_options_include_advertised_ventilation(self):
         """AA66 fan-only is exposed only when the controller advertises it."""
@@ -218,7 +218,7 @@ class TestVevorHeaterModeSelect:
         coordinator.supports_aa66_ventilation = True
         select = VevorHeaterModeSelect(coordinator)
 
-        assert select.options == ["Level", "Temperature", "Ventilation"]
+        assert select.options == ["level", "temperature", "ventilation"]
 
     def test_non_aa66_does_not_use_aa66_capability_flag(self):
         """The AA66 capability never leaks into another protocol's UI."""
@@ -226,7 +226,7 @@ class TestVevorHeaterModeSelect:
         coordinator.supports_aa66_ventilation = True
         select = VevorHeaterModeSelect(coordinator)
 
-        assert "Ventilation" not in select.options
+        assert "ventilation" not in select.options
 
     def test_current_option_ventilation_when_ventilating(self):
         """Test current_option returns Ventilation when running_step is ventilation."""
@@ -235,7 +235,7 @@ class TestVevorHeaterModeSelect:
         coordinator.data["running_mode"] = 1  # Level mode (should be overridden)
         select = VevorHeaterModeSelect(coordinator)
 
-        assert select.current_option == "Ventilation"
+        assert select.current_option == "ventilation"
 
     @pytest.mark.asyncio
     async def test_async_select_option_ventilation(self):
@@ -244,7 +244,7 @@ class TestVevorHeaterModeSelect:
         coordinator.data["running_step"] = 0  # Standby
         select = VevorHeaterModeSelect(coordinator)
 
-        await select.async_select_option("Ventilation")
+        await select.async_select_option("ventilation")
 
         coordinator.async_set_mode.assert_called_once_with(3)  # RUNNING_MODE_VENTILATION
 
@@ -275,7 +275,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator.data["language"] = 0  # English
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert select.current_option == "English"
+        assert select.current_option == "english"
 
     def test_current_option_german(self):
         """Test current_option returns German."""
@@ -283,7 +283,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator.data["language"] = 4  # German
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert select.current_option == "German"
+        assert select.current_option == "german"
 
     def test_current_option_russian(self):
         """Test current_option returns Russian."""
@@ -291,7 +291,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator.data["language"] = 2  # Russian
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert select.current_option == "Russian"
+        assert select.current_option == "russian"
 
     def test_current_option_none_when_no_data(self):
         """Test current_option returns None when no language."""
@@ -307,14 +307,14 @@ class TestVevorHeaterLanguageSelect:
         coordinator.data["language"] = 99  # Unknown
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert "Unknown" in select.current_option
+        assert select.current_option == "unknown_language_99"
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert len(select._attr_options) > 0
+        assert len(select.options) > 0
 
     def test_unique_id(self):
         """Test unique_id format."""
@@ -337,7 +337,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterLanguageSelect(coordinator)
 
-        await select.async_select_option("English")
+        await select.async_select_option("english")
 
         coordinator.async_set_language.assert_called_once_with(0)
 
@@ -347,7 +347,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterLanguageSelect(coordinator)
 
-        await select.async_select_option("German")
+        await select.async_select_option("german")
 
         coordinator.async_set_language.assert_called_once_with(4)
 
@@ -392,7 +392,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 0  # 16µl
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select.current_option == "16µl"
+        assert select.current_option == "pump_16ul"
 
     def test_current_option_22ul(self):
         """Test current_option returns 22µl."""
@@ -400,7 +400,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 1  # 22µl
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select.current_option == "22µl"
+        assert select.current_option == "pump_22ul"
 
     def test_current_option_28ul(self):
         """Test current_option returns 28µl."""
@@ -408,7 +408,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 2  # 28µl
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select.current_option == "28µl"
+        assert select.current_option == "pump_28ul"
 
     def test_current_option_32ul(self):
         """Test current_option returns 32µl."""
@@ -416,7 +416,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 3  # 32µl
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select.current_option == "32µl"
+        assert select.current_option == "pump_32ul"
 
     def test_current_option_none_when_no_data(self):
         """Test current_option returns None when no pump_type."""
@@ -432,21 +432,21 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 99  # Unknown
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert "Type 99" in select.current_option
+        assert select.current_option == "unknown_pump_99"
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert len(select._attr_options) > 0
+        assert len(select.options) > 0
 
     def test_options_has_four_types(self):
         """Test _attr_options has four pump types."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert len(select._attr_options) == 4
+        assert len(select.options) == 4
 
     def test_unique_id(self):
         """Test unique_id format."""
@@ -461,7 +461,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        await select.async_select_option("16µl")
+        await select.async_select_option("pump_16ul")
 
         coordinator.async_set_pump_type.assert_called_once_with(0)
 
@@ -471,7 +471,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        await select.async_select_option("22µl")
+        await select.async_select_option("pump_22ul")
 
         coordinator.async_set_pump_type.assert_called_once_with(1)
 
@@ -518,7 +518,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator.data["tank_volume"] = 0  # None/disabled
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert select.current_option == "None"
+        assert select.current_option == "tank_none"
 
     def test_current_option_5l(self):
         """Test current_option returns 5 L."""
@@ -526,7 +526,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator.data["tank_volume"] = 1  # 5 L
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert select.current_option == "5 L"
+        assert select.current_option == "tank_5l"
 
     def test_current_option_10l(self):
         """Test current_option returns 10 L."""
@@ -534,7 +534,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator.data["tank_volume"] = 2  # 10 L
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert select.current_option == "10 L"
+        assert select.current_option == "tank_10l"
 
     def test_current_option_50l(self):
         """Test current_option returns 50 L."""
@@ -542,7 +542,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator.data["tank_volume"] = 10  # 50 L
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert select.current_option == "50 L"
+        assert select.current_option == "tank_50l"
 
     def test_current_option_none_when_no_data(self):
         """Test current_option returns None when no tank_volume."""
@@ -565,14 +565,14 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert len(select._attr_options) > 0
+        assert len(select.options) > 0
 
     def test_options_has_11_volumes(self):
         """Test _attr_options has 11 volume options (0-10)."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert len(select._attr_options) == 11
+        assert len(select.options) == 11
 
     def test_unique_id(self):
         """Test unique_id format."""
@@ -587,7 +587,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        await select.async_select_option("None")
+        await select.async_select_option("tank_none")
 
         coordinator.async_set_tank_volume.assert_called_once_with(0)
 
@@ -597,7 +597,7 @@ class TestVevorHeaterTankVolumeSelect:
         coordinator = create_mock_coordinator()
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        await select.async_select_option("5 L")
+        await select.async_select_option("tank_5l")
 
         coordinator.async_set_tank_volume.assert_called_once_with(1)
 
@@ -634,7 +634,7 @@ class TestVevorBacklightSelect:
         coordinator.data["backlight"] = 255  # Off
         select = VevorBacklightSelect(coordinator)
 
-        assert select.current_option == "Off"
+        assert select.current_option == "backlight_off"
 
     def test_current_option_level_3(self):
         """Test current_option returns level 3."""
@@ -704,7 +704,7 @@ class TestVevorBacklightSelect:
         coordinator = create_mock_coordinator(protocol_mode=4)
         select = VevorBacklightSelect(coordinator)
 
-        await select.async_select_option("Off")
+        await select.async_select_option("backlight_off")
 
         coordinator.async_set_backlight.assert_called_once_with(255)
 
@@ -846,35 +846,35 @@ class TestSelectEntityAttributes:
         coordinator = create_mock_coordinator()
         select = VevorHeaterModeSelect(coordinator)
 
-        assert select._attr_name == "Running Mode"
+        assert select._attr_translation_key == "running_mode"
 
     def test_language_select_name(self):
         """Test language select has correct name."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert select._attr_name == "Language"
+        assert select._attr_translation_key == "language"
 
     def test_pump_type_select_name(self):
         """Test pump type select has correct name."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select._attr_name == "Pump Type"
+        assert select._attr_translation_key == "pump_type"
 
     def test_tank_volume_select_name(self):
         """Test tank volume select has correct name."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterTankVolumeSelect(coordinator)
 
-        assert select._attr_name == "Tank Volume"
+        assert select._attr_translation_key == "tank_volume_select"
 
     def test_backlight_select_name(self):
         """Test backlight select has correct name."""
         coordinator = create_mock_coordinator()
         select = VevorBacklightSelect(coordinator)
 
-        assert select._attr_name == "Backlight"
+        assert select._attr_translation_key == "backlight_select"
 
 
 # ---------------------------------------------------------------------------
@@ -1250,7 +1250,7 @@ class TestCronusModeSelect:
         coordinator.data.update({"cronus_controller_type": "air", "cronus_mode": "boost"})
         select = CronusModeSelect(coordinator)
 
-        assert select.current_option == "Boost"
+        assert select.current_option == "cronus_boost"
         assert select.available
 
     @pytest.mark.asyncio
@@ -1260,7 +1260,7 @@ class TestCronusModeSelect:
         coordinator.async_set_cronus_mode = AsyncMock()
         select = CronusModeSelect(coordinator)
 
-        await select.async_select_option("Ventilation")
+        await select.async_select_option("cronus_ventilation")
 
         coordinator.async_set_cronus_mode.assert_awaited_once_with("ventilation")
 
@@ -1275,19 +1275,19 @@ class TestCronusModeSelect:
 @pytest.mark.parametrize(
     ("protocol", "data", "expected"),
     [
-        (1, {"running_state": 0, "running_mode": 0, "running_step": 0}, "Standby"),
-        (2, {"running_state": 0, "running_mode": 0, "running_step": 4}, "Cooldown"),
-        (3, {"running_state": 0, "running_mode": 0, "running_step": 0}, "Standby"),
-        (4, {"running_state": 0, "running_mode": 0, "running_step": 5}, "Standby"),
-        (5, {"running_state": 0, "running_mode": None, "running_step": 0}, "Standby"),
-        (7, {"hcalory_status": 0xC, "running_mode": 0, "running_step": 6}, "Ventilation"),
-        (7, {"hcalory_status": 0xF, "running_mode": 0, "running_step": 0}, "Fault"),
-        (8, {"heatgenie_raw_state": 5, "running_mode": 0, "running_step": 0}, "Standby"),
-        (8, {"heatgenie_raw_state": 7, "running_mode": 0}, "Manual Fuel Pump"),
-        (8, {"heatgenie_raw_state": 8, "running_mode": 0, "running_step": 6}, "Ventilation"),
-        (8, {"heatgenie_raw_state": 9, "running_mode": 0, "running_step": 0}, "Start/Stop Mode"),
-        (8, {"heatgenie_raw_state": 10, "running_mode": 0}, "Start/Stop Mode"),
-        (0, {"running_state": 1, "running_mode": 1, "running_step": 6}, "Ventilation"),
+        (1, {"running_state": 0, "running_mode": 0, "running_step": 0}, "standby"),
+        (2, {"running_state": 0, "running_mode": 0, "running_step": 4}, "cooldown"),
+        (3, {"running_state": 0, "running_mode": 0, "running_step": 0}, "standby"),
+        (4, {"running_state": 0, "running_mode": 0, "running_step": 5}, "standby"),
+        (5, {"running_state": 0, "running_mode": None, "running_step": 0}, "standby"),
+        (7, {"hcalory_status": 0xC, "running_mode": 0, "running_step": 6}, "ventilation"),
+        (7, {"hcalory_status": 0xF, "running_mode": 0, "running_step": 0}, "fault"),
+        (8, {"heatgenie_raw_state": 5, "running_mode": 0, "running_step": 0}, "heatgenie_standby"),
+        (8, {"heatgenie_raw_state": 7, "running_mode": 0}, "heatgenie_manual_fuel_pump"),
+        (8, {"heatgenie_raw_state": 8, "running_mode": 0, "running_step": 6}, "heatgenie_ventilation"),
+        (8, {"heatgenie_raw_state": 9, "running_mode": 0, "running_step": 0}, "heatgenie_start_stop_mode"),
+        (8, {"heatgenie_raw_state": 10, "running_mode": 0}, "heatgenie_start_stop_mode"),
+        (0, {"running_state": 1, "running_mode": 1, "running_step": 6}, "ventilation"),
     ],
 )
 async def test_reported_noncontrol_state_is_visible_without_sending_commands(protocol, data, expected):
@@ -1306,14 +1306,14 @@ def test_mode_select_preserves_confirmed_level_in_standby(protocol):
     coordinator = create_mock_coordinator(protocol)
     coordinator.data.update(running_state=0, running_mode=1, running_step=0)
     entity = VevorHeaterModeSelect(coordinator)
-    assert entity.current_option == "Level"
-    assert "Standby" not in entity.options
+    assert entity.current_option == "level"
+    assert "standby" not in entity.options
 
 
 def test_hcalory_fan_step_during_ignition_does_not_override_heating_mode():
     coordinator = create_mock_coordinator(7)
     coordinator.data.update(hcalory_status=0x8, running_state=1, running_mode=2, running_step=6)
-    assert VevorHeaterModeSelect(coordinator).current_option == "Temperature"
+    assert VevorHeaterModeSelect(coordinator).current_option == "temperature"
 
 
 def test_mode_select_leaves_unrecognized_active_telemetry_unknown():
@@ -1321,13 +1321,13 @@ def test_mode_select_leaves_unrecognized_active_telemetry_unknown():
     coordinator.data.update(running_state=1, running_mode=0xFF, running_step=3)
     entity = VevorHeaterModeSelect(coordinator)
     assert entity.current_option is None
-    assert entity.options == ["Level", "Temperature"]
+    assert entity.options == ["level", "temperature"]
 
 
-@pytest.mark.parametrize("mode", ["Heating", "Ventilation", "Boost", "Eco"])
+@pytest.mark.parametrize("mode", ["cronus_heating", "cronus_ventilation", "cronus_boost", "cronus_eco"])
 def test_cronus_mode_is_in_its_own_options(mode):
     coordinator = create_mock_coordinator(9)
-    coordinator.data.update(cronus_controller_type="air", cronus_mode=mode.lower())
+    coordinator.data.update(cronus_controller_type="air", cronus_mode={"cronus_heating": "heating", "cronus_ventilation": "ventilation", "cronus_boost": "boost", "cronus_eco": "eco"}[mode])
     entity = CronusModeSelect(coordinator)
     assert entity.current_option == mode
-    assert mode in entity._attr_options
+    assert mode in entity.options

@@ -65,9 +65,9 @@ async def async_setup_entry(
     if capabilities["heatgenie"]:
         entities.extend(
             [
-                VevorComponentActiveSensor(coordinator, "pump_active", "Fuel Pump"),
-                VevorComponentActiveSensor(coordinator, "fan_active", "Fan"),
-                VevorComponentActiveSensor(coordinator, "glow_plug_active", "Glow Plug"),
+                VevorComponentActiveSensor(coordinator, "pump_active"),
+                VevorComponentActiveSensor(coordinator, "fan_active"),
+                VevorComponentActiveSensor(coordinator, "glow_plug_active"),
             ]
         )
     async_add_entities(entities)
@@ -77,7 +77,7 @@ class VevorHeaterActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], BinaryS
     """Vevor Heater active binary sensor."""
 
     _attr_has_entity_name = True
-    _attr_name = "Active"
+    _attr_translation_key = "active"
     _attr_device_class = BinarySensorDeviceClass.RUNNING
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
@@ -116,7 +116,7 @@ class VevorHeaterProblemSensor(CoordinatorEntity[VevorHeaterCoordinator], Binary
     """Vevor Heater problem binary sensor."""
 
     _attr_has_entity_name = True
-    _attr_name = "Problem"
+    _attr_translation_key = "problem"
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
@@ -151,7 +151,7 @@ class VevorHeaterConnectedSensor(CoordinatorEntity[VevorHeaterCoordinator], Bina
     """Vevor Heater connected binary sensor."""
 
     _attr_has_entity_name = True
-    _attr_name = "Connected"
+    _attr_translation_key = "connected"
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
     _attr_entity_registry_enabled_default = False  # Disabled by default
 
@@ -193,11 +193,11 @@ class VevorComponentActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], Bina
     _attr_device_class = BinarySensorDeviceClass.RUNNING
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str) -> None:
+    def __init__(self, coordinator: VevorHeaterCoordinator, key: str) -> None:
         """Initialize the binary sensor."""
         super().__init__(coordinator)
         self._key = key
-        self._attr_name = name
+        self._attr_translation_key = key
         self._attr_unique_id = f"{coordinator.address}_{key}"
         self._attr_device_info = {
             "identifiers": {(DOMAIN, coordinator.address)},
@@ -226,7 +226,7 @@ class VevorCronusContinuousRunSensor(CoordinatorEntity[VevorHeaterCoordinator], 
     """Continuous-run status reported by ThermoConnect."""
 
     _attr_has_entity_name = True
-    _attr_name = "Continuous Run"
+    _attr_translation_key = "cronus_continuous_run"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -256,7 +256,7 @@ class VevorCronusInterlockSensor(CoordinatorEntity[VevorHeaterCoordinator], Bina
     """Interlock status reported by ThermoConnect."""
 
     _attr_has_entity_name = True
-    _attr_name = "Interlock"
+    _attr_translation_key = "cronus_interlock"
     _attr_device_class = BinarySensorDeviceClass.PROBLEM
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
@@ -292,7 +292,7 @@ class VevorAutoStartStopSensor(CoordinatorEntity[VevorHeaterCoordinator], Binary
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Auto Start/Stop"
+    _attr_translation_key = "auto_start_stop_sensor"
     _attr_icon = "mdi:thermostat-auto"
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -334,7 +334,7 @@ class VevorBurnoffActiveSensor(CoordinatorEntity[VevorHeaterCoordinator], Binary
     """Whether a max-power burn-off cycle is currently running."""
 
     _attr_has_entity_name = True
-    _attr_name = "Burn-off Active"
+    _attr_translation_key = "burnoff_active"
     _attr_device_class = BinarySensorDeviceClass.RUNNING
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:fire-alert"
@@ -365,7 +365,7 @@ class VevorBurnoffPendingSensor(CoordinatorEntity[VevorHeaterCoordinator], Binar
     """Whether in-run burn-off will start on the next RUNNING step."""
 
     _attr_has_entity_name = True
-    _attr_name = "Burn-off Pending"
+    _attr_translation_key = "burnoff_pending"
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:timer-alert-outline"
 

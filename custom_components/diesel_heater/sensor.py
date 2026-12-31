@@ -29,12 +29,15 @@ from .const import (
     DOMAIN,
     PROTOCOL_MODE_FDIK,
     RUNNING_MODE_MANUAL,
-    RUNNING_MODE_NAMES,
     RUNNING_STEP_RUNNING,
 )
 from .coordinator import VevorHeaterCoordinator
-from .faults import error_name
 from .operating_state import reported_running_mode, reported_running_step
+from .state_keys import (
+    fault_state_key,
+    fdik_fault_state_key,
+    running_mode_state_key,
+)
 from .signal_strength import SignalStrengthSensorMixin
 from .temperature import NativeTemperatureMixin
 
@@ -234,13 +237,12 @@ class VevorSensorBase(CoordinatorEntity[VevorHeaterCoordinator], SensorEntity):
         self,
         coordinator: VevorHeaterCoordinator,
         key: str,
-        name: str,
     ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._key = key
         self._attr_unique_id = f"{coordinator.address}_{key}"
-        self._attr_name = name
+        self._attr_translation_key = key
         self._attr_device_info = (
             {
                 "identifiers": {(DOMAIN, coordinator.address)},
@@ -287,7 +289,7 @@ class VevorCaseTemperatureSensor(NativeTemperatureMixin, VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "case_temp", "Case Temperature")
+        super().__init__(coordinator, "case_temp")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
             UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
@@ -310,7 +312,7 @@ class VevorCabTemperatureSensor(NativeTemperatureMixin, VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "cab_temp", "Interior Temperature")
+        super().__init__(coordinator, "cab_temp")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
             UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
@@ -329,9 +331,10 @@ class VevorAuxTemperatureSensor(NativeTemperatureMixin, VevorSensorBase):
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str) -> None:
+    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str | None = None) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, key, name)
+        del name
+        super().__init__(coordinator, key)
         self._attr_native_unit_of_measurement = (
             UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
         )
@@ -349,9 +352,10 @@ class VevorCronusDurationSensor(VevorSensorBase):
     _attr_device_class = SensorDeviceClass.DURATION
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str) -> None:
+    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str | None = None) -> None:
         """Initialize a documented controller duration record."""
-        super().__init__(coordinator, key, name)
+        del name
+        super().__init__(coordinator, key)
 
     @property
     def native_value(self) -> int | None:
@@ -366,7 +370,7 @@ class VevorCronusModeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the app-reported water-controller mode."""
-        super().__init__(coordinator, "cronus_mode", "Mode")
+        super().__init__(coordinator, "cronus_mode")
 
     @property
     def native_value(self) -> str | None:
@@ -382,7 +386,7 @@ class VevorCronusAirPressureSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the app-reported value without inventing a unit."""
-        super().__init__(coordinator, "cronus_air_pressure", "Air Pressure")
+        super().__init__(coordinator, "cronus_air_pressure")
 
     @property
     def native_value(self) -> int | None:
@@ -406,7 +410,7 @@ class VevorRawInteriorTemperatureSensor(NativeTemperatureMixin, VevorSensorBase)
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "cab_temp_raw", "Interior Temperature (Raw)")
+        super().__init__(coordinator, "cab_temp_raw")
         # Set unit statically based on heater's native unit (issue #43)
         self._attr_native_unit_of_measurement = (
             UnitOfTemperature.FAHRENHEIT if coordinator._heater_uses_fahrenheit else UnitOfTemperature.CELSIUS
@@ -433,7 +437,7 @@ class VevorHeaterOffsetSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "heater_offset", "Temperature Offset")
+        super().__init__(coordinator, "heater_offset")
 
     @property
     def native_value(self) -> int | None:
@@ -451,7 +455,7 @@ class VevorSignalStrengthSensor(SignalStrengthSensorMixin, VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "signal_strength", "Signal Strength")
+        super().__init__(coordinator, "signal_strength")
 
 
 class VevorSupplyVoltageSensor(VevorSensorBase):
@@ -464,7 +468,7 @@ class VevorSupplyVoltageSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "supply_voltage", "Supply Voltage")
+        super().__init__(coordinator, "supply_voltage")
 
     @property
     def native_value(self) -> float | None:
@@ -479,7 +483,7 @@ class VevorRunningStepSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "running_step", "Running Step")
+        super().__init__(coordinator, "running_step")
 
     @property
     def native_value(self) -> str | None:
@@ -494,19 +498,21 @@ class VevorRunningModeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "running_mode", "Running Mode")
+        super().__init__(coordinator, "running_mode")
 
     @property
     def native_value(self) -> str | None:
         """Return the state."""
         mode = self.coordinator.data.get("running_mode")
         if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
-            return RUNNING_MODE_NAMES.get(mode) if self.coordinator.data.get("set_level") is not None else None
+            if self.coordinator.data.get("set_level") is None:
+                return None
+            return running_mode_state_key(mode, self.coordinator.protocol_mode, self.coordinator)
         if (reported := reported_running_mode(self.coordinator)) is not None:
             return reported
         if mode is None or mode == RUNNING_MODE_MANUAL:
             return None
-        return f"Unknown ({mode})"
+        return running_mode_state_key(mode, self.coordinator.protocol_mode, self.coordinator)
 
 
 class VevorSetLevelSensor(VevorSensorBase):
@@ -517,7 +523,7 @@ class VevorSetLevelSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "set_level", "Set Level")
+        super().__init__(coordinator, "set_level")
 
     @property
     def native_value(self) -> int | None:
@@ -535,7 +541,7 @@ class VevorAltitudeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "altitude", "Altitude")
+        super().__init__(coordinator, "altitude")
 
     @property
     def native_value(self) -> float | None:
@@ -552,7 +558,7 @@ class VevorMotorSpeedSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the motor speed sensor."""
-        super().__init__(coordinator, "motor_speed", "Motor Speed")
+        super().__init__(coordinator, "motor_speed")
 
     @property
     def native_value(self) -> int | None:
@@ -571,7 +577,7 @@ class VevorPumpFrequencySensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the pump frequency sensor."""
-        super().__init__(coordinator, "pump_frequency", "Pump Frequency")
+        super().__init__(coordinator, "pump_frequency")
 
     @property
     def native_value(self) -> float | None:
@@ -589,7 +595,7 @@ class FDIKTargetTemperatureSensor(VevorSensorBase):
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "fdik_target_temperature", "Target Temperature")
+        super().__init__(coordinator, "fdik_target_temperature")
 
     @property
     def native_value(self) -> int | None:
@@ -600,27 +606,12 @@ class FDIKFaultSensor(VevorSensorBase):
     """Report the last FDIK fault received from the controller."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
-    _faults = {
-        2: "Voltage",
-        3: "Glow plug",
-        4: "Fuel pump",
-        5: "Overheating",
-        6: "Fan",
-        8: "Flameout",
-        9: "Temperature sensor",
-        10: "Ignition failed",
-    }
-
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "fdik_fault_code", "Last Fault")
+        super().__init__(coordinator, "fdik_fault_code")
 
     @property
     def native_value(self) -> str | None:
-        code = self.coordinator.data.get("fdik_fault_code")
-        if code is None:
-            return None
-        label = self._faults.get(code)
-        return f"E{code:02d} - {label}" if label else f"E{code:02d}"
+        return fdik_fault_state_key(self.coordinator.data.get("fdik_fault_code"))
 
 
 class VevorErrorCodeSensor(VevorSensorBase):
@@ -631,12 +622,12 @@ class VevorErrorCodeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "error_code", "Error")
+        super().__init__(coordinator, "error_code")
 
     @property
     def native_value(self) -> str | None:
         """Return the state."""
-        return error_name(self.coordinator)
+        return fault_state_key(self.coordinator)
 
 
 # Fuel consumption sensors
@@ -653,7 +644,7 @@ class VevorHourlyFuelConsumptionSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "est_hourly_fuel_consumption", "Estimated Hourly Fuel Consumption")
+        super().__init__(coordinator, "est_hourly_fuel_consumption")
 
     @property
     def native_value(self) -> float | None:
@@ -681,7 +672,7 @@ class VevorDailyFuelConsumedSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "est_daily_fuel_consumed", "Estimated Daily Fuel Consumed")
+        super().__init__(coordinator, "est_daily_fuel_consumed")
 
     @property
     def native_value(self) -> float | None:
@@ -699,7 +690,7 @@ class VevorTotalFuelConsumedSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "est_total_fuel_consumed", "Estimated Total Fuel Consumed")
+        super().__init__(coordinator, "est_total_fuel_consumed")
 
     @property
     def native_value(self) -> float | None:
@@ -729,7 +720,7 @@ class VevorDailyFuelHistorySensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "est_daily_fuel_history", "Estimated Daily Fuel History")
+        super().__init__(coordinator, "est_daily_fuel_history")
 
     @property
     def native_value(self) -> int | None:
@@ -774,7 +765,7 @@ class VevorDailyRuntimeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "daily_runtime", "Daily Runtime")
+        super().__init__(coordinator, "daily_runtime")
 
     @property
     def native_value(self) -> float | None:
@@ -792,7 +783,7 @@ class VevorTotalRuntimeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "total_runtime", "Total Runtime")
+        super().__init__(coordinator, "total_runtime")
 
     @property
     def native_value(self) -> float | None:
@@ -809,7 +800,7 @@ class VevorDailyRuntimeHistorySensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "daily_runtime_history", "Daily Runtime History")
+        super().__init__(coordinator, "daily_runtime_history")
 
     @property
     def native_value(self) -> int | None:
@@ -858,7 +849,7 @@ class VevorFuelRemainingSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "fuel_remaining", "Estimated Fuel Remaining")
+        super().__init__(coordinator, "fuel_remaining")
 
     @property
     def native_value(self) -> float | None:
@@ -896,7 +887,7 @@ class VevorLastRefueledSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "last_refueled", "Last Refueled")
+        super().__init__(coordinator, "last_refueled")
 
     @property
     def native_value(self) -> datetime | None:
@@ -931,7 +922,7 @@ class VevorFuelConsumedSinceResetSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "est_fuel_since_refuel", "Estimated Fuel Since Refuel")
+        super().__init__(coordinator, "est_fuel_since_refuel")
 
     @property
     def native_value(self) -> float | None:
@@ -959,7 +950,7 @@ class VevorCOSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "co_ppm", "Carbon Monoxide")
+        super().__init__(coordinator, "co_ppm")
 
     @property
     def native_value(self) -> float | None:
@@ -983,7 +974,7 @@ class VevorHardwareVersionSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "hardware_version", "Hardware Version")
+        super().__init__(coordinator, "hardware_version")
 
     @property
     def native_value(self) -> int | None:
@@ -1004,7 +995,7 @@ class VevorSoftwareVersionSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "software_version", "Software Version")
+        super().__init__(coordinator, "software_version")
 
     @property
     def native_value(self) -> int | None:
@@ -1030,7 +1021,7 @@ class VevorRemainingRunTimeSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "remain_run_time", "Remaining Run Time")
+        super().__init__(coordinator, "remain_run_time")
 
     @property
     def native_value(self) -> int | None:
@@ -1056,7 +1047,7 @@ class VevorStartupTempDiffSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "startup_temp_diff", "Startup Temp Difference")
+        super().__init__(coordinator, "startup_temp_diff")
 
     @property
     def native_value(self) -> int | None:
@@ -1082,7 +1073,7 @@ class VevorShutdownTempDiffSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "shutdown_temp_diff", "Shutdown Temp Difference")
+        super().__init__(coordinator, "shutdown_temp_diff")
 
     @property
     def native_value(self) -> int | None:
@@ -1107,7 +1098,7 @@ class VevorProtocolSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "protocol", "Protocol")
+        super().__init__(coordinator, "protocol")
 
     @property
     def native_value(self) -> str | None:
@@ -1132,7 +1123,7 @@ class VevorBurnoffRemainingSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "burnoff_remaining", "Burn-off Remaining")
+        super().__init__(coordinator, "burnoff_remaining")
 
     @property
     def native_value(self) -> int | None:
@@ -1154,7 +1145,7 @@ class VevorBurnoffCyclesSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "burnoff_cycles", "Heat Cycles Since Burn-off")
+        super().__init__(coordinator, "burnoff_cycles")
 
     @property
     def native_value(self) -> int:
@@ -1174,7 +1165,7 @@ class VevorBurnoffHoursSensor(VevorSensorBase):
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         """Initialize the sensor."""
-        super().__init__(coordinator, "burnoff_hours", "Heat Hours Since Burn-off")
+        super().__init__(coordinator, "burnoff_hours")
 
     @property
     def native_value(self) -> float:

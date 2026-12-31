@@ -92,7 +92,7 @@ class TestVevorHeaterFan:
         coordinator = create_mock_coordinator()
         fan = VevorHeaterFan(coordinator)
 
-        assert fan._attr_name == "Heater Level"
+        assert fan._attr_translation_key == "heater_level"
 
     def test_icon(self):
         """Test icon is set."""
