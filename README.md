@@ -51,11 +51,13 @@ Full walkthrough: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
 
 ## Screenshots
 
-**Fuel consumption sensors** (local estimates, not pump measurements):
+Screenshots below are being refreshed for current integration builds (English UI, **Estimated … Fuel** sensor names). How to recapture: [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
+**Fuel and status** (local estimates, not pump measurements; entities vary by protocol):
 
 ![Fuel consumption sensors](https://raw.githubusercontent.com/Spettacolo83/homeassistant-diesel-heater/main/docs/images/fuel-consumption-sensors.png)
 
-**Heater controls** (climate, level, modes):
+**Heater controls** (climate, power, level, and mode-related entities):
 
 ![Heater controls](https://raw.githubusercontent.com/Spettacolo83/homeassistant-diesel-heater/main/docs/images/heater-controls.png)
 
