@@ -41,12 +41,12 @@ def main() -> None:
         if path.stem not in allowed:
             path.unlink()
 
+    en_path = TRANSLATIONS / "en.json"
     for code in homeassistant_languages():
-        path = TRANSLATIONS / f"{code}.json"
         if code == "pl":
             continue
-        if not path.exists():
-            shutil.copyfile(TRANSLATIONS / "en.json", path)
+        path = TRANSLATIONS / f"{code}.json"
+        shutil.copyfile(en_path, path)
 
     print("Synced", len(list(TRANSLATIONS.glob("*.json"))), "translation files (HA LANGUAGES)")
 

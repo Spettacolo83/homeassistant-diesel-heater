@@ -481,14 +481,14 @@
       "fdik_fault_code": {
         "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "fdik_e02_voltage",
-          "fdik_e03_glow_plug": "fdik_e03_glow_plug",
-          "fdik_e04_fuel_pump": "fdik_e04_fuel_pump",
-          "fdik_e05_overheating": "fdik_e05_overheating",
-          "fdik_e06_fan": "fdik_e06_fan",
-          "fdik_e08_flameout": "fdik_e08_flameout",
-          "fdik_e09_temperature_sensor": "fdik_e09_temperature_sensor",
-          "fdik_e10_ignition_failed": "fdik_e10_ignition_failed"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
