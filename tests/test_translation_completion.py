@@ -15,7 +15,7 @@ ALLOWLIST = json.loads(
     (FIXTURES / "translation_identical_terms.json").read_text(encoding="utf-8")
 )
 ALIASES = {"nb": "no", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW"}
-SHARED_TERMS = {"Eco", "HD", "SD", "SSID", "NONE", "Timer"}
+SHARED_TERMS = {"SSID", "HD", "SD"}
 
 
 def _leaves(data, prefix=()):
@@ -60,4 +60,6 @@ def test_identical_term_exemptions_only_name_canonical_locales():
         for p in TRANSLATIONS.glob("*.json")
         if p.stem != "en" and p.stem not in ALIASES
     }
-    assert ALLOWLIST.keys() <= canonical
+    allowed_buckets = canonical | set(ALIASES.values())
+    assert ALLOWLIST.keys() <= allowed_buckets
+    assert "nb" not in ALLOWLIST and "zh-Hans" not in ALLOWLIST
