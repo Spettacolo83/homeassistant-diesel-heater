@@ -33,7 +33,8 @@ def display(mode, parsed, **flags):
 
 @pytest.mark.parametrize("proto,offset", [(ProtocolAA55, 4), (ProtocolAA55Encrypted, 4)])
 @pytest.mark.parametrize(
-    "raw,label", [(1, "aa55_startup_failure"), (9, "aa55_overheating"), (11, "aa55_co_warning"), (50, "aa55_low_battery")]
+    "raw,label",
+    [(1, "aa55_startup_failure"), (9, "aa55_overheating"), (11, "aa55_co_warning"), (50, "aa55_low_battery")],
 )
 def test_aa55_correct_table_and_co(proto, offset, raw, label):
     frame = bytearray(48)

@@ -3,11 +3,11 @@
 import pytest
 from diesel_heater_ble.protocol import ProtocolHeatGenie
 
+from custom_components.diesel_heater.sensor import VevorErrorCodeSensor
 from custom_components.diesel_heater.state_keys import (
     AA55_FAULT_STATE_KEYS,
     WARM_DRIVE_FAULT_STATE_KEYS,
 )
-from custom_components.diesel_heater.sensor import VevorErrorCodeSensor
 from tests.test_sensor import create_mock_coordinator
 
 HEATGENIE_KEYS = (

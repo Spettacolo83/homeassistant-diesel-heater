@@ -1327,7 +1327,15 @@ def test_mode_select_leaves_unrecognized_active_telemetry_unknown():
 @pytest.mark.parametrize("mode", ["cronus_heating", "cronus_ventilation", "cronus_boost", "cronus_eco"])
 def test_cronus_mode_is_in_its_own_options(mode):
     coordinator = create_mock_coordinator(9)
-    coordinator.data.update(cronus_controller_type="air", cronus_mode={"cronus_heating": "heating", "cronus_ventilation": "ventilation", "cronus_boost": "boost", "cronus_eco": "eco"}[mode])
+    coordinator.data.update(
+        cronus_controller_type="air",
+        cronus_mode={
+            "cronus_heating": "heating",
+            "cronus_ventilation": "ventilation",
+            "cronus_boost": "boost",
+            "cronus_eco": "eco",
+        }[mode],
+    )
     entity = CronusModeSelect(coordinator)
     assert entity.current_option == mode
     assert mode in entity.options

@@ -87,7 +87,14 @@ def test_aa_ventilation_keeps_board_gate(mode, board, offered):
 @pytest.mark.parametrize("mode", [2, 4])
 @pytest.mark.parametrize(
     "value,supported,label",
-    [(0, False, None), (255, True, "backlight_off"), (200, True, "backlight_off"), (201, True, "1"), (208, True, "8"), (100, True, "100")],
+    [
+        (0, False, None),
+        (255, True, "backlight_off"),
+        (200, True, "backlight_off"),
+        (201, True, "1"),
+        (208, True, "8"),
+        (100, True, "100"),
+    ],
 )
 def test_aa_backlight_encoding_and_presence(mode, value, supported, label):
     parser = ProtocolAA55Encrypted() if mode == 2 else ProtocolAA66Encrypted()

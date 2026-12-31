@@ -8,9 +8,6 @@ import pytest
 
 from custom_components.diesel_heater.const import (
     CONF_NEO_CONTROLLER_TYPE,
-    ERROR_NAMES,
-    RUNNING_MODE_NAMES,
-    RUNNING_STEP_NAMES,
 )
 from custom_components.diesel_heater.sensor import (
     VevorAltitudeSensor,

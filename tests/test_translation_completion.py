@@ -1,4 +1,4 @@
-"""Prevent unreviewed English fallbacks in locale catalogs (xsense pattern)."""
+"""Every non-English locale must not reuse English catalog strings."""
 
 from __future__ import annotations
 
@@ -9,13 +9,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATIONS = ROOT / "custom_components" / "diesel_heater" / "translations"
-FIXTURES = ROOT / "tests" / "fixtures"
 ENGLISH = json.loads((TRANSLATIONS / "en.json").read_text(encoding="utf-8"))
-ALLOWLIST = json.loads(
-    (FIXTURES / "translation_identical_terms.json").read_text(encoding="utf-8")
-)
-ALIASES = {"nb": "no", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW"}
-SHARED_TERMS = {"SSID", "HD", "SD"}
+SKIP_ENGLISH_CHECK = {"en", "en-GB"}
 
 
 def _leaves(data, prefix=()):
@@ -30,36 +25,16 @@ def _leaves(data, prefix=()):
 
 
 @pytest.mark.parametrize(
-    "path", sorted(p for p in TRANSLATIONS.glob("*.json") if p.stem != "en"),
+    "path", sorted(p for p in TRANSLATIONS.glob("*.json") if p.stem not in SKIP_ENGLISH_CHECK),
     ids=lambda p: p.stem,
 )
-def test_no_unreviewed_english_fallbacks(path):
+def test_no_english_catalog_reuse(path):
     source = _leaves(ENGLISH)
     local = _leaves(json.loads(path.read_text(encoding="utf-8")))
     assert local.keys() == source.keys()
-    exemptions = ALLOWLIST.get(ALIASES.get(path.stem, path.stem), {})
-    unchanged = {
-        key
-        for key, text in local.items()
-        if text == source[key] and text not in SHARED_TERMS
-    }
-    assert unchanged == exemptions.keys(), {
-        "untranslated": sorted(unchanged - exemptions.keys())[:20],
-        "stale_exemptions": sorted(exemptions.keys() - unchanged),
+    english_reuse = sorted(key for key, text in local.items() if text == source[key])
+    assert not english_reuse, {
         "locale": path.stem,
-        "count": len(unchanged - exemptions.keys()),
+        "count": len(english_reuse),
+        "examples": english_reuse[:25],
     }
-    for key, exemption in exemptions.items():
-        assert exemption["text"] == source[key] == local[key]
-        assert exemption["reason"].strip(), (path.stem, key)
-
-
-def test_identical_term_exemptions_only_name_canonical_locales():
-    canonical = {
-        p.stem
-        for p in TRANSLATIONS.glob("*.json")
-        if p.stem != "en" and p.stem not in ALIASES
-    }
-    allowed_buckets = canonical | set(ALIASES.values())
-    assert ALLOWLIST.keys() <= allowed_buckets
-    assert "nb" not in ALLOWLIST and "zh-Hans" not in ALLOWLIST
