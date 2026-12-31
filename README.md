@@ -59,7 +59,7 @@ Full walkthrough: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
 
 ![Heater controls](https://raw.githubusercontent.com/Spettacolo83/homeassistant-diesel-heater/main/docs/images/heater-controls.png)
 
-Example dashboard YAML: [docs/DASHBOARDS.md](docs/DASHBOARDS.md). To update these images: **Italian** Home Assistant UI and the same PNG sizes as today — [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+Example dashboard YAML: [docs/DASHBOARDS.md](docs/DASHBOARDS.md).
 
 ## Supported controllers (overview)
 
