@@ -1,6 +1,6 @@
 # Supported devices and protocols
 
-Heater brands share Bluetooth families (Vevor, BYD, HeaterCC, Sunster, Hcalory, HeatGenie, Warm Drive, Webasto Cronus, FDIK, Belief/JP, MaXpeedingRods, and others). Discovery uses service UUIDs plus validated status frames—not the UUID alone.
+[← Back to README](../README.md)
 
 This integration supports **multiple protocols** and has been tested with various diesel heaters:
 
@@ -44,4 +44,5 @@ ABBA, CBFF, and Hcalory protocols are used by various heater brands. Warm Drive 
 - MUDIRO M-5S EVO-H and controllers using the Warm Drive app with the verified `Air Heater` identity
 - Generic heaters whose BLE transport and status protocol match a supported family
 
-See the [protocol reference](protocols/README.md) for wire-level detail.
+
+For command bytes and frame layouts, see [protocols/README.md](protocols/README.md).
