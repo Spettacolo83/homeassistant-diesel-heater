@@ -5,97 +5,52 @@
 <h1 align="center">Diesel Heater - Home Assistant Integration</h1>
 
 <p align="center">
-  <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater#installation"><img src="https://img.shields.io/badge/Marketplace-Default-41BDF5.svg" alt="Marketplace Default"></a>
+  <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater#install-diesel-heater"><img src="https://img.shields.io/badge/Marketplace-Default-41BDF5.svg" alt="Marketplace Default"></a>
   <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater/releases"><img src="https://img.shields.io/github/release/Spettacolo83/homeassistant-diesel-heater.svg" alt="GitHub release"></a>
   <a href="https://github.com/Spettacolo83/homeassistant-diesel-heater/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Spettacolo83/homeassistant-diesel-heater.svg" alt="License"></a>
 </p>
 
-> This is a maintained fork of the original [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), enhanced with Community Store marketplace distribution, multi-brand support, and additional improvements.
+Control supported diesel air and water heaters from Home Assistant over Bluetooth. See [supported devices](docs/SUPPORTED-DEVICES.md) for brands and apps.
 
-Control supported diesel air and water heaters from Home Assistant via Bluetooth. The integration supports AirHeaterBLE (AA55/AA66), AirHeaterCC (ABBA), Sunster (CBFF), Hcalory (MVP1, MVP2, MVP1_2, MVP1_3, MVP2_2, MVP2_3, MVP3, MVP3_2, MVP3_3), HeatGenie/Boygu, Warm Drive/MUDIRO, Webasto ThermoConnect Cronus, FDIK A5.0, Belief/JP, and MaXpeedingRods controllers.
+_Maintained fork of [homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater) by [@MSDATDE](https://github.com/MSDATDE), extended for multiple controller families and marketplace distribution._
 
-## Features
+## Install Diesel Heater
 
-- 🌡️ **Climate Entity** - Controller-specific temperature control
-- 🔥 **Heater Level Control** - Adjust heating power where the controller exposes a level
-- ⚙️ **Mode Selection** - Select the modes supported by the detected controller
-- 📊 **Protocol-backed Sensors** - Monitor the values supplied by the controller
-- ⛽ **Fuel Consumption Tracking** - Local estimates for the established air-heater protocols
-  - Hourly consumption rate (L/h) - local estimate, not a measured pump reading
-  - Daily consumption (L) - automatically resets at midnight
-  - Total consumption (L) - lifetime tracking
-- 🔌 **Bluetooth LE** - Direct local connection, no cloud required
-- ⚡ **Real-time Updates** - 15-second polling interval, 5 seconds for Hcalory
-- 💾 **Data Persistence** - Fuel consumption data saved across restarts
-- 🌐 **Multi-Protocol Support** - Protocol-specific coverage for the supported controller families
-- 🛠️ **Conditional Controls** - Configuration, calibration, timers, and unit settings are created only when supported by the active protocol
-- 🛠️ **Configuration Settings** - AirHeaterBLE-like settings:
-  - Language, Temperature Unit, Altitude Unit
-  - Tank Volume, Pump Type, Temperature Offset
-- 🌡️ **Auto Temperature Offset** - Automatic offset adjustment using external temperature sensor
-- ⏰ **Time Sync** - Synchronize heater clock with Home Assistant
-- 🔥 **Burn-off** - Run at max power to burn soot: on dirty HA Off, in-run after hours/cycles, or deferred after LCD Off
+**Diesel Heater** is on the default **Community Store marketplace** list. You do not need a custom repository for a normal install.
 
-## Table of Contents
+[![Open your Home Assistant instance and open Diesel Heater in the Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Spettacolo83&repository=homeassistant-diesel-heater&category=integration)
+[![Open your Home Assistant instance and start setting up Diesel Heater.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=diesel_heater)
 
+1. Click **Open in Marketplace** (or open **Community Store** → **Integrations**), search **Diesel Heater**, and download. Restart Home Assistant if prompted.
+2. Click **Add Diesel Heater** (or **Settings** → **Devices & services** → **Add integration**).
+3. **Close the heater mobile app** before pairing. Follow the setup prompts (PIN or connection password depends on your controller).
+
+More detail: [docs/INSTALL.md](docs/INSTALL.md) (manual install, pre-releases, forks).
+
+## Table of contents
+
+- [Install Diesel Heater](#install-diesel-heater)
 - [Features](#features)
-- [Supported Devices](#supported-devices)
 - [Screenshots](#screenshots)
-- [Installation](#installation)
-- [Troubleshooting](#troubleshooting) ⚠️
-- [Finding Your Heater's MAC Address](#finding-your-heaters-mac-address)
+- [Supported devices](#supported-devices)
+- [Troubleshooting](#troubleshooting)
+- [Finding your heater's MAC address](#finding-your-heaters-mac-address)
 - [Configuration](#configuration)
-- [Dashboard Cards](#dashboard-cards)
-- [Protocol Details](#protocol-details)
+- [Dashboard cards](#dashboard-cards)
+- [Documentation](#documentation)
 - [Changelog](#changelog)
 - [Contributing](#contributing)
 - [Support](#support)
 
-## Supported Devices
+## Features
 
-This integration supports **multiple protocols** and has been tested with various diesel heaters:
+- Climate, level, and mode controls where your controller supports them
+- Live sensors from the heater’s own protocol
+- Local Bluetooth (no cloud)
+- Optional fuel-use **estimates** for supported air-heater families
+- Conditional entities (timers, units, tank/pump settings) only when your protocol exposes them
 
-### Supported Protocols
 
-| Protocol | Apps | Notes |
-|----------|------|-------|
-| AA55 Unencrypted | AirHeaterBLE, Booyood | Original Vevor protocol |
-| AA55 Encrypted | AirHeaterBLE | XOR encrypted variant |
-| AA66 Unencrypted | AirHeaterBLE | 20-byte variant |
-| AA66 Encrypted | AirHeaterBLE | XOR encrypted; Celsius telemetry, selectable display unit |
-| ABBA | AirHeaterCC | Different command structure |
-| CBFF/FEAA | Sunster | Double XOR encryption variant |
-| Hcalory MVP1/MVP2 | Hcalory | Hcalory controller variants, including HBU1S |
-| HeatGenie / Boygu | Heat Genie | Register protocol with optional probes and component state bits |
-| FDIK A5.0 | Parking Heater | [Six-byte AA55 controls and status](docs/protocols/FDIK.md) |
-| Webasto Cronus | ThermoConnect | Record protocol for air and water controllers |
-| Warm Drive / MUDIRO | Warm Drive | Exact `Air Heater` identity; air and water variants |
-| MaXpeedingRods | MaXpeedingRods | [Bluetooth product ID vmdizama](docs/protocols/MaXpeedingRods.md) |
-| Belief / JP Heater | Belief parking heater | [Diesel air, coolant and combi profiles](docs/protocols/Belief-JP.md) |
-
-ABBA, CBFF, and Hcalory protocols are used by various heater brands. Warm Drive support is intentionally narrower: it applies only to controllers advertising the exact `Air Heater` identity and using the verified split FFF0 transport. If you own a heater that uses one of these families, please check the [Issues](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues), beta test, and report any problems.
-
-### Bluetooth Service UUIDs
-
-- **FFE0** Service: `0000ffe0-0000-1000-8000-00805f9b34fb` (AA55/AA66 heaters)
-- **FFF0** Service: `0000fff0-0000-1000-8000-00805f9b34fb` (ABBA/HeaterCC, CBFF/Sunster, Hcalory MVP1, Warm Drive)
-- **BD39** Service: `0000bd39-0000-1000-8000-00805f9b34fb` (Hcalory MVP2 heaters like HBU1S)
-- **181A** Service: `0000181a-0000-1000-8000-00805f9b34fb` (HeatGenie/Boygu; characteristic direction is verified after connecting)
-- **Cronus** characteristics: notify `4229d528-33d0-4aa7-9af1-00b03fc128f9`, write `2ed964d9-1371-45ee-a84b-1d134d5ce7b7`
-
-### Tested Heaters
-
-- Vevor Diesel Heater (various models)
-- BYD Diesel Heaters
-- HeaterCC compatible heaters
-- Sunster TB10Pro WiFi
-- Hcalory HBU1S and similar models
-- HeatGenie/Boygu controllers
-- Webasto ThermoConnect Cronus Smart controllers
-- MUDIRO M-5S EVO-H and controllers using the Warm Drive app with the verified `Air Heater` identity
-- Generic heaters whose BLE transport and status protocol match a supported family
-
-## Screenshots
 
 ### Fuel Consumption Sensors
 Monitor locally estimated fuel consumption for the established air-heater protocols:
@@ -111,26 +66,15 @@ Full control over your heater including temperature, level, and mode selection:
 
 ![Heater Controls](https://raw.githubusercontent.com/Spettacolo83/homeassistant-diesel-heater/main/docs/images/heater-controls.png)
 
-## Installation
+## Supported devices
 
-### Home Assistant Marketplace (recommended)
+Many diesel air and water heater brands are supported when their Bluetooth protocol matches a verified family (Vevor/BYD-style AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, Warm Drive, Cronus, FDIK, Belief/JP, MaXpeedingRods, and more).
 
-**Diesel Heater** is on the default Community Store marketplace. You do not need to add a custom repository for normal installs.
+**Full list, apps, and service UUIDs:** [docs/SUPPORTED-DEVICES.md](docs/SUPPORTED-DEVICES.md)
 
-1. In Home Assistant, open **Community Store** (Marketplace) in the sidebar.
-2. Open **Integrations**, search for **Diesel Heater**, and install the latest release.
-3. Restart Home Assistant if prompted.
-4. Go to **Settings** → **Devices & services** → **Add integration**, search for **Diesel Heater**, and complete setup.
+**Wire formats and commands:** [docs/protocols/README.md](docs/protocols/README.md)
 
-**Pre-releases or forks:** If you need a build that is not in the marketplace yet, use **Integrations** → menu (⋮) → **Custom repositories**, add `https://github.com/Spettacolo83/homeassistant-diesel-heater`, category **Integration**, then install from **Integrations**.
 
-### Manual Installation
-
-1. Download the latest release from [GitHub](https://github.com/Spettacolo83/homeassistant-diesel-heater/releases)
-2. Copy the `custom_components/diesel_heater` folder to your Home Assistant's `custom_components` directory
-3. Restart Home Assistant
-
-## Troubleshooting
 
 ### Heater Not Found / Connection Issues
 
@@ -228,7 +172,7 @@ Diagnostics `Heat Cycles Since Burn-off` and `Heat Hours Since Burn-off` show lo
 - After a Home Assistant restart, burn-off waits for a live ECU status before completing: it re-applies max power if still heating, or defers restore if the ECU already stopped
 - **Limitation:** Home Assistant cannot intercept an external power-off already in progress (LCD or ECU, from heating or cooldown). That Off is deferred to the next RUNNING start. ON + standby does not set pending. The LCD is not locked during an HA burn-off; it can still change level/mode or start cooldown
 
-## Finding Your Heater's MAC Address
+
 
 Before adding the integration, you need to find your heater's Bluetooth MAC address:
 
@@ -253,7 +197,7 @@ Before adding the integration, you need to find your heater's Bluetooth MAC addr
 
 6. The device that **disappeared** is your heater! Note its MAC address (e.g., `69:96:19:04:59:9B`)
 
-## Configuration
+
 
 ### Add Integration
 
@@ -397,7 +341,7 @@ Cronus air controllers additionally expose a level in Ventilation mode and a tar
 > Entities marked *(Diagnostic)* appear in the Diagnostic section of the device page.
 > Entities marked *(Config)* appear in the Configuration section.
 
-## Dashboard Cards
+
 
 ### Recommended Setup
 
@@ -600,118 +544,17 @@ content: |
   {% endif %}
 ```
 
-## Protocol Details
+## Documentation
 
-This integration communicates via Bluetooth LE and supports the AirHeaterBLE, HeaterCC, Sunster, Hcalory, HeatGenie, ThermoConnect, FDIK, Belief/JP, Warm Drive, and MaXpeedingRods families. See the [protocol reference](docs/protocols/README.md) for the validated transport, frame, and command details.
+| Topic | Link |
+| --- | --- |
+| Install (manual, pre-release) | [docs/INSTALL.md](docs/INSTALL.md) |
+| Supported devices & UUIDs | [docs/SUPPORTED-DEVICES.md](docs/SUPPORTED-DEVICES.md) |
+| Protocol reference | [docs/protocols/README.md](docs/protocols/README.md) |
+| Fuel estimates | [docs/protocols/FUEL.md](docs/protocols/FUEL.md) |
+| Developing | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
-### AA55/AA66 Protocol (AirHeaterBLE heaters)
 
-- **Service UUID**: `0000ffe0-0000-1000-8000-00805f9b34fb`
-- **Characteristic UUID**: `0000ffe1` (read/write/notify)
-- **Variants**: AA55 (18/20-byte), AA66 (20-byte), encrypted (48-byte) and unencrypted
-- **Encryption**: XOR with the 8-byte ASCII key `password`
-- **Default Passkey**: `1234` (configurable)
-
-#### AA55/AA66 Commands
-
-| Command | Function | Argument |
-|---------|----------|----------|
-| 1 | Status query | 0 |
-| 2 | Set running mode | 0=Off, 1=Level, 2=Temperature, 3=Ventilation when advertised by the AA66 controller |
-| 3 | Turn ON/OFF | 0=OFF, 1=ON |
-| 4 | Set level or temperature | 1-10 (level) or 8-36 (temp) |
-| 10 | Time sync | 60 * hours + minutes |
-| 14 | Set language | 0=EN, 1=CN, 2=RU, 3=Silent, 4=DE, 5=TR, 6=KO |
-| 15 | Set temp unit | 0=Celsius, 1=Fahrenheit |
-| 16 | Set tank volume | 0-10 (index-based) |
-| 17 | Set pump type | 0-3 (16µl, 22µl, 28µl, 32µl) |
-| 18 | Auto Start/Stop | 0=Off, 1=On |
-| 19 | Set altitude unit | 0=Meters, 1=Feet |
-| 20 | Set temp offset | -9 to +9 |
-
-### ABBA Protocol (HeaterCC/AirHeaterCC heaters)
-
-- **Service UUID**: `0000fff0-0000-1000-8000-00805f9b34fb`
-- **Write UUID**: `0000fff2` / **Notify UUID**: `0000fff1`
-- **Header**: `0xABBA` (notifications) / `0xBAAB` (commands)
-
-#### ABBA Status Response (21 bytes)
-
-| Byte | Field | Values |
-|------|-------|--------|
-| 0-3 | Header | `ABBA11CC` |
-| 4 | Status | 0=Off, 1=Heating, 2=Cooldown, 4=Ventilation, 6=Standby |
-| 5 | Mode | 0=Level, 1=Temperature, 0xFF=Error |
-| 6 | Gear/Temp | Controller-reported level or target temperature (range is controller-specific) |
-| 8 | Auto Start/Stop | 0=Off, 1=On |
-| 9 | Voltage | Decimal value (V) |
-| 10 | Temp Unit | 0=Celsius, 1=Fahrenheit |
-| 11 | Env Temp | Raw - 30 (°C) or Raw - 22 (°F) |
-| 12-13 | Case Temp | uint16 (°C) |
-| 14 | Altitude Unit | 0=Meters, 1=Feet |
-| 15 | High Altitude | 0=Normal, 1=High |
-| 16-17 | Altitude | uint16 |
-| 20 | Checksum | Validation byte |
-
-#### ABBA Error Codes (when byte 5 = 0xFF)
-
-| Code | Error |
-|------|-------|
-| 2 | E2 - Voltage fault |
-| 3 | E3 - Igniter fault |
-| 4 | E4 - Fuel pump fault |
-| 5 | E5 - Over-temperature |
-| 6 | E6 - Fan fault |
-| 7 | E7 - Communication fault |
-| 8 | E8 - Flameout |
-| 9 | E9 - Sensor fault |
-| 10 | E10 - Startup failure |
-| 192 | EC0 - Carbon monoxide alarm |
-
-### CBFF Protocol (Sunster heaters)
-
-Ventilation is available when the controller reports a supported mainboard type.
-Selecting it preserves the heater’s on/off state; fan-level changes remain in ventilation mode.
-Language choices follow the Sunster controller’s reported capabilities.
-See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-specific mappings.
-
-- **Service UUID**: `0000fff0-0000-1000-8000-00805f9b34fb`
-- **Write UUID**: `0000fff2` / **Notify UUID**: `0000fff1`
-- **Header**: `0xCBFF` (notifications) / `0xFEAA` (commands); `0xAA77` starts encrypted V2.1 handling
-- **Encryption**: Some heaters use double-XOR encryption (key1 = "passwordA2409PW", key2 = BLE MAC)
-- **Packet size**: 47 bytes
-
-#### CBFF Response (47 bytes)
-
-| Byte | Field | Values |
-|------|-------|--------|
-| 0-1 | Header | `CB FF` |
-| 2 | Protocol Version | Version byte |
-| 10 | Run State | 2/5/6 = active, other observed values = inactive |
-| 11 | Run Mode | 1/3/4=Level, 2=Temperature |
-| 12 | Run Param | Level (1-10) or temp target |
-| 13 | Now Gear | Current gear in temp mode |
-| 14 | Run Step | Operation step |
-| 15 | Fault Display | Error code (lower 6 bits) |
-| 17 | Temp Unit | Lower nibble: 0=C, 1=F |
-| 18-19 | Cab Temperature | int16 LE (°C) |
-| 20 | Altitude Unit | Lower nibble: 0=m, 1=ft |
-| 21-22 | Altitude | uint16 LE |
-| 23-24 | Voltage | uint16 LE (/10) |
-| 25-26 | Case Temperature | int16 LE (/10) |
-| 27-28 | CO PPM | uint16 LE (/10) |
-| 30-31 | Hardware Version | uint16 LE |
-| 32-33 | Software Version | uint16 LE |
-| 34 | Temp Compensation | int8 offset |
-| 35 | Language | 255=N/A |
-| 36 | Tank Volume | 255=N/A |
-| 37 | Pump Model | 20=RF off, 21=RF on, other=pump type |
-| 38 | Backlight | 255=N/A |
-| 39-40 | Startup/Shutdown Temp Diff | 255=N/A |
-| 42 | Auto Start/Stop | 0=Off, 1=On |
-| 44-45 | Remaining Run Time | uint16 LE, 65535=N/A |
-
-## Changelog
 
 ### Version 2.1.5-beta.1
 - **Automatic burn-off**: Run at maximum power to burn soot, then restore the previous heating mode and setpoint
@@ -1013,15 +856,15 @@ See the [CBFF protocol reference](docs/protocols/CBFF.md) for the controller-spe
 - Bluetooth LE connectivity
 - Temperature calibration feature
 
-## Contributing
+
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## License
+
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+
 
 - **Original Author**: [@MSDATDE](https://github.com/MSDATDE) - Thank you for creating this excellent integration!
 - **Original Repository**: [MSDATDE/homeassistant-vevor-heater](https://github.com/MSDATDE/homeassistant-vevor-heater)
@@ -1034,7 +877,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Based on the [vevor-ble-bridge](https://github.com/andyrak/vevor-ble-bridge) protocol documentation
 - Thanks to the Home Assistant community for support and testing
 
-## Support
+
 
 If you encounter issues, please:
 1. Check the [Issues](https://github.com/Spettacolo83/homeassistant-diesel-heater/issues) page
