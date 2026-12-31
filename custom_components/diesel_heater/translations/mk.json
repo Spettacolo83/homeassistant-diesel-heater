@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Не е пронајден соодветен греач за уредот: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Не успеа да се испрати командата до греачот {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Наведи device_id кога се конфигурирани повеќе од еден грејач ({count} грејачи пронајдени)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "Уредот со ID {device_id} се совпаѓа со повеќе од еден грејач. Користете ја целата MAC адреса."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Не е пронајден локален Bluetooth адаптер со името {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Не е пронајден греач со можност за тајмер за уредот: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Невалидно време за почеток на тајмерот {time}. Користете 24-часовен формат HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Не успеа да се постави тајмерот на грејачот {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "MaXpeedingRods Bluetooth грејач",
+        "description": "За неконтролирани контролори во режим на Bluetooth поврзување, оставете ги полињата празни. Ако веќе е поврзан, внесете ги постојните податоци за овој грејач или прво ставете го контролорот во режим на поврзување.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ИД на уредот",
+          "local_key": "Локален клуч",
+          "sec_key": "Секундарен клуч (ако е издаден)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Дали сакаш да го поставиш {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Температурна компензација (°C)",
+          "pin": "ПИН код",
+          "neo_password": "Лозинка за поврзување на Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Калибрациско поместување за сензорот за внатрешна температура. Користете негативна вредност ако мерењата се премногу високи, позитивна ако се премногу ниски. Опсег: -20 до +20°C.",
+          "pin": "ПИН за автентикација на грејачот. Стандардно обично е 1234. Фабрички ПИН на Hcalory MVP2 0000 се внесува како 0. Доколку го сменивте ПИН-от во апликацијата за грејач, внесете го вашиот прилагоден ПИН тука.",
+          "neo_password": "Лозинка за поврзување прикажана од контролер Sunster Neo. Пресметаната вредност по дифолт на апликацијата Neo е 100000000. Оваа поставка се игнорира од другите протоколи за грејач."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Уред",
+          "temperature_offset": "Температурна компензација (°C)",
+          "pin": "ПИН код",
+          "neo_password": "Лозинка за поврзување на Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Изберете го вашиот дизел грејач од списокот.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Калибрациско поместување за сензорот за внатрешна температура. Користете негативна вредност ако мерењата се премногу високи, позитивна ако се премногу ниски. Опсег: -20 до +20°C.",
+          "pin": "ПИН за автентикација на грејачот. Стандардно обично е 1234. Фабрички ПИН на Hcalory MVP2 0000 се внесува како 0. Доколку го сменивте ПИН-от во апликацијата за грејач, внесете го вашиот прилагоден ПИН тука.",
+          "neo_password": "Лозинка за поврзување прикажана од контролер Sunster Neo. Пресметаната вредност по дифолт на апликацијата Neo е 100000000. Оваа поставка се игнорира од другите протоколи за грејач."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Belief / JP Heater Bluetooth контролер",
+          "address": "Блуутут МАК адреса",
+          "temperature_offset": "Температурна компензација (°C)",
+          "pin": "ПИН код",
+          "neo_password": "Лозинка за поврзување на Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Внесете ја Bluetooth MAC адресата на вашиот грејач (на пр., A4:C1:37:24:B8:64). Можете да ја најдете оваа во Bluetooth записите или користејќи апликација за BLE скенер.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Изберете го ова за контролер на Belief или JP грејач кој го користи апликацијата за паркинг грејач Belief. PIN не е потребен.",
+          "temperature_offset": "Калибрациско поместување за сензорот за внатрешна температура. Користете негативна вредност ако мерењата се премногу високи, позитивна ако се премногу ниски. Опсег: -20 до +20°C.",
+          "pin": "ПИН за автентикација на грејачот. Стандардно обично е 1234. Фабрички ПИН на Hcalory MVP2 0000 се внесува како 0. Доколку го сменивте ПИН-от во апликацијата за грејач, внесете го вашиот прилагоден ПИН тука.",
+          "neo_password": "Лозинка за поврзување прикажана од контролер Sunster Neo. Пресметаната вредност по дифолт на апликацијата Neo е 100000000. Оваа поставка се игнорира од другите протоколи за грејач."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Уредот е веќе конфигуриран",
+      "not_supported": "Овој Bluetooth уред не е поддржан дизелски грејач."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Блутут рекламата на грејачот не е достапна.",
+      "mxr_credentials": "Внесете валиден ID на уред и локален клуч за овој грејач.",
+      "mxr_connect": "Не можеше да се потврди грејачот преку Bluetooth. За ново поставување, ставете го контролерот во режим за поврзување. За поврзан грејач, проверете ги неговите акредитиви.",
+      "invalid_mac": "Невалиден формат на MAC адреса. Ве молиме користете го форматот AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Не беше примена валидна состојба на грејачот. Проверете дали грејачот е достапен и внесете ги неговите податоци за поврзување ако стандардните беа променети."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Овој грејач нема дополнителни поставки за интеграција."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Температурна компензација (°C)",
+          "pin": "ПИН код",
+          "neo_password": "Лозинка за поврзување на Sunster Neo",
+          "preset_away_temp": "Температура за отсуство (°C)",
+          "preset_comfort_temp": "Претходно поставена температура за удобност (°C)",
+          "external_temp_sensor": "Надворешен сензор за температура",
+          "auto_offset_max": "Макс авто поместување (°C)",
+          "force_temp_unit": "Единица за температура на сила",
+          "cronus_heater_model": "Модел на греач Webasto Cronus",
+          "connection_policy": "Политика за Bluetooth поврзување",
+          "automatic_adapter_recovery": "Автоматски обнови ја Bluetooth врската",
+          "bluetooth_source": "Блутоут извор"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Рачно калибрирање на температурниот офсет. Промените стапуваат на сила во рок од 30 секунди. Опсег: -20 до +20°C.",
+          "pin": "ПИН за автентикација на грејачот. Стандардно обично е 1234. Фабрички ПИН на Hcalory MVP2 0000 се внесува како 0. Промените бараат повторно вчитување на интеграцијата.",
+          "neo_password": "Лозинка за поврзување прикажана од контролер Sunster Neo. Стандардната вредност на апликацијата Neo е 100000000. Промените бараат повторно вчитување на интеграцијата.",
+          "preset_away_temp": "Температура за поставката Away (заштита од замрзнување). Стандардно: 8°C.",
+          "preset_comfort_temp": "Температура за поставка на удобност (нормално греење). Стандардно: 21°C.",
+          "external_temp_sensor": "Изберете надворешен сензор за температура за автоматско калибрирање на внатрешниот сензор на грејачот. Оставете празно за да ја оневозможите автоматската калибрација.",
+          "auto_offset_max": "Максимален автоматски поместување во °C. Ограничува колку температурата може да се прилагоди врз основа на надворешен сензор. Подеси: 5°C.",
+          "force_temp_unit": "Презапишете го знакот за единица на температура во фирмверот на грејачот. Користете Целзиус или Фаренхајт само ако фирмверот неправилно ја прикажува единицата (видете го прашањето #64). Автоматски ја задржува тековната функционалност.",
+          "cronus_heater_model": "Изберете го инсталираниот модел на дизел греење за да ја овозможите неговата локална проценка на гориво. Не е конфигурирано го остава проценката оневозможена затоа што Cronus не го пријавува поврзаниот модел на греење.",
+          "connection_policy": "Одржувајте постојана Bluetooth врска или прекинување меѓу проверките на статусот. Ослободувањето на врската може да ја одложи ажурирањето во живо. Врската се задржува за време на активното согорување. Ладењето продолжува да се проверува на вообичаениот интервал.",
+          "automatic_adapter_recovery": "Повратете го адаптерот користен од грејачот по повторени неуспеси. За ESPHome, ова може да го рестартира соодветниот прокси и да ги прекине другите уреди. Потребно е достапно копче за рестартирање. Исклучете го за да спречите ресетирања на адаптерот и рестартирања на прокси. ",
+          "bluetooth_source": "Авто му овозможува на Home Assistant да избере адаптер или прокси за секоја врска. Изберете еден извор за да овој грејач остане на тој адаптер или прокси. По дифолт е Авто."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Проценка на гориво (литри на час)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Ниво 1 (л/ч)",
+              "level_2": "Ниво 2 (L/ч)",
+              "level_3": "Ниво 3 (л/ч)",
+              "level_4": "Ниво 4 (л/ч)",
+              "level_5": "Ниво 5 (л/ч)",
+              "level_6": "Ниво 6 (л/ч)",
+              "level_7": "Ниво 7 (л/ч)",
+              "level_8": "Ниво 8 (л/ч)",
+              "level_9": "Ниво 9 (л/ч)",
+              "level_10": "Ниво 10 (л/ч)",
+              "pump_delivery_ul": "Испорака на пумпа (µL по удар)",
+              "neo_fan_rpm_fuel": "Користете проценка на брзината на вентилаторот кога фреквенцијата на пумпата не е достапна"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_2": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_3": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_4": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_5": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_6": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_7": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_8": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_9": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "level_10": "Локална проценка на ова ниво на моќ. Основните поставки го задржуваат постоечкиот табеларен приказ. Промената на ова не ги менува поставките на грејачот, претходните вкупни вредности ниту броачите на гориво пријавени од контролерот.",
+              "pump_delivery_ul": "Се поставува по дифолт на номиналната испорака на пумпата на контролерот (22 µL за стандардната пумпа). Внесете ја вашата измерена калибрација. Се применува само на идните процени за фреквенцијата на пумпата и брзината на вентилаторот; минатите вкупни вредности и поставките на грејачот остануваат непроменети.",
+              "neo_fan_rpm_fuel": "Вклучено по дифолт. Кога контролорот не пријавува активна фреквенција на пумпата, проценете го горивото врз основа на брзината на вентилаторот и поставените опсези на пумпата и вентилаторот. Ова е проценка, а не мерење на пумпата."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Подесувања на врската",
+            "description": "Политика за Bluetooth поврзување, извор и креденцијали за овој грејач.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Политика за Bluetooth поврзување",
+              "automatic_adapter_recovery": "Автоматски обнови ја Bluetooth врската",
+              "pin": "ПИН код",
+              "neo_password": "Лозинка за поврзување на Sunster Neo",
+              "bluetooth_source": "Блутоут извор"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Одржувајте постојана Bluetooth врска или прекинување меѓу проверките на статусот. Ослободувањето на врската може да ја одложи ажурирањето во живо. Врската се задржува за време на активното согорување. Ладењето продолжува да се проверува на вообичаениот интервал.",
+              "automatic_adapter_recovery": "Повратете го адаптерот користен од грејачот по повторени неуспеси. За ESPHome, ова може да го рестартира соодветниот прокси и да ги прекине другите уреди. Потребно е достапно копче за рестартирање. Исклучете го за да спречите ресетирања на адаптерот и рестартирања на прокси. ",
+              "pin": "ПИН за автентикација на грејачот. Стандардно обично е 1234. Фабрички ПИН на Hcalory MVP2 0000 се внесува како 0. Промените бараат повторно вчитување на интеграцијата.",
+              "neo_password": "Лозинка за поврзување прикажана од контролер Sunster Neo. Стандардната вредност на апликацијата Neo е 100000000. Промените бараат повторно вчитување на интеграцијата.",
+              "bluetooth_source": "Авто му овозможува на Home Assistant да избере адаптер или прокси за секоја врска. Изберете еден извор за да овој грејач остане на тој адаптер или прокси. По дифолт е Авто."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Внесете позитивна, конечна испорака на пумпата во µL по удар.",
+      "invalid_fuel_rate": "Внесете конечна, непозитивна потрошувачка на гориво во литри на час за секое ниво."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "Не е конфигурирано (проценка на гориво исклучена)",
+        "air_top_evo_40_diesel": "Ер Топ Ево 40 Дизел",
+        "air_top_evo_55_diesel": "Аир Топ Ево 55 Дизел",
+        "thermo_top_evo_4_diesel": "Термо Топ Ево 4 kW Дизел",
+        "thermo_top_evo_5_diesel": "Термо Топ Ево 5 kW Дизел"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Авто (следи фирмвер)",
+        "celsius": "Принуди Целзиус",
+        "fahrenheit": "Принуди Фаренхајт"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Трајно (стандардно)",
+        "release_between_polls": "Ослободување помеѓу анкети (експериментално)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Температура на разменувач на топлина"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Протокол"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Температура на куќиштето"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Внатрешна температура"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Внатрешна температура (сурова)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Температурна компензација"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Напојување со напон"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Трчање чекор",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Чекај",
+          "self_test": "Самопроверка",
+          "ignition": "Палење",
+          "running": "Трчање",
+          "cooldown": "Време за ладење",
+          "ventilation": "Вентилација"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Режим на трчање",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "Исклучено",
+          "level": "Ниво",
+          "temperature": "Температура",
+          "ventilation": "Вентилација",
+          "max_heat": "Макс Топлина",
+          "max_heat_aa": "Макс Топлина",
+          "fault": "Грешка",
+          "heatgenie_resetting": "Ресетирање",
+          "heatgenie_ignition": "Палење",
+          "heatgenie_temperature_control": "Контрола на температурата",
+          "heatgenie_manual_control": "Рачно управување",
+          "heatgenie_cooldown": "Време за ладење",
+          "heatgenie_standby": "Чекај",
+          "heatgenie_error": "Грешка",
+          "heatgenie_manual_fuel_pump": "Мануелна пумпа за гориво",
+          "heatgenie_ventilation": "Вентилација",
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Постави ниво"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Височина"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Грешка",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "Без вина",
+          "unknown": "Непознато",
+          "standby": "Чекај",
+          "self_test": "Самопроверка",
+          "ignition": "Палење",
+          "running": "Трчање",
+          "cooldown": "Време за ладење",
+          "ventilation": "Вентилација",
+          "off": "Исклучено",
+          "level": "Ниво",
+          "temperature": "Температура",
+          "max_heat": "Макс Топлина",
+          "max_heat_aa": "Макс Топлина",
+          "fault": "Грешка",
+          "heatgenie_resetting": "Ресетирање",
+          "heatgenie_ignition": "Палење",
+          "heatgenie_temperature_control": "Контрола на температурата",
+          "heatgenie_manual_control": "Рачно управување",
+          "heatgenie_cooldown": "Време за ладење",
+          "heatgenie_standby": "Чекај",
+          "heatgenie_error": "Грешка",
+          "heatgenie_manual_fuel_pump": "Мануелна пумпа за гориво",
+          "heatgenie_ventilation": "Вентилација",
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп",
+          "aa55_startup_failure": "Неуспех на стартап",
+          "aa55_lack_of_fuel": "Недостаток на гориво",
+          "aa55_supply_voltage_overrun": "Прекумерен напон на напојување",
+          "aa55_outlet_sensor_fault": "Грешка на сензорот за излез",
+          "aa55_inlet_sensor_fault": "Грешка на сензорот за влез",
+          "aa55_pulse_pump_fault": "Мана на пулсната пумпа",
+          "aa55_fan_fault": "Грешка на вентилаторот",
+          "aa55_ignition_unit_fault": "Проблем со палењето",
+          "aa55_overheating": "Прегревање",
+          "aa55_overheat_sensor_fault": "Грешка на сензорот за прегревање",
+          "aa55_co_warning": "Предупредување за CO",
+          "aa55_low_battery": "Ниска батерија",
+          "abba_no_fault": "Без вина",
+          "abba_voltage_fault": "E2 - Напонска грешка",
+          "abba_igniter_fault": "E3 - Грешка на палењето",
+          "abba_fuel_pump_fault": "E4 - Грешка на пумпата за гориво",
+          "abba_over_temperature": "E5 - Прегревање",
+          "abba_fan_fault": "E6 - Грешка на вентилаторот",
+          "abba_communication_fault": "E7 - Грешка во комуникацијата",
+          "abba_flameout": "E8 - Исчезнување на пламен",
+          "abba_sensor_fault": "E9 - Оштетување на сензорот",
+          "abba_startup_failure": "E10 - Неуспех на стартап",
+          "abba_co_alarm": "ECO - Аларм за јаглерод моноксид",
+          "aa66_voltage_fault": "Напојувачка грешка",
+          "aa66_low_battery": "Ниска батерија",
+          "aa66_ignition_unit_fault": "Проблем со палењето",
+          "aa66_fuel_pump_fault": "Проблем со пумпата за гориво",
+          "aa66_overheating": "Прегревање",
+          "aa66_fan_fault": "Грешка на вентилаторот",
+          "aa66_intake_air_sensor_fault": "Грешка на сензор за внесен воздух",
+          "aa66_lack_of_fuel_flameout": "Недостаток на гориво / изгаснување на пламен",
+          "aa66_overheat_sensor_fault": "Грешка на сензорот за прегревање",
+          "aa66_second_startup_failure": "Втор неуспех на стартап",
+          "aa66_co_warning": "Предупредување за CO",
+          "warm_drive_no_fault": "Без вина",
+          "warm_drive_supply_voltage_low": "Ниско напонско напојување",
+          "warm_drive_supply_voltage_high": "Високо напонско напојување",
+          "warm_drive_igniter_fault": "Проблем со палењето",
+          "warm_drive_fuel_pump_fault": "Проблем со пумпата за гориво",
+          "warm_drive_overheating": "Прегревање",
+          "warm_drive_fan_motor_fault": "Мотор на вентилаторот дефект",
+          "warm_drive_wiring_fault": "Проблем со ожичување",
+          "warm_drive_flame_out": "Погаснување на пламен",
+          "warm_drive_case_temperature_sensor_fault": "Грешка на сензорот за температура на куќиштето",
+          "warm_drive_ignition_failure": "Неуспех на палењето",
+          "heatgenie_no_fault": "Без вина",
+          "heatgenie_undervoltage_fault": "E01 - Грешка поради ниско напон",
+          "heatgenie_overvoltage_fault": "E02 - Оштетување поради пренапон",
+          "heatgenie_ignition_plug_fault": "E03 - Погодока на свеќица",
+          "heatgenie_oil_pump_failure": "E04 - Неуспех на пумпата за масло",
+          "heatgenie_machine_overheating_fault": "E05 - Картичка за прегревање на машината",
+          "heatgenie_motor_fault": "E06 - Грешка на моторот",
+          "heatgenie_short_line_fault": "E07 - Краток спој на линија",
+          "heatgenie_flame_extinction_fault": "E08 - Дефект на гасење на пламен",
+          "heatgenie_sensor_fault": "E09 - Грешка на сензорот",
+          "heatgenie_ignition_fault": "E10 - Грешка при палење",
+          "heatgenie_temperature_sensor_fault": "E11 - Грешка на сензорот за температура",
+          "heatgenie_overtemperature_fault": "E12 - Грешка поради прегревање",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Заштита на влез на воздух од висока температура",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Заштита на издувниот отвор при висока температура",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Грешка на сензорот за температура на воздухот што влегува",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Грешка на сензорот за температура на излезот на воздухот",
+          "sunster_ty_1": "E-01: Стартапот не успеа",
+          "sunster_ty_2": "E-02: Без гориво, исклучено",
+          "sunster_ty_3": "E-03: Аномалија на напон",
+          "sunster_ty_4": "E-04: Аномалија на сензор за издувни гасови",
+          "sunster_ty_5": "E-05: Аномалија на сензор за внес",
+          "sunster_ty_6": "E-06: Аномалија на пумпата за масло",
+          "sunster_ty_7": "E-07: Аномалија на вентилаторот",
+          "sunster_ty_8": "E-08: Аномалија на свеќица за палење",
+          "sunster_ty_9": "E-09: Заштита од прегревање",
+          "sunster_ty_10": "E-10: Аномалија на сензорот за температура на грејачот",
+          "sunster_ty_11": "E-11: CO Над лимит",
+          "sunster_ty_50": "Ниска батерија",
+          "sunster_xmz_1": "E-01: Аномалија на напон",
+          "sunster_xmz_2": "Ниска батерија",
+          "sunster_xmz_3": "E-03: Аномалија на свеќица за палење",
+          "sunster_xmz_4": "E-04: Аномалија на пумпата за масло",
+          "sunster_xmz_5": "E-05: Заштита од прегревање",
+          "sunster_xmz_6": "E-06: Аномалија на вентилаторот",
+          "sunster_xmz_7": "E-07, Ненормален сензор за внесуван воздух",
+          "sunster_xmz_8": "E-08: Без гориво, исклучено",
+          "sunster_xmz_9": "E-09: Сензор за заштита од прегревање",
+          "sunster_xmz_10": "E-10: Второто стартување не успеа",
+          "sunster_xmz_11": "E-11: CO Над лимит",
+          "sunster_jw_0": "E-00, Сензор за согорување отворен круг",
+          "sunster_jw_1": "E-01, Оптоварување краток спој",
+          "sunster_jw_2": "E-02, Напонот на електричното напојување е преголем",
+          "sunster_jw_3": "E-03, Напон на напојување премногу низок",
+          "sunster_jw_4": "E-04, Краток спој на сензорот за согорување (противотство премногу ниско)",
+          "sunster_jw_5": "E-05, сензор за прегревање отворена кола",
+          "sunster_jw_6": "E-06, Краток спој на сензор за прегревање",
+          "sunster_jw_8": "E-08, Краток спој на електромагнетна пумпа",
+          "sunster_jw_13": "E-13, Неуспех на палење",
+          "sunster_jw_14": "E-14, Погаснување на пламенот при согорување",
+          "sunster_jw_18": "E-18, Сијаличка за палење отворен круг",
+          "sunster_jw_19": "E-19, Краток спој на свеќата за палење",
+          "sunster_jw_21": "E-21, Краток спој на главниот мотор",
+          "sunster_jw_25": "E-25, Напон на излезот од сензорот за атмосферски притисок премногу низок",
+          "sunster_jw_26": "E-26, Напрегање на излезот од сензорот за атмосферски притисок премногу високо",
+          "sunster_jw_27": "E-27, Прегревање на грејачот",
+          "sunster_jw_29": "E-29, Главниот мотор не врти",
+          "sunster_jw_32": "E-32, ненормално контролирање на грејачот. Можно е предизвикувачите: оштетување на прекинувачот, оштетување на контролорот на грејачот или проблем со жичниот сноп меѓу прекинувачот и контролорот на грејачот",
+          "sunster_twx_1": "E-01: Стартапот не успеа",
+          "sunster_twx_2": "E-02: Без гориво, исклучено",
+          "sunster_twx_3": "E-03: Аномалија на напон",
+          "sunster_twx_4": "E-04: Аномалија на сензор за издувни гасови",
+          "sunster_twx_6": "E-06: Аномалија на сензор за внес",
+          "sunster_twx_7": "E-07: Аномалија на пумпата за масло",
+          "sunster_twx_8": "E-08: Аномалија на вентилаторот",
+          "sunster_twx_9": "E-09: Аномалија на свеќица за палење",
+          "sunster_twx_10": "E-10: Заштита од прегревање",
+          "sunster_twx_11": "E-11: Аномалија на сензорот за температура на грејачот"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Проценета потрошувачка на гориво по час"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Проценета дневна потрошувачка на гориво"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Проценета вкупна потрошена горивна"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Проценета дневна историја на гориво"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Дневно време на извршување"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Вкупно време на изведба"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Дневна историја на работа"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Проценето преостанато гориво"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Последно наполнето"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Проценето гориво од последното полнење"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Царботен моноксид"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Верзија на хардвер"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Верзија на софтвер"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Простан преостанат период на работа"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Разлика во температурата при стартување"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Разлика во температура при исклучување"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Протокол"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Исчисти го останатокот"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Термички циклуси од искорстување"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Часови на топлина од палење"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Сила на сигналот"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Извор на Bluetooth конекција"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Последна грешка",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Напон",
+          "fdik_e03_glow_plug": "E03 - Платинета за загревање",
+          "fdik_e04_fuel_pump": "E04 - Пумпа за гориво",
+          "fdik_e05_overheating": "E05 - Прегревање",
+          "fdik_e06_fan": "E06 - Вентилатор",
+          "fdik_e08_flameout": "E08 - Погаснување на пламен",
+          "fdik_e09_temperature_sensor": "E09 - Сензор за температура",
+          "fdik_e10_ignition_failed": "E10 - Палењето не успеа"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "Мод"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Траење"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Целна температура"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Дополнителна температура"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Атмосферски притисок"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Брзина на моторот"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Фреквенција на пумпата"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Активен"
       },
       "problem": {
-        "name": "Problem"
+        "name": "Проблем"
       },
       "connected": {
-        "name": "Connected"
+        "name": "Поврзано"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Авто почеток/запирање"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Активно согорување"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Чекање за согорување"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Поврзување"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Континуирано работење"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Грејач"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Ниво на грејач"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Ниво"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Целна температура"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Температурна компензација"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Капацитет на резервоар"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Тековно ниво на гориво"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Времетраење на согорување"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Изгoreвање по циклуси"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Согорување по работно време"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Температурна компензација"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Режим на трчање",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "Прирачник",
+          "auto": "Термостат"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Ниво на топлина"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Режим на трчање",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "Исклучено",
+          "level": "Ниво",
+          "temperature": "Температура",
+          "ventilation": "Вентилација",
+          "max_heat": "Макс Топлина",
+          "max_heat_aa": "Макс Топлина"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Јазик",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "Англиски",
+          "chinese": "Кинески",
+          "russian": "Руски",
+          "silent": "Тивок",
+          "german": "Германски",
+          "turkish": "Турски",
+          "korean": "Кореец",
+          "off": "Исклучено",
+          "french": "Француски",
+          "polish": "Полски"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Тип на пумпа",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Пумпа 16Ul",
+          "pump_22ul": "Пумпа 22Ul",
+          "pump_28ul": "Пумпа 28Ul",
+          "pump_32ul": "Пумпа 32Ul",
+          "pump_flow_16ml": "Проток на пумпа 16 мл",
+          "pump_flow_22ml": "Проток на пумпа 22мл",
+          "pump_flow_28ml": "Проток на пумпа 28 мл",
+          "pump_flow_32ml": "Проток на пумпа 32 мл"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Обем на резервоар",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
+          "tank_none": "НИЕДНО",
+          "tank_5l": "5л",
+          "tank_10l": "10л",
+          "tank_15l": "15Л",
+          "tank_20l": "20Л",
+          "tank_25l": "25Л",
+          "tank_30l": "30Л",
+          "tank_35l": "35л",
           "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_45l": "45л",
+          "tank_50l": "50Л"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Задно светло"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Режим за голема височина",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Оневозможено на голема височина",
+          "high_altitude_mode_1": "Режим на висока надморска височина 1",
+          "high_altitude_mode_2": "Режим на висока надморска височина 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "Мод",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "Грејќи",
+          "cronus_ventilation": "Вентилација",
+          "cronus_boost": "Зголеми",
+          "cronus_eco": "Еко"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Моќ"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Авто почеток/запирање"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Автоматско поместување на температурата"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Фаренхајт режим"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Режим на нозе"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Режим за голема височина"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Автоматско согорување"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Макс Топлина"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Тајмер"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Синхронизирај време"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Ресетирај го преостанатото проценето гориво"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Исклучи ја моќта сега"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Трчај Печење"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Изберете режим на температура"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Застанете со поттикнување на горивото"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Намали ниво"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Избери ниво режим"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Примарна пумпа за гориво"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Повиши ниво"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Испрати команда",
+      "description": "Испратете сурова BLE команда специфична за протоколот за откључување грешки. Користете ја само со референцата за протоколот на активната фамилија контролери.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ИД на уредот",
+          "description": "Цела MAC адреса на грејачот, или уникатен MAC суфикс. Потребно кога е конфигуриран повеќе од еден соодветен грејач."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Наредба",
+          "description": "Број на команда (0-255). Значењата варираат во зависност од протоколот; видете ја референцата за протоколот пред да ја користите оваа дијагностичка акција."
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "Аргумент",
+          "description": "Вредност на аргументот (-128 до 127). Негативните вредности се кодираат како двојно дополнување."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Постави тајмер",
+      "description": "Поставете го времето на почеток и траењето на шифриран грејач AA55 или AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ИД на уредот",
+          "description": "Цела MAC адреса на грејачот, или уникатен MAC суфикс. Потребно кога е конфигуриран повеќе од еден соодветен грејач."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Време на почеток",
+          "description": "Време на почеток на тајмер во 24-часовен формат HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Траење",
+          "description": "Времетраење на таймерот во минути."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Врати го Bluetooth адаптерот",
+      "description": "Ресетирај го еден именуван локален Bluetooth адаптер на ниво на јадро (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) за да се заобиколи застој на BlueZ скенерот. Користете го ова кога грејачот не е достапен, но адаптерот сè уште се покажува како вчитан во Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "Адаптер",
+          "description": "HCI адаптер за опоравување, на пример hci0."
         }
       }
     }

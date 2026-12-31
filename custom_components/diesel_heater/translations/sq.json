@@ -1,637 +1,637 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Nuk u gjet ngrohës i përshtatshëm për pajisjen: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Dështoi të dërgohet komanda te ngrohësi {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Specifikoni device_id kur është konfiguruar më shumë se një ngrohës ({count} ngrohës u gjetën)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "ID e pajisjes {device_id} përputhet me më shumë se një ngrohës. Përdorni adresën e plotë MAC."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Nuk u gjet asnjë adaptor lokal Bluetooth me emrin {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Nuk u gjet ngrohës i pajisur me kohëmatës për pajisjen: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Koha e fillimit të tahit është e pavlefshme {time}. Përdorni formatin 24-orësh HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Dështoi vendosja e kohëmatësit në ngrohësin {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "Ngrohës Bluetooth MaXpeedingRods",
+        "description": "Për një kontrollues të pambërthyer në modalitetin e lidhjes Bluetooth, lërni fushat bosh. Nëse është tashmë i lidhur, futni të dhënat ekzistuese të këtij ngrohësi ose vendosni kontrolluesin në modalitetin e lidhjes fillimisht.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ID e pajisjes",
+          "local_key": "Çelës lokal",
+          "sec_key": "Çelësi dytësor (nëse lëshohet)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Dëshiron të vendosësh {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Zhvendosja e Temperaturës (°C)",
+          "pin": "Kodi PIN",
+          "neo_password": "Fjalëkalimi i Lidhjes Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Shtrembërimi i kalibrimit për sensorin e temperaturës së brendshme. Përdorni vlerë negative nëse matjet janë shumë të larta, pozitive nëse janë shumë të ulëta. Shtrirja: -20 deri +20°C.",
+          "pin": "PIN për autentifikimin e ngrohësit. Default-i zakonisht është 1234. PIN-i i fabrikës Hcalory MVP2 0000 futet si 0. Nëse keni ndryshuar PIN-in në aplikacionin e ngrohësit, futni këtu PIN-in tuaj të personalizuar.",
+          "neo_password": "Fjalëkalimi i lidhjes i shfaqur nga një kontroller Sunster Neo. Vlera e paracaktuar e aplikacionit Neo është 100000000. Kjo cilësim injorohet nga protokollet e tjera të ngrohësit."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Pajisje",
+          "temperature_offset": "Zhvendosja e Temperaturës (°C)",
+          "pin": "Kodi PIN",
+          "neo_password": "Fjalëkalimi i Lidhjes Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Zgjidhni ngrohësin tuaj me naftë nga lista.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Shtrembërimi i kalibrimit për sensorin e temperaturës së brendshme. Përdorni vlerë negative nëse matjet janë shumë të larta, pozitive nëse janë shumë të ulëta. Shtrirja: -20 deri +20°C.",
+          "pin": "PIN për autentifikimin e ngrohësit. Default-i zakonisht është 1234. PIN-i i fabrikës Hcalory MVP2 0000 futet si 0. Nëse keni ndryshuar PIN-in në aplikacionin e ngrohësit, futni këtu PIN-in tuaj të personalizuar.",
+          "neo_password": "Fjalëkalimi i lidhjes i shfaqur nga një kontroller Sunster Neo. Vlera e paracaktuar e aplikacionit Neo është 100000000. Kjo cilësim injorohet nga protokollet e tjera të ngrohësit."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Besimi / Kontrolluesi Bluetooth i JP Heater",
+          "address": "Adresa MAC e Bluetooth",
+          "temperature_offset": "Zhvendosja e Temperaturës (°C)",
+          "pin": "Kodi PIN",
+          "neo_password": "Fjalëkalimi i Lidhjes Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Futni adresën MAC të Bluetooth-it të ngrohësit tuaj (p.sh., A4:C1:37:24:B8:64). Mund ta gjeni këtë në regjistrimet e Bluetooth-it ose duke përdorur një aplikacion për skanimin e BLE-së.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Zgjidhni këtë për një kontrollues Belief ose JP Heater që përdor aplikacionin e ngrohësit të parkimit Belief. Nuk kërkohet PIN.",
+          "temperature_offset": "Shtrembërimi i kalibrimit për sensorin e temperaturës së brendshme. Përdorni vlerë negative nëse matjet janë shumë të larta, pozitive nëse janë shumë të ulëta. Shtrirja: -20 deri +20°C.",
+          "pin": "PIN për autentifikimin e ngrohësit. Default-i zakonisht është 1234. PIN-i i fabrikës Hcalory MVP2 0000 futet si 0. Nëse keni ndryshuar PIN-in në aplikacionin e ngrohësit, futni këtu PIN-in tuaj të personalizuar.",
+          "neo_password": "Fjalëkalimi i lidhjes i shfaqur nga një kontroller Sunster Neo. Vlera e paracaktuar e aplikacionit Neo është 100000000. Kjo cilësim injorohet nga protokollet e tjera të ngrohësit."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Pajisja është tashmë konfiguruar",
+      "not_supported": "Ky pajisje Bluetooth nuk është një ngrohës dizeli i mbështetur."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Reklamimi Bluetooth i ngrohësit nuk është i disponueshëm.",
+      "mxr_credentials": "Fut një ID të vlefshme të pajisjes dhe një çelës lokal për këtë ngrohës.",
+      "mxr_connect": "Nuk mund të verifikohej ngrohësi përmes Bluetooth. Për një konfigurim të ri, vendosni kontrolluesin në modalitetin e lidhjes. Për një ngrohës të lidhur, kontrolloni të dhënat e tij të identifikimit.",
+      "invalid_mac": "Formati i adresës MAC i pavlefshëm. Ju lutemi përdorni formatin AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Nuk u mor një status i vlefshëm i ngrohësit. Kontrolloni që ngrohësi është i arritshëm dhe shkruani kredencialet e tij të lidhjes nëse janë ndryshuar ato të paracaktuara."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Ky ngrohës nuk ka asnjë cilësim shtesë integrimi."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Zhvendosja e Temperaturës (°C)",
+          "pin": "Kodi PIN",
+          "neo_password": "Fjalëkalimi i Lidhjes Sunster Neo",
+          "preset_away_temp": "Temperatura e Paracaktuar për Mbrojtje (°C)",
+          "preset_comfort_temp": "Temperatura e Paracaktuar e Rehatshme (°C)",
+          "external_temp_sensor": "Sensor i Temperaturës së Jashtme",
+          "auto_offset_max": "Zhvendosja Maksimale e Automjetit (°C)",
+          "force_temp_unit": "Njësia e Temperaturës së Forcës",
+          "cronus_heater_model": "Modeli i Ngrohësit Webasto Cronus",
+          "connection_policy": "Politika e lidhjes Bluetooth",
+          "automatic_adapter_recovery": "Rikupero automatikisht lidhjen Bluetooth",
+          "bluetooth_source": "Burim Bluetooth"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Shtesë kalibrimi manual e temperaturës. Ndryshimet hyjnë në fuqi brenda 30 sekondave. Gama: -20 deri në +20°C.",
+          "pin": "PIN për autentikimin e ngrohësit. E paracaktuar zakonisht është 1234. PIN-i i fabrikës Hcalory MVP2 0000 futet si 0. Ndryshimet kërkojnë ngarkim të riprogramuar të integrimit.",
+          "neo_password": "Fjalëkalimi i lidhjes i shfaqur nga një kontroller Sunster Neo. Vlera e parazgjedhur e aplikacionit Neo është 100000000. Ndryshimet kërkojnë rifreskim të integrimit.",
+          "preset_away_temp": "Temperatura për parapërgatitjen Away (mbrojtje kundër ngrirjes). Parazgjedhja: 8°C.",
+          "preset_comfort_temp": "Temperatura për komoditet të paracaktuar (ngrohje normale). Parazgjedhja: 21°C.",
+          "external_temp_sensor": "Zgjidhni një sensor temperaturë të jashtëm për të kalibruar automatikisht sensorin e brendshëm të ngrohësit. Lini bosh për të ç'aktivizuar kalibrimin automatik.",
+          "auto_offset_max": "Zhvendosja maksimale automatike në °C. Kufizon se sa mund të rregullohet temperatura bazuar në sensorin e jashtëm. Parazgjedhja: 5°C.",
+          "force_temp_unit": "Mbivendosni flamurin e njësisë së temperaturës së firmuerit të ngrohësit. Përdorni Celsius ose Fahrenheit vetëm nëse firmueri raporton gabim njësinë (shih çështjen #64). Auto ruan sjelljen aktuale.",
+          "cronus_heater_model": "Zgjidhni modelin e ngrohësit me naftë të instaluar për të aktivizuar vlerësimin e tij lokal të karburantit. 'Jo i konfiguruar' lë vlerësimin të çaktivizuar sepse Cronus nuk raporton modelin e ngrohësit të lidhur.",
+          "connection_policy": "Mbani një lidhje të qëndrueshme Bluetooth ose shkëputuni midis pyetjeve të statusit. Lirimi i lidhjes mund të vonojë përditësimet e drejtpërdrejta. Lidhja ruhet gjatë djegies aktive. Ftohja vazhdon të kontrollohet në intervalin normal.",
+          "automatic_adapter_recovery": "Rikuperoni adapterin e përdorur nga ngrohësi pas dështimeve të përsëritura. Për ESPHome, kjo mund të rifillojë proxy-n e përputhur dhe të ndërpresë pajisjet e tjera të tij. Kërkohet një buton i disponueshëm për rifillim. Fikni për të parandaluar rivendosjen e adapterit dhe rifillimin e proxy-t.",
+          "bluetooth_source": "Auto lejon Home Assistant të zgjedhë adaptorin ose proxy për çdo lidhje. Zgjidhni një burim për të mbajtur këtë ngrohës në atë adaptor ose proxy. Parazgjedhja është Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Vlerësimet e karburantit (litra në orë)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Niveli 1 (L/h)",
+              "level_2": "Niveli 2 (L/h)",
+              "level_3": "Niveli 3 (L/h)",
+              "level_4": "Niveli 4 (L/h)",
+              "level_5": "Niveli 5 (L/h)",
+              "level_6": "Niveli 6 (L/h)",
+              "level_7": "Niveli 7 (L/h)",
+              "level_8": "Niveli 8 (L/h)",
+              "level_9": "Niveli 9 (L/h)",
+              "level_10": "Niveli 10 (L/h)",
+              "pump_delivery_ul": "Dorëzimi i pompës (µL për goditje)",
+              "neo_fan_rpm_fuel": "Përdorni vlerësimin e shpejtësisë së ventilatorit kur frekuenca e pompës nuk është e disponueshme"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_2": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_3": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_4": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_5": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_6": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_7": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_8": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_9": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "level_10": "Vlerësimi lokal në këtë nivel fuqie. Vlerësimet paraprake mbajnë tabelën ekzistuese. Ndryshimi i kësaj nuk ndryshon cilësimet e ngrohësit, totalet e mëparshme ose kontuesit e karburantit të raportuar nga kontrolluesi.",
+              "pump_delivery_ul": "Shton si parazgjedhje prodhimin nominal të pompës së kontrollorit (22 µL për pompën standarde). Shkruani kalibrimin tuaj të matur. Zbatohet vetëm për vlerësimet e ardhshme të frekuencës së pompës dhe shpejtësisë së ventilatorit; totali i kaluar dhe vendosjet e ngrohësit nuk ndryshohen.",
+              "neo_fan_rpm_fuel": "Të aktivizuar si parazgjedhje. Kur kontrollori raporton se nuk ka frekuencë të pompës në kohë reale, vlerëso karburantin nga shpejtësia e ventilatorit dhe ranget e konfiguruara të pompës dhe ventilatorit. Kjo është një vlerësim, jo një matje e pompës."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Cilësimet e lidhjes",
+            "description": "Politika e lidhjes Bluetooth, burimi dhe kredencialet për këtë ngrohës.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Politika e lidhjes Bluetooth",
+              "automatic_adapter_recovery": "Rikupero automatikisht lidhjen Bluetooth",
+              "pin": "Kodi PIN",
+              "neo_password": "Fjalëkalimi i Lidhjes Sunster Neo",
+              "bluetooth_source": "Burim Bluetooth"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Mbani një lidhje të qëndrueshme Bluetooth ose shkëputuni midis pyetjeve të statusit. Lirimi i lidhjes mund të vonojë përditësimet e drejtpërdrejta. Lidhja ruhet gjatë djegies aktive. Ftohja vazhdon të kontrollohet në intervalin normal.",
+              "automatic_adapter_recovery": "Rikuperoni adapterin e përdorur nga ngrohësi pas dështimeve të përsëritura. Për ESPHome, kjo mund të rifillojë proxy-n e përputhur dhe të ndërpresë pajisjet e tjera të tij. Kërkohet një buton i disponueshëm për rifillim. Fikni për të parandaluar rivendosjen e adapterit dhe rifillimin e proxy-t.",
+              "pin": "PIN për autentikimin e ngrohësit. E paracaktuar zakonisht është 1234. PIN-i i fabrikës Hcalory MVP2 0000 futet si 0. Ndryshimet kërkojnë ngarkim të riprogramuar të integrimit.",
+              "neo_password": "Fjalëkalimi i lidhjes i shfaqur nga një kontroller Sunster Neo. Vlera e parazgjedhur e aplikacionit Neo është 100000000. Ndryshimet kërkojnë rifreskim të integrimit.",
+              "bluetooth_source": "Auto lejon Home Assistant të zgjedhë adaptorin ose proxy për çdo lidhje. Zgjidhni një burim për të mbajtur këtë ngrohës në atë adaptor ose proxy. Parazgjedhja është Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Fut një dorëzim pozitiv, të fundëm të pompës në µL për goditje.",
+      "invalid_fuel_rate": "Fut një konsum karburanti të fundëm, jo-negativ në litra për orë për secilin nivel."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Nuk është konfiguruar (vlerësimi i karburantit i fikur)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 Dizel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Dizel",
         "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Automatik (ndjek firmuerin)",
+        "celsius": "Fuqia Celsius",
+        "fahrenheit": "Forcë Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Sistemdashur (parazgjedhje)",
+        "release_between_polls": "Lëshim midis sondazheve (eksperimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Temperatura e shkëmbyesit të nxehtësisë"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protokoll"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Temperatura e Rastit"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Temperatura e brendshme"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Temperatura e Brendshme (E Papërpunuar)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Zhvendosja e Temperaturës"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Tensioni i furnizimit"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Hapi i vrapimit",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Në gatishmëri",
+          "self_test": "Vetë-testim",
+          "ignition": "Ndizje",
+          "running": "Drejtimi",
+          "cooldown": "Ftohje",
+          "ventilation": "Ventilim"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Modaliteti i Vrapimit",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "Fikur",
+          "level": "Niveli",
+          "temperature": "Temperatura",
+          "ventilation": "Ventilim",
+          "max_heat": "Nxehtësi Maksimale",
+          "max_heat_aa": "Nxehtësi Maksimale",
+          "fault": "Faj",
+          "heatgenie_resetting": "Rivendosje",
+          "heatgenie_ignition": "Ndizje",
+          "heatgenie_temperature_control": "Kontrolli i Temperaturës",
+          "heatgenie_manual_control": "Kontroll Manual",
+          "heatgenie_cooldown": "Ftohje",
+          "heatgenie_standby": "Në gatishmëri",
+          "heatgenie_error": "Gabim",
+          "heatgenie_manual_fuel_pump": "Pompa manuale e karburantit",
+          "heatgenie_ventilation": "Ventilim",
+          "heatgenie_start_stop_mode": "Modaliteti Start/Stop"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Vendos Nivelin"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Lartësi"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Gabim",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "Pa faj",
+          "unknown": "I panjohur",
+          "standby": "Në gatishmëri",
+          "self_test": "Vetë-testim",
+          "ignition": "Ndizje",
+          "running": "Drejtimi",
+          "cooldown": "Ftohje",
+          "ventilation": "Ventilim",
+          "off": "Fikur",
+          "level": "Niveli",
+          "temperature": "Temperatura",
+          "max_heat": "Nxehtësi Maksimale",
+          "max_heat_aa": "Nxehtësi Maksimale",
+          "fault": "Faj",
+          "heatgenie_resetting": "Rivendosje",
+          "heatgenie_ignition": "Ndizje",
+          "heatgenie_temperature_control": "Kontrolli i Temperaturës",
+          "heatgenie_manual_control": "Kontroll Manual",
+          "heatgenie_cooldown": "Ftohje",
+          "heatgenie_standby": "Në gatishmëri",
+          "heatgenie_error": "Gabim",
+          "heatgenie_manual_fuel_pump": "Pompa manuale e karburantit",
+          "heatgenie_ventilation": "Ventilim",
+          "heatgenie_start_stop_mode": "Modaliteti Start/Stop",
+          "aa55_startup_failure": "Dështimi i startup-it",
+          "aa55_lack_of_fuel": "Mungesë karburanti",
+          "aa55_supply_voltage_overrun": "Shtrembërim i tensionit të furnizimit",
+          "aa55_outlet_sensor_fault": "Gabim i sensorit të daljes",
+          "aa55_inlet_sensor_fault": "Gabim i sensorit të hyrjes",
+          "aa55_pulse_pump_fault": "Gabim i pompës së pulsit",
+          "aa55_fan_fault": "Gabim i ventilatorit",
+          "aa55_ignition_unit_fault": "Gabim i njësisë së ndezjes",
+          "aa55_overheating": "Ngrohje e tepërt",
+          "aa55_overheat_sensor_fault": "Gabim i sensorit të mbinxehjes",
+          "aa55_co_warning": "Njoftim për CO",
+          "aa55_low_battery": "Bateri e ulët",
+          "abba_no_fault": "Pa faj",
+          "abba_voltage_fault": "E2 - Gabim i tensionit",
+          "abba_igniter_fault": "E3 - Gabim ndezësi",
+          "abba_fuel_pump_fault": "E4 - Gabim në pompën e karburantit",
+          "abba_over_temperature": "E5 - Temperatura e tepërt",
+          "abba_fan_fault": "E6 - Gabim i ventilatorit",
+          "abba_communication_fault": "E7 - Gabim i komunikimit",
+          "abba_flameout": "E8 - Shuarja e flakës",
+          "abba_sensor_fault": "E9 - Defekt i sensorit",
+          "abba_startup_failure": "E10 - Dështim i nisjes",
+          "abba_co_alarm": "ECO - Alarm karboni monoksid",
+          "aa66_voltage_fault": "Gabim tensioni",
+          "aa66_low_battery": "Bateri e ulët",
+          "aa66_ignition_unit_fault": "Gabim i njësisë së ndezjes",
+          "aa66_fuel_pump_fault": "Defekt i pompes së karburantit",
+          "aa66_overheating": "Ngrohje e tepërt",
+          "aa66_fan_fault": "Gabim i ventilatorit",
+          "aa66_intake_air_sensor_fault": "Gabim i sensorit të ajrit të hyrjes",
+          "aa66_lack_of_fuel_flameout": "Mungesë karburanti / fikje flake",
+          "aa66_overheat_sensor_fault": "Gabim i sensorit të mbinxehjes",
+          "aa66_second_startup_failure": "Dështimi i dytë i startup-it",
+          "aa66_co_warning": "Njoftim për CO",
+          "warm_drive_no_fault": "Pa faj",
+          "warm_drive_supply_voltage_low": "Tensioni i furnizimit i ulët",
+          "warm_drive_supply_voltage_high": "Tensioni i furnizimit i lartë",
+          "warm_drive_igniter_fault": "Defekt ndezësi",
+          "warm_drive_fuel_pump_fault": "Defekt i pompes së karburantit",
+          "warm_drive_overheating": "Ngrohje e tepërt",
+          "warm_drive_fan_motor_fault": "Gabim motori i ventilatorit",
+          "warm_drive_wiring_fault": "Gabim në kabllim",
+          "warm_drive_flame_out": "Shuarje e flakës",
+          "warm_drive_case_temperature_sensor_fault": "Gabim i sensorit të temperaturës së kutisë",
+          "warm_drive_ignition_failure": "Dështimi i ndezjes",
+          "heatgenie_no_fault": "Pa faj",
+          "heatgenie_undervoltage_fault": "E01 - Gabim i tensionit të ulët",
+          "heatgenie_overvoltage_fault": "E02 - Gabim i mbinxehjes së tensionit",
+          "heatgenie_ignition_plug_fault": "E03 - Defekt i plugut të ndizjes",
+          "heatgenie_oil_pump_failure": "E04 - Dështimi i pompës së vajit",
+          "heatgenie_machine_overheating_fault": "E05 - Defekt i mbinxehjes së makinës",
+          "heatgenie_motor_fault": "E06 - Gabim i motorit",
+          "heatgenie_short_line_fault": "E07 - Gabim në linjë të shkurtër",
+          "heatgenie_flame_extinction_fault": "E08 - Defekt në fikjen e flakës",
+          "heatgenie_sensor_fault": "E09 - Defekt i sensorit",
+          "heatgenie_ignition_fault": "E10 - Gabim ndezjeje",
+          "heatgenie_temperature_sensor_fault": "E11 - Gabim në sensorin e temperaturës",
+          "heatgenie_overtemperature_fault": "E12 - Gabim mbinxehjeje",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Mbrojtja e hyrjes së ajrit nga temperatura e lartë",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Mbrojtja e daljes së ajrit nga temperatura e lartë",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Gabim i sensorit të temperaturës së hyrjes së ajrit",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Gabim i sensorit të temperaturës së daljeve të ajrit",
+          "sunster_ty_1": "E-01: Nisja dështoi",
+          "sunster_ty_2": "E-02: Pa karburant, fikur",
+          "sunster_ty_3": "E-03: Anomali tensioni",
+          "sunster_ty_4": "E-04: Anomali e sensorit të shkarkimit",
+          "sunster_ty_5": "E-05: Anomali e sensorit të thithjes",
+          "sunster_ty_6": "E-06: Anomalie e pompës së naftës",
+          "sunster_ty_7": "E-07: Anomali e ventilatorit",
+          "sunster_ty_8": "E-08: Anomali te llamba e ndezjes",
+          "sunster_ty_9": "E-09: Mbrojtja nga tejngrohja",
+          "sunster_ty_10": "E-10: Anomali e sensorit të temperaturës së ngrohësit",
+          "sunster_ty_11": "E-11: CO Përdorimi mbi kufirin",
+          "sunster_ty_50": "Bateri e ulët",
+          "sunster_xmz_1": "E-01: Anomali tensioni",
+          "sunster_xmz_2": "Bateri e ulët",
+          "sunster_xmz_3": "E-03: Anomali te llamba e ndezjes",
+          "sunster_xmz_4": "E-04: Anomali e pompës së naftës",
+          "sunster_xmz_5": "E-05: Mbrojtja nga tejngrohja",
+          "sunster_xmz_6": "E-06: Anomali e ventilatorit",
+          "sunster_xmz_7": "E-07, Sensor i ajrit të hyrjes jo normal",
+          "sunster_xmz_8": "E-08: Mungesë karburanti, fikje",
+          "sunster_xmz_9": "E-09: Sensor mbrojtjeje nga mbinxehja",
+          "sunster_xmz_10": "E-10: Nisja e dytë dështoi",
+          "sunster_xmz_11": "E-11: CO Përdorimi mbi kufirin",
+          "sunster_jw_0": "E-00, Sensor i djegies qark i hapur",
+          "sunster_jw_1": "E-01, Ngarkesa qark i shkurtër",
+          "sunster_jw_2": "E-02, Tensioni i furnizimit me energji tepër i lartë",
+          "sunster_jw_3": "E-03, Tensioni i furnizimit me energji tepër i ulët",
+          "sunster_jw_4": "E-04, Sensor djegieje cikaut i shkurtër (rezistencë shumë e ulët)",
+          "sunster_jw_5": "E-05, Sensori i mbinxehjes rrjeti i hapur",
+          "sunster_jw_6": "E-06, Qark i shkurtër i sensorit të mbinxehjes",
+          "sunster_jw_8": "E-08, Pompa elektromagnetike qark i shkurtër",
+          "sunster_jw_13": "E-13, Dështim i ndezjes",
+          "sunster_jw_14": "E-14, Shuarja e djegies",
+          "sunster_jw_18": "E-18, Qark i hapur i shkëndijës së ndezjes",
+          "sunster_jw_19": "E-19, Shkurtim qarku i pipës së ndezjes",
+          "sunster_jw_21": "E-21, Qark i shkurtër i motorit kryesor",
+          "sunster_jw_25": "E-25, Tensioni i daljes së sensorit të presionit atmosferik shumë i ulët",
+          "sunster_jw_26": "E-26, Tensioni i daljes së sensorit të presionit atmosferik shumë i lartë",
+          "sunster_jw_27": "E-27, Ngrohësi mbinxeh",
+          "sunster_jw_29": "E-29, Motori kryesor nuk po rrotullohet",
+          "sunster_jw_32": "E-32, kontrolli i ngrohësit jo normal. Shkaqet e mundshme: dëmtim i çelësit, dëmtim i kontrolluesit të ngrohësit, ose problem me kabllimin midis çelësit dhe kontrolluesit të ngrohësit",
+          "sunster_twx_1": "E-01: Nisja dështoi",
+          "sunster_twx_2": "E-02: Pa karburant, fikur",
+          "sunster_twx_3": "E-03: Anomali tensioni",
+          "sunster_twx_4": "E-04: Anomali e sensorit të shkarkimit",
+          "sunster_twx_6": "E-06: Anomali e sensorit të thithjes",
+          "sunster_twx_7": "E-07: Anomali e pompës së naftës",
+          "sunster_twx_8": "E-08: Anomali e ventilatorit",
+          "sunster_twx_9": "E-09: Anomali te llamba e ndezjes",
+          "sunster_twx_10": "E-10: Mbrojtja nga tejngrohja",
+          "sunster_twx_11": "E-11: Anomali e sensorit të temperaturës së ngrohësit"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Konsumi i Pritshëm Orar i Karburantit"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Karburanti i Konsumuar Ditore i Vlerësuar"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Sasia Totale e Karburantit të Konsumuar e Vlerësuar"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Historia e Vlerësuar e Karburantit Ditore"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Koha e përditshme e ekzekutimit"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Koha Totale e Ekzekutimit"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Historia e Kohëzgjatjes Ditore"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Sasia e Karburantit të Mbetur e Vlerësuar"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Sapo u karikua"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Karburant i Vlerësuar Që nga Mbushja e Tankut"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Monoksid Karboni"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Versioni i Harduerit"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Versioni i Softuerit"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Koha e mbetur e ekzekutimit"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Diferenca e Temp të Fillimit"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Diferenca e Temperaturës gjatë Mbylljes"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protokoll"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Digjni mbetjet"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Ciklet e Nxehtësisë Që Nga Djegia"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Orët e Nxehtësisë Që Nga Djegia"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Forca e sinjalit"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Burimi i lidhjes Bluetooth"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Faji i fundit",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Voltazhi",
+          "fdik_e03_glow_plug": "E03 - Llambë ndezjeje",
+          "fdik_e04_fuel_pump": "E04 - Pompa e karburantit",
+          "fdik_e05_overheating": "E05 - Mbivendosje e temperaturës",
+          "fdik_e06_fan": "E06 - Fletëvjelës",
+          "fdik_e08_flameout": "E08 - Fikje e flakës",
+          "fdik_e09_temperature_sensor": "E09 - Sensor i temperaturës",
+          "fdik_e10_ignition_failed": "E10 - Dështoi ndezja"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "Modalitet"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Kohëzgjatja"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Temperatura e synuar"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Temperatura Ndihmëse"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Presioni i ajrit"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Shpejtësia e motorit"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Frekuenca e pompës"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Aktiv"
       },
       "problem": {
         "name": "Problem"
       },
       "connected": {
-        "name": "Connected"
+        "name": "I lidhur"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Nisje/NDALIM Automatik"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Djegie aktive"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Djegie në pritje"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Bashkëngjitje"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Vrapim i vazhdueshëm"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Ngrohës"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Niveli i ngrohësit"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Niveli"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Temperatura e synuar"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Zhvendosja e Temperaturës"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Kapaciteti i tenkut"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Niveli aktual i karburantit"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Kohëzgjatja e djegies"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Djegie pas cikleve"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Djegie pas orarit"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Zhvendosja e Temperaturës"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Modaliteti i vrapimit",
         "state": {
           "smart": "Manual",
-          "auto": "Thermostat"
+          "auto": "Termostat"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Niveli i ngrohjes"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Modaliteti i Vrapimit",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "Fikur",
+          "level": "Niveli",
+          "temperature": "Temperatura",
+          "ventilation": "Ventilim",
+          "max_heat": "Nxehtësi Maksimale",
+          "max_heat_aa": "Nxehtësi Maksimale"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Gjuha",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
+          "english": "Anglisht",
+          "chinese": "Kinez",
+          "russian": "Ruse",
+          "silent": "I heshtur",
+          "german": "Gjerman",
+          "turkish": "Turqisht",
           "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "off": "Fikur",
+          "french": "Frëngjisht",
+          "polish": "Polak"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Lloji i pompës",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Pompa 16Ul",
+          "pump_22ul": "Pompa 22Ul",
+          "pump_28ul": "Pompa 28Ul",
+          "pump_32ul": "Pompa 32Ul",
+          "pump_flow_16ml": "Rryma e Pompos 16Ml",
+          "pump_flow_22ml": "Rrjedha e pompes 22ml",
+          "pump_flow_28ml": "Rryma e Pompos 28Ml",
+          "pump_flow_32ml": "Rryma e Pompos 32Ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Volumi i tankut",
         "state": {
-          "tank_none": "NONE",
+          "tank_none": "ASNJË",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -645,132 +645,132 @@
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Ndriçim i pasmë"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Modaliteti i Lartësisë së Madhe",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Shtrembërim i Lartë i Altitudës",
+          "high_altitude_mode_1": "Modaliteti i Lartë i Lartësisë 1",
+          "high_altitude_mode_2": "Modaliteti i Lartësisë së Lartë 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "Modalitet",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "Ngrohje",
+          "cronus_ventilation": "Ventilim",
+          "cronus_boost": "Rritje",
+          "cronus_eco": "Eko"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Fuqia"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Nisje/NDALIM Automatik"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Shtrembërim i Temperaturës Automatik"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Modaliteti Fahrenheit"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Modaliteti i Këmbëve"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Modaliteti i Lartësisë së Madhe"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Djegie automatike"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Nxehtësi Maksimale"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Kohëmatës"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Sinkronizo Kohën"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Rivendos Sasinë e Përshtatur të Karburantit që Mbetet"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Fik Tani"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Drejtimi i djegies"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Zgjidh Modalitetin e Temperaturës"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Ndalo Mbushjen e Karburantit"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Ul nivelin"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Zgjidh Modalitetin e Nivelit"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Pompa Kryesore e Karburantit"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Ngrihu një nivel"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Dërgo Komandën",
+      "description": "Dërgoni një komandë të papërpunuar BLE specifike për protokoll për debugim. Përdorni vetëm me referencën e protokollit të familjes së kontrollorit aktiv.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID e pajisjes",
+          "description": "Adresa e plotë MAC e ngrohësit, ose një prapashtesë unike MAC. E nevojshme kur është konfiguruar më shumë se një ngrohës i përshtatshëm."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Komandë",
+          "description": "Numri i komandës (0-255). Kuptimet ndryshojnë sipas protokollit; shikoni referencën e protokollit para se të përdorni këtë veprim diagnostikues."
         },
         "argument": {
           "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "description": "Vlera e argumentit (-128 deri 127). Vlerat negative kodohen si komplemente të dyfishta."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Vendos orën",
+      "description": "Vendosni kohën e fillimit dhe kohëzgjatjen në një ngrohës të koduar AA55 ose AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID e pajisjes",
+          "description": "Adresa e plotë MAC e ngrohësit, ose një prapashtesë unike MAC. E nevojshme kur është konfiguruar më shumë se një ngrohës i përshtatshëm."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Koha e fillimit",
+          "description": "Koha e fillimit të tahometrit në formatin 24-orësh HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Kohëzgjatja",
+          "description": "Kohëzgjatja e kohëmatësit në minuta."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Rikupero adapterin Bluetooth",
+      "description": "Rivendos një adapter lokal Bluetooth të emëruar në nivelin e kernelit (HCIDEVDOWN/HCIDEVUP + rfkill unblock + rivendosje USB) për të kapërcyer ngecjen e skanerit BlueZ. Përdor këtë kur radiatorët nuk janë të arritshëm, por adapteri ende duket i ngarkuar në Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "Adaptor",
+          "description": "Adaptor HCI për të rikuperuar, për shembull hci0."
         }
       }
     }

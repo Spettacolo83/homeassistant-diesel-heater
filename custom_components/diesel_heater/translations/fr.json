@@ -1,193 +1,193 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Aucun chauffage correspondant trouvé pour l'appareil : {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Échec de l'envoi de la commande au chauffage {address} : {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Spécifiez device_id lorsque plus d'un radiateur est configuré ({count} radiateurs trouvés)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "L'ID de l'appareil {device_id} correspond à plus d'un radiateur. Utilisez l'adresse MAC complète."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Aucun adaptateur Bluetooth local nommé {adapter} n’a été trouvé"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Aucun chauffage compatible avec minuterie trouvé pour l'appareil : {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Heure de démarrage du minuteur invalide {time}. Utilisez le format 24 heures HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Échec de la configuration du minuteur sur le chauffage {address} : {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "Chauffage Bluetooth MaXpeedingRods",
+        "description": "Pour un contrôleur non lié en mode appairage Bluetooth, laissez les champs vides. Si déjà lié, saisissez les identifiants existants de ce chauffage ou mettez d'abord le contrôleur en mode appairage.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ID de l'appareil",
+          "local_key": "Clé locale",
+          "sec_key": "Clé secondaire (si émise)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Voulez-vous configurer {name} ?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Décalage de température (°C)",
+          "pin": "Code PIN",
+          "neo_password": "Mot de passe de connexion Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Décalage de calibration pour le capteur de température intérieure. Utilisez une valeur négative si les relevés sont trop élevés, positive si trop bas. Plage : -20 à +20 °C.",
+          "pin": "Code PIN pour l'authentification du chauffage. La valeur par défaut est généralement 1234. Le code PIN d'usine Hcalory MVP2 0000 est saisi comme 0. Si vous avez changé le code PIN dans l'application de chauffage, saisissez votre code PIN personnalisé ici.",
+          "neo_password": "Mot de passe de connexion affiché par un contrôleur Sunster Neo. La valeur par défaut de l'application Neo est 100000000. Ce paramètre est ignoré par les autres protocoles de chauffage."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Appareil",
+          "temperature_offset": "Décalage de température (°C)",
+          "pin": "Code PIN",
+          "neo_password": "Mot de passe de connexion Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Sélectionnez votre chauffage diesel dans la liste.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Décalage de calibration pour le capteur de température intérieure. Utilisez une valeur négative si les relevés sont trop élevés, positive si trop bas. Plage : -20 à +20 °C.",
+          "pin": "Code PIN pour l'authentification du chauffage. La valeur par défaut est généralement 1234. Le code PIN d'usine Hcalory MVP2 0000 est saisi comme 0. Si vous avez changé le code PIN dans l'application de chauffage, saisissez votre code PIN personnalisé ici.",
+          "neo_password": "Mot de passe de connexion affiché par un contrôleur Sunster Neo. La valeur par défaut de l'application Neo est 100000000. Ce paramètre est ignoré par les autres protocoles de chauffage."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Belief / Contrôleur Bluetooth JP Heater",
+          "address": "Adresse MAC Bluetooth",
+          "temperature_offset": "Décalage de température (°C)",
+          "pin": "Code PIN",
+          "neo_password": "Mot de passe de connexion Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Entrez l'adresse MAC Bluetooth de votre chauffage (par exemple, A4:C1:37:24:B8:64). Vous pouvez la trouver dans les journaux Bluetooth ou en utilisant une application de scanner BLE.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Sélectionnez ceci pour un contrôleur Belief ou JP Heater qui utilise l'application de chauffage de stationnement Belief. Aucun code PIN n'est requis.",
+          "temperature_offset": "Décalage de calibration pour le capteur de température intérieure. Utilisez une valeur négative si les relevés sont trop élevés, positive si trop bas. Plage : -20 à +20 °C.",
+          "pin": "Code PIN pour l'authentification du chauffage. La valeur par défaut est généralement 1234. Le code PIN d'usine Hcalory MVP2 0000 est saisi comme 0. Si vous avez changé le code PIN dans l'application de chauffage, saisissez votre code PIN personnalisé ici.",
+          "neo_password": "Mot de passe de connexion affiché par un contrôleur Sunster Neo. La valeur par défaut de l'application Neo est 100000000. Ce paramètre est ignoré par les autres protocoles de chauffage."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "L'appareil est déjà configuré",
+      "not_supported": "Cet appareil Bluetooth n'est pas un chauffagiste diesel pris en charge."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "La publicité Bluetooth du chauffage est indisponible.",
+      "mxr_credentials": "Entrez un ID de périphérique et une clé locale valides pour ce chauffage.",
+      "mxr_connect": "Impossible de vérifier le chauffage via Bluetooth. Pour une nouvelle installation, mettez le contrôleur en mode appairage. Pour un chauffage déjà associé, vérifiez ses identifiants.",
+      "invalid_mac": "Format d'adresse MAC invalide. Veuillez utiliser le format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Aucun état de chauffage valide n'a été reçu. Vérifiez que le chauffage est accessible et saisissez ses informations de connexion si les paramètres par défaut ont été modifiés."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Ce chauffage n'a aucun paramètre d'intégration supplémentaire."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Décalage de température (°C)",
+          "pin": "Code PIN",
+          "neo_password": "Mot de passe de connexion Sunster Neo",
+          "preset_away_temp": "Température prédéfinie hors domicile (°C)",
+          "preset_comfort_temp": "Température prédéfinie de confort (°C)",
+          "external_temp_sensor": "Capteur de température externe",
+          "auto_offset_max": "Décalage automatique max (°C)",
+          "force_temp_unit": "Unité de température de force",
+          "cronus_heater_model": "Modèle de Chauffe-Webasto Cronus",
+          "connection_policy": "Politique de connexion Bluetooth",
+          "automatic_adapter_recovery": "Récupérer automatiquement la connexion Bluetooth",
+          "bluetooth_source": "Source Bluetooth"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Décalage de calibration de température manuelle. Les changements prennent effet dans les 30 secondes. Plage : -20 à +20 °C.",
+          "pin": "Code PIN pour l'authentification du chauffage. La valeur par défaut est généralement 1234. Le code PIN usine Hcalory MVP2 0000 est saisi comme 0. Les modifications nécessitent un rechargement de l'intégration.",
+          "neo_password": "Mot de passe de connexion affiché par un contrôleur Sunster Neo. La valeur par défaut de l'application Neo est 100000000. Les modifications nécessitent un rechargement de l'intégration.",
+          "preset_away_temp": "Température pour le mode éloigné (protection antigel). Par défaut : 8°C.",
+          "preset_comfort_temp": "Température pour le confort préréglée (chauffage normal). Par défaut : 21°C.",
+          "external_temp_sensor": "Sélectionnez un capteur de température externe pour calibrer automatiquement le capteur interne du chauffage. Laissez vide pour désactiver la calibration automatique.",
+          "auto_offset_max": "Décalage automatique maximal en °C. Limite la mesure dans laquelle la température peut être ajustée en fonction du capteur externe. Par défaut : 5°C.",
+          "force_temp_unit": "Surcharger le drapeau d'unité de température du micrologiciel du chauffage. Utilisez Celsius ou Fahrenheit uniquement si le micrologiciel signale incorrectement l'unité (voir le problème n°64). Auto conserve le comportement actuel.",
+          "cronus_heater_model": "Sélectionnez le modèle de chauffage diesel installé pour activer son estimation locale de carburant. Non configuré laisse l'estimation désactivée car Cronus ne rapporte pas le modèle de chauffage connecté.",
+          "connection_policy": "Maintenez une connexion Bluetooth persistante ou déconnectez-vous entre les sondages de statut. Libérer la connexion peut retarder les mises à jour en direct. La connexion est conservée pendant la combustion active. Le refroidissement continue d'être vérifié à l'intervalle normal.",
+          "automatic_adapter_recovery": "Récupérez l'adaptateur utilisé par le chauffage après des pannes répétées. Pour ESPHome, cela peut redémarrer le proxy de correspondance et interrompre ses autres appareils. Nécessite un bouton de redémarrage disponible. Éteignez pour empêcher les réinitialisations de l'adaptateur et les redémarrages du proxy.",
+          "bluetooth_source": "Auto permet à Home Assistant de choisir l'adaptateur ou le proxy pour chaque connexion. Choisissez une source pour garder ce radiateur sur cet adaptateur ou proxy. Le réglage par défaut est Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Estimations de carburant (litres par heure)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Niveau 1 (L/h)",
+              "level_2": "Niveau 2 (L/h)",
+              "level_3": "Niveau 3 (L/h)",
+              "level_4": "Niveau 4 (L/h)",
+              "level_5": "Niveau 5 (L/h)",
+              "level_6": "Niveau 6 (L/h)",
+              "level_7": "Niveau 7 (L/h)",
+              "level_8": "Niveau 8 (L/h)",
+              "level_9": "Niveau 9 (L/h)",
+              "level_10": "Niveau 10 (L/h)",
+              "pump_delivery_ul": "Débit de la pompe (µL par course)",
+              "neo_fan_rpm_fuel": "Utilisez l'estimation de la vitesse du ventilateur lorsque la fréquence de la pompe n'est pas disponible"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_2": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_3": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_4": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_5": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_6": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_7": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_8": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_9": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "level_10": "Estimation locale à ce niveau de puissance. Les paramètres par défaut conservent le tableau existant. Le fait de modifier ceci n'altère pas les réglages du chauffage, les totaux passés ni les compteurs de carburant rapportés par le contrôleur.",
+              "pump_delivery_ul": "Par défaut, utilise le débit nominal de la pompe du contrôleur (22 µL pour la pompe standard). Saisissez votre calibration mesurée. Ne s'applique qu'aux futures estimations de fréquence de pompe et de vitesse du ventilateur ; les totaux passés et les réglages du chauffage restent inchangés.",
+              "neo_fan_rpm_fuel": "Activé par défaut. Lorsque le contrôleur ne signale aucune fréquence de pompe en direct, estimez le carburant en fonction de la vitesse du ventilateur et des plages configurées pour la pompe et le ventilateur. Il s'agit d'une estimation, et non d'une mesure de la pompe."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Paramètres de connexion",
+            "description": "Politique de connexion Bluetooth, source et identifiants pour ce chauffage.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Politique de connexion Bluetooth",
+              "automatic_adapter_recovery": "Récupérer automatiquement la connexion Bluetooth",
+              "pin": "Code PIN",
+              "neo_password": "Mot de passe de connexion Sunster Neo",
+              "bluetooth_source": "Source Bluetooth"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Maintenez une connexion Bluetooth persistante ou déconnectez-vous entre les sondages de statut. Libérer la connexion peut retarder les mises à jour en direct. La connexion est conservée pendant la combustion active. Le refroidissement continue d'être vérifié à l'intervalle normal.",
+              "automatic_adapter_recovery": "Récupérez l'adaptateur utilisé par le chauffage après des pannes répétées. Pour ESPHome, cela peut redémarrer le proxy de correspondance et interrompre ses autres appareils. Nécessite un bouton de redémarrage disponible. Éteignez pour empêcher les réinitialisations de l'adaptateur et les redémarrages du proxy.",
+              "pin": "Code PIN pour l'authentification du chauffage. La valeur par défaut est généralement 1234. Le code PIN usine Hcalory MVP2 0000 est saisi comme 0. Les modifications nécessitent un rechargement de l'intégration.",
+              "neo_password": "Mot de passe de connexion affiché par un contrôleur Sunster Neo. La valeur par défaut de l'application Neo est 100000000. Les modifications nécessitent un rechargement de l'intégration.",
+              "bluetooth_source": "Auto permet à Home Assistant de choisir l'adaptateur ou le proxy pour chaque connexion. Choisissez une source pour garder ce radiateur sur cet adaptateur ou proxy. Le réglage par défaut est Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Entrez un débit de pompe positif et fini en µL par course.",
+      "invalid_fuel_rate": "Entrez une consommation de carburant finie et non négative en litres par heure pour chaque niveau."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Non configuré (estimation de carburant désactivée)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
         "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
@@ -196,321 +196,321 @@
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
+        "auto": "Auto (suivre le micrologiciel)",
         "celsius": "Force Celsius",
         "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Persistant (par défaut)",
+        "release_between_polls": "Version entre les sondages (expérimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Température de l'échangeur de chaleur"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protocole"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Température du boîtier"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Température intérieure"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Température Intérieure (Brute)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Décalage de température"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Tension d'alimentation"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Étape de course",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
+          "standby": "En attente",
+          "self_test": "Auto-test",
+          "ignition": "Allumage",
+          "running": "Courir",
+          "cooldown": "Refroidissement",
           "ventilation": "Ventilation"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Mode course",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
+          "off": "Éteint",
+          "level": "Niveau",
+          "temperature": "Température",
           "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "max_heat": "Chaleur Maximale",
+          "max_heat_aa": "Chaleur Maximale",
+          "fault": "Faute",
+          "heatgenie_resetting": "Réinitialisation",
+          "heatgenie_ignition": "Allumage",
+          "heatgenie_temperature_control": "Contrôle de la température",
+          "heatgenie_manual_control": "Contrôle manuel",
+          "heatgenie_cooldown": "Refroidissement",
+          "heatgenie_standby": "En attente",
+          "heatgenie_error": "Erreur",
+          "heatgenie_manual_fuel_pump": "Pompe à carburant manuelle",
           "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "heatgenie_start_stop_mode": "Mode Démarrer/Arrêter"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Définir le niveau"
       },
       "altitude": {
         "name": "Altitude"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Erreur",
         "state": {
-          "no_fault": "No fault",
+          "no_fault": "Sans faute",
           "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
+          "standby": "En attente",
+          "self_test": "Auto-test",
+          "ignition": "Allumage",
+          "running": "Courir",
+          "cooldown": "Refroidissement",
           "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "off": "Éteint",
+          "level": "Niveau",
+          "temperature": "Température",
+          "max_heat": "Chaleur Maximale",
+          "max_heat_aa": "Chaleur Maximale",
+          "fault": "Faute",
+          "heatgenie_resetting": "Réinitialisation",
+          "heatgenie_ignition": "Allumage",
+          "heatgenie_temperature_control": "Contrôle de la température",
+          "heatgenie_manual_control": "Contrôle manuel",
+          "heatgenie_cooldown": "Refroidissement",
+          "heatgenie_standby": "En attente",
+          "heatgenie_error": "Erreur",
+          "heatgenie_manual_fuel_pump": "Pompe à carburant manuelle",
           "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "heatgenie_start_stop_mode": "Mode Démarrer/Arrêter",
+          "aa55_startup_failure": "Échec de startup",
+          "aa55_lack_of_fuel": "Manque de carburant",
+          "aa55_supply_voltage_overrun": "Surtension d'alimentation",
+          "aa55_outlet_sensor_fault": "Défaillance du capteur de prise",
+          "aa55_inlet_sensor_fault": "Défaillance du capteur d'admission",
+          "aa55_pulse_pump_fault": "Défaillance de la pompe à impulsions",
+          "aa55_fan_fault": "Défaillance du ventilateur",
+          "aa55_ignition_unit_fault": "Défaut de l'unité d'allumage",
+          "aa55_overheating": "Surchauffe",
+          "aa55_overheat_sensor_fault": "Défaut de capteur de surchauffe",
+          "aa55_co_warning": "Avertissement CO",
+          "aa55_low_battery": "Batterie faible",
+          "abba_no_fault": "Sans faute",
+          "abba_voltage_fault": "E2 - Défaut de tension",
+          "abba_igniter_fault": "E3 - Défaut de l’allumeur",
+          "abba_fuel_pump_fault": "E4 - Défaut de la pompe à carburant",
+          "abba_over_temperature": "E5 - Surchauffe",
+          "abba_fan_fault": "E6 - Défaut du ventilateur",
+          "abba_communication_fault": "E7 - Défaut de communication",
+          "abba_flameout": "E8 - Extinction de la flamme",
+          "abba_sensor_fault": "E9 - Défaut du capteur",
+          "abba_startup_failure": "E10 - Échec de démarrage",
+          "abba_co_alarm": "ECO - Alarme de monoxyde de carbone",
+          "aa66_voltage_fault": "Défaut de tension",
+          "aa66_low_battery": "Batterie faible",
+          "aa66_ignition_unit_fault": "Défaut de l'unité d'allumage",
+          "aa66_fuel_pump_fault": "Défaillance de la pompe à carburant",
+          "aa66_overheating": "Surchauffe",
+          "aa66_fan_fault": "Défaillance du ventilateur",
+          "aa66_intake_air_sensor_fault": "Défaillance du capteur d'admission d'air",
+          "aa66_lack_of_fuel_flameout": "Manque de carburant / extinction de flamme",
+          "aa66_overheat_sensor_fault": "Défaut de capteur de surchauffe",
+          "aa66_second_startup_failure": "Deuxième échec de startup",
+          "aa66_co_warning": "Avertissement CO",
+          "warm_drive_no_fault": "Sans faute",
+          "warm_drive_supply_voltage_low": "Tension d'alimentation faible",
+          "warm_drive_supply_voltage_high": "Tension d'alimentation élevée",
+          "warm_drive_igniter_fault": "Défaut de l’allumeur",
+          "warm_drive_fuel_pump_fault": "Défaillance de la pompe à carburant",
+          "warm_drive_overheating": "Surchauffe",
+          "warm_drive_fan_motor_fault": "Défaut du moteur du ventilateur",
+          "warm_drive_wiring_fault": "Défaut de câblage",
+          "warm_drive_flame_out": "Extinction de la flamme",
+          "warm_drive_case_temperature_sensor_fault": "Défaut du capteur de température du boîtier",
+          "warm_drive_ignition_failure": "Défaillance de l'allumage",
+          "heatgenie_no_fault": "Sans faute",
+          "heatgenie_undervoltage_fault": "E01 - Défaut de sous-tension",
+          "heatgenie_overvoltage_fault": "E02 - Défaut de surtension",
+          "heatgenie_ignition_plug_fault": "E03 - Défaut de bougie d'allumage",
+          "heatgenie_oil_pump_failure": "E04 - Défaillance de la pompe à huile",
+          "heatgenie_machine_overheating_fault": "E05 - Défaut de surchauffe de la machine",
+          "heatgenie_motor_fault": "E06 - Défaut du moteur",
+          "heatgenie_short_line_fault": "E07 - Défaut de ligne courte",
+          "heatgenie_flame_extinction_fault": "E08 - Défaut d'extinction de flamme",
+          "heatgenie_sensor_fault": "E09 - Défaut du capteur",
+          "heatgenie_ignition_fault": "E10 - Défaut d'allumage",
+          "heatgenie_temperature_sensor_fault": "E11 - Défaut du capteur de température",
+          "heatgenie_overtemperature_fault": "E12 - Défaut de surchauffe",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Protection contre la haute température de l'entrée d'air",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Protection contre la haute température de la sortie d'air",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Défaut du capteur de température d'air d'admission",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Défaut du capteur de température de sortie d'air",
+          "sunster_ty_1": "E-01 : Démarrage échoué",
+          "sunster_ty_2": "E-02 : Plus de carburant, arrêt",
+          "sunster_ty_3": "E-03 : Anomalie de tension",
+          "sunster_ty_4": "E-04 : Anomalie du capteur d'échappement",
+          "sunster_ty_5": "E-05 : Anomalie du capteur d'admission",
+          "sunster_ty_6": "E-06 : Anomalie de la pompe à huile",
+          "sunster_ty_7": "E-07 : Anomalie du ventilateur",
+          "sunster_ty_8": "E-08 : Anomalie de la bougie d'allumage",
+          "sunster_ty_9": "E-09 : Protection contre la surchauffe",
+          "sunster_ty_10": "E-10 : Anomalie du capteur de température du chauffage",
+          "sunster_ty_11": "E-11 : CO au-delà de la limite",
+          "sunster_ty_50": "Batterie faible",
+          "sunster_xmz_1": "E-01 : Anomalie de tension",
+          "sunster_xmz_2": "Batterie faible",
+          "sunster_xmz_3": "E-03 : Anomalie de la bougie d'allumage",
+          "sunster_xmz_4": "E-04 : Anomalie de la pompe à huile",
+          "sunster_xmz_5": "E-05 : Protection contre la surchauffe",
+          "sunster_xmz_6": "E-06 : Anomalie du ventilateur",
+          "sunster_xmz_7": "E-07, capteur d'air d'admission anormal",
+          "sunster_xmz_8": "E-08 : Plus de carburant, arrêt",
+          "sunster_xmz_9": "E-09 : Capteur de protection contre la surchauffe",
+          "sunster_xmz_10": "E-10 : deuxième démarrage échoué",
+          "sunster_xmz_11": "E-11 : CO au-delà de la limite",
+          "sunster_jw_0": "E-00, capteur de combustion circuit ouvert",
+          "sunster_jw_1": "E-01, court-circuit de charge",
+          "sunster_jw_2": "E-02, Tension d'alimentation trop élevée",
+          "sunster_jw_3": "E-03, Tension d'alimentation trop basse",
+          "sunster_jw_4": "E-04, Court-circuit du capteur de combustion (résistance trop faible)",
+          "sunster_jw_5": "E-05, capteur de surchauffe en circuit ouvert",
+          "sunster_jw_6": "E-06, Court-circuit du capteur de surchauffe",
+          "sunster_jw_8": "E-08, Court-circuit de la pompe électromagnétique",
+          "sunster_jw_13": "E-13, panne d'allumage",
+          "sunster_jw_14": "E-14, extinction de la combustion",
+          "sunster_jw_18": "E-18, circuit ouvert de la bougie d'allumage",
+          "sunster_jw_19": "E-19, court-circuit de la bougie d'allumage",
+          "sunster_jw_21": "E-21, court-circuit du moteur principal",
+          "sunster_jw_25": "E-25, tension de sortie du capteur de pression atmosphérique trop basse",
+          "sunster_jw_26": "E-26, tension de sortie du capteur de pression atmosphérique trop élevée",
+          "sunster_jw_27": "E-27, Surchauffe du chauffage",
+          "sunster_jw_29": "E-29, moteur principal non en rotation",
+          "sunster_jw_32": "E-32, anomalie de contrôle du chauffage. Causes possibles : dommage du interrupteur, dommage du contrôleur de chauffage, ou problème de faisceau de câbles entre l'interrupteur et le contrôleur de chauffage",
+          "sunster_twx_1": "E-01 : Démarrage échoué",
+          "sunster_twx_2": "E-02 : Plus de carburant, arrêt",
+          "sunster_twx_3": "E-03 : Anomalie de tension",
+          "sunster_twx_4": "E-04 : Anomalie du capteur d'échappement",
+          "sunster_twx_6": "E-06 : Anomalie du capteur d'admission",
+          "sunster_twx_7": "E-07 : Anomalie de la pompe à huile",
+          "sunster_twx_8": "E-08 : Anomalie du ventilateur",
+          "sunster_twx_9": "E-09 : Anomalie de la bougie d'allumage",
+          "sunster_twx_10": "E-10 : Protection contre la surchauffe",
+          "sunster_twx_11": "E-11 : Anomalie du capteur de température du chauffage"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Consommation horaire de carburant estimée"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Consommation quotidienne estimée de carburant"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Total estimé de carburant consommé"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Historique estimé de carburant quotidien"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Durée d'exécution quotidienne"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Durée totale d'exécution"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Historique d'exécution quotidien"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Carburant estimé restant"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Dernier ravitaillement"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Carburant estimé depuis le dernier plein"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Monoxyde de carbone"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Version matérielle"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Version du logiciel"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Temps d'exécution restant"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Différence de température de démarrage"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Différence de température à l'arrêt"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protocole"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Brûler le reste"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Cycles de chauffe depuis la combustion"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Heures de chaleur depuis la combustion"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Force du signal"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Source de connexion Bluetooth"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Dernière faute",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Tension",
+          "fdik_e03_glow_plug": "E03 - Bougie de préchauffage",
+          "fdik_e04_fuel_pump": "E04 - Pompe à carburant",
+          "fdik_e05_overheating": "E05 - Surchauffe",
+          "fdik_e06_fan": "E06 - Ventilateur",
+          "fdik_e08_flameout": "E08 - Extinction de la flamme",
+          "fdik_e09_temperature_sensor": "E09 - Capteur de température",
+          "fdik_e10_ignition_failed": "E10 - Démarrage échoué"
         }
       },
       "cronus_mode": {
         "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Durée"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Température cible"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Température auxiliaire"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Pression atmosphérique"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Vitesse du moteur"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Fréquence de la pompe"
       }
     },
     "binary_sensor": {
@@ -518,259 +518,259 @@
         "name": "Active"
       },
       "problem": {
-        "name": "Problem"
+        "name": "Problème"
       },
       "connected": {
         "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Démarrage/Arrêt automatique"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Brûlage actif"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Brûlage en attente"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Verrouiller"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Fonctionnement Continu"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Chauffage"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Niveau du chauffage"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Niveau"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Température cible"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Décalage de température"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Capacité du réservoir"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Niveau de carburant actuel"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Durée de combustion"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Brûlage après les cycles"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Brûlage après les heures"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Décalage de température"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Mode course",
         "state": {
-          "smart": "Manual",
+          "smart": "Manuel",
           "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Niveau de chaleur"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Mode course",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
+          "off": "Éteint",
+          "level": "Niveau",
+          "temperature": "Température",
           "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "max_heat": "Chaleur Maximale",
+          "max_heat_aa": "Chaleur Maximale"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Langue",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "Anglais",
+          "chinese": "Chinois",
+          "russian": "Russe",
+          "silent": "Silencieux",
+          "german": "Allemand",
+          "turkish": "Turc",
+          "korean": "Coréen",
+          "off": "Éteint",
+          "french": "Français",
+          "polish": "Polonais"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Type de pompe",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Pomper 16 µL",
+          "pump_22ul": "Pompe 22Ul",
+          "pump_28ul": "Pompe 28Ul",
+          "pump_32ul": "Pompe 32Ul",
+          "pump_flow_16ml": "Débit de la pompe 16 Ml",
+          "pump_flow_22ml": "Débit de la pompe 22Ml",
+          "pump_flow_28ml": "Débit de la pompe 28Ml",
+          "pump_flow_32ml": "Débit de la pompe 32 ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Volume du réservoir",
         "state": {
           "tank_none": "NONE",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
-          "tank_20l": "20L",
+          "tank_20l": "20 L",
           "tank_25l": "25L",
           "tank_30l": "30L",
           "tank_35l": "35L",
-          "tank_40l": "40L",
+          "tank_40l": "40 L",
           "tank_45l": "45L",
           "tank_50l": "50L"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Rétroéclairage"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Mode Haute Altitude",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Altitude élevée désactivée",
+          "high_altitude_mode_1": "Mode Haute Altitude 1",
+          "high_altitude_mode_2": "Mode Haute Altitude 2"
         }
       },
       "cronus_mode": {
         "name": "Mode",
         "state": {
-          "cronus_heating": "Heating",
+          "cronus_heating": "Chauffage",
           "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_boost": "Stimuler",
+          "cronus_eco": "Éco"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Pouvoir"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Démarrage/Arrêt automatique"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Décalage de température automatique"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Mode Fahrenheit"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Mode Pieds"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Mode Haute Altitude"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Brûlage automatique"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Chaleur Maximale"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Minuterie"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Synchroniser l'heure"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Réinitialiser le carburant estimé restant"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Éteindre maintenant"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Courir Brûler"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Sélectionner le mode de température"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Arrêter l'amorçage du carburant"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Niveau inférieur"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Sélectionner le mode de niveau"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Pompe d'amorçage de carburant"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Monter de niveau"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Envoyer la commande",
+      "description": "Envoyez une commande BLE brute spécifique au protocole pour le débogage. À utiliser uniquement avec la référence du protocole de la famille de contrôleurs active.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID de l'appareil",
+          "description": "Adresse MAC complète du radiateur, ou suffixe MAC unique. Requis lorsque plus d'un radiateur correspondant est configuré."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Commande",
+          "description": "Numéro de commande (0-255). Les significations varient selon le protocole ; consultez la référence du protocole avant d'utiliser cette action de diagnostic."
         },
         "argument": {
           "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "description": "Valeur de l'argument (-128 à 127). Les valeurs négatives sont codées en complément à deux."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Définir le minuteur",
+      "description": "Définissez l'heure de début et la durée sur un chauffage crypté AA55 ou AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID de l'appareil",
+          "description": "Adresse MAC complète du radiateur, ou suffixe MAC unique. Requis lorsque plus d'un radiateur correspondant est configuré."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Heure de début",
+          "description": "Heure de début du minuteur au format 24 heures HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Durée",
+          "description": "Durée du minuteur en minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Récupérer l'adaptateur Bluetooth",
+      "description": "Réinitialisez un adaptateur Bluetooth local nommé au niveau du noyau (HCIDEVDOWN/HCIDEVUP + rfkill unblock + réinitialisation USB) pour contourner un blocage du scanner BlueZ. Utilisez ceci lorsque le radiateur est injoignable mais que l'adaptateur semble toujours chargé dans Home Assistant.",
       "fields": {
         "adapter": {
           "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "description": "Adaptateur HCI pour récupérer, par exemple hci0."
         }
       }
     }

@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "未找到与设备匹配的加热器：{device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "向加热器 {address} 发送命令失败：{error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "当配置了多个加热器时，请指定 device_id（找到 {count} 个加热器）"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "设备 ID {device_id} 匹配多个加热器。请使用完整的 MAC 地址。"
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "未找到名为 {adapter} 的本地蓝牙适配器"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "未找到适用于设备的可定时加热器：{device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "无效的定时器开始时间 {time}。请使用24小时制 HH:MM。"
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "无法在加热器 {address} 上设置定时器：{error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "MaXpeedingRods 蓝牙加热器",
+        "description": "对于处于蓝牙配对模式的未绑定控制器，请将字段留空。如果已绑定，请输入该加热器现有的凭据，或首先将控制器置于配对模式。",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "设备 ID",
+          "local_key": "本地密钥",
+          "sec_key": "次要密钥（如已发放）"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "你想设置{name}吗？",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "温度偏移 (°C)",
+          "pin": "密码",
+          "neo_password": "Sunster Neo 连接密码"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "室内温度传感器的校准偏移。如果读数过高，使用负值；如果过低，使用正值。范围：-20至+20°C。",
+          "pin": "加热器认证的 PIN。默认通常是 1234。Hcalory MVP2 工厂 PIN 0000 输入为 0。如果你在加热器应用中更改了 PIN，请在此输入你自定义的 PIN。",
+          "neo_password": "由 Sunster Neo 控制器显示的连接密码。Neo 应用的默认值是 100000000。此设置将被其他加热器协议忽略。"
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "设备",
+          "temperature_offset": "温度偏移 (°C)",
+          "pin": "密码",
+          "neo_password": "Sunster Neo 连接密码"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "从列表中选择您的柴油加热器。",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "室内温度传感器的校准偏移。如果读数过高，使用负值；如果过低，使用正值。范围：-20至+20°C。",
+          "pin": "加热器认证的 PIN。默认通常是 1234。Hcalory MVP2 工厂 PIN 0000 输入为 0。如果你在加热器应用中更改了 PIN，请在此输入你自定义的 PIN。",
+          "neo_password": "由 Sunster Neo 控制器显示的连接密码。Neo 应用的默认值是 100000000。此设置将被其他加热器协议忽略。"
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Belief / JP 加热器蓝牙控制器",
+          "address": "蓝牙MAC地址",
+          "temperature_offset": "温度偏移 (°C)",
+          "pin": "密码",
+          "neo_password": "Sunster Neo 连接密码"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "输入您的加热器的蓝牙 MAC 地址（例如，A4:C1:37:24:B8:64）。您可以在蓝牙日志中或使用 BLE 扫描器应用程序找到此信息。",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "选择此项用于使用 Belief 停车加热器应用的 Belief 或 JP 加热器控制器。不需要 PIN。",
+          "temperature_offset": "室内温度传感器的校准偏移。如果读数过高，使用负值；如果过低，使用正值。范围：-20至+20°C。",
+          "pin": "加热器认证的 PIN。默认通常是 1234。Hcalory MVP2 工厂 PIN 0000 输入为 0。如果你在加热器应用中更改了 PIN，请在此输入你自定义的 PIN。",
+          "neo_password": "由 Sunster Neo 控制器显示的连接密码。Neo 应用的默认值是 100000000。此设置将被其他加热器协议忽略。"
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "设备已配置",
+      "not_supported": "此蓝牙设备不支持柴油加热器。"
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "加热器的蓝牙广告不可用。",
+      "mxr_credentials": "请输入此加热器的有效设备ID和本地密钥。",
+      "mxr_connect": "无法通过蓝牙验证加热器。对于新的设置，请将控制器置于配对模式。对于已绑定的加热器，请检查其凭证。",
+      "invalid_mac": "无效的 MAC 地址格式。请使用格式 AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "未收到有效的加热器状态。请检查加热器是否可达，如果默认连接信息已更改，请输入其连接凭据。"
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "这台加热器没有额外的集成设置。"
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "温度偏移 (°C)",
+          "pin": "密码",
+          "neo_password": "Sunster Neo 连接密码",
+          "preset_away_temp": "离开预设温度 (°C)",
+          "preset_comfort_temp": "舒适预设温度 (°C)",
+          "external_temp_sensor": "外部温度传感器",
+          "auto_offset_max": "最大自动偏移（°C）",
+          "force_temp_unit": "力温度单位",
+          "cronus_heater_model": "Webasto Cronus 加热器型号",
+          "connection_policy": "蓝牙连接策略",
+          "automatic_adapter_recovery": "自动恢复蓝牙连接",
+          "bluetooth_source": "蓝牙源"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "手动温度校准偏移。更改将在30秒内生效。范围：-20至+20°C。",
+          "pin": "加热器认证的 PIN。默认通常是 1234。Hcalory MVP2 工厂 PIN 0000 输入为 0。更改需要重新加载集成。",
+          "neo_password": "由 Sunster Neo 控制器显示的连接密码。Neo 应用程序的默认值是 100000000。更改需要重新加载集成。",
+          "preset_away_temp": "外出预设温度（防冻保护）。默认：8°C。",
+          "preset_comfort_temp": "舒适温度预设（普通加热）。默认：21°C。",
+          "external_temp_sensor": "选择一个外部温度传感器以自动校准加热器的内部传感器。留空以禁用自动校准。",
+          "auto_offset_max": "最大自动偏移量（°C）。限制基于外部传感器温度可被调节的幅度。默认值：5°C。",
+          "force_temp_unit": "覆盖加热器固件的温度单位标志。仅在固件错误报告单位时使用摄氏度或华氏度（参见问题 #64）。自动会保留当前的行为。",
+          "cronus_heater_model": "选择已安装的柴油加热器型号以启用其本地燃料估算。未配置将使估算被禁用，因为Cronus不会报告连接的加热器型号。",
+          "connection_policy": "保持持续的蓝牙连接，或在状态轮询之间断开连接。释放连接可能会延迟实时更新。活跃燃烧期间连接会保持。冷却仍按正常间隔进行检查。",
+          "automatic_adapter_recovery": "在多次故障后恢复加热器使用的适配器。对于 ESPHome，这可能会重新启动匹配代理并中断其其他设备。需要一个可用的重启按钮。关闭以防止适配器重置和代理重启。",
+          "bluetooth_source": "自动让 Home Assistant 为每个连接选择适配器或代理。选择一个来源以保持此加热器在该适配器或代理上运行。默认是自动。"
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "燃料估算（升/小时）",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "等级 1 (升/小时)",
+              "level_2": "等级 2 (升/小时)",
+              "level_3": "等级 3（升/小时）",
+              "level_4": "4级 (升/小时)",
+              "level_5": "5级（升/小时）",
+              "level_6": "6级（升/小时）",
+              "level_7": "等级 7 (升/小时)",
+              "level_8": "8 级（升/小时）",
+              "level_9": "9级 (升/小时)",
+              "level_10": "等级 10（升/小时）",
+              "pump_delivery_ul": "泵送量（每次冲程微升）",
+              "neo_fan_rpm_fuel": "当泵频率不可用时，使用风扇速度估算"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_2": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_3": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_4": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_5": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_6": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_7": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_8": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_9": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "level_10": "此功率级别的本地估算。默认值保留现有表格。更改此项不会更改加热器设置、过往总计或控制器报告的燃料计数。",
+              "pump_delivery_ul": "默认为控制器的额定泵输出（标准泵为 22 µL）。请输入您测量的校准值。仅适用于未来的泵频率和风扇速度燃料估算；过去的总量和加热器设置保持不变。",
+              "neo_fan_rpm_fuel": "默认开启。当控制器报告没有实时泵频时，根据风扇速度以及配置的泵和风扇范围来估算燃料。这只是一个估算，不是泵的测量。"
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "连接设置",
+            "description": "此加热器的蓝牙连接策略、来源和凭据。",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "蓝牙连接策略",
+              "automatic_adapter_recovery": "自动恢复蓝牙连接",
+              "pin": "密码",
+              "neo_password": "Sunster Neo 连接密码",
+              "bluetooth_source": "蓝牙源"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "保持持续的蓝牙连接，或在状态轮询之间断开连接。释放连接可能会延迟实时更新。活跃燃烧期间连接会保持。冷却仍按正常间隔进行检查。",
+              "automatic_adapter_recovery": "在多次故障后恢复加热器使用的适配器。对于 ESPHome，这可能会重新启动匹配代理并中断其其他设备。需要一个可用的重启按钮。关闭以防止适配器重置和代理重启。",
+              "pin": "加热器认证的 PIN。默认通常是 1234。Hcalory MVP2 工厂 PIN 0000 输入为 0。更改需要重新加载集成。",
+              "neo_password": "由 Sunster Neo 控制器显示的连接密码。Neo 应用程序的默认值是 100000000。更改需要重新加载集成。",
+              "bluetooth_source": "自动让 Home Assistant 为每个连接选择适配器或代理。选择一个来源以保持此加热器在该适配器或代理上运行。默认是自动。"
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "输入每次冲程的正的、有限的泵输送量（µL）。",
+      "invalid_fuel_rate": "为每个级别输入一个有限的、非负的燃油消耗量（升/小时）。"
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "未配置（燃料估算关闭）",
+        "air_top_evo_40_diesel": "空气顶进化版40柴油",
+        "air_top_evo_55_diesel": "Air Top Evo 55 柴油",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 千瓦 柴油",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 千瓦 柴油"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "自动（跟随固件）",
+        "celsius": "摄氏力",
+        "fahrenheit": "强制华氏度"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "持久（默认）",
+        "release_between_polls": "民意调查之间发布（实验性）"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "换热器温度"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "协议"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "机壳温度"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "室内温度"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "室内温度（原始）"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "温度偏移"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "电源电压"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "跑步步骤",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "待命",
+          "self_test": "自我测试",
+          "ignition": "点火",
+          "running": "跑步",
+          "cooldown": "冷却",
+          "ventilation": "通风"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "运行模式",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "关闭",
+          "level": "等级",
+          "temperature": "温度",
+          "ventilation": "通风",
+          "max_heat": "极限热度",
+          "max_heat_aa": "极限热度",
+          "fault": "故障",
+          "heatgenie_resetting": "重置中",
+          "heatgenie_ignition": "点火",
+          "heatgenie_temperature_control": "温度控制",
+          "heatgenie_manual_control": "手动控制",
+          "heatgenie_cooldown": "冷却",
+          "heatgenie_standby": "待命",
+          "heatgenie_error": "错误",
+          "heatgenie_manual_fuel_pump": "手动燃油泵",
+          "heatgenie_ventilation": "通风",
+          "heatgenie_start_stop_mode": "启动/停止模式"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "设置级别"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "海拔"
       },
       "error_code": {
-        "name": "Error",
+        "name": "错误",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "无过错",
+          "unknown": "未知",
+          "standby": "待命",
+          "self_test": "自我测试",
+          "ignition": "点火",
+          "running": "跑步",
+          "cooldown": "冷却",
+          "ventilation": "通风",
+          "off": "关闭",
+          "level": "等级",
+          "temperature": "温度",
+          "max_heat": "极限热度",
+          "max_heat_aa": "极限热度",
+          "fault": "故障",
+          "heatgenie_resetting": "重置中",
+          "heatgenie_ignition": "点火",
+          "heatgenie_temperature_control": "温度控制",
+          "heatgenie_manual_control": "手动控制",
+          "heatgenie_cooldown": "冷却",
+          "heatgenie_standby": "待命",
+          "heatgenie_error": "错误",
+          "heatgenie_manual_fuel_pump": "手动燃油泵",
+          "heatgenie_ventilation": "通风",
+          "heatgenie_start_stop_mode": "启动/停止模式",
+          "aa55_startup_failure": "创业失败",
+          "aa55_lack_of_fuel": "缺乏燃料",
+          "aa55_supply_voltage_overrun": "电源电压超限",
+          "aa55_outlet_sensor_fault": "插座传感器故障",
+          "aa55_inlet_sensor_fault": "进气传感器故障",
+          "aa55_pulse_pump_fault": "脉冲泵故障",
+          "aa55_fan_fault": "风扇故障",
+          "aa55_ignition_unit_fault": "点火单元故障",
+          "aa55_overheating": "过热",
+          "aa55_overheat_sensor_fault": "过热传感器故障",
+          "aa55_co_warning": "一氧化碳警告",
+          "aa55_low_battery": "电量低",
+          "abba_no_fault": "无过错",
+          "abba_voltage_fault": "E2 - 电压故障",
+          "abba_igniter_fault": "E3 - 点火器故障",
+          "abba_fuel_pump_fault": "E4 - 燃油泵故障",
+          "abba_over_temperature": "E5 - 过温",
+          "abba_fan_fault": "E6 - 风扇故障",
+          "abba_communication_fault": "E7 - 通讯故障",
+          "abba_flameout": "E8 - 熄火",
+          "abba_sensor_fault": "E9 - 传感器故障",
+          "abba_startup_failure": "E10 - 启动失败",
+          "abba_co_alarm": "ECO - 一氧化碳报警器",
+          "aa66_voltage_fault": "电压故障",
+          "aa66_low_battery": "电量低",
+          "aa66_ignition_unit_fault": "点火单元故障",
+          "aa66_fuel_pump_fault": "燃油泵故障",
+          "aa66_overheating": "过热",
+          "aa66_fan_fault": "风扇故障",
+          "aa66_intake_air_sensor_fault": "进气传感器故障",
+          "aa66_lack_of_fuel_flameout": "燃料不足 / 熄火",
+          "aa66_overheat_sensor_fault": "过热传感器故障",
+          "aa66_second_startup_failure": "第二次启动失败",
+          "aa66_co_warning": "一氧化碳警告",
+          "warm_drive_no_fault": "无过错",
+          "warm_drive_supply_voltage_low": "电源电压低",
+          "warm_drive_supply_voltage_high": "电源电压高",
+          "warm_drive_igniter_fault": "点火器故障",
+          "warm_drive_fuel_pump_fault": "燃油泵故障",
+          "warm_drive_overheating": "过热",
+          "warm_drive_fan_motor_fault": "风扇电机故障",
+          "warm_drive_wiring_fault": "线路故障",
+          "warm_drive_flame_out": "熄火",
+          "warm_drive_case_temperature_sensor_fault": "机箱温度传感器故障",
+          "warm_drive_ignition_failure": "点火失败",
+          "heatgenie_no_fault": "无过错",
+          "heatgenie_undervoltage_fault": "E01 - 欠压故障",
+          "heatgenie_overvoltage_fault": "E02 - 过压故障",
+          "heatgenie_ignition_plug_fault": "E03 - 点火塞故障",
+          "heatgenie_oil_pump_failure": "E04 - 油泵故障",
+          "heatgenie_machine_overheating_fault": "E05 - 机器过热故障",
+          "heatgenie_motor_fault": "E06 - 电机故障",
+          "heatgenie_short_line_fault": "E07 - 短路故障",
+          "heatgenie_flame_extinction_fault": "E08 - 火焰熄灭故障",
+          "heatgenie_sensor_fault": "E09 - 传感器故障",
+          "heatgenie_ignition_fault": "E10 - 点火故障",
+          "heatgenie_temperature_sensor_fault": "E11 - 温度传感器故障",
+          "heatgenie_overtemperature_fault": "E12 - 过温故障",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - 进气口高温保护",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - 出风口高温保护",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - 进气温度传感器故障",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - 出风口温度传感器故障",
+          "sunster_ty_1": "E-01：启动失败",
+          "sunster_ty_2": "E-02：燃料耗尽，关机",
+          "sunster_ty_3": "E-03：电压异常",
+          "sunster_ty_4": "E-04：排气传感器异常",
+          "sunster_ty_5": "E-05：进气传感器异常",
+          "sunster_ty_6": "E-06：油泵异常",
+          "sunster_ty_7": "E-07：风扇异常",
+          "sunster_ty_8": "E-08：点火塞异常",
+          "sunster_ty_9": "E-09：过热保护",
+          "sunster_ty_10": "E-10: 加热器温度传感器异常",
+          "sunster_ty_11": "E-11：CO 超限",
+          "sunster_ty_50": "电量低",
+          "sunster_xmz_1": "E-01：电压异常",
+          "sunster_xmz_2": "电量低",
+          "sunster_xmz_3": "E-03：点火塞异常",
+          "sunster_xmz_4": "E-04：油泵异常",
+          "sunster_xmz_5": "E-05：过热保护",
+          "sunster_xmz_6": "E-06：风扇异常",
+          "sunster_xmz_7": "E-07，进气空气传感器异常",
+          "sunster_xmz_8": "E-08：燃料耗尽，关机",
+          "sunster_xmz_9": "E-09：过热保护传感器",
+          "sunster_xmz_10": "E-10：第二次启动失败",
+          "sunster_xmz_11": "E-11：CO 超限",
+          "sunster_jw_0": "E-00，燃烧传感器开路",
+          "sunster_jw_1": "E-01，负载短路",
+          "sunster_jw_2": "E-02，电源电压过高",
+          "sunster_jw_3": "E-03，电源电压过低",
+          "sunster_jw_4": "E-04，燃烧传感器短路（电阻过低）",
+          "sunster_jw_5": "E-05，过热传感器开路",
+          "sunster_jw_6": "E-06，过热传感器短路",
+          "sunster_jw_8": "E-08，电磁泵短路",
+          "sunster_jw_13": "E-13，点火失败",
+          "sunster_jw_14": "E-14，燃烧熄火",
+          "sunster_jw_18": "E-18，点火塞开路",
+          "sunster_jw_19": "E-19，点火塞短路",
+          "sunster_jw_21": "E-21，主电机短路",
+          "sunster_jw_25": "E-25，大气压传感器输出电压过低",
+          "sunster_jw_26": "E-26，大气压力传感器输出电压过高",
+          "sunster_jw_27": "E-27，加热器过热",
+          "sunster_jw_29": "E-29，主电机不转动",
+          "sunster_jw_32": "E-32，加热器控制异常。可能原因：开关损坏、加热器控制器损坏，或开关与加热器控制器之间的线束问题",
+          "sunster_twx_1": "E-01：启动失败",
+          "sunster_twx_2": "E-02：燃料耗尽，关机",
+          "sunster_twx_3": "E-03：电压异常",
+          "sunster_twx_4": "E-04：排气传感器异常",
+          "sunster_twx_6": "E-06：进气传感器异常",
+          "sunster_twx_7": "E-07：油泵异常",
+          "sunster_twx_8": "E-08：风扇异常",
+          "sunster_twx_9": "E-09：点火塞异常",
+          "sunster_twx_10": "E-10：过热保护",
+          "sunster_twx_11": "E-11：加热器温度传感器异常"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "预计每小时燃料消耗"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "预计每日燃料消耗"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "预计总燃料消耗"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "预计每日燃料历史"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "每日运行时间"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "总运行时间"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "每日运行历史"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "预计剩余燃料"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "上次加油"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "自加油以来的预计油量"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "一氧化碳"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "硬件版本"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "软件版本"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "剩余运行时间"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "启动温差"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "关机温差"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "协议"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "剩余燃烧"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "烧尽后的加热循环次数"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "自燃尽后的热小时数"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "信号强度"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "蓝牙连接源"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "最后的故障",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - 电压",
+          "fdik_e03_glow_plug": "E03 - 发热塞",
+          "fdik_e04_fuel_pump": "E04 - 燃油泵",
+          "fdik_e05_overheating": "E05 - 过热",
+          "fdik_e06_fan": "E06 - 风扇",
+          "fdik_e08_flameout": "E08 - 火焰熄灭",
+          "fdik_e09_temperature_sensor": "E09 - 温度传感器",
+          "fdik_e10_ignition_failed": "E10 - 点火失败"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "模式"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "持续时间"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "目标温度"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "辅助温度"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "气压"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "电机速度"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "泵频率"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "活跃"
       },
       "problem": {
-        "name": "Problem"
+        "name": "问题"
       },
       "connected": {
-        "name": "Connected"
+        "name": "已连接"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "自动启停"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "燃烧活跃"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "待烧录"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "互锁"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "连续运行"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "加热器"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "加热器级别"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "等级"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "目标温度"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "温度偏移"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "油箱容量"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "当前燃料水平"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "燃烧时间"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "循环后的燃烧"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "下班后的燃烧"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "温度偏移"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "运行模式",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "手册",
+          "auto": "恒温器"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "热度"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "运行模式",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "关闭",
+          "level": "等级",
+          "temperature": "温度",
+          "ventilation": "通风",
+          "max_heat": "极限热度",
+          "max_heat_aa": "极限热度"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "语言",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "英语",
+          "chinese": "中文",
+          "russian": "俄语",
+          "silent": "安静",
+          "german": "德语",
+          "turkish": "土耳其语",
+          "korean": "韩国人",
+          "off": "关闭",
+          "french": "法语",
+          "polish": "波兰语"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "泵类型",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "泵 16微升",
+          "pump_22ul": "泵 22Ul",
+          "pump_28ul": "泵 28微升",
+          "pump_32ul": "泵 32Ul",
+          "pump_flow_16ml": "泵流量 16毫升",
+          "pump_flow_22ml": "泵流量 22毫升",
+          "pump_flow_28ml": "泵流量 28毫升",
+          "pump_flow_32ml": "泵流量 32毫升"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "油箱容量",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
-          "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_none": "无",
+          "tank_5l": "5升",
+          "tank_10l": "10升",
+          "tank_15l": "15升",
+          "tank_20l": "20升",
+          "tank_25l": "25升",
+          "tank_30l": "30升",
+          "tank_35l": "35升",
+          "tank_40l": "40升",
+          "tank_45l": "45升",
+          "tank_50l": "50升"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "背光"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "高海拔模式",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "高海拔禁用",
+          "high_altitude_mode_1": "高海拔模式 1",
+          "high_altitude_mode_2": "高海拔模式2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "模式",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "加热",
+          "cronus_ventilation": "通风",
+          "cronus_boost": "提升",
+          "cronus_eco": "生态"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "力量"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "自动启停"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "自动温度偏移"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "华氏模式"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "脚模式"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "高海拔模式"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "自动烧掉"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "极限热度"
       },
       "timer": {
-        "name": "Timer"
+        "name": "定时器"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "同步时间"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "重置剩余燃油估算"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "现在关机"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "跑步燃脂"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "选择温度模式"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "停止燃油预泵"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "降低等级"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "选择等级模式"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "启动燃油泵"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "升级"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "发送命令",
+      "description": "发送特定协议的原始 BLE 命令以进行调试。仅在使用活动控制器系列协议参考时使用。",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "设备 ID",
+          "description": "完整的加热器 MAC 地址，或唯一的 MAC 后缀。当配置了多个匹配的加热器时，这是必填项。"
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "命令",
+          "description": "命令编号（0-255）。含义因协议而异；在使用此诊断操作前请参阅协议参考。"
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "争论",
+          "description": "参数值（-128 到 127）。负值以二进制补码编码。"
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "设置定时器",
+      "description": "在 AA55 或 AA66 加密加热器上设置开始时间和持续时间。",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "设备 ID",
+          "description": "完整的加热器 MAC 地址，或唯一的 MAC 后缀。当配置了多个匹配的加热器时，这是必填项。"
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "开始时间",
+          "description": "定时器开始时间，24小时制 HH:MM 格式。"
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "持续时间",
+          "description": "计时器持续时间（分钟）。"
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "恢复蓝牙适配器",
+      "description": "在内核级重置一个命名的本地蓝牙适配器（HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB 重置）以解决 BlueZ 扫描器停滞问题。当加热器无法访问但适配器在 Home Assistant 中仍显示已加载时使用此方法。",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "适配器",
+          "description": "HCI适配器以恢复，例如hci0。"
         }
       }
     }

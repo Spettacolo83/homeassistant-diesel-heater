@@ -10,7 +10,7 @@
       "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "Aparato-ID {device_id} kongruas pli ol unu hendigilo. Uzu la tutan MAC-adreson."
     },
     "adapter_not_found": {
       "message": "No local Bluetooth adapter named {adapter} was found"
@@ -22,7 +22,7 @@
       "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Fiaskis agordi temporizilon sur hejlo {address}: {error}"
     }
   },
   "config": {
@@ -31,20 +31,20 @@
         "title": "MaXpeedingRods Bluetooth heater",
         "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "Device ID",
+          "device_id": "Aparato",
           "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "sec_key": "Dueca ŝlosilo (se estas endita)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Ĉu vi volas agordi {nomon}?",
         "data": {
           "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "pin": "PIN-kodo",
+          "neo_password": "Sunster Neo- konekto pasvorto"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "temperature_offset": "Kalibrado por la interna temperaturo-sensoro. Uzi negativan valoron, se legoj estas tro alta, se tro malalta. Intervalo: -20 ĝis 20 °C.",
           "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
@@ -53,40 +53,40 @@
         "data": {
           "address": "Device",
           "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "pin": "PIN-kodo",
+          "neo_password": "Sunster Neo- konekto pasvorto"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Elektu vian Diesel Hejmilon el la listo.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "temperature_offset": "Kalibrado por la interna temperaturo-sensoro. Uzi negativan valoron, se legoj estas tro alta, se tro malalta. Intervalo: -20 ĝis 20 °C.",
           "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
+          "blf": "Kredi / JP Heater Bluetooth kontrolilon",
           "address": "Bluetooth MAC Address",
           "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "pin": "PIN-kodo",
+          "neo_password": "Sunster Neo- konekto pasvorto"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Enmetu la Bluetooth MAC-adreson de via varmilo (ekz. A4: C1:37:24: B8:64). Vi povas trovi tion en la protokoloj de Bluetooth aŭ uzante aplikaĵon de BLE- skanaĵo.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "blf": "Elektu tion por kredo aŭ JP Heater kontrolilo, kiu uzas la parkaĵan aplikaĵon. Ne estas bezonata PIN.",
+          "temperature_offset": "Kalibrado por la interna temperaturo-sensoro. Uzi negativan valoron, se legoj estas tro alta, se tro malalta. Intervalo: -20 ĝis 20 °C.",
           "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Aparato jam estas agordita",
+      "not_supported": "Ĉi tiu Bluetooth-parato ne estas subtenata dizal-hejmilo."
     },
     "error": {
       "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_credentials": "Enigu validan aparaton kaj lokan ŝlosilon por tiu hejmilo.",
       "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
       "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
       "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
@@ -94,41 +94,41 @@
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Ĉi tiu varmigilo ne havas aldonajn agordojn."
     },
     "step": {
       "init": {
         "data": {
           "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
+          "pin": "PIN-kodo",
+          "neo_password": "Sunster Neo- konekto pasvorto",
+          "preset_away_temp": "@ Info: whatsthis",
           "preset_comfort_temp": "Comfort Preset Temperature (°C)",
           "external_temp_sensor": "External Temperature Sensor",
           "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
+          "force_temp_unit": "Forigi temperaturon",
+          "cronus_heater_model": "Webasto Cronus hejtilmodelo",
+          "connection_policy": "Konekta politiko de Bluetooto",
           "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "bluetooth_source": "Bluetoota"
         },
         "data_description": {
           "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "pin": "PIN por hejmila aŭtentigo. Defaŭlto estas kutime 1234. Kcalora MVP2 fabriko PIN 0000 estas enigita kiel 0 Ŝanĝoj bezonas reŝargi integradon.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
           "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "preset_comfort_temp": "Temperaturo por Comfort antaŭagordo (normala hejmo). Defaŭlto: 21 ° C.",
           "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
           "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
           "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "cronus_heater_model": "Elektu la instalitan dizelan hejmmodelon por ebligi la lokan akvaloron. Ne agordita lasas la takso malebligita ĉar Cronus ne raportas la konektitan hejmmodelon.",
           "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
           "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "bluetooth_source": "Aŭtomata permesas hejm asistilon elekti la adapteron aŭ prokurilon por ĉiu konekto. Elektu unu fonton por konservi ĉi tiun hejmilon sur tiu adaptero aŭ prokurilo. La defaŭlto estas aŭtomata."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Penda akvaloro (litoj por horo)",
             "data": {
               "level_1": "Level 1 (L/h)",
               "level_2": "Level 2 (L/h)",
@@ -141,7 +141,7 @@
               "level_9": "Level 9 (L/h)",
               "level_10": "Level 10 (L/h)",
               "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "neo_fan_rpm_fuel": "Uzi la ŝarga takson"
             },
             "data_description": {
               "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
@@ -154,50 +154,50 @@
               "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
               "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
               "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "pump_delivery_ul": "Defaŭlta al la donita pomplo de la kontrolilo (22 µL por la norma pompo). Enmetu vian mezuratan kalibradon. Aplikas nur al la estonta pumpfrekvenco kaj la venta-rapidaj akvaloroj; la pasintaj totaloj kaj hejtiloj estas ne ŝanĝigitaj.",
+              "neo_fan_rpm_fuel": "Defaŭlte. Kiam la kontrolilo raportas neniun vivan pumpfrekwencon, taksu brulon el la venta rapido kaj la agordita pumpo kaj la vento. Tio estas takso, ne pumpa mezuro."
             }
           },
           "connection_settings": {
             "name": "Connection settings",
             "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
+              "connection_policy": "Konekta politiko de Bluetooto",
               "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "pin": "PIN-kodo",
+              "neo_password": "Sunster Neo- konekto pasvorto",
+              "bluetooth_source": "Bluetoota"
             },
             "data_description": {
               "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
               "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "pin": "PIN por hejmila aŭtentigo. Defaŭlto estas kutime 1234. Kcalora MVP2 fabriko PIN 0000 estas enigita kiel 0 Ŝanĝoj bezonas reŝargi integradon.",
               "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "bluetooth_source": "Aŭtomata permesas hejm asistilon elekti la adapteron aŭ prokurilon por ĉiu konekto. Elektu unu fonton por konservi ĉi tiun hejmilon sur tiu adaptero aŭ prokurilo. La defaŭlto estas aŭtomata."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Enmetu pozitiva, finita pompo-lo en µL per per stroko.",
+      "invalid_fuel_rate": "Enmetu finigan, ne-negatan petrola konsumo de litro por ĉiu nivelo."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Ne agordita (forestilo)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 dieselo",
         "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
         "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
+        "auto": "Aŭtomate (seku firmware)",
+        "celsius": "Forigi Celsiuso",
         "fahrenheit": "Force Fahrenheit"
       }
     },
@@ -211,19 +211,19 @@
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Enhavŝanĝa temperaturo"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protokolo"
       },
       "case_temp": {
         "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Interea temperaturo"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Interiora temperaturo (Raw)"
       },
       "heater_offset": {
         "name": "Temperature Offset"
@@ -235,113 +235,113 @@
         "name": "Running Step",
         "state": {
           "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
+          "self_test": "Autotesto",
+          "ignition": "Ignito",
           "running": "Running",
           "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "ventilation": "Ventilado"
         }
       },
       "running_mode": {
         "name": "Running Mode",
         "state": {
-          "off": "Off",
+          "off": "Malŝalti",
           "level": "Level",
           "temperature": "Temperature",
-          "ventilation": "Ventilation",
+          "ventilation": "Ventilado",
           "max_heat": "Max Heat",
           "max_heat_aa": "Max Heat",
           "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_resetting": "Iragordo",
+          "heatgenie_ignition": "Ignito",
+          "heatgenie_temperature_control": "Temperatura kontrolo",
           "heatgenie_manual_control": "Manual Control",
           "heatgenie_cooldown": "Cooldown",
           "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
+          "heatgenie_error": "Eraro",
           "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_ventilation": "Ventilado",
           "heatgenie_start_stop_mode": "Start/Stop Mode"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Agordi nivelon"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Altitudo"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Eraro",
         "state": {
           "no_fault": "No fault",
-          "unknown": "Unknown",
+          "unknown": "Nekonata",
           "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
+          "self_test": "Autotesto",
+          "ignition": "Ignito",
           "running": "Running",
           "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
+          "ventilation": "Ventilado",
+          "off": "Malŝalti",
           "level": "Level",
           "temperature": "Temperature",
           "max_heat": "Max Heat",
           "max_heat_aa": "Max Heat",
           "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_resetting": "Iragordo",
+          "heatgenie_ignition": "Ignito",
+          "heatgenie_temperature_control": "Temperatura kontrolo",
           "heatgenie_manual_control": "Manual Control",
           "heatgenie_cooldown": "Cooldown",
           "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
+          "heatgenie_error": "Eraro",
           "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_ventilation": "Ventilado",
           "heatgenie_start_stop_mode": "Start/Stop Mode",
           "aa55_startup_failure": "Startup failure",
           "aa55_lack_of_fuel": "Lack of fuel",
           "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_outlet_sensor_fault": "Sensorikolo",
+          "aa55_inlet_sensor_fault": "Inlet sensora kulo",
+          "aa55_pulse_pump_fault": "Pulsa pompo kulo",
           "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_ignition_unit_fault": "Ŝogio-uniteko",
+          "aa55_overheating": "Troveremado",
+          "aa55_overheat_sensor_fault": "Trovar sensor- kulo",
           "aa55_co_warning": "CO warning",
           "aa55_low_battery": "Low battery",
           "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_voltage_fault": "E2 - Voltaŭlko",
+          "abba_igniter_fault": "E3 - ignora eraro",
           "abba_fuel_pump_fault": "E4 - Fuel pump fault",
           "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_fan_fault": "E6 - Fantiloko",
+          "abba_communication_fault": "E7 - Komunika eraro",
+          "abba_flameout": "E8 - Flamo",
+          "abba_sensor_fault": "E9 - Sensor-saraĵo",
           "abba_startup_failure": "E10 - Startup failure",
           "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
+          "aa66_voltage_fault": "Voltaĝela kulo",
           "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
+          "aa66_ignition_unit_fault": "Ŝogio-uniteko",
+          "aa66_fuel_pump_fault": "Penda pump kulo",
+          "aa66_overheating": "Troveremado",
           "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_intake_air_sensor_fault": "Infaro de aero-sensoro",
           "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_overheat_sensor_fault": "Trovar sensor- kulo",
           "aa66_second_startup_failure": "Second startup failure",
           "aa66_co_warning": "CO warning",
           "warm_drive_no_fault": "No fault",
           "warm_drive_supply_voltage_low": "Supply voltage low",
           "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_igniter_fault": "Ŝanĝila kulo",
+          "warm_drive_fuel_pump_fault": "Penda pump kulo",
+          "warm_drive_overheating": "Troveremado",
+          "warm_drive_fan_motor_fault": "Ŝatajn motorikon",
+          "warm_drive_wiring_fault": "Dratkero",
+          "warm_drive_flame_out": "Flamo",
           "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
+          "warm_drive_ignition_failure": "La ignoda malsukceso",
           "heatgenie_no_fault": "No fault",
           "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
           "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
@@ -359,11 +359,11 @@
           "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
           "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
           "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_1": "E- 01: lanĉo malsukcesis",
+          "sunster_ty_2": "E-02: Elŝalto, malŝalti",
+          "sunster_ty_3": "E-03: Voltaĝa anomalio",
           "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_5": "E- 05: Anomaleo",
           "sunster_ty_6": "E-06: Oil pump anomaly",
           "sunster_ty_7": "E-07: Fan anomaly",
           "sunster_ty_8": "E-08: Ignition plug anomaly",
@@ -371,24 +371,24 @@
           "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
           "sunster_ty_11": "E-11: CO Over limit",
           "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_1": "E- 01: Voltaĵanomalo",
           "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_3": "E-03: Ekstraĵo- kromaĵo anomaleo",
+          "sunster_xmz_4": "E-04: Olepopo anomalio",
+          "sunster_xmz_5": "E-05: Trovarma protekton",
           "sunster_xmz_6": "E-06: Fan anomaly",
           "sunster_xmz_7": "E-07, Intake air sensor abnormal",
           "sunster_xmz_8": "E-08: Out of fuel, shutdown",
           "sunster_xmz_9": "E-09: Overheat protection sensor",
           "sunster_xmz_10": "E-10: Second startup failed",
           "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_0": "E- 00, Kombusi-sensoro malfermita cirko",
+          "sunster_jw_1": "E- 01, ŝargi mallongan circuiton",
+          "sunster_jw_2": "E-02, Power provizo tro alta",
+          "sunster_jw_3": "E-03, Power provizo tro malalta",
           "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_5": "E- 05, superheat sensoro malfermita cirko",
+          "sunster_jw_6": "E- 06, superheat sensora mallonga circuito",
           "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
           "sunster_jw_13": "E-13, Ignition failure",
           "sunster_jw_14": "E-14, Combustion flameout",
@@ -400,9 +400,9 @@
           "sunster_jw_27": "E-27, Heater overheating",
           "sunster_jw_29": "E-29, Main motor not rotating",
           "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_1": "E- 01: lanĉo malsukcesis",
+          "sunster_twx_2": "E-02: Elŝalto, malŝalti",
+          "sunster_twx_3": "E-03: Voltaĝa anomalio",
           "sunster_twx_4": "E-04: Exhaust sensor anomaly",
           "sunster_twx_6": "E-06: Intake sensor anomaly",
           "sunster_twx_7": "E-07: Oil pump anomaly",
@@ -413,28 +413,28 @@
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Estema hora fuelkonsumo"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Estita ĉiutaga fuedo konsumita"
       },
       "est_total_fuel_consumed": {
         "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Estita ĉiutaga petrolhistorio"
       },
       "daily_runtime": {
         "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Tuta rula"
       },
       "daily_runtime_history": {
         "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Aktualita fuelo"
       },
       "last_refueled": {
         "name": "Last Refueled"
@@ -443,10 +443,10 @@
         "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Karbono- monoksido"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Hardware-versio"
       },
       "software_version": {
         "name": "Software Version"
@@ -455,25 +455,25 @@
         "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Lanĉa temp- differeno"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Ŝalti TempDifercon"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protokolo"
       },
       "burnoff_remaining": {
         "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Varman cikloj post bruliĝis"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Varme-horoj ekde forbruligo"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Signal forto"
       },
       "bluetooth_connection_source": {
         "name": "Bluetooth connection source"
@@ -495,16 +495,16 @@
         "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Daŭro"
       },
       "fdik_target_temperature": {
         "name": "Target Temperature"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Aŭtomata temperaturo"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Airpremo"
       },
       "motor_speed": {
         "name": "Motor Speed"
@@ -515,38 +515,38 @@
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Aktiva"
       },
       "problem": {
-        "name": "Problem"
+        "name": "Problemo"
       },
       "connected": {
         "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Aŭtomata lanĉo/ Haltigo"
       },
       "burnoff_active": {
         "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Malfariĝis"
       },
       "cronus_interlock": {
         "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Konstanta ruliro"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Hejmi"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Hejnita nivelo"
       }
     },
     "number": {
@@ -569,10 +569,10 @@
         "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Malfari post cikloj"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Malfari post horoj"
       },
       "heater_offset": {
         "name": "Temperature Offset"
@@ -580,22 +580,22 @@
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Rulanta reĝimo",
         "state": {
           "smart": "Manual",
-          "auto": "Thermostat"
+          "auto": "Thermostato"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Valida nivelo"
       },
       "running_mode": {
         "name": "Running Mode",
         "state": {
-          "off": "Off",
+          "off": "Malŝalti",
           "level": "Level",
           "temperature": "Temperature",
-          "ventilation": "Ventilation",
+          "ventilation": "Ventilado",
           "max_heat": "Max Heat",
           "max_heat_aa": "Max Heat"
         }
@@ -603,15 +603,15 @@
       "language": {
         "name": "Language",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
+          "english": "Anglaj",
+          "chinese": "ĈinaName",
           "russian": "Russian",
           "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
+          "german": "Germana",
+          "turkish": "Turkia",
           "korean": "Korean",
-          "off": "Off",
-          "french": "French",
+          "off": "Malŝalti",
+          "french": "Franca",
           "polish": "Polish"
         }
       },
@@ -623,7 +623,7 @@
           "pump_28ul": "Pump 28Ul",
           "pump_32ul": "Pump 32Ul",
           "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_22ml": "Pompfluo 22Ml",
           "pump_flow_28ml": "Pump Flow 28Ml",
           "pump_flow_32ml": "Pump Flow 32Ml"
         }
@@ -648,50 +648,50 @@
         "name": "Backlight"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Reĝimo",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Malebligita alteco",
+          "high_altitude_mode_1": "Moduso de alta alteco",
+          "high_altitude_mode_2": "Moduso de alta alteco"
         }
       },
       "cronus_mode": {
         "name": "Mode",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
+          "cronus_heating": "Hevado",
+          "cronus_ventilation": "Ventilado",
           "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_eco": "Eco:"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Energio"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Aŭtomata lanĉo/ Haltigo"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Aŭtomata temperaturo de malsukceso"
       },
       "temp_unit": {
         "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Foj moduso"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Reĝimo"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Aŭtomata skribaĵo"
       },
       "warm_drive_max_heat": {
         "name": "Max Heat"
       },
       "timer": {
-        "name": "Timer"
+        "name": "TempoloComment"
       }
     },
     "button": {
@@ -699,25 +699,25 @@
         "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Restarigi taksitan petrolon"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Elŝalti nun"
       },
       "run_burnoff": {
         "name": "Run Burn-off"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Elekti temperaturon"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Ĉesigi premiadon"
       },
       "fdik_level_down": {
         "name": "Level Down"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Elekti nivelon"
       },
       "start_fuel_priming": {
         "name": "Prime Fuel Pump"
@@ -733,34 +733,34 @@
       "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "Aparato",
+          "description": "Plena hejtilo MAC-adreso aŭ unika MAC- sufikso. Necesata kiam pli ol unu kongruan hejmilo estas agordita."
         },
         "command": {
-          "name": "Command",
+          "name": "Komandon",
           "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "Argument",
+          "name": "Argumento:",
           "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "@ Info: whatsthis",
+      "description": "@ Info: whatsthis",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "Aparato",
+          "description": "Plena hejtilo MAC-adreso aŭ unika MAC- sufikso. Necesata kiam pli ol unu kongruan hejmilo estas agordita."
         },
         "start_time": {
           "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "description": "Tempora starto en 24 hora formo HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Daŭro",
+          "description": "Tempora daŭro en minutoj."
         }
       }
     },
@@ -770,7 +770,7 @@
       "fields": {
         "adapter": {
           "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "description": "HCI adapto por reseku, ekzemple hci0."
         }
       }
     }

@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "לא נמצא תנור תואם עבור המכשיר: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "נכשל בשליחת הפקודה למחמם {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "ציין device_id כאשר מוגדר יותר מחמם אחד ({count} מזגנים נמצאו)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "מזהה המכשיר {device_id} תואם ליותר ממחמם אחד. השתמש בכתובת MAC המלאה."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "לא נמצא מתאם Bluetooth מקומי בשם {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "לא נמצא מתקן חימום התומך בטיימר עבור המכשיר: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "זמן תחילת טיימר לא חוקי {time}. השתמש בפורמט 24 שעות HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "נכשל בהגדרת הטיימר על המתחמם {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "מחמם בלוטות' MaXpeedingRods",
+        "description": "לשלט לא מקושר במצב זוגיות Bluetooth, השאר את השדות ריקים. אם הוא כבר מקושר, הזן את פרטי ההתחברות הקיימים של המחמם הזה או הפעל את השלט במצב זוגיות תחילה.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "מזהה מכשיר",
+          "local_key": "מפתח מקומי",
+          "sec_key": "מפתח משני (אם הונפק)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "האם אתה רוצה להקים את {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "הטיית טמפרטורה (°C)",
+          "pin": "קוד PIN",
+          "neo_password": "סיסמת החיבור של Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "היסטת כיול לחיישן טמפרטורת פנים. השתמש בערך שלילי אם הקריאות גבוהות מדי, בערך חיובי אם נמוכות מדי. טווח: -20 עד +20°C.",
+          "pin": "PIN לאימות המתקן. ברירת המחדל בדרך כלל היא 1234. PIN של Hcalory MVP2 במפעל 0000 מוזן כ-0. אם שינית את ה-PIN באפליקציית המתקן, הקלד כאן את ה-PIN המותאם אישית שלך.",
+          "neo_password": "סיסמת החיבור מופיעה על ידי בקר Sunster Neo. הערך המוגדר כברירת מחדל באפליקציית Neo הוא 100000000. הגדרה זו מתעלמים ממנה פרוטוקולי חימום אחרים."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "מכשיר",
+          "temperature_offset": "הטיית טמפרטורה (°C)",
+          "pin": "קוד PIN",
+          "neo_password": "סיסמת החיבור של Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "בחר את מקור החום לדיזל שלך מהרשימה.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "היסטת כיול לחיישן טמפרטורת פנים. השתמש בערך שלילי אם הקריאות גבוהות מדי, בערך חיובי אם נמוכות מדי. טווח: -20 עד +20°C.",
+          "pin": "PIN לאימות המתקן. ברירת המחדל בדרך כלל היא 1234. PIN של Hcalory MVP2 במפעל 0000 מוזן כ-0. אם שינית את ה-PIN באפליקציית המתקן, הקלד כאן את ה-PIN המותאם אישית שלך.",
+          "neo_password": "סיסמת החיבור מופיעה על ידי בקר Sunster Neo. הערך המוגדר כברירת מחדל באפליקציית Neo הוא 100000000. הגדרה זו מתעלמים ממנה פרוטוקולי חימום אחרים."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "מחשב/שלט בלוטות' של JP Heater",
+          "address": "כתובת MAC של Bluetooth",
+          "temperature_offset": "הטיית טמפרטורה (°C)",
+          "pin": "קוד PIN",
+          "neo_password": "סיסמת החיבור של Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "הזן את כתובת ה-MAC של הבלוטות' של המחמם שלך (לדוגמה, A4:C1:37:24:B8:64). אתה יכול למצוא זאת ביומני הבלוטות' או באמצעות אפליקציית סורק BLE.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "בחר זאת עבור בקר של Belief או JP Heater המשתמש באפליקציית החימום בחנייה של Belief. אין צורך בקוד PIN.",
+          "temperature_offset": "היסטת כיול לחיישן טמפרטורת פנים. השתמש בערך שלילי אם הקריאות גבוהות מדי, בערך חיובי אם נמוכות מדי. טווח: -20 עד +20°C.",
+          "pin": "PIN לאימות המתקן. ברירת המחדל בדרך כלל היא 1234. PIN של Hcalory MVP2 במפעל 0000 מוזן כ-0. אם שינית את ה-PIN באפליקציית המתקן, הקלד כאן את ה-PIN המותאם אישית שלך.",
+          "neo_password": "סיסמת החיבור מופיעה על ידי בקר Sunster Neo. הערך המוגדר כברירת מחדל באפליקציית Neo הוא 100000000. הגדרה זו מתעלמים ממנה פרוטוקולי חימום אחרים."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "ההתקן כבר מוגדר",
+      "not_supported": "מכשיר ה-Bluetooth הזה אינו דוד דיזל נתמך."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "פרסום ה-Bluetooth של המזגן אינו זמין.",
+      "mxr_credentials": "הזן מזהה מכשיר תקף ומפתח מקומי עבור חימום זה.",
+      "mxr_connect": "לא ניתן היה לאמת את המעבה דרך Bluetooth. עבור התקנה חדשה, יש להכניס את הבקר למצב צימוד. עבור מחמם מקושר, יש לבדוק את האישורים שלו.",
+      "invalid_mac": "פורמט כתובת MAC לא חוקי. אנא השתמש בפורמט AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "לא התקבלה סטטוס חימום חוקי. בדוק שהמחמם נגיש והזן את פרטי ההתחברות שלו אם ברירת המחדל שונתה."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "לחימום הזה אין הגדרות אינטגרציה נוספות."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "הטיית טמפרטורה (°C)",
+          "pin": "קוד PIN",
+          "neo_password": "סיסמת החיבור של Sunster Neo",
+          "preset_away_temp": "טמפרטורת הגדרת 'הרחק' (°C)",
+          "preset_comfort_temp": "טמפרטורת הגדרת נוחות (°C)",
+          "external_temp_sensor": "חיישן טמפרטורה חיצוני",
+          "auto_offset_max": "הזזה אוטומטית מרבית (°C)",
+          "force_temp_unit": "יחידת טמפרטורת כוח",
+          "cronus_heater_model": "דגם מחמם Webasto Cronus",
+          "connection_policy": "מדיניות חיבור Bluetooth",
+          "automatic_adapter_recovery": "שחזור אוטומטי של חיבור Bluetooth",
+          "bluetooth_source": "מקור בלוטות'"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "הטיית כיול טמפרטורה ידנית. השינויים נכנסים לתוקף בתוך 30 שניות. טווח: -20 עד +20°C.",
+          "pin": "קוד PIN לאימות מחמם. ברירת המחדל בדרך כלל היא 1234. קוד PIN של Hcalory MVP2 במפעל 0000 נכנס כ-0. שינויים דורשים טעינת אינטגרציה מחדש.",
+          "neo_password": "סיסמת החיבור מוצגת על ידי בקר Sunster Neo. הערך המוגדר כברירת מחדל באפליקציית Neo הוא 100000000. שינויים דורשים טעינת אינטגרציה מחדש.",
+          "preset_away_temp": "טמפרטורה עבור הגדרת המרחק (הגנה מפני הקפאה). ברירת מחדל: 8°C.",
+          "preset_comfort_temp": "טמפרטורה לנוחות מוגדרת מראש (חימום רגיל). ברירת מחדל: 21°C.",
+          "external_temp_sensor": "בחר חיישן טמפרטורה חיצוני כדי לכייל אוטומטית את החיישן הפנימי של המחמם. השאר ריק כדי להשבית את הכיוון האוטומטי.",
+          "auto_offset_max": "הסטה אוטומטית מרבית ב-°C. מגביל כמה ניתן לכוונן את הטמפרטורה על בסיס חיישן חיצוני. ברירת מחדל: 5°C.",
+          "force_temp_unit": "עקוף את דגל יחידת הטמפרטורה בקושחת המכשיר. השתמש במעלות צלזיוס או פרנהייט רק אם הקושחה מדווחת באופן שגוי על היחידה (ראה בעיה מס׳ 64). מצב אוטומטי שומר על ההתנהגות הנוכחית.",
+          "cronus_heater_model": "בחר את דגם מחמם הדיזל המותקן כדי לאפשר את הערכת הדלק המקומית שלו. לא מוגדר משאיר את ההערכה כבויה מכיוון ש-Cronus אינו מדווח על דגם המחמם המחובר.",
+          "connection_policy": "שמור על חיבור Bluetooth מתמיד או נתק בין בדיקות מצב. שחרור החיבור עלול לעכב עדכונים חיים. החיבור נשמר במהלך שריפת יתר פעילה. בדיקת הקירור ממשיכה להתבצע במרווח הרגיל.",
+          "automatic_adapter_recovery": "שחזר את המתאם המשמש את המחמם לאחר כשלונות חוזרים. עבור ESPHome, ייתכן שזה יאתחל מחדש את הפרוקסי התואם ויפריע למכשירים אחרים שלו. דורש כפתור אתחול זמין. כבה כדי למנוע אתחולי מתאם ואתחולי פרוקסי.",
+          "bluetooth_source": "אוטו מאפשר ל-Home Assistant לבחור את המתאם או הפרוקסי עבור כל חיבור. בחר מקור אחד כדי להשאיר את החימום הזה על מתאם או פרוקסי זה. ברירת המחדל היא אוטו."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "הערכת דלק (ליטרים לשעה)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "רמה 1 (ל/ש)",
+              "level_2": "רמה 2 (ל/ש)",
+              "level_3": "רמה 3 (ל/ש)",
+              "level_4": "רמה 4 (ל׳/ש׳)",
+              "level_5": "רמה 5 (ל'/שעה)",
+              "level_6": "רמה 6 (ליטר/שעה)",
+              "level_7": "רמה 7 (ליטר/שעה)",
+              "level_8": "רמה 8 (ל/ש)",
+              "level_9": "רמה 9 (ליטר/שעה)",
+              "level_10": "רמה 10 (ל/ש)",
+              "pump_delivery_ul": "אספקת משאבה (מיקרוליטרים לכל פעימה)",
+              "neo_fan_rpm_fuel": "השתמש בהערכת מהירות המאוורר כשתדירות המשאבה אינה זמינה"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_2": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_3": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_4": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_5": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_6": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_7": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_8": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_9": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "level_10": "הערכה מקומית ברמת כוח זו. ברירות המחדל שומרות על הטבלה הקיימת. שינוי זה אינו משנה את הגדרות החימום, סיכומים קודמים או את מוני הדלק המדווחים על ידי הבקר.",
+              "pump_delivery_ul": "מוגדר כברירת מחדל על פי תפוקת המשאבה הנומינלית של הבקר (22 מיקרוליטר למשאבה סטנדרטית). הזן את כיול המדידה שלך. חל רק על הערכות עתידיות של תדירות משאבה ומהירות מאוורר לדלק; סך הכלים הקודמים והגדרות החימום לא משתנים.",
+              "neo_fan_rpm_fuel": "מופעל כבררת מחדל. כאשר הבקר מדווח שאין תדר משאבה חי, הערך את הדלק על פי מהירות המאוורר וטווחי המשאבה והמאוורר שהוגדרו. זוהי הערכה, לא מדידה של המשאבה."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "הגדרות חיבור",
+            "description": "מדיניות חיבור Bluetooth, מקור ואישורים עבור המקרה הזה.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "מדיניות חיבור Bluetooth",
+              "automatic_adapter_recovery": "שחזור אוטומטי של חיבור Bluetooth",
+              "pin": "קוד PIN",
+              "neo_password": "סיסמת החיבור של Sunster Neo",
+              "bluetooth_source": "מקור בלוטות'"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "שמור על חיבור Bluetooth מתמיד או נתק בין בדיקות מצב. שחרור החיבור עלול לעכב עדכונים חיים. החיבור נשמר במהלך שריפת יתר פעילה. בדיקת הקירור ממשיכה להתבצע במרווח הרגיל.",
+              "automatic_adapter_recovery": "שחזר את המתאם המשמש את המחמם לאחר כשלונות חוזרים. עבור ESPHome, ייתכן שזה יאתחל מחדש את הפרוקסי התואם ויפריע למכשירים אחרים שלו. דורש כפתור אתחול זמין. כבה כדי למנוע אתחולי מתאם ואתחולי פרוקסי.",
+              "pin": "קוד PIN לאימות מחמם. ברירת המחדל בדרך כלל היא 1234. קוד PIN של Hcalory MVP2 במפעל 0000 נכנס כ-0. שינויים דורשים טעינת אינטגרציה מחדש.",
+              "neo_password": "סיסמת החיבור מוצגת על ידי בקר Sunster Neo. הערך המוגדר כברירת מחדל באפליקציית Neo הוא 100000000. שינויים דורשים טעינת אינטגרציה מחדש.",
+              "bluetooth_source": "אוטו מאפשר ל-Home Assistant לבחור את המתאם או הפרוקסי עבור כל חיבור. בחר מקור אחד כדי להשאיר את החימום הזה על מתאם או פרוקסי זה. ברירת המחדל היא אוטו."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "הזן אספקת משאבה חיובית וסופית במיקרוליטרים לכל פעימה.",
+      "invalid_fuel_rate": "הזן צריכת דלק סופית, שאינה שלילית בליטרים לשעה עבור כל רמה."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "לא מוגדר (הערכת דלק כבויה)",
+        "air_top_evo_40_diesel": "אייר טופ אבו 40 דיזל",
+        "air_top_evo_55_diesel": "אייר טופ אבו 55 דיזל",
+        "thermo_top_evo_4_diesel": "תרמו טופ אבו 4 קילווואט דיזל",
+        "thermo_top_evo_5_diesel": "תרמו טופ אבו 5 קילוואט דיזל"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "אוטו (עקוב אחר הקושחה)",
+        "celsius": "מדרגת צלזיוס",
+        "fahrenheit": "כוח פרנהייט"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "עקבי (ברירת מחדל)",
+        "release_between_polls": "שחרור בין סקרים (ניסיוני)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "טמפרטורת מחליף חום"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "פרוטוקול"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "טמפרטורת מארז"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "טמפרטורת פנים"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "טמפרטורת פנים (גולמית)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "הטיית טמפרטורה"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "מתח אספקה"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "צעדי ריצה",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "ממתין",
+          "self_test": "מבחן עצמי",
+          "ignition": "הצתה",
+          "running": "ריצה",
+          "cooldown": "קירור",
+          "ventilation": "אוורור"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "מצב ריצה",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "כבוי",
+          "level": "רמה",
+          "temperature": "טמפרטורה",
+          "ventilation": "אוורור",
+          "max_heat": "חום מקסימלי",
+          "max_heat_aa": "חום מקסימלי",
+          "fault": "אשמה",
+          "heatgenie_resetting": "איפוס",
+          "heatgenie_ignition": "הצתה",
+          "heatgenie_temperature_control": "בקרת טמפרטורה",
+          "heatgenie_manual_control": "שליטה ידנית",
+          "heatgenie_cooldown": "קירור",
+          "heatgenie_standby": "ממתין",
+          "heatgenie_error": "שגיאה",
+          "heatgenie_manual_fuel_pump": "משאבת דלק ידנית",
+          "heatgenie_ventilation": "אוורור",
+          "heatgenie_start_stop_mode": "מצב התחלה/עצירה"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "הגדר רמה"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "גובה"
       },
       "error_code": {
-        "name": "Error",
+        "name": "שגיאה",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "ללא אשמה",
+          "unknown": "לא נודע",
+          "standby": "ממתין",
+          "self_test": "מבחן עצמי",
+          "ignition": "הצתה",
+          "running": "ריצה",
+          "cooldown": "קירור",
+          "ventilation": "אוורור",
+          "off": "כבוי",
+          "level": "רמה",
+          "temperature": "טמפרטורה",
+          "max_heat": "חום מקסימלי",
+          "max_heat_aa": "חום מקסימלי",
+          "fault": "אשמה",
+          "heatgenie_resetting": "איפוס",
+          "heatgenie_ignition": "הצתה",
+          "heatgenie_temperature_control": "בקרת טמפרטורה",
+          "heatgenie_manual_control": "שליטה ידנית",
+          "heatgenie_cooldown": "קירור",
+          "heatgenie_standby": "ממתין",
+          "heatgenie_error": "שגיאה",
+          "heatgenie_manual_fuel_pump": "משאבת דלק ידנית",
+          "heatgenie_ventilation": "אוורור",
+          "heatgenie_start_stop_mode": "מצב התחלה/עצירה",
+          "aa55_startup_failure": "כישלון סטארטאפ",
+          "aa55_lack_of_fuel": "חוסר בדלק",
+          "aa55_supply_voltage_overrun": "מתח אספקה יתר",
+          "aa55_outlet_sensor_fault": "תקלה בחיישן השקע",
+          "aa55_inlet_sensor_fault": "תקלה בחיישן הכניסה",
+          "aa55_pulse_pump_fault": "תקלה במשאבת פולס",
+          "aa55_fan_fault": "תקלה במאוורר",
+          "aa55_ignition_unit_fault": "תקלה ביחידת ההצתה",
+          "aa55_overheating": "חימום יתר",
+          "aa55_overheat_sensor_fault": "תקלה בחיישן חימום יתר",
+          "aa55_co_warning": "אזהרת CO",
+          "aa55_low_battery": "סוללה חלשה",
+          "abba_no_fault": "ללא אשמה",
+          "abba_voltage_fault": "E2 - תקלה במתח",
+          "abba_igniter_fault": "E3 - תקלה במצית",
+          "abba_fuel_pump_fault": "E4 - תקלה במצנן הדלק",
+          "abba_over_temperature": "E5 - חום יתר",
+          "abba_fan_fault": "E6 - תקלה במאוורר",
+          "abba_communication_fault": "E7 - תקלה בתקשורת",
+          "abba_flameout": "E8 - כיבוי מנוע",
+          "abba_sensor_fault": "E9 - תקלה בחיישן",
+          "abba_startup_failure": "E10 - כשל בהפעלה",
+          "abba_co_alarm": "אקו - אזעקת חד-חמצן",
+          "aa66_voltage_fault": "תקלה במתח",
+          "aa66_low_battery": "סוללה חלשה",
+          "aa66_ignition_unit_fault": "תקלה ביחידת ההצתה",
+          "aa66_fuel_pump_fault": "תקלה במשאבת דלק",
+          "aa66_overheating": "חימום יתר",
+          "aa66_fan_fault": "תקלה במאוורר",
+          "aa66_intake_air_sensor_fault": "תקלה בחיישן כניסת אוויר",
+          "aa66_lack_of_fuel_flameout": "חוסר דלק / כיבוי להבה",
+          "aa66_overheat_sensor_fault": "תקלה בחיישן חימום יתר",
+          "aa66_second_startup_failure": "כישלון סטארט‑אפ שני",
+          "aa66_co_warning": "אזהרת CO",
+          "warm_drive_no_fault": "ללא אשמה",
+          "warm_drive_supply_voltage_low": "מתח אספקה נמוך",
+          "warm_drive_supply_voltage_high": "מתח אספקה גבוה",
+          "warm_drive_igniter_fault": "תקלה במצת",
+          "warm_drive_fuel_pump_fault": "תקלה במשאבת דלק",
+          "warm_drive_overheating": "חימום יתר",
+          "warm_drive_fan_motor_fault": "תקלה במנוע המאוורר",
+          "warm_drive_wiring_fault": "תקלה בכבל החשמל",
+          "warm_drive_flame_out": "כיבוי להבה",
+          "warm_drive_case_temperature_sensor_fault": "תקלה בחיישן טמפרטורת המארז",
+          "warm_drive_ignition_failure": "כשל בהצתה",
+          "heatgenie_no_fault": "ללא אשמה",
+          "heatgenie_undervoltage_fault": "E01 - תקלה במתח נמוך",
+          "heatgenie_overvoltage_fault": "E02 - תקלה במתח יתר",
+          "heatgenie_ignition_plug_fault": "E03 - תקלה במצת",
+          "heatgenie_oil_pump_failure": "E04 - כשל במשאבת שמן",
+          "heatgenie_machine_overheating_fault": "E05 - תקלה בהתחממות יתר של המכשיר",
+          "heatgenie_motor_fault": "E06 - תקלה במנוע",
+          "heatgenie_short_line_fault": "E07 - תקלה בקו קצר",
+          "heatgenie_flame_extinction_fault": "E08 - תקלה בכיבוי הלהבה",
+          "heatgenie_sensor_fault": "E09 - תקלה בחיישן",
+          "heatgenie_ignition_fault": "E10 - תקלה בהצתה",
+          "heatgenie_temperature_sensor_fault": "E11 - תקלה בחיישן הטמפרטורה",
+          "heatgenie_overtemperature_fault": "E12 - תקלה של טמפרטורה גבוהה מדי",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - הגנה על טמפרטורת כניסת אוויר גבוהה",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - הגנה על יציאת האוויר מפני הטמפרטורה גבוהה",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - תקלה בחיישן טמפרטורת כניסת אוויר",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - תקלה בחיישן טמפרטורת יציאת האוויר",
+          "sunster_ty_1": "E-01: ההפעלה נכשלה",
+          "sunster_ty_2": "E-02: דלק אזל, כיבוי",
+          "sunster_ty_3": "E-03: אנומליה במתח",
+          "sunster_ty_4": "E-04: חריג בגלאי הפליטה",
+          "sunster_ty_5": "E-05: אנומליה בחיישן יניקה",
+          "sunster_ty_6": "E-06: חריג בשאיבת שמן",
+          "sunster_ty_7": "E-07: חריג במאוורר",
+          "sunster_ty_8": "E-08: חריגת פלאג הצתה",
+          "sunster_ty_9": "E-09: הגנה מפני חימום יתר",
+          "sunster_ty_10": "E-10: חריגות בחיישן טמפרטורת המחמם",
+          "sunster_ty_11": "E-11: חמצן חד-חמצני (CO) מעל הגבול",
+          "sunster_ty_50": "סוללה חלשה",
+          "sunster_xmz_1": "E-01: חריגות מתח",
+          "sunster_xmz_2": "סוללה חלשה",
+          "sunster_xmz_3": "E-03: אנומליה בשקע ההצתה",
+          "sunster_xmz_4": "E-04: חריג בשאיבת שמן",
+          "sunster_xmz_5": "E-05: הגנה מפני חימום יתר",
+          "sunster_xmz_6": "E-06: חריג במאוורר",
+          "sunster_xmz_7": "E-07, חיישן אוויר כניסה חריג",
+          "sunster_xmz_8": "E-08: חסר דלק, כיבוי",
+          "sunster_xmz_9": "E-09: חיישן הגנה מפני חימום יתר",
+          "sunster_xmz_10": "E-10: אתחול שני נכשל",
+          "sunster_xmz_11": "E-11: חמצן חד-חמצני (CO) מעל הגבול",
+          "sunster_jw_0": "E-00, חיישן בעירה במעגל פתוח",
+          "sunster_jw_1": "E-01, קיצור במעגל הטעינה",
+          "sunster_jw_2": "E-02, מתח ספק הכוח גבוה מדי",
+          "sunster_jw_3": "E-03, מתח ספק הכוח נמוך מדי",
+          "sunster_jw_4": "E-04, חיישן בעירה קצר מעגל (התנגדות נמוכה מדי)",
+          "sunster_jw_5": "E-05, חיישן חימום יתר מעגל פתוח",
+          "sunster_jw_6": "E-06, קצר במעגל חיישן חימום יתר",
+          "sunster_jw_8": "E-08, קצר חשמלי במשאבה אלקטרומגנטית",
+          "sunster_jw_13": "E-13, כשל בהצתה",
+          "sunster_jw_14": "E-14, כיבוי בעירה",
+          "sunster_jw_18": "E-18, מעגל פתוח בכפתור ההצתה",
+          "sunster_jw_19": "E-19, קצר במצית",
+          "sunster_jw_21": "E-21, קצר במנוע הראשי",
+          "sunster_jw_25": "E-25, מתח היציאה של חיישן לחץ אטמוספרי נמוך מדי",
+          "sunster_jw_26": "E-26, מתח יציאת חיישן לחץ אטמוספרי גבוה מדי",
+          "sunster_jw_27": "E-27, חימום יתר של גוף החימום",
+          "sunster_jw_29": "E-29, המנוע הראשי לא מסתובב",
+          "sunster_jw_32": "E-32, שליטה בחימום חריגה. סיבות אפשריות: נזק למתג, נזק לבקר החימום, או תקלה בחיווט בין המתג לבקר החימום",
+          "sunster_twx_1": "E-01: ההפעלה נכשלה",
+          "sunster_twx_2": "E-02: דלק אזל, כיבוי",
+          "sunster_twx_3": "E-03: אנומליה במתח",
+          "sunster_twx_4": "E-04: חריג בגלאי הפליטה",
+          "sunster_twx_6": "E-06: חריג בגלאי יניקה",
+          "sunster_twx_7": "E-07: חריג בשאיבת שמן",
+          "sunster_twx_8": "E-08: חריג במאוורר",
+          "sunster_twx_9": "E-09: חריגת פלאג הצתה",
+          "sunster_twx_10": "E-10: הגנה מפני חימום יתר",
+          "sunster_twx_11": "E-11: חריגה בחיישן טמפרטורת המחמם"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "צריכת דלק משוערת לשעה"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "דלק יומי מוערך שנצרך"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "סה״כ דלק מוערך שנצרך"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "היסטוריית דלק יומית מוערכת"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "זמן ריצה יומי"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "זמן ריצה כולל"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "היסטוריית זמן ריצה יומי"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "דלק מוערך שנותר"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "מולא בדלק לאחרונה"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "דלק מוערך מאז המילוי האחרון"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "פחמן חד-חמצני"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "גרסת חומרה"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "גרסת תוכנה"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "זמן ריצה נותר"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "הפרש טמפרטורת אתחול"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "הפרש טמפרטורה בעת כיבוי"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "פרוטוקול"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "שרוף את השארית"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "מחזורי חימום מאז השחיקה"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "שעות חום מאז השריפה"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "עוצמת אות"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "מקור חיבור בלוטות'"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "התקלה האחרונה",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - מתח",
+          "fdik_e03_glow_plug": "E03 - פילוט חימום",
+          "fdik_e04_fuel_pump": "E04 - משאבת דלק",
+          "fdik_e05_overheating": "E05 - התחממות יתר",
+          "fdik_e06_fan": "E06 - מאוורר",
+          "fdik_e08_flameout": "E08 - כיבוי אש",
+          "fdik_e09_temperature_sensor": "E09 - חיישן טמפרטורה",
+          "fdik_e10_ignition_failed": "E10 - הכיבוי נכשל"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "מצב"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "משך"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "טמפרטורה יעד"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "טמפרטורה עזר"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "לחץ אוויר"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "מהירות המנוע"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "תדירות משאבה"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "פעיל"
       },
       "problem": {
-        "name": "Problem"
+        "name": "בעיה"
       },
       "connected": {
-        "name": "Connected"
+        "name": "מחובר"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "הפעלה/עצירה אוטומטית"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "פעיל בצריבת שומן"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "המתנה לשריפה"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "מְסוּבָּך"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "רצף רציף"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "מְחַמֵם"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "רמת מחמם"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "רמה"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "טמפרטורה יעד"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "הטיית טמפרטורה"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "קיבולת המיכל"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "רמת דלק נוכחית"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "משך הבעירה"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "שריפה אחרי מחזורים"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "שריפה אחרי שעות"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "הטיית טמפרטורה"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "מצב ריצה",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "מדריך",
+          "auto": "תרמוסטט"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "רמת חום"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "מצב ריצה",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "כבוי",
+          "level": "רמה",
+          "temperature": "טמפרטורה",
+          "ventilation": "אוורור",
+          "max_heat": "חום מקסימלי",
+          "max_heat_aa": "חום מקסימלי"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "שפה",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "אנגלית",
+          "chinese": "סיני",
+          "russian": "רוסי",
+          "silent": "שקט",
+          "german": "גרמני",
+          "turkish": "טורקי",
+          "korean": "קוריאני",
+          "off": "כבוי",
+          "french": "צרפתית",
+          "polish": "פולני"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "סוג משאבה",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "שאיבה 16מיקרוליטר",
+          "pump_22ul": "משאבה 22Ul",
+          "pump_28ul": "משאבה 28Ul",
+          "pump_32ul": "מַשְׁאֵב 32Ul",
+          "pump_flow_16ml": "זרימת משאבה 16 מ\"ל",
+          "pump_flow_22ml": "זרימת משאבה 22 מ\"ל",
+          "pump_flow_28ml": "זרימת משאבה 28 מ\"ל",
+          "pump_flow_32ml": "זרימת משאבה 32 מ\"ל"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "נפח מיכל",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
-          "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_none": "אף אחד",
+          "tank_5l": "5ל'",
+          "tank_10l": "10ליטר",
+          "tank_15l": "15 ליטר",
+          "tank_20l": "20ליטר",
+          "tank_25l": "25ליטר",
+          "tank_30l": "30ל",
+          "tank_35l": "35ליטר",
+          "tank_40l": "40 ליטר",
+          "tank_45l": "45ליטר",
+          "tank_50l": "50 ליטר"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "תאורת רקע"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "מצב גובה רב",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "נכה בגובה רב",
+          "high_altitude_mode_1": "מצב גובה גבוה 1",
+          "high_altitude_mode_2": "מצב גובה גבוה 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "מצב",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "חימום",
+          "cronus_ventilation": "אוורור",
+          "cronus_boost": "תגבור",
+          "cronus_eco": "אקולוגי"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "כוח"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "הפעלה/עצירה אוטומטית"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "הטיית טמפרטורה אוטומטית"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "מצב פרנהייט"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "מצב רגליים"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "מצב גובה רב"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "בעירה אוטומטית"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "חום מקסימלי"
       },
       "timer": {
-        "name": "Timer"
+        "name": "טיימר"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "סנכרן זמן"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "איפוס דלק משוער שנותר"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "כבה עכשיו"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "הרץ צחנה"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "בחר מצב טמפרטורה"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "עצור ניעור דלק"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "ירידה ברמה"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "בחר מצב רמה"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "משאבת דלק ראשית"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "שדרג רמה"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "שלח פקודה",
+      "description": "שלח פקודת BLE גולמית ספציפית לפרוטוקול לצורך ניפוי באגים. השתמש רק עם הפניה לפרוטוקול של משפחת בקר פעילה.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "מזהה מכשיר",
+          "description": "כתובת MAC מלאה של המחמם, או סיומת MAC ייחודית. דרוש כאשר מוגדר יותר ממחמם אחד שתואם."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "פקודה",
+          "description": "מספר הפקודה (0-255). המשמעויות משתנות לפי הפרוטוקול; ראו את הפירוש של הפרוטוקול לפני השימוש בפעולה האבחונית הזו."
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "ויכוח",
+          "description": "ערך הארגומנט (-128 עד 127). ערכים שליליים מקודדים בתוספת שניים."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "הגדר טיימר",
+      "description": "הגדר את זמן ההתחלה והמשך הפעולה על גוף חימום מוצפן מדגם AA55 או AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "מזהה מכשיר",
+          "description": "כתובת MAC מלאה של המחמם, או סיומת MAC ייחודית. דרוש כאשר מוגדר יותר ממחמם אחד שתואם."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "שעת התחלה",
+          "description": "זמן תחילת הטיימר בפורמט 24-שעות HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "משך",
+          "description": "משך הזמן של הטיימר בדקות."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "שחזר מתאם בלוטות'",
+      "description": "איפוס של מתאם Bluetooth מקומי בשם ברמת הליבה (HCIDEVDOWN/HCIDEVUP + rfkill unblock + איפוס USB) כדי להתגבר על תקיעה בסורק BlueZ. השתמש בזה כאשר המחמם אינו נגיש אך המתאם עדיין מופיע כנטען ב-Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "מתאם",
+          "description": "מתאם HCI לשחזור, למשל hci0."
         }
       }
     }

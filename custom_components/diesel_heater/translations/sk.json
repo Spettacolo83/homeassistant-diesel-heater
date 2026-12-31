@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Pre zariadenie: {device_id} nebol nájdený žiadny zodpovedajúci ohrievač"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Nepodarilo sa odoslať príkaz ohrievaču {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Uveďte device_id, keď je nakonfigurovaných viac ako jedno ohrievač ({count} ohrievačov nájdených)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "ID zariadenia {device_id} zodpovedá viacerým ohrievačom. Použite celú MAC adresu."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Nenašiel sa žiadny lokálny Bluetooth adaptér s názvom {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Nebol nájdený žiadny ohrievač s možnosťou časovača pre zariadenie: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Neplatný čas spustenia časovača {time}. Použite 24-hodinový formát HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Nepodarilo sa nastaviť časovač na ohrievači {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "Bluetooth ohrievač MaXpeedingRods",
+        "description": "Pre neviazaný ovládač v režime párovania Bluetooth nechajte polia prázdne. Ak je už viazaný, zadajte existujúce údaje tohto ohrievača alebo najprv nastavte ovládač do režimu párovania.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ID zariadenia",
+          "local_key": "Miestny kľúč",
+          "sec_key": "Sekundárny kľúč (ak bol vydaný)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Chceš nastaviť {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Teplotný posun (°C)",
+          "pin": "PIN kód",
+          "neo_password": "Heslo pripojenia Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Kalibračný posun pre snímač vnútorná teploty. Použite zápornú hodnotu, ak sú merania príliš vysoké, kladnú, ak sú príliš nízke. Rozsah: -20 až +20 °C.",
+          "pin": "PIN pre overenie kúrenia. Predvolené je zvyčajne 1234. Fabrický PIN Hcalory MVP2 0000 sa zadáva ako 0. Ak ste zmenili PIN v aplikácii kúrenia, zadajte tu svoj vlastný PIN.",
+          "neo_password": "Heslo pripojenia zobrazené ovládačom Sunster Neo. Predvolená hodnota aplikácie Neo je 100000000. Toto nastavenie ignorujú iné protokoly vykurovacieho zariadenia."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Zariadenie",
+          "temperature_offset": "Teplotný posun (°C)",
+          "pin": "PIN kód",
+          "neo_password": "Heslo pripojenia Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Vyberte si váš dieselový ohrievač zo zoznamu.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Kalibračný posun pre snímač vnútorná teploty. Použite zápornú hodnotu, ak sú merania príliš vysoké, kladnú, ak sú príliš nízke. Rozsah: -20 až +20 °C.",
+          "pin": "PIN pre overenie kúrenia. Predvolené je zvyčajne 1234. Fabrický PIN Hcalory MVP2 0000 sa zadáva ako 0. Ak ste zmenili PIN v aplikácii kúrenia, zadajte tu svoj vlastný PIN.",
+          "neo_password": "Heslo pripojenia zobrazené ovládačom Sunster Neo. Predvolená hodnota aplikácie Neo je 100000000. Toto nastavenie ignorujú iné protokoly vykurovacieho zariadenia."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Belief / JP Heater Bluetooth ovládač",
+          "address": "MAC adresa Bluetooth",
+          "temperature_offset": "Teplotný posun (°C)",
+          "pin": "PIN kód",
+          "neo_password": "Heslo pripojenia Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Zadajte Bluetooth MAC adresu svojho ohrievača (napr. A4:C1:37:24:B8:64). Túto adresu nájdete v Bluetooth logoch alebo pomocou aplikácie na skenovanie BLE.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Vyberte toto pre ovládač Belief alebo JP Heater, ktorý používa aplikáciu Belief parking heater. PIN nie je potrebný.",
+          "temperature_offset": "Kalibračný posun pre snímač vnútorná teploty. Použite zápornú hodnotu, ak sú merania príliš vysoké, kladnú, ak sú príliš nízke. Rozsah: -20 až +20 °C.",
+          "pin": "PIN pre overenie kúrenia. Predvolené je zvyčajne 1234. Fabrický PIN Hcalory MVP2 0000 sa zadáva ako 0. Ak ste zmenili PIN v aplikácii kúrenia, zadajte tu svoj vlastný PIN.",
+          "neo_password": "Heslo pripojenia zobrazené ovládačom Sunster Neo. Predvolená hodnota aplikácie Neo je 100000000. Toto nastavenie ignorujú iné protokoly vykurovacieho zariadenia."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Zariadenie je už nakonfigurované",
+      "not_supported": "Toto zariadenie Bluetooth nie je podporovaný naftový ohrievač."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Bluetooth reklama ohrievača nie je dostupná.",
+      "mxr_credentials": "Zadajte platné ID zariadenia a miestny kľúč pre tento ohrievač.",
+      "mxr_connect": "Nepodarilo sa overiť vykurovacie teleso cez Bluetooth. Pre nové nastavenie dajte ovládač do párovacieho režimu. Pre priradené vykurovacie teleso skontrolujte jeho poverenia.",
+      "invalid_mac": "Neplatný formát MAC adresy. Použite formát AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Nebola prijatá žiadna platná informácia o stave ohrievača. Skontrolujte, či je ohrievač dostupný, a zadajte jeho prihlasovacie údaje, ak boli zmenené predvolené hodnoty."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Tento ohrievač nemá žiadne ďalšie nastavenia integrácie."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Teplotný posun (°C)",
+          "pin": "PIN kód",
+          "neo_password": "Heslo pripojenia Sunster Neo",
+          "preset_away_temp": "Prednastavená teplota pri neprítomnosti (°C)",
+          "preset_comfort_temp": "Prednastavená komfortná teplota (°C)",
+          "external_temp_sensor": "Senzor vonkajšej teploty",
+          "auto_offset_max": "Maximálny automatický posun (°C)",
+          "force_temp_unit": "Jednotka sily teploty",
+          "cronus_heater_model": "Model ohrievača Webasto Cronus",
+          "connection_policy": "Politika pripojenia cez Bluetooth",
+          "automatic_adapter_recovery": "Automaticky obnoviť pripojenie Bluetooth",
+          "bluetooth_source": "Zdroj Bluetooth"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Manuálne nastavenie teplotného kalibračného posunu. Zmeny nadobudnú účinnosť do 30 sekúnd. Rozsah: -20 až +20 °C.",
+          "pin": "PIN pre overenie ohrievača. Predvolene je zvyčajne 1234. Fabrický PIN Hcalory MVP2 0000 sa zadáva ako 0. Zmeny vyžadujú opätovné načítanie integrácie.",
+          "neo_password": "Heslo pre pripojenie zobrazené ovládačom Sunster Neo. Predvolená hodnota aplikácie Neo je 100000000. Zmeny vyžadujú opätovné načítanie integrácie.",
+          "preset_away_temp": "Teplota pre prednastavenie Away (ochrana proti zamrznutiu). Predvolené: 8 °C.",
+          "preset_comfort_temp": "Teplota pre nastavenie Komfort (normálne vykurovanie). Predvolené: 21 °C.",
+          "external_temp_sensor": "Vyberte vonkajší teplotný senzor na automatickú kalibráciu vnútorného senzora ohrievača. Nechajte prázdne pre deaktiváciu automatickej kalibrácie.",
+          "auto_offset_max": "Maximálny automatický odchýlka v °C. Obmedzuje, o koľko sa môže teplota upraviť na základe externého senzora. Predvolené: 5°C.",
+          "force_temp_unit": "Prepísať príznak jednotky teploty vo firmvéri ohrievača. Použite Celzius alebo Fahrenheit iba vtedy, ak firmvér nesprávne uvádza jednotku (pozri problém č. 64). Auto zachováva súčasné správanie.",
+          "cronus_heater_model": "Vyberte nainštalovaný model dieselového ohrievača, aby sa povolil jeho lokálny odhad paliva. Nie je nakonfigurované ponechá odhad zakázaný, pretože Cronus nehlási pripojený model ohrievača.",
+          "connection_policy": "Udržiavajte neustále pripojenie Bluetooth alebo sa odpojte medzi kontrolami stavu. Uvoľnenie pripojenia môže oneskoriť živé aktualizácie. Pripojenie sa udržiava počas aktívneho spaľovania. Kontrola ochladenia pokračuje v normálnom intervale.",
+          "automatic_adapter_recovery": "Obnovte adaptér používaný ohrievačom po opakovaných zlyhaniach. Pre ESPHome to môže reštartovať zodpovedajúci proxy server a prerušiť jeho ďalšie zariadenia. Vyžaduje dostupné tlačidlo reštartu. Vypnite, aby sa predišlo resetovaniu adaptéra a reštartom proxy servera.",
+          "bluetooth_source": "Auto umožňuje Home Assistant vybrať adaptér alebo proxy pre každé pripojenie. Vyberte jeden zdroj, aby tento ohrievač zostal na tom adaptéri alebo proxy. Predvolené je Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Odhady spotreby paliva (litre za hodinu)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Úroveň 1 (L/h)",
+              "level_2": "Úroveň 2 (L/h)",
+              "level_3": "Úroveň 3 (L/h)",
+              "level_4": "Úroveň 4 (L/h)",
+              "level_5": "Úroveň 5 (L/h)",
+              "level_6": "Úroveň 6 (L/h)",
+              "level_7": "Úroveň 7 (l/h)",
+              "level_8": "Úroveň 8 (l/h)",
+              "level_9": "Úroveň 9 (l/h)",
+              "level_10": "Úroveň 10 (L/h)",
+              "pump_delivery_ul": "Dávkovanie čerpadla (µL na zdvih)",
+              "neo_fan_rpm_fuel": "Použite odhad rýchlosti ventilátora, keď frekvencia čerpadla nie je k dispozícii"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_2": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_3": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_4": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_5": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_6": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_7": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_8": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_9": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "level_10": "Lokálny odhad na tejto úrovni výkonu. Predvolené hodnoty zachovávajú existujúcu tabuľku. Zmena tohto neovplyvní nastavenia ohrievača, minulé súčty ani počítadlá paliva hlásené regulátorom.",
+              "pump_delivery_ul": "Predvolene sa používa nominálny výdaj čerpadla regulátora (22 µL pre štandardné čerpadlo). Zadajte svoje namerané kalibračné hodnoty. Platí iba pre budúce odhady frekvencie čerpadla a rýchlosti ventilátora; predchádzajúce súčty a nastavenia ohrievača zostávajú nezmenené.",
+              "neo_fan_rpm_fuel": "Zapnuté predvolene. Keď ovládač nehlási žiadnu frekvenciu živej pumpy, odhadnite spotrebu paliva podľa rýchlosti ventilátora a nastavených rozsahov pumpy a ventilátora. Toto je odhad, nie meranie pumpy."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Nastavenia pripojenia",
+            "description": "Politika pripojenia Bluetooth, zdroj a prihlasovacie údaje pre tento ohrievač.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Politika pripojenia cez Bluetooth",
+              "automatic_adapter_recovery": "Automaticky obnoviť pripojenie Bluetooth",
+              "pin": "PIN kód",
+              "neo_password": "Heslo pripojenia Sunster Neo",
+              "bluetooth_source": "Zdroj Bluetooth"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Udržiavajte neustále pripojenie Bluetooth alebo sa odpojte medzi kontrolami stavu. Uvoľnenie pripojenia môže oneskoriť živé aktualizácie. Pripojenie sa udržiava počas aktívneho spaľovania. Kontrola ochladenia pokračuje v normálnom intervale.",
+              "automatic_adapter_recovery": "Obnovte adaptér používaný ohrievačom po opakovaných zlyhaniach. Pre ESPHome to môže reštartovať zodpovedajúci proxy server a prerušiť jeho ďalšie zariadenia. Vyžaduje dostupné tlačidlo reštartu. Vypnite, aby sa predišlo resetovaniu adaptéra a reštartom proxy servera.",
+              "pin": "PIN pre overenie ohrievača. Predvolene je zvyčajne 1234. Fabrický PIN Hcalory MVP2 0000 sa zadáva ako 0. Zmeny vyžadujú opätovné načítanie integrácie.",
+              "neo_password": "Heslo pre pripojenie zobrazené ovládačom Sunster Neo. Predvolená hodnota aplikácie Neo je 100000000. Zmeny vyžadujú opätovné načítanie integrácie.",
+              "bluetooth_source": "Auto umožňuje Home Assistant vybrať adaptér alebo proxy pre každé pripojenie. Vyberte jeden zdroj, aby tento ohrievač zostal na tom adaptéri alebo proxy. Predvolené je Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Zadajte kladný, konečný objem výstupu čerpadla v µL na zdvih.",
+      "invalid_fuel_rate": "Zadajte konečnú, nezápornú spotrebu paliva v litroch za hodinu pre každú úroveň."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Nekonfigurované (odhad paliva vypnutý)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Nafta",
         "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Auto (nasledovať firmware)",
+        "celsius": "Nútiť Celzia",
+        "fahrenheit": "Nútiť Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Trvalý (predvolené)",
+        "release_between_polls": "Vydanie medzi prieskumami (experimentálne)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Teplota výmenníka tepla"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protokol"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Teplota puzdra"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Vnútorná teplota"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Vnútorná teplota (surová)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Teplotný posun"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Napájacie napätie"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Behací krok",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Pohotovosť",
+          "self_test": "Sebatest",
+          "ignition": "Zapaľovanie",
+          "running": "Beh",
+          "cooldown": "Chladenie",
+          "ventilation": "Vetranie"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Bežiaci režim",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "Vypnuté",
+          "level": "Úroveň",
+          "temperature": "Teplota",
+          "ventilation": "Vetranie",
+          "max_heat": "Maximálne teplo",
+          "max_heat_aa": "Maximálne teplo",
+          "fault": "Chyba",
+          "heatgenie_resetting": "Obnovovanie",
+          "heatgenie_ignition": "Zapaľovanie",
+          "heatgenie_temperature_control": "Ovládanie teploty",
+          "heatgenie_manual_control": "Manuálne ovládanie",
+          "heatgenie_cooldown": "Chladenie",
+          "heatgenie_standby": "Pohotovosť",
+          "heatgenie_error": "Chyba",
+          "heatgenie_manual_fuel_pump": "Manuálna palivová pumpa",
+          "heatgenie_ventilation": "Vetranie",
+          "heatgenie_start_stop_mode": "Režim Štart/Zastavenie"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Nastaviť úroveň"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Nadmorská výška"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Chyba",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "Bez viny",
+          "unknown": "Neznámy",
+          "standby": "Pohotovosť",
+          "self_test": "Sebatest",
+          "ignition": "Zapaľovanie",
+          "running": "Beh",
+          "cooldown": "Chladenie",
+          "ventilation": "Vetranie",
+          "off": "Vypnuté",
+          "level": "Úroveň",
+          "temperature": "Teplota",
+          "max_heat": "Maximálne teplo",
+          "max_heat_aa": "Maximálne teplo",
+          "fault": "Chyba",
+          "heatgenie_resetting": "Obnovovanie",
+          "heatgenie_ignition": "Zapaľovanie",
+          "heatgenie_temperature_control": "Ovládanie teploty",
+          "heatgenie_manual_control": "Manuálne ovládanie",
+          "heatgenie_cooldown": "Chladenie",
+          "heatgenie_standby": "Pohotovosť",
+          "heatgenie_error": "Chyba",
+          "heatgenie_manual_fuel_pump": "Manuálna palivová pumpa",
+          "heatgenie_ventilation": "Vetranie",
+          "heatgenie_start_stop_mode": "Režim Štart/Zastavenie",
+          "aa55_startup_failure": "Zlyhanie startupu",
+          "aa55_lack_of_fuel": "Nedostatok paliva",
+          "aa55_supply_voltage_overrun": "Prekročenie napájacieho napätia",
+          "aa55_outlet_sensor_fault": "Chyba senzora zásuvky",
+          "aa55_inlet_sensor_fault": "Chyba senzora prívodu",
+          "aa55_pulse_pump_fault": "Porucha pulzného čerpadla",
+          "aa55_fan_fault": "Chyba ventilátora",
+          "aa55_ignition_unit_fault": "Porucha zapaľovacej jednotky",
+          "aa55_overheating": "Prehriatie",
+          "aa55_overheat_sensor_fault": "Chyba senzora prehriatia",
+          "aa55_co_warning": "Varovanie CO",
+          "aa55_low_battery": "Nízky stav batérie",
+          "abba_no_fault": "Bez viny",
+          "abba_voltage_fault": "E2 - Porucha napätia",
+          "abba_igniter_fault": "E3 - Porucha zapaľovača",
+          "abba_fuel_pump_fault": "E4 - Porucha palivového čerpadla",
+          "abba_over_temperature": "E5 - Prehriatie",
+          "abba_fan_fault": "E6 - Porucha ventilátora",
+          "abba_communication_fault": "E7 - Porucha komunikácie",
+          "abba_flameout": "E8 - Vypnutie motora",
+          "abba_sensor_fault": "E9 - Porucha senzora",
+          "abba_startup_failure": "E10 - Zlyhanie spustenia",
+          "abba_co_alarm": "ECO - Alarm oxidu uhoľnatého",
+          "aa66_voltage_fault": "Porucha napätia",
+          "aa66_low_battery": "Nízky stav batérie",
+          "aa66_ignition_unit_fault": "Porucha zapaľovacej jednotky",
+          "aa66_fuel_pump_fault": "Porucha palivového čerpadla",
+          "aa66_overheating": "Prehriatie",
+          "aa66_fan_fault": "Chyba ventilátora",
+          "aa66_intake_air_sensor_fault": "Porucha snímača prívodného vzduchu",
+          "aa66_lack_of_fuel_flameout": "Nedostatok paliva / zhasnutie plameňa",
+          "aa66_overheat_sensor_fault": "Chyba senzora prehriatia",
+          "aa66_second_startup_failure": "Druhé zlyhanie startupu",
+          "aa66_co_warning": "Varovanie CO",
+          "warm_drive_no_fault": "Bez viny",
+          "warm_drive_supply_voltage_low": "Nízke napájacie napätie",
+          "warm_drive_supply_voltage_high": "Vysoké napätie napájania",
+          "warm_drive_igniter_fault": "Porucha zapaľovača",
+          "warm_drive_fuel_pump_fault": "Porucha palivového čerpadla",
+          "warm_drive_overheating": "Prehriatie",
+          "warm_drive_fan_motor_fault": "Porucha motora ventilátora",
+          "warm_drive_wiring_fault": "Porucha vedenia",
+          "warm_drive_flame_out": "Zhasnutie plameňa",
+          "warm_drive_case_temperature_sensor_fault": "Chyba senzora teploty puzdra",
+          "warm_drive_ignition_failure": "Zlyhanie zapaľovania",
+          "heatgenie_no_fault": "Bez viny",
+          "heatgenie_undervoltage_fault": "E01 - Porucha podnapätia",
+          "heatgenie_overvoltage_fault": "E02 - Porucha prepätia",
+          "heatgenie_ignition_plug_fault": "E03 - Porucha zapaľovacej sviečky",
+          "heatgenie_oil_pump_failure": "E04 - Porucha olejového čerpadla",
+          "heatgenie_machine_overheating_fault": "E05 - Porucha spôsobená prehrievaním stroja",
+          "heatgenie_motor_fault": "E06 - Porucha motora",
+          "heatgenie_short_line_fault": "E07 - Porucha krátkeho vedenia",
+          "heatgenie_flame_extinction_fault": "E08 - Porucha zhasnutia plameňa",
+          "heatgenie_sensor_fault": "E09 - Chyba snímača",
+          "heatgenie_ignition_fault": "E10 - Porucha zapaľovania",
+          "heatgenie_temperature_sensor_fault": "E11 - Porucha teplotného senzora",
+          "heatgenie_overtemperature_fault": "E12 - Porucha spôsobená nadmernou teplotou",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Ochrana prívodu vzduchu pri vysokej teplote",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Ochrana výstupu vzduchu pri vysokej teplote",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Porucha snímača teploty nasávaného vzduchu",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Porucha snímača teploty výstupného vzduchu",
+          "sunster_ty_1": "E-01: Spustenie zlyhalo",
+          "sunster_ty_2": "E-02: Vyčerpané palivo, vypnutie",
+          "sunster_ty_3": "E-03: Anomália napätia",
+          "sunster_ty_4": "E-04: Anomália senzora výfuku",
+          "sunster_ty_5": "E-05: Anomália snímača prívodu",
+          "sunster_ty_6": "E-06: Anomália olejového čerpadla",
+          "sunster_ty_7": "E-07: Anomália ventilátora",
+          "sunster_ty_8": "E-08: Anomália zapaľovacej sviečky",
+          "sunster_ty_9": "E-09: Ochrana proti prehriatiu",
+          "sunster_ty_10": "E-10: Anomália senzora teploty ohrievača",
+          "sunster_ty_11": "E-11: CO Nad limit",
+          "sunster_ty_50": "Nízky stav batérie",
+          "sunster_xmz_1": "E-01: Anomália napätia",
+          "sunster_xmz_2": "Nízky stav batérie",
+          "sunster_xmz_3": "E-03: Anomália zapaľovacej sviečky",
+          "sunster_xmz_4": "E-04: Anomália olejového čerpadla",
+          "sunster_xmz_5": "E-05: Ochrana proti prehriatiu",
+          "sunster_xmz_6": "E-06: Anomália ventilátora",
+          "sunster_xmz_7": "E-07, Abnormálny snímač nasávaného vzduchu",
+          "sunster_xmz_8": "E-08: Spotrebované palivo, vypnutie",
+          "sunster_xmz_9": "E-09: Senzor ochrany proti prehriatiu",
+          "sunster_xmz_10": "E-10: Druhý štart zlyhal",
+          "sunster_xmz_11": "E-11: CO Nad limit",
+          "sunster_jw_0": "E-00, otvorený obvod snímača spaľovania",
+          "sunster_jw_1": "E-01, Skrat na zaťažení",
+          "sunster_jw_2": "E-02, Napájacie napätie je príliš vysoké",
+          "sunster_jw_3": "E-03, Napätie napájania príliš nízke",
+          "sunster_jw_4": "E-04, Skrat spaľovacieho senzora (odpor príliš nízky)",
+          "sunster_jw_5": "E-05, Senzor prehriatia otvorený obvod",
+          "sunster_jw_6": "E-06, skrat snímača prehriatia",
+          "sunster_jw_8": "E-08, Skrat elektromagnetického čerpadla",
+          "sunster_jw_13": "E-13, Zlyhanie zapaľovania",
+          "sunster_jw_14": "E-14, Zhasnutie plameňa spaľovania",
+          "sunster_jw_18": "E-18, Prerušení obvodu zapaľovacej sviečky",
+          "sunster_jw_19": "E-19, skrat sviečky",
+          "sunster_jw_21": "E-21, skrat hlavného motora",
+          "sunster_jw_25": "E-25, Výstupné napätie snímača atmosférického tlaku je príliš nízke",
+          "sunster_jw_26": "E-26, Výstupné napätie snímača atmosférického tlaku je príliš vysoké",
+          "sunster_jw_27": "E-27, Prehriatie ohrievača",
+          "sunster_jw_29": "E-29, Hlavný motor sa netočí",
+          "sunster_jw_32": "E-32, abnormálne ovládanie ohrievača. Možné príčiny: poškodený prepínač, poškodený ovládač ohrievača alebo problém s káblovým zväzkom medzi prepínačom a ovládačom ohrievača",
+          "sunster_twx_1": "E-01: Spustenie zlyhalo",
+          "sunster_twx_2": "E-02: Vyčerpané palivo, vypnutie",
+          "sunster_twx_3": "E-03: Anomália napätia",
+          "sunster_twx_4": "E-04: Anomália senzora výfuku",
+          "sunster_twx_6": "E-06: Anomália snímača prívodu",
+          "sunster_twx_7": "E-07: Anomália olejového čerpadla",
+          "sunster_twx_8": "E-08: Anomália ventilátora",
+          "sunster_twx_9": "E-09: Anomália zapaľovacej sviečky",
+          "sunster_twx_10": "E-10: Ochrana proti prehriatiu",
+          "sunster_twx_11": "E-11: Anomália senzora teploty ohrievača"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Odhadovaná hodinová spotreba paliva"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Odhadovaná denná spotreba paliva"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Odhadované celkové spotrebované palivo"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Odhadovaná denná história paliva"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Denná prevádzka"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Celková doba spustenia"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Denná história spustenia"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Odhadovaná zostávajúca paliva"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Naposledy natankované"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Odhadovaná palivová zásoba od posledného natankovania"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Oxid uhoľnatý"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Verzia hardvéru"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Verzia softvéru"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Zostávajúci čas behu"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Rozdiel teploty pri štarte"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Rozdiel teploty pri vypnutí"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protokol"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Spáliť zostávajúce"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Teplotné cykly od vypálenia"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Hodiny tepla od spálenia"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Sila signálu"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Zdroj pripojenia cez Bluetooth"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Posledná chyba",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Napätie",
+          "fdik_e03_glow_plug": "E03 - Žeraviaca sviečka",
+          "fdik_e04_fuel_pump": "E04 - Palivové čerpadlo",
+          "fdik_e05_overheating": "E05 - Prehrievanie",
+          "fdik_e06_fan": "E06 - Ventilátor",
+          "fdik_e08_flameout": "E08 - Zhasnutie plameňa",
+          "fdik_e09_temperature_sensor": "E09 - Snímač teploty",
+          "fdik_e10_ignition_failed": "E10 - Zapaľovanie zlyhalo"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "Režim"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Trvanie"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Cieľová teplota"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Pomocná teplota"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Tlak vzduchu"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Rýchlosť motora"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Frekvencia čerpadla"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Aktívny"
       },
       "problem": {
-        "name": "Problem"
+        "name": "Problém"
       },
       "connected": {
-        "name": "Connected"
+        "name": "Pripojené"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Automatické spustenie/zastavenie"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Spaľovanie aktívne"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Spaľovanie čaká"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Zámok"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Nepretržité spustenie"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Kúrenie"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Úroveň ohrievača"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Úroveň"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Cieľová teplota"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Teplotný posun"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Kapacita nádrže"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Súčasná hladina paliva"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Doba spaľovania"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Spálenie po cykloch"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Spálenie po pracovnej dobe"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Teplotný posun"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Režim behu",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "Manuál",
+          "auto": "Termostat"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Úroveň tepla"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Bežiaci režim",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "Vypnuté",
+          "level": "Úroveň",
+          "temperature": "Teplota",
+          "ventilation": "Vetranie",
+          "max_heat": "Maximálne teplo",
+          "max_heat_aa": "Maximálne teplo"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Jazyk",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "angličtina",
+          "chinese": "Čínsky",
+          "russian": "Ruský",
+          "silent": "Tichý",
+          "german": "Nemecký",
+          "turkish": "Turecký",
+          "korean": "Kórejčina",
+          "off": "Vypnuté",
+          "french": "Francúz",
+          "polish": "Poľský"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Typ čerpadla",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Čerpadlo 16Ul",
+          "pump_22ul": "Čerpadlo 22Ul",
+          "pump_28ul": "Čerpadlo 28Ul",
+          "pump_32ul": "Čerpadlo 32Ul",
+          "pump_flow_16ml": "Prietok pumpy 16 ml",
+          "pump_flow_22ml": "Prietok pumpy 22 ml",
+          "pump_flow_28ml": "Prietok pumpy 28 ml",
+          "pump_flow_32ml": "Prietok pumpy 32 ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Objem nádrže",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
-          "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_none": "ŽIADNY",
+          "tank_5l": "5 l",
+          "tank_10l": "10 l",
+          "tank_15l": "15 l",
+          "tank_20l": "20 l",
+          "tank_25l": "25 l",
+          "tank_30l": "30 l",
+          "tank_35l": "35 l",
+          "tank_40l": "40 l",
+          "tank_45l": "45 l",
+          "tank_50l": "50 l"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Podsvietenie"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Režim vysokej nadmorskej výšky",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Vysokohorský postihnutý",
+          "high_altitude_mode_1": "Režim vysokej nadmorskej výšky 1",
+          "high_altitude_mode_2": "Režim vysokej nadmorskej výšky 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "Režim",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "Kúrenie",
+          "cronus_ventilation": "Vetranie",
+          "cronus_boost": "Posilniť",
+          "cronus_eco": "Eko"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Sila"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Automatické spustenie/zastavenie"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Offset teploty auta"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Fahrenheit režim"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Režim nôh"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Režim vysokej nadmorskej výšky"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Automatické spálenie"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Maximálne teplo"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Časovač"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Synchronizovať čas"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Resetovať odhadované zostávajúce množstvo paliva"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Vypnúť teraz"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Spustenie spaľovania"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Vyberte režim teploty"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Zastaviť priming paliva"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Klesnúť úroveň"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Vyberte režim úrovne"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Primárne palivové čerpadlo"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Postúpiť na vyššiu úroveň"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Odoslať príkaz",
+      "description": "Odoslať protokolovo špecifický surový BLE príkaz na ladenie. Používajte len s aktívnym referenčným protokolom rodiny ovládača.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID zariadenia",
+          "description": "Úplná MAC adresa ohrievača alebo jedinečný MAC suffix. Vyžaduje sa, keď je nakonfigurovaných viac ako jeden zodpovedajúci ohrievač."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Príkaz",
+          "description": "Číslo príkazu (0-255). Význam sa líši podľa protokolu; pred použitím tejto diagnostickej akcie si pozrite referenciu protokolu."
         },
         "argument": {
           "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "description": "Hodnota argumentu (-128 až 127). Záporné hodnoty sú kódované ako dvojkový doplnok."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Nastaviť časovač",
+      "description": "Nastavte čas spustenia a trvanie na šifrovanom ohrievači AA55 alebo AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID zariadenia",
+          "description": "Úplná MAC adresa ohrievača alebo jedinečný MAC suffix. Vyžaduje sa, keď je nakonfigurovaných viac ako jeden zodpovedajúci ohrievač."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Začiatočný čas",
+          "description": "Čas spustenia časovača v 24-hodinovom formáte HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Trvanie",
+          "description": "Dĺžka časovača v minútach."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Obnoviť Bluetooth adaptér",
+      "description": "Resetujte jeden pomenovaný lokálny Bluetooth adaptér na úrovni kernelu (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) na obchádzanie zastavenia skenera BlueZ. Použite to, keď je ohrievač nedostupný, ale adaptér sa stále javí ako načítaný v Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "Adaptér",
+          "description": "Adaptér HCI na obnovu, napríklad hci0."
         }
       }
     }

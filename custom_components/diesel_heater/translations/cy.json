@@ -1,637 +1,637 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Heb ddod o hyd i gwrthwynebiwr gwresogi sy’n cyfateb i’r dyfais: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Methwyd â chyflwyno'r gorchymyn i'r poethydd {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Nodwch device_id pan fo mwy nag un gwresogydd wedi'i ffurfweddu ({count} gwresogydd wedi'u canfod)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "Mae ID y ddyfais {device_id} yn cyfateb i fwy nag un tyrbin gwres. Defnyddiwch y cyfeiriad MAC llawn."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Ni chanfuwyd unrhyw addasydd Bluetooth lleol o'r enw {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Ni chanfuwyd cynhesydd sydd â gallu amserydd sy’n cyfateb i’r dyfais: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Amser cychwyn timer annilys {time}. Defnyddiwch HH:MM 24 awr."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Methodd gosod y timer ar y gwresogydd {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "Gwresogydd Bluetooth MaXpeedingRods",
+        "description": "Ar gyfer rheolydd nad yw wedi'i gysylltu mewn modd paru Bluetooth, gadewch y meysydd yn wag. Os yw eisoes wedi'i gysylltu, nodwch gael y cymhwyster presennol i'r gwresogydd hwn neu rhowch y rheolydd i mewn i'r modd paru yn gyntaf.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ID Dyfais",
+          "local_key": "Allwedd lleol",
+          "sec_key": "Allwedd eilaidd (os rhoddir)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Wyt ti eisiau sefydlu {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Sgôr Tymheredd (°C)",
+          "pin": "Cod PIN",
+          "neo_password": "Cyfrinair Cysylltiad Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Diffyg caledwedd ar gyfer synhwyrydd tymheredd y tu mewn. Defnyddiwch werth negyddol os yw'r darlleniadau'n rhy uchel, cadarnhaol os yw'n rhy isel. Amrediad: -20 i +20°C.",
+          "pin": "PIN ar gyfer dilysu'r twndis. Fel arfer mae'r diffygion yn 1234. Mae PIN ffatri Hcalory MVP2 0000 yn cael ei nodi fel 0. Os gwnaethoch newid y PIN yn yr ap twndis, nodwch eich PIN personol yma.",
+          "neo_password": "Cyfrinair cysylltiad a ddangosir gan reolwr Sunster Neo. Y gwerth diofyn ar ap Neo yw 100000000. Anwybyddir y gosodiad hwn gan brotocolau poethach eraill."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Dyfais",
+          "temperature_offset": "Sgôr Tymheredd (°C)",
+          "pin": "Cod PIN",
+          "neo_password": "Cyfrinair Cysylltiad Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Dewiswch eich Gwresogydd Diesel o'r rhestr.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Diffyg caledwedd ar gyfer synhwyrydd tymheredd y tu mewn. Defnyddiwch werth negyddol os yw'r darlleniadau'n rhy uchel, cadarnhaol os yw'n rhy isel. Amrediad: -20 i +20°C.",
+          "pin": "PIN ar gyfer dilysu'r twndis. Fel arfer mae'r diffygion yn 1234. Mae PIN ffatri Hcalory MVP2 0000 yn cael ei nodi fel 0. Os gwnaethoch newid y PIN yn yr ap twndis, nodwch eich PIN personol yma.",
+          "neo_password": "Cyfrinair cysylltiad a ddangosir gan reolwr Sunster Neo. Y gwerth diofyn ar ap Neo yw 100000000. Anwybyddir y gosodiad hwn gan brotocolau poethach eraill."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Cref / Rheolydd Bluetooth JP Heater",
+          "address": "Cyfeiriad MAC Bluetooth",
+          "temperature_offset": "Sgôr Tymheredd (°C)",
+          "pin": "Cod PIN",
+          "neo_password": "Cyfrinair Cysylltiad Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Rhowch gyfeiriad MAC Bluetooth eich cynhesydd (er enghraifft, A4:C1:37:24:B8:64). Gallwch ddod o hyd iddo yn logiau Bluetooth neu gan ddefnyddio ap sganer BLE.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Dewiswch hwn ar gyfer rheolydd Belief neu JP Heater sy'n defnyddio ap gwresogydd maes parcio Belief. Nid oes angen PIN.",
+          "temperature_offset": "Diffyg caledwedd ar gyfer synhwyrydd tymheredd y tu mewn. Defnyddiwch werth negyddol os yw'r darlleniadau'n rhy uchel, cadarnhaol os yw'n rhy isel. Amrediad: -20 i +20°C.",
+          "pin": "PIN ar gyfer dilysu'r twndis. Fel arfer mae'r diffygion yn 1234. Mae PIN ffatri Hcalory MVP2 0000 yn cael ei nodi fel 0. Os gwnaethoch newid y PIN yn yr ap twndis, nodwch eich PIN personol yma.",
+          "neo_password": "Cyfrinair cysylltiad a ddangosir gan reolwr Sunster Neo. Y gwerth diofyn ar ap Neo yw 100000000. Anwybyddir y gosodiad hwn gan brotocolau poethach eraill."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Mae'r ddyfais eisoes wedi'i ffurfweddu",
+      "not_supported": "Nid offer Bluetooth hwn yn gynhesydd disel sydd wedi'i gefnogi."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Nid yw hysbyseb Bluetooth y gwresogydd ar gael.",
+      "mxr_credentials": "Nodwch ID dyfais dilys a allwedd leol ar gyfer y gwresogydd hwn.",
+      "mxr_connect": "Ni ellid gwirio'r gwresogydd dros Bluetooth. Ar gyfer gosodiad newydd, rhowch y rheolwr yn y modd paru. Ar gyfer gwresogydd wedi'i gysylltu, gwirio ei dystysgrifau.",
+      "invalid_mac": "Fformat cyfeiriad MAC anhrefladwy. Defnyddiwch y fformat AA:BB:CC:DD:EE:FF os gwelwch yn dda",
+      "cannot_connect": "Ni dderbyniwyd statws gwresogydd dilys. Sicrhewch fod y gwresogydd yn hygyrch a nodwch ei gredydau cysylltu os newidwyd y rhagosodiad."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Nid oes gan y gwresogydd hwn unrhyw osodiadau integreiddio ychwanegol."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Sgôr Tymheredd (°C)",
+          "pin": "Cod PIN",
+          "neo_password": "Cyfrinair Cysylltiad Sunster Neo",
+          "preset_away_temp": "Tymheredd ymlaen oddi cartref (°C)",
+          "preset_comfort_temp": "Tymheredd Rhagosodedig Cysur (°C)",
+          "external_temp_sensor": "Synhwyrydd Tymheredd Allanol",
+          "auto_offset_max": "Diffyg Awto Max (°C)",
+          "force_temp_unit": "Uned Tymheredd Gorf",
+          "cronus_heater_model": "Model Gwresydd Webasto Cronus",
+          "connection_policy": "Polisi cysylltiad Bluetooth",
+          "automatic_adapter_recovery": "Adfer cysylltiad Bluetooth yn awtomatig",
+          "bluetooth_source": "Ffynhonnell Bluetooth"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Diffodiad calibri tymheredd â llaw. Bydd newidiadau yn dod i rym o fewn 30 eiliad. Ystod: -20 i +20°C.",
+          "pin": "PIN ar gyfer dilysu'r twymo. Yn ddiofyn, fel arfer 1234. Mae PIN ffatri Hcalory MVP2 0000 yn cael ei fewnbynnu fel 0. Mae angen ail-lwytho'r integreiddiad ar gyfer unrhyw newidiadau.",
+          "neo_password": "Cyfrinair cysylltiad a ddangosir gan reolwr Sunster Neo. Y gwerth diofyn ar ap Neo yw 100000000. Mae newidiadau yn gofyn am ail-lwytho'r integreiddiad.",
+          "preset_away_temp": "Tymheredd ar gyfer gosodiad ymlaen (amddiffyn rhag rhewi). Diofyn: 8°C.",
+          "preset_comfort_temp": "Tymheredd ar gyfer Cysur wedi'i osod ymlaen llaw (gwresogi arferol). Diffyg: 21°C.",
+          "external_temp_sensor": "Dewis synhwyrydd tymheredd allanol i galibro'n awtomatig synhwyrydd mewnol y poêl. Gadewch yn wag i analluogi calibro awtomatig.",
+          "auto_offset_max": "Y cyfatebiaeth awtomatig uchaf mewn °C. Yn cyfyngu pa mor fawr y gellir addasu'r tymheredd yn seiliedig ar synhwyrydd allanol. Diofyn: 5°C.",
+          "force_temp_unit": "Gorlywi baner uned tymheredd feddalwedd y gwresogydd. Defnyddiwch Celsius neu Fahrenheit dim ond os yw'r meddalwedd yn adrodd yr uned yn anghywir (gweler mater #64). Mae Auto yn cadw'r ymddygiad presennol.",
+          "cronus_heater_model": "Dewiswch fodel y twymydd disel wedi'i osod i alluogi ei amcangyfrif tanwydd lleol. Mae 'Heb ei gosod' yn gadael yr amcangyfrif wedi'i analluogi oherwydd nad yw Cronus yn adrodd y model twymydd cysylltiedig.",
+          "connection_policy": "Cadwch gysylltiad Bluetooth parhaol neu ddadgysylltwch rhwng arolygon statws. Gall rhyddhau'r cysylltiad oedi diweddariadau byw. Mae'r cysylltiad yn cael ei gadw yn ystod tân gweithredol. Mae'r oeri'n parhau i gael ei wirio ar y cyfnod arferol.",
+          "automatic_adapter_recovery": "Adfer yr addasydd a ddefnyddir gan y tyr bin ar ôl methiannau cyson. Ar gyfer ESPHome, gall hyn ailgychwyn y proxy cydweddu ac ymyrryd â’i ddyfeisiau eraill. Mae’n gofyn am botwm ailgychwyn ar gael. Diffodd i atal ailosod addasyddion ac ailgychwyn proxy.",
+          "bluetooth_source": "Mae Auto yn caniatáu i Home Assistant ddewis yr addasydd neu'r cyfrwng trosglwyddo ar gyfer pob cysylltiad. Dewiswch un ffynhonnell i gadw'r cynhesydd hwn ar yr addasydd neu'r cyfrwng trosglwyddo hwnnw. Y diofyn yw Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Amcangyfrifon tanwydd (litr y awr)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Lefel 1 (L/h)",
+              "level_2": "Lefel 2 (L/h)",
+              "level_3": "Lefel 3 (L/h)",
+              "level_4": "Lefel 4 (L/h)",
+              "level_5": "Lefel 5 (L/h)",
+              "level_6": "Lefel 6 (L/h)",
+              "level_7": "Lefel 7 (L/h)",
+              "level_8": "Lefel 8 (L/h)",
+              "level_9": "Lefel 9 (L/h)",
+              "level_10": "Lefel 10 (L/h)",
+              "pump_delivery_ul": "Dosbarthu pwmp (µL y cam)",
+              "neo_fan_rpm_fuel": "Defnyddiwch amcangyfrif cyflymder y ffan pan nad yw amlder y pymp ar gael"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_2": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_3": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_4": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_5": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_6": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_7": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_8": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_9": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "level_10": "Amcangyfrif lleol ar y lefel bŵer hon. Mae'r rhagosodiadau yn cadw'r tabl presennol. Nid yw newid hyn yn newid gosodiadau'r gwresogydd, cyfansymiau blaenorol na chyfrifwyr tanwydd a adroddir gan y rheolwr.",
+              "pump_delivery_ul": "Yn ddiofyn, yn ôl cyflenwad pwmp enwog y rheolydd (22 µL ar gyfer y pwmp safonol). Rhowch eich dilysiad a fesurwyd. Mae'n gymwys i amcangyfrifon tanwydd ar gyfer amledd pwmp a chyflymder ffan yn y dyfodol yn unig; nid yw cyfansymiau a gosodiadau gwresogydd yn y gorffennol wedi newid.",
+              "neo_fan_rpm_fuel": "I ymlaen yn ddiofyn. Pan fo'r rheolydd yn adrodd nad oes amlder pwmp byw, amcangyfrifwch y tanwydd o gyflymder y gefnogwr a'r amrediadau pwmp a gefnogwr wedi'u ffurfweddu. Mae hwn yn amcangyfrif, nid mesur pwmp."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Gosodiadau cysylltiad",
+            "description": "Polisi cysylltiad Bluetooth, ffynhonnell, a chredydau ar gyfer y gwresogydd hwn.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Polisi cysylltiad Bluetooth",
+              "automatic_adapter_recovery": "Adfer cysylltiad Bluetooth yn awtomatig",
+              "pin": "Cod PIN",
+              "neo_password": "Cyfrinair Cysylltiad Sunster Neo",
+              "bluetooth_source": "Ffynhonnell Bluetooth"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Cadwch gysylltiad Bluetooth parhaol neu ddadgysylltwch rhwng arolygon statws. Gall rhyddhau'r cysylltiad oedi diweddariadau byw. Mae'r cysylltiad yn cael ei gadw yn ystod tân gweithredol. Mae'r oeri'n parhau i gael ei wirio ar y cyfnod arferol.",
+              "automatic_adapter_recovery": "Adfer yr addasydd a ddefnyddir gan y tyr bin ar ôl methiannau cyson. Ar gyfer ESPHome, gall hyn ailgychwyn y proxy cydweddu ac ymyrryd â’i ddyfeisiau eraill. Mae’n gofyn am botwm ailgychwyn ar gael. Diffodd i atal ailosod addasyddion ac ailgychwyn proxy.",
+              "pin": "PIN ar gyfer dilysu'r twymo. Yn ddiofyn, fel arfer 1234. Mae PIN ffatri Hcalory MVP2 0000 yn cael ei fewnbynnu fel 0. Mae angen ail-lwytho'r integreiddiad ar gyfer unrhyw newidiadau.",
+              "neo_password": "Cyfrinair cysylltiad a ddangosir gan reolwr Sunster Neo. Y gwerth diofyn ar ap Neo yw 100000000. Mae newidiadau yn gofyn am ail-lwytho'r integreiddiad.",
+              "bluetooth_source": "Mae Auto yn caniatáu i Home Assistant ddewis yr addasydd neu'r cyfrwng trosglwyddo ar gyfer pob cysylltiad. Dewiswch un ffynhonnell i gadw'r cynhesydd hwn ar yr addasydd neu'r cyfrwng trosglwyddo hwnnw. Y diofyn yw Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Rhowch ddosbarthu pwmp cadarnhaol, terfynol mewn µL fesul sip.",
+      "invalid_fuel_rate": "Nodwch ddefnydd tanwydd cyfyngedig, annegyddol mewn litr yr awr ar gyfer pob lefel."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "Heb ei ffurfweddu (amcangyfrif tanwydd i ffwrdd)",
+        "air_top_evo_40_diesel": "Aer Top Evo 40 Diesel",
+        "air_top_evo_55_diesel": "Aer Top Evo 55 Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Disel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Disel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Auto (dilyn meddalwedd gyrru)",
+        "celsius": "Ffôr Celsius",
+        "fahrenheit": "Ffôr Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Parhaus (diofyn)",
+        "release_between_polls": "Rhyddhau rhwng pleidleisiau (arbrofol)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Tymheredd cyfnewidydd gwres"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protocole"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Tymheredd Achos"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Tymheredd Mewnol"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Tymheredd Mewnol (Craidd)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Diweddariad Tymheredd"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Foltedd Cyflenwi"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Cam Rhewllyd",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Ar aros",
+          "self_test": "Hunan-brofion",
+          "ignition": "Ffynnu",
+          "running": "Rhedeg",
+          "cooldown": "Oeri i lawr",
+          "ventilation": "Gwasanaethu Aer"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Modd Rhedeg",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "I ffwrdd",
+          "level": "Lefel",
+          "temperature": "Tymheredd",
+          "ventilation": "Gwasanaethu Aer",
+          "max_heat": "Gwres Uchaf",
+          "max_heat_aa": "Gwres Uchaf",
+          "fault": "Fai",
+          "heatgenie_resetting": "Ailosod",
+          "heatgenie_ignition": "Ffynnu",
+          "heatgenie_temperature_control": "Rheoli Tymheredd",
+          "heatgenie_manual_control": "Rheolaeth Law",
+          "heatgenie_cooldown": "Oeri i lawr",
+          "heatgenie_standby": "Ar aros",
+          "heatgenie_error": "Gwall",
+          "heatgenie_manual_fuel_pump": "Pwmp Tanwydd Llawlyfr",
+          "heatgenie_ventilation": "Gwasanaethu Aer",
+          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Gosod Lefel"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Uwchder"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Gwall",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "Dim bai",
+          "unknown": "Anhysbys",
+          "standby": "Ar aros",
+          "self_test": "Hunan-brofion",
+          "ignition": "Ffynnu",
+          "running": "Rhedeg",
+          "cooldown": "Oeri i lawr",
+          "ventilation": "Gwasanaethu Aer",
+          "off": "I ffwrdd",
+          "level": "Lefel",
+          "temperature": "Tymheredd",
+          "max_heat": "Gwres Uchaf",
+          "max_heat_aa": "Gwres Uchaf",
+          "fault": "Fai",
+          "heatgenie_resetting": "Ailosod",
+          "heatgenie_ignition": "Ffynnu",
+          "heatgenie_temperature_control": "Rheoli Tymheredd",
+          "heatgenie_manual_control": "Rheolaeth Law",
+          "heatgenie_cooldown": "Oeri i lawr",
+          "heatgenie_standby": "Ar aros",
+          "heatgenie_error": "Gwall",
+          "heatgenie_manual_fuel_pump": "Pwmp Tanwydd Llawlyfr",
+          "heatgenie_ventilation": "Gwasanaethu Aer",
+          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio",
+          "aa55_startup_failure": "Methiant cwmni cychwyn",
+          "aa55_lack_of_fuel": "Diffyg tanwydd",
+          "aa55_supply_voltage_overrun": "Gorlwytho foltedd cyflenwi",
+          "aa55_outlet_sensor_fault": "Fethiant synhwyrydd allfa",
+          "aa55_inlet_sensor_fault": "Baid sensor mynediad",
+          "aa55_pulse_pump_fault": "Bachau pwmp taro",
+          "aa55_fan_fault": "Diffyg cefn",
+          "aa55_ignition_unit_fault": "Fethiant uned tanio",
+          "aa55_overheating": "Gorboethi",
+          "aa55_overheat_sensor_fault": "Baid o synhwyrydd gorboeth",
+          "aa55_co_warning": "Rhybudd CO",
+          "aa55_low_battery": "Batri isel",
+          "abba_no_fault": "Dim bai",
+          "abba_voltage_fault": "Gwall foltedd E2",
+          "abba_igniter_fault": "Gwall E3 - Cychwr",
+          "abba_fuel_pump_fault": "E4 - Gwall pymp tanwydd",
+          "abba_over_temperature": "E5 - Gor-dymheredd",
+          "abba_fan_fault": "E6 - Fethiant fann",
+          "abba_communication_fault": "E7 - Diffyg cyfathrebu",
+          "abba_flameout": "E8 - Diffodd Tân",
+          "abba_sensor_fault": "E9 - Diffyg synhwyrydd",
+          "abba_startup_failure": "E10 - Methiant cychwyn",
+          "abba_co_alarm": "ECO - Larwm monocsid carbon",
+          "aa66_voltage_fault": "Diffyg foltedd",
+          "aa66_low_battery": "Batri isel",
+          "aa66_ignition_unit_fault": "Fethiant uned tanio",
+          "aa66_fuel_pump_fault": "Bachyn tanwydd yn methu",
+          "aa66_overheating": "Gorboethi",
+          "aa66_fan_fault": "Diffyg cefn",
+          "aa66_intake_air_sensor_fault": "Nam synhwyrydd aer mynediad",
+          "aa66_lack_of_fuel_flameout": "Diffyg tanwydd / diffodd fflam",
+          "aa66_overheat_sensor_fault": "Baid o synhwyrydd gorboeth",
+          "aa66_second_startup_failure": "Ail fethiant cychwyn",
+          "aa66_co_warning": "Rhybudd CO",
+          "warm_drive_no_fault": "Dim bai",
+          "warm_drive_supply_voltage_low": "Foltedd cyflenwi isel",
+          "warm_drive_supply_voltage_high": "Foltedd cyflenwi uchel",
+          "warm_drive_igniter_fault": "Fethiant y tanio",
+          "warm_drive_fuel_pump_fault": "Bachyn tanwydd yn methu",
+          "warm_drive_overheating": "Gorboethi",
+          "warm_drive_fan_motor_fault": "Bachyn modur y ffan",
+          "warm_drive_wiring_fault": "Bachyn cebl",
+          "warm_drive_flame_out": "Diffodd tân",
+          "warm_drive_case_temperature_sensor_fault": "Bysigydd tymheredd achos wedi torri",
+          "warm_drive_ignition_failure": "Methiant y tanio",
+          "heatgenie_no_fault": "Dim bai",
+          "heatgenie_undervoltage_fault": "E01 - Fethiant dan foltedd",
+          "heatgenie_overvoltage_fault": "E02 - Diffrod gorfoltedd",
+          "heatgenie_ignition_plug_fault": "E03 - Nam plug tanio",
+          "heatgenie_oil_pump_failure": "E04 - Methiant pwmp olew",
+          "heatgenie_machine_overheating_fault": "Gwall E05 - Gorboethi peiriant",
+          "heatgenie_motor_fault": "E06 - Ffwt bolff motor",
+          "heatgenie_short_line_fault": "E07 - Nam llinell fyr",
+          "heatgenie_flame_extinction_fault": "E08 - Ffwt sy'n diffodd y fflam",
+          "heatgenie_sensor_fault": "Gwall synhwyrydd E09",
+          "heatgenie_ignition_fault": "E10 - Diffyg tanio",
+          "heatgenie_temperature_sensor_fault": "E11 - Gwall synhwyrydd tymheredd",
+          "heatgenie_overtemperature_fault": "E12 - Gwall gor-ddeu",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Amddiffyniad tymheredd uchel y fewnfa aer",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Diogelu tymheredd uchel allfa aer",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Diffyg synhwyrydd tymheredd mynediad aer",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Nam synhwyrydd tymheredd y gynnig aer",
+          "sunster_ty_1": "E-01: Methwyd â dechrau",
+          "sunster_ty_2": "E-02: Allan o danwydd, diffodd",
+          "sunster_ty_3": "E-03: Anomali foltedd",
+          "sunster_ty_4": "E-04: Anomalia synhwyrydd allyriadau",
+          "sunster_ty_5": "E-05: Anomi synhwyrydd mewnbwn",
+          "sunster_ty_6": "E-06: Anomaledd pwmp olew",
+          "sunster_ty_7": "E-07: Anomali fan",
+          "sunster_ty_8": "E-08: Anfferth y mug chwistrellu",
+          "sunster_ty_9": "E-09: Diogelu rhag gorboethi",
+          "sunster_ty_10": "E-10: Anomali synhwyrydd tymheredd y gwresogydd",
+          "sunster_ty_11": "E-11: CO Dros y terfyn",
+          "sunster_ty_50": "Batri isel",
+          "sunster_xmz_1": "E-01: Anomali foltedd",
+          "sunster_xmz_2": "Batri isel",
+          "sunster_xmz_3": "E-03: Anomali plwg ysgogi",
+          "sunster_xmz_4": "E-04: Anomalia pwmp olew",
+          "sunster_xmz_5": "E-05: Diogelu rhag gorboethi",
+          "sunster_xmz_6": "E-06: Anomali fan",
+          "sunster_xmz_7": "E-07, Synhwyrydd aer mynediad yn annerbyniol",
+          "sunster_xmz_8": "E-08: Allan o danwydd, diffodd",
+          "sunster_xmz_9": "E-09: Synhwyrydd diogelu gorboeth",
+          "sunster_xmz_10": "E-10: Methodd yr ail gychwyn",
+          "sunster_xmz_11": "E-11: CO Dros y terfyn",
+          "sunster_jw_0": "E-00, Cylched agored synhwyrydd ymbelydredd",
+          "sunster_jw_1": "E-01, Llwyth cylched byr",
+          "sunster_jw_2": "E-02, Foltedd cyflenwad pŵer gormod",
+          "sunster_jw_3": "E-03, Foltedd cyflenwad pŵer yn rhy isel",
+          "sunster_jw_4": "E-04, Cylch byr synhwyrydd tanwydd (gwrthiant rhy isel)",
+          "sunster_jw_5": "E-05, Cylch agored synhwyrydd gorboeth",
+          "sunster_jw_6": "E-06, Cylch byr synhwyrydd gorboeth",
+          "sunster_jw_8": "E-08, By-pŵm electromagnetig byr cylched",
+          "sunster_jw_13": "E-13, Methiant y Tanio",
+          "sunster_jw_14": "E-14, Fflam ffrwydro",
+          "sunster_jw_18": "E-18, cylched agored plug tanio",
+          "sunster_jw_19": "E-19, cylched byr plug tân",
+          "sunster_jw_21": "E-21, cylched byr modur prif",
+          "sunster_jw_25": "E-25, Foltedd allbwn synhwyrydd pwysau atmosfferig yn rhy isel",
+          "sunster_jw_26": "E-26, Foltedd allbwn synhwyrydd pwysau atmosfferig yn rhy uchel",
+          "sunster_jw_27": "E-27, Gorboethi'r gwresogydd",
+          "sunster_jw_29": "E-29, Nid yw'r prif fodur yn troi",
+          "sunster_jw_32": "E-32, aflonyddwch rheolaeth gwresogydd. Achosion posibl: difrod i'r switsh, difrod i reolydd y gwresogydd, neu broblem offer gwifrau rhwng y switsh a rheolydd y gwresogydd",
+          "sunster_twx_1": "E-01: Methwyd â dechrau",
+          "sunster_twx_2": "E-02: Allan o danwydd, diffodd",
+          "sunster_twx_3": "E-03: Anomali foltedd",
+          "sunster_twx_4": "E-04: Anomalia synhwyrydd allyriadau",
+          "sunster_twx_6": "E-06: Anomaledd synhwyrydd mewnbwn",
+          "sunster_twx_7": "E-07: Anomalia pwmp olew",
+          "sunster_twx_8": "E-08: Anomalïa’r gefel",
+          "sunster_twx_9": "E-09: Anffawd plug ysgogi",
+          "sunster_twx_10": "E-10: Diogelu rhag gorboethi",
+          "sunster_twx_11": "E-11: Anomali synhwyrydd tymheredd y gwresogydd"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Amcangyfrif o Ddefnydd Tanwydd yr Awr"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Amcangyfrif o Dân Dyddiol a Ddefnyddir"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Amcangyfrif o Gyfanswm Tanwydd a Ddefnyddiwyd"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Hanes Tanwydd Dyddiol Amcangyfrifedig"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Rhedeg Dyddiol"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Cyfanswm Amser Rhedeg"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Hanes Rhedeg Dyddiol"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Amcangyfrif o Ddŵr Tanwydd Gweddilliol"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Diwethaf Reffu"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Amcangyfrif Tanwydd Ers Ail-lenwi"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Mwnocsid Carbon"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Fersiwn Caledwedd"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Fersiwn Meddalwedd"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Amser Rhedeg Sy'n Aros"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Gwahaniaeth Tymheredd Cychwyn"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Gwahaniaeth Tymheredd Diffodd"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protocole"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Gwasanaeth Gweddill"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Beiciau Gwres Ers Diffodd"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Oriau Gwres Ers Diffodd"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Cryfder Signal"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Ffynhonnell cysylltiad Bluetooth"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Ffawd Olaf",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Foltedd",
+          "fdik_e03_glow_plug": "E03 - Plygoledd golau",
+          "fdik_e04_fuel_pump": "E04 - Pwmp tanwydd",
+          "fdik_e05_overheating": "E05 - Gorboethi",
+          "fdik_e06_fan": "E06 - Ffan",
+          "fdik_e08_flameout": "E08 - Diffodd Tân",
+          "fdik_e09_temperature_sensor": "E09 - Synhwyrydd tymheredd",
+          "fdik_e10_ignition_failed": "E10 - Methiant i ysgogi"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "Modd"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Hyd"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Tymheredd Targed"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Tymheredd Cynorthwyol"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Pwysedd Aer"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Cyflymder Modur"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Amlder Pompa"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Gweithgar"
       },
       "problem": {
         "name": "Problem"
       },
       "connected": {
-        "name": "Connected"
+        "name": "Cysylltiedig"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Cychwyn/Stopio Awtomatig"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Gwasanaeth Llosgi"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Tân-i-ddad-dan yn disgwyl"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Cymhlethu"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Rhedeg Parhaus"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Gwresogydd"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Lefel Gwresydd"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Lefel"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Tymheredd Targed"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Diweddariad Tymheredd"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Capasiti Tanc"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Lefel Tanwydd Presennol"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Hyd y Tân-off"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Gwaredu ar ôl Beiciau"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Diffodd Wedi Oriau"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Diweddariad Tymheredd"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Modd rhedeg",
         "state": {
-          "smart": "Manual",
+          "smart": "Llawlyfr",
           "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Lefel gwres"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Modd Rhedeg",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "I ffwrdd",
+          "level": "Lefel",
+          "temperature": "Tymheredd",
+          "ventilation": "Gwasanaethu Aer",
+          "max_heat": "Gwres Uchaf",
+          "max_heat_aa": "Gwres Uchaf"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Iaith",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "Saesneg",
+          "chinese": "Tsieineaidd",
+          "russian": "Rwsia",
+          "silent": "Distaw",
+          "german": "Almaenig",
+          "turkish": "Twrceg",
+          "korean": "Corea",
+          "off": "I ffwrdd",
+          "french": "Ffrangeg",
+          "polish": "Pwyleg"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Math Pwmp",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Pwmp 16Ul",
+          "pump_22ul": "Pwmp 22Ul",
+          "pump_28ul": "Pwmp 28Ul",
+          "pump_32ul": "Pwmp 32Ul",
+          "pump_flow_16ml": "Ffrydiad Pwmp 16Ml",
+          "pump_flow_22ml": "Ffowm Pwmp 22Ml",
+          "pump_flow_28ml": "Ffrydiad Pwmp 28Ml",
+          "pump_flow_32ml": "Ffrydiad Pwmp 32Ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Cyfaint Tanc",
         "state": {
-          "tank_none": "NONE",
+          "tank_none": "DIM",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -645,132 +645,132 @@
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Goleuadau Cefn"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Modd Uchelfan",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Analluog Uchelol",
+          "high_altitude_mode_1": "Modd Ucheldir 1",
+          "high_altitude_mode_2": "Modd Ucheldir 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "Modd",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
+          "cronus_heating": "Gwresogi",
+          "cronus_ventilation": "Gwasanaethu Aer",
+          "cronus_boost": "Cynyddu",
           "cronus_eco": "Eco"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Pŵer"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Cychwyn/Stopio Awtomatig"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Diffyg Tymheredd Awto"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Modd Fahrenheit"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Modd Traed"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Modd Uchelfan"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Diffoddwch yn awtomatig"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Gwres Uchaf"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Amserydd"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Cyd-amseru"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Ailosod Amcangyfrif Tanwydd Gweddilliol"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Diffodd Nawr"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Rhedwch Diffodd"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Dewis Mod Tymheredd"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Diddymu Brwsiad Tanwydd"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Lefel I Lawr"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Dewis Mod Ddeuol"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Pwmp Tanwydd Sylfaenol"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Codi Lefel"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Anfon Gorchymyn",
+      "description": "Anfonwch orchymyn BLE crai penodol-protocol ar gyfer dadfygio. Defnyddiwch ef ond gyda chyfeirlyfr protocol y teulu rheolydd actif.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID Dyfais",
+          "description": "Cyfeiriad MAC gwresogydd llawn, neu atodiad MAC unigryw. Angenrheidiol pan fo mwy nag un gwresogydd cyfatebol wedi'i ffurfweddu."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Gorchymyn",
+          "description": "Rhif gorchymyn (0-255). Mae ystyron yn amrywio yn ôl protocol; gweler y cyfeirlyfr protocol cyn defnyddio'r gweithred dadansoddol hon."
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "Dadl",
+          "description": "Gwerth dadleuon (-128 i 127). Caiff gwerthoedd negatif eu codio fel atodiad dau."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Gosod Cloc Amser",
+      "description": "Gosodwch yr amser cychwyn a'r hyd ar gyrchwr wedi’i amgryptio AA55 neu AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID Dyfais",
+          "description": "Cyfeiriad MAC gwresogydd llawn, neu atodiad MAC unigryw. Angenrheidiol pan fo mwy nag un gwresogydd cyfatebol wedi'i ffurfweddu."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Amser Dechrau",
+          "description": "Amser cychwyn y timer mewn fformat 24-awr HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Hyd",
+          "description": "Hyd y timer mewn munudau."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Adfer addasydd Bluetooth",
+      "description": "Ailosod un addasydd Bluetooth lleol â enw ar lefel kernel (HCIDEVDOWN/HCIDEVUP + rfkill dadflocio + ailosod USB) i oresgyn sefyllfa o oedi sganer BlueZ. Defnyddiwch hyn pan na ellir cyrraedd y pwynt gwres ond bod yr addasydd yn dal i ymddangos wedi ei lwytho yn Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "Addasydd",
+          "description": "Addasydd HCI i adfer, er enghraifft hci0."
         }
       }
     }

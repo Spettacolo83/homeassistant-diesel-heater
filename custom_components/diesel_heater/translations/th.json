@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "ไม่พบเครื่องทำความร้อนที่ตรงกับอุปกรณ์: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "ไม่สามารถส่งคำสั่งไปยังเครื่องทำความร้อน {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "ระบุ device_id เมื่อมีการตั้งค่าเครื่องทำความร้อนมากกว่าหนึ่งเครื่อง (พบ {count} เครื่องทำความร้อน)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "รหัสอุปกรณ์ {device_id} ตรงกับเครื่องทำความร้อนมากกว่าหนึ่งเครื่อง ใช้ที่อยู่ MAC เต็ม"
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "ไม่พบอะแดปเตอร์บลูทูธท้องถิ่นชื่อ {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "ไม่พบเครื่องทำความร้อนที่รองรับตัวจับเวลาสำหรับอุปกรณ์: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "เวลาเริ่มต้นตัวจับเวลาที่ไม่ถูกต้อง {time} โปรดใช้รูปแบบ 24 ชั่วโมง HH:MM"
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "ไม่สามารถตั้งเวลาบนเครื่องทำความร้อน {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "เครื่องทำความร้อนบลูทูธ MaXpeedingRods",
+        "description": "สำหรับคอนโทรลเลอร์ที่ยังไม่ผูกในโหมดการจับคู่ Bluetooth ให้เว้นช่องว่าง หากผูกอยู่แล้ว ให้กรอกข้อมูลรับรองที่มีอยู่ของเครื่องทำความร้อนนี้ หรือใส่คอนโทรลเลอร์เข้าสู่โหมดการจับคู่ก่อน",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "รหัสอุปกรณ์",
+          "local_key": "กุญแจท้องถิ่น",
+          "sec_key": "กุญแจสำรอง (ถ้ามีการออกให้)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "คุณต้องการตั้งค่า {name} หรือไม่?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "การชดเชยอุณหภูมิ (°C)",
+          "pin": "รหัส PIN",
+          "neo_password": "รหัสผ่านการเชื่อมต่อ Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "การชดเชยการปรับเทียบสำหรับเซ็นเซอร์วัดอุณหภูมิภายใน ใช้ค่าลบหากการวัดสูงเกินไป ใช้ค่าบวกหากต่ำเกินไป ช่วง: -20 ถึง +20°C",
+          "pin": "รหัส PIN สำหรับการยืนยันตัวตนเครื่องทำความร้อน ค่าเริ่มต้นมักจะเป็น 1234 Hcalory MVP2 รหัส PIN โรงงาน 0000 จะกรอกเป็น 0 หากคุณเปลี่ยนรหัส PIN ในแอปเครื่องทำความร้อน ให้กรอกรหัส PIN ที่คุณตั้งเองที่นี่",
+          "neo_password": "รหัสผ่านการเชื่อมต่อที่แสดงโดยตัวควบคุม Sunster Neo ค่าเริ่มต้นของแอป Neo คือ 100000000 การตั้งค่านี้จะถูกละเว้นโดยโปรโตคอลเครื่องทำความร้อนอื่น ๆ"
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "อุปกรณ์",
+          "temperature_offset": "การชดเชยอุณหภูมิ (°C)",
+          "pin": "รหัส PIN",
+          "neo_password": "รหัสผ่านการเชื่อมต่อ Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "เลือกเครื่องทำความร้อนดีเซลของคุณจากรายการ",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "การชดเชยการปรับเทียบสำหรับเซ็นเซอร์วัดอุณหภูมิภายใน ใช้ค่าลบหากการวัดสูงเกินไป ใช้ค่าบวกหากต่ำเกินไป ช่วง: -20 ถึง +20°C",
+          "pin": "รหัส PIN สำหรับการยืนยันตัวตนเครื่องทำความร้อน ค่าเริ่มต้นมักจะเป็น 1234 Hcalory MVP2 รหัส PIN โรงงาน 0000 จะกรอกเป็น 0 หากคุณเปลี่ยนรหัส PIN ในแอปเครื่องทำความร้อน ให้กรอกรหัส PIN ที่คุณตั้งเองที่นี่",
+          "neo_password": "รหัสผ่านการเชื่อมต่อที่แสดงโดยตัวควบคุม Sunster Neo ค่าเริ่มต้นของแอป Neo คือ 100000000 การตั้งค่านี้จะถูกละเว้นโดยโปรโตคอลเครื่องทำความร้อนอื่น ๆ"
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "ความเชื่อ / ตัวควบคุมบลูทูธของเครื่องทำความร้อน JP",
+          "address": "ที่อยู่ MAC ของบลูทูธ",
+          "temperature_offset": "การชดเชยอุณหภูมิ (°C)",
+          "pin": "รหัส PIN",
+          "neo_password": "รหัสผ่านการเชื่อมต่อ Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "กรอกที่อยู่ MAC ของ Bluetooth ของเครื่องทำความร้อนของคุณ (เช่น A4:C1:37:24:B8:64) คุณสามารถหาที่อยู่นี้ได้จากบันทึก Bluetooth หรือใช้แอปสแกน BLE",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "เลือกสิ่งนี้สำหรับตัวควบคุม Belief หรือ JP Heater ที่ใช้แอปเครื่องทำความร้อนจอดรถ Belief ไม่ต้องใช้รหัส PIN",
+          "temperature_offset": "การชดเชยการปรับเทียบสำหรับเซ็นเซอร์วัดอุณหภูมิภายใน ใช้ค่าลบหากการวัดสูงเกินไป ใช้ค่าบวกหากต่ำเกินไป ช่วง: -20 ถึง +20°C",
+          "pin": "รหัส PIN สำหรับการยืนยันตัวตนเครื่องทำความร้อน ค่าเริ่มต้นมักจะเป็น 1234 Hcalory MVP2 รหัส PIN โรงงาน 0000 จะกรอกเป็น 0 หากคุณเปลี่ยนรหัส PIN ในแอปเครื่องทำความร้อน ให้กรอกรหัส PIN ที่คุณตั้งเองที่นี่",
+          "neo_password": "รหัสผ่านการเชื่อมต่อที่แสดงโดยตัวควบคุม Sunster Neo ค่าเริ่มต้นของแอป Neo คือ 100000000 การตั้งค่านี้จะถูกละเว้นโดยโปรโตคอลเครื่องทำความร้อนอื่น ๆ"
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "อุปกรณ์ถูกตั้งค่าแล้ว",
+      "not_supported": "อุปกรณ์บลูทูธนี้ไม่ใช่เครื่องทำความร้อนดีเซลที่รองรับ"
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "การโฆษณา Bluetooth ของเครื่องทำความร้อนไม่สามารถใช้งานได้",
+      "mxr_credentials": "กรอกหมายเลขอุปกรณ์และกุญแจท้องถิ่นที่ถูกต้องสำหรับเครื่องทำความร้อนนี้",
+      "mxr_connect": "ไม่สามารถยืนยันเครื่องทำความร้อนผ่าน Bluetooth ได้ สำหรับการตั้งค่าใหม่ ให้ตั้งตัวควบคุมในโหมดจับคู่ สำหรับเครื่องทำความร้อนที่เชื่อมโยงแล้ว ให้ตรวจสอบข้อมูลประจำตัวของมัน",
+      "invalid_mac": "รูปแบบที่อยู่ MAC ไม่ถูกต้อง โปรดใช้รูปแบบ AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "ไม่พบสถานะของเครื่องทำความร้อนที่ถูกต้อง ตรวจสอบว่าเครื่องทำความร้อนสามารถเข้าถึงได้และป้อนข้อมูลรับรองการเชื่อมต่อหากมีการเปลี่ยนค่าเริ่มต้น"
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "เครื่องทำความร้อนนี้ไม่มีการตั้งค่าการรวมเพิ่มเติม"
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "การชดเชยอุณหภูมิ (°C)",
+          "pin": "รหัส PIN",
+          "neo_password": "รหัสผ่านการเชื่อมต่อ Sunster Neo",
+          "preset_away_temp": "อุณหภูมิตั้งไว้เมื่อไม่อยู่ (°C)",
+          "preset_comfort_temp": "อุณหภูมิตั้งค่าความสบาย (°C)",
+          "external_temp_sensor": "เซ็นเซอร์วัดอุณหภูมิภายนอก",
+          "auto_offset_max": "การชดเชยอัตโนมัติสูงสุด (°C)",
+          "force_temp_unit": "หน่วยอุณหภูมิกำลัง",
+          "cronus_heater_model": "เครื่องทำความร้อน Webasto Cronus รุ่น",
+          "connection_policy": "นโยบายการเชื่อมต่อบลูทูธ",
+          "automatic_adapter_recovery": "กู้การเชื่อมต่อบลูทูธโดยอัตโนมัติ",
+          "bluetooth_source": "แหล่งบลูทูธ"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "การปรับค่าอุณหภูมิด้วยตนเอง การเปลี่ยนแปลงจะมีผลภายใน 30 วินาที ช่วง: -20 ถึง +20°C",
+          "pin": "รหัส PIN สำหรับการตรวจสอบเครื่องทำความร้อน ค่าเริ่มต้นมักเป็น 1234 Hcalory MVP2 รหัส PIN โรงงาน 0000 จะถูกป้อนเป็น 0 การเปลี่ยนแปลงต้องโหลดการรวมระบบใหม่",
+          "neo_password": "รหัสผ่านการเชื่อมต่อที่แสดงโดยตัวควบคุม Sunster Neo ค่าเริ่มต้นของแอป Neo คือ 100000000 การเปลี่ยนแปลงต้องรีโหลดการรวมระบบ",
+          "preset_away_temp": "อุณหภูมิสำหรับการตั้งค่าล่วงหน้าแบบไม่อยู่ (ป้องกันน้ำแข็ง) ค่าเริ่มต้น: 8°C",
+          "preset_comfort_temp": "อุณหภูมิสำหรับความสบายกำหนดไว้ล่วงหน้า (การให้ความร้อนปกติ) ค่าเริ่มต้น: 21°C",
+          "external_temp_sensor": "เลือกเซ็นเซอร์วัดอุณหภูมิภายนอกเพื่อปรับเทียบเซ็นเซอร์ภายในของเครื่องทำความร้อนโดยอัตโนมัติ ปล่อยว่างเพื่อปิดการปรับเทียบอัตโนมัติ",
+          "auto_offset_max": "การปรับอัตโนมัติสูงสุดในหน่วย °C จำกัดว่าความร้อนสามารถปรับได้มากเพียงใดตามเซ็นเซอร์ภายนอก ค่าเริ่มต้น: 5°C",
+          "force_temp_unit": "แทนค่าตัวระบุหน่วยอุณหภูมิของเฟิร์มแวร์เครื่องทำความร้อน ใช้เซลเซียสหรือฟาเรนไฮต์ก็ต่อเมื่อเฟิร์มแวร์รายงานหน่วยผิด (ดูปัญหา #64) อัตโนมัติจะรักษาพฤติกรรมปัจจุบัน",
+          "cronus_heater_model": "เลือกโมเดลเครื่องทำความร้อนดีเซลที่ติดตั้งเพื่อเปิดใช้งานการประเมินน้ำมันเชื้อเพลิงท้องถิ่น การไม่ตั้งค่าจะทำให้การประเมินถูกปิดใช้งานเพราะ Cronus ไม่รายงานโมเดลเครื่องทำความร้อนที่เชื่อมต่ออยู่",
+          "connection_policy": "รักษาการเชื่อมต่อ Bluetooth อย่างต่อเนื่องหรือยกเลิกการเชื่อมต่อระหว่างการตรวจสอบสถานะ การยกเลิกการเชื่อมต่ออาจทำให้การอัปเดตแบบเรียลไทม์ล่าช้า การเชื่อมต่อจะคงอยู่ในระหว่างการเผาไหม้ที่ใช้งานอยู่ การเย็นลงจะยังคงถูกตรวจสอบตามช่วงเวลาปกติ",
+          "automatic_adapter_recovery": "กู้คืนอะแดปเตอร์ที่ใช้โดยเครื่องทำความร้อนหลังจากล้มเหลวซ้ำ สำหรับ ESPHome เรื่องนี้อาจทำให้พร็อกซี่ที่ตรงกันรีสตาร์ทและขัดจังหวะอุปกรณ์อื่น ๆ ต้องมีปุ่มรีสตาร์ทที่ใช้งานได้ ปิดเพื่อป้องกันการรีเซ็ตอะแดปเตอร์และการรีสตาร์ทพร็อกซี่",
+          "bluetooth_source": "อัตโนมัติให้ Home Assistant เลือกตัวปรับสัญญาณหรือพร็อกซีสำหรับการเชื่อมต่อแต่ละครั้ง เลือกแหล่งข้อมูลหนึ่งเพื่อให้เครื่องทำความร้อนนี้อยู่บนตัวปรับสัญญาณหรือพร็อกซีดังกล่าว ค่าเริ่มต้นคือ อัตโนมัติ"
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "การประมาณเชื้อเพลิง (ลิตรต่อชั่วโมง)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "ระดับ 1 (ลิตร/ชั่วโมง)",
+              "level_2": "ระดับ 2 (ล./ชม.)",
+              "level_3": "ระดับ 3 (ล./ชม.)",
+              "level_4": "ระดับ 4 (ล./ชม.)",
+              "level_5": "ระดับ 5 (ล./ชม.)",
+              "level_6": "ระดับ 6 (ล./ชม.)",
+              "level_7": "ระดับ 7 (ลิตร/ชั่วโมง)",
+              "level_8": "ระดับ 8 (ลิตร/ชั่วโมง)",
+              "level_9": "ระดับ 9 (ล/ชม.)",
+              "level_10": "ระดับ 10 (ล./ชม.)",
+              "pump_delivery_ul": "การจ่ายปั๊ม (µL ต่อการสูบหนึ่งครั้ง)",
+              "neo_fan_rpm_fuel": "ใช้การประมาณความเร็วพัดลมเมื่อไม่สามารถใช้ความถี่ของปั๊มได้"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_2": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_3": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_4": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_5": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_6": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_7": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_8": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_9": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "level_10": "การประเมินท้องถิ่นที่ระดับกำลังไฟนี้ ค่าเริ่มต้นจะเก็บตารางที่มีอยู่ การเปลี่ยนแปลงนี้ไม่ส่งผลต่อการตั้งค่าเครื่องทำความร้อน ผลรวมที่ผ่านมา หรือมาตรวัดเชื้อเพลิงที่รายงานโดยตัวควบคุม",
+              "pump_delivery_ul": "ตั้งค่าเริ่มต้นเป็นการจ่ายน้ำมันตามค่าชื่อเรียกของคอนโทรลเลอร์ (22 µL สำหรับปั๊มมาตรฐาน) ป้อนค่าการสอบเทียบที่คุณวัดได้ ใช้กับการประเมินอัตราปั๊มและความเร็วพัดลมในอนาคตเท่านั้น; ยอดรวมที่ผ่านมาและการตั้งค่าเครื่องทำความร้อนจะไม่เปลี่ยนแปลง",
+              "neo_fan_rpm_fuel": "เปิดโดยค่าเริ่มต้น เมื่อคอนโทรลเลอร์รายงานว่าไม่มีความถี่ปั๊มแบบสด ให้ประมาณน้ำมันจากความเร็วพัดลมและช่วงปั๊มและพัดลมที่ตั้งค่าไว้ นี่เป็นการประมาณค่า ไม่ใช่การวัดปั๊ม"
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "การตั้งค่าการเชื่อมต่อ",
+            "description": "นโยบายการเชื่อมต่อ Bluetooth แหล่งที่มา และข้อมูลประจำตัวสำหรับเครื่องทำความร้อนนี้",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "นโยบายการเชื่อมต่อบลูทูธ",
+              "automatic_adapter_recovery": "กู้การเชื่อมต่อบลูทูธโดยอัตโนมัติ",
+              "pin": "รหัส PIN",
+              "neo_password": "รหัสผ่านการเชื่อมต่อ Sunster Neo",
+              "bluetooth_source": "แหล่งบลูทูธ"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "รักษาการเชื่อมต่อ Bluetooth อย่างต่อเนื่องหรือยกเลิกการเชื่อมต่อระหว่างการตรวจสอบสถานะ การยกเลิกการเชื่อมต่ออาจทำให้การอัปเดตแบบเรียลไทม์ล่าช้า การเชื่อมต่อจะคงอยู่ในระหว่างการเผาไหม้ที่ใช้งานอยู่ การเย็นลงจะยังคงถูกตรวจสอบตามช่วงเวลาปกติ",
+              "automatic_adapter_recovery": "กู้คืนอะแดปเตอร์ที่ใช้โดยเครื่องทำความร้อนหลังจากล้มเหลวซ้ำ สำหรับ ESPHome เรื่องนี้อาจทำให้พร็อกซี่ที่ตรงกันรีสตาร์ทและขัดจังหวะอุปกรณ์อื่น ๆ ต้องมีปุ่มรีสตาร์ทที่ใช้งานได้ ปิดเพื่อป้องกันการรีเซ็ตอะแดปเตอร์และการรีสตาร์ทพร็อกซี่",
+              "pin": "รหัส PIN สำหรับการตรวจสอบเครื่องทำความร้อน ค่าเริ่มต้นมักเป็น 1234 Hcalory MVP2 รหัส PIN โรงงาน 0000 จะถูกป้อนเป็น 0 การเปลี่ยนแปลงต้องโหลดการรวมระบบใหม่",
+              "neo_password": "รหัสผ่านการเชื่อมต่อที่แสดงโดยตัวควบคุม Sunster Neo ค่าเริ่มต้นของแอป Neo คือ 100000000 การเปลี่ยนแปลงต้องรีโหลดการรวมระบบ",
+              "bluetooth_source": "อัตโนมัติให้ Home Assistant เลือกตัวปรับสัญญาณหรือพร็อกซีสำหรับการเชื่อมต่อแต่ละครั้ง เลือกแหล่งข้อมูลหนึ่งเพื่อให้เครื่องทำความร้อนนี้อยู่บนตัวปรับสัญญาณหรือพร็อกซีดังกล่าว ค่าเริ่มต้นคือ อัตโนมัติ"
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "กรอกปริมาณการจ่ายของปั๊มที่เป็นบวกและจำกัดในหน่วยไมโครลิตรต่อการจังหวะ",
+      "invalid_fuel_rate": "ป้อนการใช้น้ำมันเชื้อเพลิงที่จำกัดและไม่เป็นลบเป็นลิตรต่อชั่วโมงสำหรับแต่ละระดับ"
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "ยังไม่ได้ตั้งค่า (ปิดการประเมินน้ำมันเชื้อเพลิง)",
+        "air_top_evo_40_diesel": "แอร์ ท็อป เอฟโว 40 ดีเซล",
+        "air_top_evo_55_diesel": "แอร์ ท็อป เอฟโว 55 ดีเซล",
+        "thermo_top_evo_4_diesel": "เทอร์โม ท็อป เอฟโว 4 กิโลวัตต์ ดีเซล",
+        "thermo_top_evo_5_diesel": "เทอร์โม ท็อป เอฟโว 5 กิโลวัตต์ ดีเซล"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "อัตโนมัติ (ตามเฟิร์มแวร์)",
+        "celsius": "แรงเซลเซียส",
+        "fahrenheit": "บังคับฟาเรนไฮต์"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "ต่อเนื่อง (ค่าเริ่มต้น)",
+        "release_between_polls": "ปล่อยระหว่างการสำรวจ (ทดลอง)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "อุณหภูมิของเครื่องแลกเปลี่ยนความร้อน"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "ระเบียบปฏิบัติ"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "อุณหภูมิของเคส"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "อุณหภูมิภายใน"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "อุณหภูมิภายใน (ดิบ)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "การชดเชยอุณหภูมิ"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "แรงดันไฟฟ้า"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "ขั้นตอนการวิ่ง",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "สแตนด์บาย",
+          "self_test": "การทดสอบด้วยตนเอง",
+          "ignition": "การจุดระเบิด",
+          "running": "การวิ่ง",
+          "cooldown": "การเย็นตัวลง",
+          "ventilation": "การระบายอากาศ"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "โหมดการวิ่ง",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "ปิด",
+          "level": "ระดับ",
+          "temperature": "อุณหภูมิ",
+          "ventilation": "การระบายอากาศ",
+          "max_heat": "ความร้อนสูงสุด",
+          "max_heat_aa": "ความร้อนสูงสุด",
+          "fault": "ข้อผิดพลาด",
+          "heatgenie_resetting": "กำลังรีเซ็ต",
+          "heatgenie_ignition": "การจุดระเบิด",
+          "heatgenie_temperature_control": "การควบคุมอุณหภูมิ",
+          "heatgenie_manual_control": "การควบคุมด้วยมือ",
+          "heatgenie_cooldown": "การเย็นตัวลง",
+          "heatgenie_standby": "สแตนด์บาย",
+          "heatgenie_error": "ข้อผิดพลาด",
+          "heatgenie_manual_fuel_pump": "ปั๊มน้ำมันเชื้อเพลิงแบบแมนนวล",
+          "heatgenie_ventilation": "การระบายอากาศ",
+          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "ตั้งระดับ"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "ความสูงเหนือระดับน้ำทะเล"
       },
       "error_code": {
-        "name": "Error",
+        "name": "ข้อผิดพลาด",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "ไม่มีความผิด",
+          "unknown": "ไม่ทราบ",
+          "standby": "สแตนด์บาย",
+          "self_test": "การทดสอบด้วยตนเอง",
+          "ignition": "การจุดระเบิด",
+          "running": "การวิ่ง",
+          "cooldown": "การเย็นตัวลง",
+          "ventilation": "การระบายอากาศ",
+          "off": "ปิด",
+          "level": "ระดับ",
+          "temperature": "อุณหภูมิ",
+          "max_heat": "ความร้อนสูงสุด",
+          "max_heat_aa": "ความร้อนสูงสุด",
+          "fault": "ข้อผิดพลาด",
+          "heatgenie_resetting": "กำลังรีเซ็ต",
+          "heatgenie_ignition": "การจุดระเบิด",
+          "heatgenie_temperature_control": "การควบคุมอุณหภูมิ",
+          "heatgenie_manual_control": "การควบคุมด้วยมือ",
+          "heatgenie_cooldown": "การเย็นตัวลง",
+          "heatgenie_standby": "สแตนด์บาย",
+          "heatgenie_error": "ข้อผิดพลาด",
+          "heatgenie_manual_fuel_pump": "ปั๊มน้ำมันเชื้อเพลิงแบบแมนนวล",
+          "heatgenie_ventilation": "การระบายอากาศ",
+          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด",
+          "aa55_startup_failure": "สตาร์ทอัพล้มเหลว",
+          "aa55_lack_of_fuel": "ขาดเชื้อเพลิง",
+          "aa55_supply_voltage_overrun": "แรงดันจ่ายเกิน",
+          "aa55_outlet_sensor_fault": "เซ็นเซอร์ปลั๊กมีความผิดปกติ",
+          "aa55_inlet_sensor_fault": "ข้อผิดพลาดของเซ็นเซอร์ทางเข้า",
+          "aa55_pulse_pump_fault": "ข้อผิดพลาดของปั๊มพัลส์",
+          "aa55_fan_fault": "ข้อบกพร่องของพัดลม",
+          "aa55_ignition_unit_fault": "ข้อผิดพลาดของหน่วยจุดระเบิด",
+          "aa55_overheating": "ความร้อนสูงเกินไป",
+          "aa55_overheat_sensor_fault": "ข้อผิดพลาดของเซ็นเซอร์ความร้อนเกิน",
+          "aa55_co_warning": "คำเตือนเกี่ยวกับคาร์บอนมอนอกไซด์",
+          "aa55_low_battery": "แบตเตอรี่ต่ำ",
+          "abba_no_fault": "ไม่มีความผิด",
+          "abba_voltage_fault": "E2 - ข้อผิดพลาดแรงดันไฟฟ้า",
+          "abba_igniter_fault": "E3 - ข้อผิดพลาดของตัวจุดระเบิด",
+          "abba_fuel_pump_fault": "E4 - ข้อผิดพลาดของปั๊มน้ำมันเชื้อเพลิง",
+          "abba_over_temperature": "E5 - อุณหภูมิเกิน",
+          "abba_fan_fault": "E6 - ข้อผิดพลาดพัดลม",
+          "abba_communication_fault": "E7 - ความผิดพลาดในการสื่อสาร",
+          "abba_flameout": "E8 - เครื่องยนต์ดับ",
+          "abba_sensor_fault": "E9 - ข้อผิดพลาดของเซ็นเซอร์",
+          "abba_startup_failure": "E10 - การเริ่มต้นล้มเหลว",
+          "abba_co_alarm": "ECO - เครื่องเตือนไอเสียคาร์บอนมอนอกไซด์",
+          "aa66_voltage_fault": "ความผิดปกติของแรงดันไฟฟ้า",
+          "aa66_low_battery": "แบตเตอรี่ต่ำ",
+          "aa66_ignition_unit_fault": "ข้อผิดพลาดของหน่วยจุดระเบิด",
+          "aa66_fuel_pump_fault": "ข้อผิดพลาดของปั๊มน้ำมัน",
+          "aa66_overheating": "ความร้อนสูงเกินไป",
+          "aa66_fan_fault": "ข้อบกพร่องของพัดลม",
+          "aa66_intake_air_sensor_fault": "ข้อผิดพลาดของเซ็นเซอร์อากาศเข้าสู่เครื่อง",
+          "aa66_lack_of_fuel_flameout": "ขาดเชื้อเพลิง / เครื่องดับ",
+          "aa66_overheat_sensor_fault": "ข้อผิดพลาดของเซ็นเซอร์ความร้อนเกิน",
+          "aa66_second_startup_failure": "ความล้มเหลวของสตาร์ทอัพครั้งที่สอง",
+          "aa66_co_warning": "คำเตือนเกี่ยวกับคาร์บอนมอนอกไซด์",
+          "warm_drive_no_fault": "ไม่มีความผิด",
+          "warm_drive_supply_voltage_low": "แรงดันไฟฟ้าซัพพลายต่ำ",
+          "warm_drive_supply_voltage_high": "แรงดันจ่ายสูง",
+          "warm_drive_igniter_fault": "ข้อบกพร่องของตัวจุดระเบิด",
+          "warm_drive_fuel_pump_fault": "ข้อผิดพลาดของปั๊มน้ำมัน",
+          "warm_drive_overheating": "ความร้อนสูงเกินไป",
+          "warm_drive_fan_motor_fault": "ข้อผิดพลาดของมอเตอร์พัดลม",
+          "warm_drive_wiring_fault": "ความผิดพลาดของวงจรไฟฟ้า",
+          "warm_drive_flame_out": "ดับเพลิง",
+          "warm_drive_case_temperature_sensor_fault": "เซ็นเซอร์วัดอุณหภูมิกรณีมีข้อผิดพลาด",
+          "warm_drive_ignition_failure": "การจุดระเบิดล้มเหลว",
+          "heatgenie_no_fault": "ไม่มีความผิด",
+          "heatgenie_undervoltage_fault": "E01 - ข้อผิดพลาดแรงดันต่ำ",
+          "heatgenie_overvoltage_fault": "E02 - ข้อผิดพลาดแรงดันไฟฟ้าเกิน",
+          "heatgenie_ignition_plug_fault": "E03 - ข้อบกพร่องของหัวเทียน",
+          "heatgenie_oil_pump_failure": "E04 - ปั๊มน้ำมันขัดข้อง",
+          "heatgenie_machine_overheating_fault": "E05 - ข้อผิดพลาดเครื่องร้อนเกิน",
+          "heatgenie_motor_fault": "E06 - ขัดข้องมอเตอร์",
+          "heatgenie_short_line_fault": "E07 - ความผิดปกติของสายสั้น",
+          "heatgenie_flame_extinction_fault": "E08 - ข้อผิดพลาดการดับเปลวไฟ",
+          "heatgenie_sensor_fault": "E09 - ข้อผิดพลาดของเซ็นเซอร์",
+          "heatgenie_ignition_fault": "E10 - ข้อผิดพลาดในการจุดระเบิด",
+          "heatgenie_temperature_sensor_fault": "E11 - ข้อผิดพลาดของเซ็นเซอร์อุณหภูมิ",
+          "heatgenie_overtemperature_fault": "E12 - ข้อผิดพลาดอุณหภูมิเกิน",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - การป้องกันอุณหภูมิสูงที่ช่องอากาศเข้า",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - การป้องกันอุณหภูมิสูงที่ช่องระบายอากาศ",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - ข้อบกพร่องของเซ็นเซอร์อุณหภูมิทางเข้าของอากาศ",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - เซนเซอร์อุณหภูมิทางออกอากาศผิดพลาด",
+          "sunster_ty_1": "E-01: การเริ่มต้นล้มเหลว",
+          "sunster_ty_2": "E-02: น้ำมันหมด ปิดเครื่อง",
+          "sunster_ty_3": "E-03: ความผิดปกติของแรงดันไฟฟ้า",
+          "sunster_ty_4": "E-04: ความผิดปกติของเซ็นเซอร์ไอเสีย",
+          "sunster_ty_5": "E-05: ความผิดปกติของเซ็นเซอร์ไอดี",
+          "sunster_ty_6": "E-06: ความผิดปกติของปั๊มน้ำมัน",
+          "sunster_ty_7": "E-07: ความผิดปกติของพัดลม",
+          "sunster_ty_8": "E-08: ความผิดปกติของหัวเทียน",
+          "sunster_ty_9": "E-09: การป้องกันความร้อนเกิน",
+          "sunster_ty_10": "E-10: ความผิดปกติของเซ็นเซอร์อุณหภูมิฮีตเตอร์",
+          "sunster_ty_11": "E-11: คาร์บอนมอนอกไซด์เกินขีดจำกัด",
+          "sunster_ty_50": "แบตเตอรี่ต่ำ",
+          "sunster_xmz_1": "E-01: ความผิดปกติของแรงดันไฟฟ้า",
+          "sunster_xmz_2": "แบตเตอรี่ต่ำ",
+          "sunster_xmz_3": "E-03: ความผิดปกติของหัวเทียน",
+          "sunster_xmz_4": "E-04: ความผิดปกติของปั๊มน้ำมัน",
+          "sunster_xmz_5": "E-05: การป้องกันความร้อนเกิน",
+          "sunster_xmz_6": "E-06: ความผิดปกติของพัดลม",
+          "sunster_xmz_7": "E-07, เซ็นเซอร์อากาศเข้าสู่เครื่องผิดปกติ",
+          "sunster_xmz_8": "E-08: น้ำมันหมด ปิดเครื่อง",
+          "sunster_xmz_9": "E-09: เซ็นเซอร์ป้องกันความร้อนเกิน",
+          "sunster_xmz_10": "E-10: การเริ่มต้นครั้งที่สองล้มเหลว",
+          "sunster_xmz_11": "E-11: คาร์บอนมอนอกไซด์เกินขีดจำกัด",
+          "sunster_jw_0": "E-00, เซ็นเซอร์การเผาไหม้วงจรเปิด",
+          "sunster_jw_1": "E-01, โหลดลัดวงจร",
+          "sunster_jw_2": "E-02, แรงดันไฟฟ้าของแหล่งจ่ายสูงเกินไป",
+          "sunster_jw_3": "E-03, แรงดันไฟฟ้าของแหล่งจ่ายต่ำเกินไป",
+          "sunster_jw_4": "E-04, เซนเซอร์การเผาไหม้ลัดวงจร (ค่าความต้านทานต่ำเกินไป)",
+          "sunster_jw_5": "E-05, เซ็นเซอร์ตรวจจับความร้อนเปิดวงจร",
+          "sunster_jw_6": "E-06, เซ็นเซอร์ตรวจจับความร้อนเกินเกิดวงจรลัด",
+          "sunster_jw_8": "E-08, ปั๊มแม่เหล็กไฟฟ้าลัดวงจร",
+          "sunster_jw_13": "E-13, การจุดระเบิดล้มเหลว",
+          "sunster_jw_14": "E-14, การดับเพลิงเชื้อไหม้",
+          "sunster_jw_18": "E-18, วงจรปลั๊กจุดระเบิดเปิด",
+          "sunster_jw_19": "E-19, จุดระเบิดสายไฟลัดวงจร",
+          "sunster_jw_21": "E-21 มอเตอร์หลักลัดวงจร",
+          "sunster_jw_25": "E-25, แรงดันไฟฟ้าขาออกของเซ็นเซอร์ความดันบรรยากาศต่ำเกินไป",
+          "sunster_jw_26": "E-26, แรงดันไฟฟ้าขาออกของเซ็นเซอร์ความดันบรรยากาศสูงเกินไป",
+          "sunster_jw_27": "E-27, ฮีตเตอร์ร้อนเกิน",
+          "sunster_jw_29": "E-29 มอเตอร์หลักไม่หมุน",
+          "sunster_jw_32": "E-32, การควบคุมเครื่องทำความร้อนผิดปกติ สาเหตุที่เป็นไปได้: สวิตช์เสีย, ตัวควบคุมเครื่องทำความร้อนเสีย, หรือปัญหาสายไฟระหว่างสวิตช์กับตัวควบคุมเครื่องทำความร้อน",
+          "sunster_twx_1": "E-01: การเริ่มต้นล้มเหลว",
+          "sunster_twx_2": "E-02: น้ำมันหมด ปิดเครื่อง",
+          "sunster_twx_3": "E-03: ความผิดปกติของแรงดันไฟฟ้า",
+          "sunster_twx_4": "E-04: ความผิดปกติของเซ็นเซอร์ไอเสีย",
+          "sunster_twx_6": "E-06: ความผิดปกติของเซนเซอร์รับ",
+          "sunster_twx_7": "E-07: ความผิดปกติของปั๊มน้ำมัน",
+          "sunster_twx_8": "E-08: ความผิดปกติของพัดลม",
+          "sunster_twx_9": "E-09: ความผิดปกติของหัวเทียน",
+          "sunster_twx_10": "E-10: การป้องกันความร้อนเกิน",
+          "sunster_twx_11": "E-11: ความผิดปกติของเซนเซอร์อุณหภูมิฮีตเตอร์"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "การคาดการณ์การใช้น้ำมันเชื้อเพลิงรายชั่วโมง"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "ปริมาณเชื้อเพลิงที่ใช้โดยประมาณต่อวัน"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "ปริมาณเชื้อเพลิงรวมที่คาดว่าจะใช้"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "ประวัติการใช้เชื้อเพลิงรายวันโดยประมาณ"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "เวลาทำงานประจำวัน"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "เวลาทำงานทั้งหมด"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "ประวัติการทำงานประจำวัน"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "เชื้อเพลิงที่เหลือโดยประมาณ"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "เติมน้ำมันครั้งล่าสุด"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "เชื้อเพลิงโดยประมาณตั้งแต่เติมครั้งล่าสุด"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "คาร์บอนมอนอกไซด์"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "เวอร์ชันฮาร์ดแวร์"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "เวอร์ชันซอฟต์แวร์"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "เวลาที่เหลือในการทำงาน"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "ความต่างของอุณหภูมิเริ่มต้น"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "ความต่างของอุณหภูมิเมื่อปิดเครื่อง"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "ระเบียบปฏิบัติ"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "เผาเหลืออยู่"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "รอบความร้อนตั้งแต่การเผาไหม้"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "ชั่วโมงความร้อนตั้งแต่การเผาไหม้"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "ความแรงสัญญาณ"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "แหล่งการเชื่อมต่อบลูทูธ"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "ข้อผิดพลาดล่าสุด",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - แรงดันไฟฟ้า",
+          "fdik_e03_glow_plug": "E03 - หลอดจุดระเบิด",
+          "fdik_e04_fuel_pump": "E04 - ปั๊มน้ำมันเชื้อเพลิง",
+          "fdik_e05_overheating": "E05 - ความร้อนเกิน",
+          "fdik_e06_fan": "E06 - พัดลม",
+          "fdik_e08_flameout": "E08 - เครื่องยนต์ดับ",
+          "fdik_e09_temperature_sensor": "E09 - ตัวตรวจวัดอุณหภูมิ",
+          "fdik_e10_ignition_failed": "E10 - การจุดระเบิดล้มเหลว"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "โหมด"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "ระยะเวลา"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "อุณหภูมิเป้าหมาย"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "อุณหภูมิช่วย"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "ความดันอากาศ"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "ความเร็วของมอเตอร์"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "ความถี่ของปั๊ม"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "กระฉับกระเฉง"
       },
       "problem": {
-        "name": "Problem"
+        "name": "ปัญหา"
       },
       "connected": {
-        "name": "Connected"
+        "name": "เชื่อมต่อแล้ว"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "สตาร์ท/หยุดอัตโนมัติ"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "เผาไหม้แอคทีฟ"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "อยู่ระหว่างการเผาไหม้"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "สลักล็อก"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "การวิ่งต่อเนื่อง"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "เครื่องทำความร้อน"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "ระดับเครื่องทำความร้อน"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "ระดับ"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "อุณหภูมิเป้าหมาย"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "การชดเชยอุณหภูมิ"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "ความจุถัง"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "ระดับเชื้อเพลิงปัจจุบัน"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "ระยะเวลาการเผาไหม้"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "การเผาไหม้หลังรอบ"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "เบิร์น-ออฟ หลังเวลาทำการ"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "การชดเชยอุณหภูมิ"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "โหมดการวิ่ง",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "คู่มือ",
+          "auto": "เครื่องควบคุมอุณหภูมิ"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "ระดับความร้อน"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "โหมดการวิ่ง",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "ปิด",
+          "level": "ระดับ",
+          "temperature": "อุณหภูมิ",
+          "ventilation": "การระบายอากาศ",
+          "max_heat": "ความร้อนสูงสุด",
+          "max_heat_aa": "ความร้อนสูงสุด"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "ภาษา",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "ภาษาอังกฤษ",
+          "chinese": "จีน",
+          "russian": "รัสเซีย",
+          "silent": "เงียบ",
+          "german": "เยอรมัน",
+          "turkish": "ตุรกี",
+          "korean": "เกาหลี",
+          "off": "ปิด",
+          "french": "ฝรั่งเศส",
+          "polish": "โปแลนด์"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "ประเภทปั๊ม",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "ปั๊ม 16ul",
+          "pump_22ul": "ปั๊ม 22Ul",
+          "pump_28ul": "ปั๊ม 28ul",
+          "pump_32ul": "ปั๊ม 32Ul",
+          "pump_flow_16ml": "อัตราการไหลของปั๊ม 16 มล.",
+          "pump_flow_22ml": "อัตราการไหลของปั๊ม 22 มล.",
+          "pump_flow_28ml": "อัตราการไหลของปั๊ม 28 มล.",
+          "pump_flow_32ml": "อัตราการไหลของปั๊ม 32 มล."
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "ปริมาตรถัง",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
-          "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_none": "ไม่มี",
+          "tank_5l": "5ลิตร",
+          "tank_10l": "10ลิตร",
+          "tank_15l": "15ลิตร",
+          "tank_20l": "20ลิตร",
+          "tank_25l": "25ลิตร",
+          "tank_30l": "30ลิตร",
+          "tank_35l": "35ลิตร",
+          "tank_40l": "40 ลิตร",
+          "tank_45l": "45ลิตร",
+          "tank_50l": "50ลิตร"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "แบ็คไลท์"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "โหมดความสูงสูง",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "ความสูงเหนือระดับน้ำทะเลถูกปิดใช้งาน",
+          "high_altitude_mode_1": "โหมดความสูงสูง 1",
+          "high_altitude_mode_2": "โหมดความสูงระดับ 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "โหมด",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "การให้ความร้อน",
+          "cronus_ventilation": "การระบายอากาศ",
+          "cronus_boost": "เพิ่มพลัง",
+          "cronus_eco": "อีโค่"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "พลัง"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "สตาร์ท/หยุดอัตโนมัติ"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "การชดเชยอุณหภูมิอัตโนมัติ"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "โหมดฟาเรนไฮต์"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "โหมดเท้า"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "โหมดความสูงสูง"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "การเผาทำลายอัตโนมัติ"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "ความร้อนสูงสุด"
       },
       "timer": {
-        "name": "Timer"
+        "name": "ตัวจับเวลา"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "ซิงค์เวลา"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "รีเซ็ตปริมาณน้ำมันคงเหลือโดยประมาณ"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "ปิดเครื่องตอนนี้"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "วิ่งเผาผลาญ"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "เลือกโหมดอุณหภูมิ"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "หยุดการปั๊มน้ำมันเชื้อเพลิง"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "ลดระดับ"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "เลือกโหมดระดับ"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "ปั๊มเชื้อเพลิงหลัก"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "เลเวลขึ้น"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "ส่งคำสั่ง",
+      "description": "ส่งคำสั่ง BLE แบบดิบเฉพาะโปรโตคอลสำหรับการดีบัก ใช้เฉพาะกับเอกสารอ้างอิงโปรโตคอลของครอบครัวคอนโทรลเลอร์ที่ใช้งานอยู่",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "รหัสอุปกรณ์",
+          "description": "ที่อยู่ MAC ของเครื่องทำความร้อนเต็มรูปแบบ หรือส่วนท้ายของ MAC ที่ไม่ซ้ำกัน จำเป็นเมื่อมีการตั้งค่าเครื่องทำความร้อนที่ตรงกันมากกว่าหนึ่งเครื่อง"
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "คำสั่ง",
+          "description": "หมายเลขคำสั่ง (0-255) ความหมายแตกต่างกันไปตามโปรโตคอล; ดูเอกสารอ้างอิงโปรโตคอลก่อนใช้การวินิจฉัยนี้"
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "ข้อโต้แย้ง",
+          "description": "ค่าของอาร์กิวเมนต์ (-128 ถึง 127) ค่าลบถูกเข้ารหัสเป็นเลขทวินามยกกำลังสอง"
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "ตั้งตัวจับเวลา",
+      "description": "ตั้งเวลาเริ่มต้นและระยะเวลาการทำงานบนเครื่องทำความร้อนเข้ารหัส AA55 หรือ AA66",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "รหัสอุปกรณ์",
+          "description": "ที่อยู่ MAC ของเครื่องทำความร้อนเต็มรูปแบบ หรือส่วนท้ายของ MAC ที่ไม่ซ้ำกัน จำเป็นเมื่อมีการตั้งค่าเครื่องทำความร้อนที่ตรงกันมากกว่าหนึ่งเครื่อง"
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "เวลาเริ่มต้น",
+          "description": "เวลาเริ่มต้นของตัวจับเวลาในรูปแบบ 24 ชั่วโมง HH:MM"
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "ระยะเวลา",
+          "description": "ระยะเวลาไทเมอร์เป็นนาที"
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "กู้คืนอะแดปเตอร์บลูทูธ",
+      "description": "รีเซ็ตอะแดปเตอร์บลูทูธท้องถิ่นที่มีชื่อหนึ่งในระดับเคอร์เนล (HCIDEVDOWN/HCIDEVUP + rfkill unblock + รีเซ็ต USB) เพื่อแก้ไขปัญหาการหยุดทำงานของเครื่องสแกน BlueZ ใช้สิ่งนี้เมื่อเครื่องทำความร้อนไม่สามารถเข้าถึงได้ แต่ตัวอะแดปเตอร์ยังปรากฏว่าโหลดอยู่ใน Home Assistant",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "อะแดปเตอร์",
+          "description": "อะแดปเตอร์ HCI เพื่อกู้คืน เช่น hci0"
         }
       }
     }

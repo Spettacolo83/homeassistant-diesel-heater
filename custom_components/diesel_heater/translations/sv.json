@@ -1,193 +1,193 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Ingen matchande värmare hittades för enheten: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Misslyckades med att skicka kommando till värmare {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Ange device_id när mer än en värmare är konfigurerad ({count} värmare hittades)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "Enhets-ID {device_id} matchar mer än en värmare. Använd hela MAC-adressen."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Ingen lokal Bluetooth-adapter med namnet {adapter} hittades"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Ingen matchande timer-kompatibel värmare hittades för enhet: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Ogiltig starttid för timer {time}. Använd 24-timmarsformat HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Misslyckades med att ställa in timern på värmaren {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "MaXpeedingRods Bluetooth-värmare",
+        "description": "För en obunden kontrollenhet i Bluetooth-parningsläge, lämna fälten tomma. Om den redan är bunden, ange denna värmares befintliga uppgifter eller sätt först kontrollenheten i parningsläge.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "Enhets-ID",
+          "local_key": "Lokal nyckel",
+          "sec_key": "Sekundärnyckel (om utfärdad)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Vill du ställa in {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Temperaturförskjutning (°C)",
+          "pin": "PIN-kod",
+          "neo_password": "Sunster Neo Anslutningslösenord"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Kalibreringsförskjutning för inomhustemperatursensor. Använd negativt värde om mätningarna är för höga, positivt om de är för låga. Intervall: -20 till +20°C.",
+          "pin": "PIN för värmareautentisering. Standard är vanligtvis 1234. Hcalory MVP2 fabriks-PIN 0000 anges som 0. Om du har ändrat PIN i värmarappen, ange din egna PIN här.",
+          "neo_password": "Anslutningslösenord visat av en Sunster Neo-kontroller. Neo-appens standardvärde är 100000000. Denna inställning ignoreras av andra värmareprotokoll."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Enhet",
+          "temperature_offset": "Temperaturförskjutning (°C)",
+          "pin": "PIN-kod",
+          "neo_password": "Sunster Neo Anslutningslösenord"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Välj din dieselvärmare från listan.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Kalibreringsförskjutning för inomhustemperatursensor. Använd negativt värde om mätningarna är för höga, positivt om de är för låga. Intervall: -20 till +20°C.",
+          "pin": "PIN för värmareautentisering. Standard är vanligtvis 1234. Hcalory MVP2 fabriks-PIN 0000 anges som 0. Om du har ändrat PIN i värmarappen, ange din egna PIN här.",
+          "neo_password": "Anslutningslösenord visat av en Sunster Neo-kontroller. Neo-appens standardvärde är 100000000. Denna inställning ignoreras av andra värmareprotokoll."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Belief / JP Heater Bluetooth-kontroller",
+          "address": "Bluetooth MAC-adress",
+          "temperature_offset": "Temperaturförskjutning (°C)",
+          "pin": "PIN-kod",
+          "neo_password": "Sunster Neo Anslutningslösenord"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Ange Bluetooth MAC-adressen för din värmare (t.ex. A4:C1:37:24:B8:64). Du kan hitta detta i Bluetooth-loggarna eller med en BLE-skannerapp.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Välj detta för en Belief- eller JP-värmarekontroller som använder Belief parkeringsvärmarappen. Ingen PIN-kod krävs.",
+          "temperature_offset": "Kalibreringsförskjutning för inomhustemperatursensor. Använd negativt värde om mätningarna är för höga, positivt om de är för låga. Intervall: -20 till +20°C.",
+          "pin": "PIN för värmareautentisering. Standard är vanligtvis 1234. Hcalory MVP2 fabriks-PIN 0000 anges som 0. Om du har ändrat PIN i värmarappen, ange din egna PIN här.",
+          "neo_password": "Anslutningslösenord visat av en Sunster Neo-kontroller. Neo-appens standardvärde är 100000000. Denna inställning ignoreras av andra värmareprotokoll."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Enheten är redan konfigurerad",
+      "not_supported": "Denna Bluetooth-enhet är inte en stödd dieselvärmare."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Värmarens Bluetooth-annons är otillgänglig.",
+      "mxr_credentials": "Ange ett giltigt enhets-ID och lokal nyckel för denna värmare.",
+      "mxr_connect": "Kunde inte verifiera värmaren via Bluetooth. För en ny installation, sätt kontrollenheten i parningsläge. För en bunden värmare, kontrollera dess autentiseringsuppgifter.",
+      "invalid_mac": "Ogiltigt MAC-adressformat. Använd formatet AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Ingen giltig status för värmaren mottogs. Kontrollera att värmaren är nåbar och ange dess anslutningsuppgifter om standardinställningen ändrades."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Den här värmaren har inga ytterligare integrationsinställningar."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Temperaturförskjutning (°C)",
+          "pin": "PIN-kod",
+          "neo_password": "Sunster Neo Anslutningslösenord",
+          "preset_away_temp": "Bortapreset temperatur (°C)",
+          "preset_comfort_temp": "Komfortförinställd temperatur (°C)",
+          "external_temp_sensor": "Extern temperatursensor",
+          "auto_offset_max": "Max automatisk offset (°C)",
+          "force_temp_unit": "Krafttemperaturenhet",
+          "cronus_heater_model": "Webasto Cronus värmare modell",
+          "connection_policy": "Bluetooth-anslutningspolicy",
+          "automatic_adapter_recovery": "Återställ Bluetooth-anslutning automatiskt",
+          "bluetooth_source": "Bluetoothkälla"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Manuell temperaturkalibreringsförskjutning. Ändringar träder i kraft inom 30 sekunder. Område: -20 till +20°C.",
+          "pin": "PIN för värmare-autentisering. Standard är vanligtvis 1234. Hcalory MVP2 fabriks-PIN 0000 anges som 0. Ändringar kräver att integrationen laddas om.",
+          "neo_password": "Anslutningslösenord visat av en Sunster Neo-kontroller. Neo-appens standardvärde är 100000000. Ändringar kräver att integrationen laddas om.",
+          "preset_away_temp": "Temperatur för Bortapreset (frostskydd). Standard: 8°C.",
+          "preset_comfort_temp": "Temperatur för komfortinställning (normal uppvärmning). Standard: 21°C.",
+          "external_temp_sensor": "Välj en extern temperatursensor för att automatiskt kalibrera värmarens interna sensor. Lämna tomt för att avaktivera automatisk kalibrering.",
+          "auto_offset_max": "Maximalt automatiskt offset i °C. Begränsar hur mycket temperaturen kan justeras baserat på extern sensor. Standard: 5°C.",
+          "force_temp_unit": "Skriv över värmarens firmware-temperaturenhetsflagga. Använd Celsius eller Fahrenheit endast om firmware rapporterar enheten fel (se problem #64). Auto bevarar det aktuella beteendet.",
+          "cronus_heater_model": "Välj den installerade Dieselpärmaren modellen för att aktivera dess lokala bränsleberäkning. Ej konfigurerad lämnar beräkningen inaktiverad eftersom Cronus inte rapporterar den anslutna värmarens modell.",
+          "connection_policy": "Behåll en ihärdig Bluetooth-anslutning eller koppla från mellan statuskontroller. Att släppa anslutningen kan fördröja liveuppdateringar. Anslutningen bibehålls under aktiv bortbränning. Nedkylning fortsätter att kontrolleras vid normal intervall.",
+          "automatic_adapter_recovery": "Återställ adaptern som används av värmaren efter upprepade fel. För ESPHome kan detta starta om den matchande proxyn och avbryta dess andra enheter. Kräver en tillgänglig startknapp. Stäng av för att förhindra återställning av adaptern och omstarter av proxyn.",
+          "bluetooth_source": "Auto låter Home Assistant välja adaptern eller proxyn för varje anslutning. Välj en källa för att hålla denna värmare på den adaptern eller proxyn. Standardinställningen är Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Bränsleuppskattningar (liter per timme)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Nivå 1 (L/h)",
+              "level_2": "Nivå 2 (L/t)",
+              "level_3": "Nivå 3 (L/h)",
+              "level_4": "Nivå 4 (L/h)",
+              "level_5": "Nivå 5 (L/h)",
+              "level_6": "Nivå 6 (L/t)",
+              "level_7": "Nivå 7 (L/t)",
+              "level_8": "Nivå 8 (L/h)",
+              "level_9": "Nivå 9 (L/h)",
+              "level_10": "Nivå 10 (L/h)",
+              "pump_delivery_ul": "Pumpleverans (µL per slag)",
+              "neo_fan_rpm_fuel": "Använd fläkthastighetsuppskattning när pumpfrekvens inte är tillgänglig"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_2": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_3": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_4": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_5": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_6": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_7": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_8": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_9": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "level_10": "Lokal uppskattning på denna effektnivå. Standardinställningarna behåller den befintliga tabellen. Att ändra detta påverkar inte värmarinställningarna, tidigare summor eller bränslemätare rapporterade av styrenheten.",
+              "pump_delivery_ul": "Standardinställning är kontrollerens nominella pumpleverans (22 µL för standardpumpen). Ange din uppmätta kalibrering. Gäller endast framtida uppskattningar av pumpfrekvens och fläkthastighet för bränsle; tidigare totaltal och värmarinställningar förändras inte.",
+              "neo_fan_rpm_fuel": "På som standard. När styrsystemet rapporterar ingen aktuell pumpfrekvens, uppskatta bränsle utifrån fläkthastighet och de konfigurerade pump- och fläktintervallen. Detta är en uppskattning, inte en pumpmätning."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Anslutningsinställningar",
+            "description": "Bluetooth-anslutningspolicy, källa och autentiseringsuppgifter för denna värmare.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Bluetooth-anslutningspolicy",
+              "automatic_adapter_recovery": "Återställ Bluetooth-anslutning automatiskt",
+              "pin": "PIN-kod",
+              "neo_password": "Sunster Neo Anslutningslösenord",
+              "bluetooth_source": "Bluetoothkälla"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Behåll en ihärdig Bluetooth-anslutning eller koppla från mellan statuskontroller. Att släppa anslutningen kan fördröja liveuppdateringar. Anslutningen bibehålls under aktiv bortbränning. Nedkylning fortsätter att kontrolleras vid normal intervall.",
+              "automatic_adapter_recovery": "Återställ adaptern som används av värmaren efter upprepade fel. För ESPHome kan detta starta om den matchande proxyn och avbryta dess andra enheter. Kräver en tillgänglig startknapp. Stäng av för att förhindra återställning av adaptern och omstarter av proxyn.",
+              "pin": "PIN för värmare-autentisering. Standard är vanligtvis 1234. Hcalory MVP2 fabriks-PIN 0000 anges som 0. Ändringar kräver att integrationen laddas om.",
+              "neo_password": "Anslutningslösenord visat av en Sunster Neo-kontroller. Neo-appens standardvärde är 100000000. Ändringar kräver att integrationen laddas om.",
+              "bluetooth_source": "Auto låter Home Assistant välja adaptern eller proxyn för varje anslutning. Välj en källa för att hålla denna värmare på den adaptern eller proxyn. Standardinställningen är Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Ange en positiv, begränsad pumpvolym i µL per slag.",
+      "invalid_fuel_rate": "Ange en ändlig, icke-negativ bränsleförbrukning i liter per timme för varje nivå."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Inte konfigurerad (bränsleuppskattning avstängd)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
         "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
@@ -196,442 +196,442 @@
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Auto (följ firmware)",
+        "celsius": "Tvinga Celsius",
+        "fahrenheit": "Tvinga Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Ihållande (standard)",
+        "release_between_polls": "Released mellan omröstningar (experimentell)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Värmeväxlarens temperatur"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Protokoll"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Kåptemperatur"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Innetemperatur"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Inomhustemperatur (rå)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Temperaturförskjutning"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Matningsspänning"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Springande steg",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
+          "standby": "Vänteläge",
+          "self_test": "Självtest",
+          "ignition": "Tändning",
+          "running": "Springa",
+          "cooldown": "Nedkylning",
           "ventilation": "Ventilation"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Körläge",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
+          "off": "Av",
+          "level": "Nivå",
+          "temperature": "Temperatur",
           "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "max_heat": "Maximal värme",
+          "max_heat_aa": "Maximal värme",
+          "fault": "Fel",
+          "heatgenie_resetting": "Återställning",
+          "heatgenie_ignition": "Tändning",
+          "heatgenie_temperature_control": "Temperaturkontroll",
+          "heatgenie_manual_control": "Manuell kontroll",
+          "heatgenie_cooldown": "Nedkylning",
+          "heatgenie_standby": "Vänteläge",
+          "heatgenie_error": "Fel",
+          "heatgenie_manual_fuel_pump": "Manuell bränslepump",
           "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "heatgenie_start_stop_mode": "Start/Stopp-läge"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Ställ nivå"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Höjd"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Fel",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
+          "no_fault": "Ingen skuld",
+          "unknown": "Okänd",
+          "standby": "Vänteläge",
+          "self_test": "Självtest",
+          "ignition": "Tändning",
+          "running": "Springa",
+          "cooldown": "Nedkylning",
           "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "off": "Av",
+          "level": "Nivå",
+          "temperature": "Temperatur",
+          "max_heat": "Maximal värme",
+          "max_heat_aa": "Maximal värme",
+          "fault": "Fel",
+          "heatgenie_resetting": "Återställning",
+          "heatgenie_ignition": "Tändning",
+          "heatgenie_temperature_control": "Temperaturkontroll",
+          "heatgenie_manual_control": "Manuell kontroll",
+          "heatgenie_cooldown": "Nedkylning",
+          "heatgenie_standby": "Vänteläge",
+          "heatgenie_error": "Fel",
+          "heatgenie_manual_fuel_pump": "Manuell bränslepump",
           "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "heatgenie_start_stop_mode": "Start/Stopp-läge",
+          "aa55_startup_failure": "Startup-fel",
+          "aa55_lack_of_fuel": "Brist på bränsle",
+          "aa55_supply_voltage_overrun": "Överspänning på matningsspänningen",
+          "aa55_outlet_sensor_fault": "Utgångssensorfel",
+          "aa55_inlet_sensor_fault": "Inloppssensorfel",
+          "aa55_pulse_pump_fault": "Pulspumpsfel",
+          "aa55_fan_fault": "Fläktfel",
+          "aa55_ignition_unit_fault": "Tändningsenhetsfel",
+          "aa55_overheating": "Överhettning",
+          "aa55_overheat_sensor_fault": "Fel på överhettningssensor",
+          "aa55_co_warning": "Kolmonoxidvarning",
+          "aa55_low_battery": "Batteri lågt",
+          "abba_no_fault": "Ingen skuld",
+          "abba_voltage_fault": "E2 - Spänningsfel",
+          "abba_igniter_fault": "E3 - Tändfel",
+          "abba_fuel_pump_fault": "E4 - Bränslepumpfel",
+          "abba_over_temperature": "E5 - Övertemperatur",
+          "abba_fan_fault": "E6 - Fläktfel",
+          "abba_communication_fault": "E7 - Kommunikationsfel",
+          "abba_flameout": "E8 - Motorstopp",
+          "abba_sensor_fault": "E9 - Sensorfel",
+          "abba_startup_failure": "E10 - Startfel",
+          "abba_co_alarm": "ECO - Kolmonoxidlarm",
+          "aa66_voltage_fault": "Spänningsfel",
+          "aa66_low_battery": "Batteri lågt",
+          "aa66_ignition_unit_fault": "Tändningsenhetsfel",
+          "aa66_fuel_pump_fault": "Bränslepumpsfel",
+          "aa66_overheating": "Överhettning",
+          "aa66_fan_fault": "Fläktfel",
+          "aa66_intake_air_sensor_fault": "Fel på insugningsluftgivare",
+          "aa66_lack_of_fuel_flameout": "Brist på bränsle / motorstopp",
+          "aa66_overheat_sensor_fault": "Fel på överhettningssensor",
+          "aa66_second_startup_failure": "Andra uppstartsfel",
+          "aa66_co_warning": "Kolmonoxidvarning",
+          "warm_drive_no_fault": "Ingen skuld",
+          "warm_drive_supply_voltage_low": "Matningsspänning låg",
+          "warm_drive_supply_voltage_high": "Matningsspänning hög",
+          "warm_drive_igniter_fault": "Tändarfel",
+          "warm_drive_fuel_pump_fault": "Bränslepumpsfel",
+          "warm_drive_overheating": "Överhettning",
+          "warm_drive_fan_motor_fault": "Fläktmotorfel",
+          "warm_drive_wiring_fault": "Kabelfel",
+          "warm_drive_flame_out": "Flamsläckning",
+          "warm_drive_case_temperature_sensor_fault": "Felkod på höljetemperatursensor",
+          "warm_drive_ignition_failure": "Tändningsfel",
+          "heatgenie_no_fault": "Ingen skuld",
+          "heatgenie_undervoltage_fault": "E01 - Underspänningsfel",
+          "heatgenie_overvoltage_fault": "E02 - Överspänningsfel",
+          "heatgenie_ignition_plug_fault": "E03 - Tändstiftsfel",
+          "heatgenie_oil_pump_failure": "E04 - Olje pump fel",
+          "heatgenie_machine_overheating_fault": "E05 - Maskin överhettningsfel",
+          "heatgenie_motor_fault": "E06 - Motordefekt",
+          "heatgenie_short_line_fault": "E07 - Kort ledningsfel",
+          "heatgenie_flame_extinction_fault": "E08 - Lågsläckningsfel",
+          "heatgenie_sensor_fault": "E09 - Sensorfel",
+          "heatgenie_ignition_fault": "E10 - Tändfel",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperatursensorfel",
+          "heatgenie_overtemperature_fault": "E12 - Övertemperaturfel",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Luftintags högtemperaturskydd",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Luftutlopp högtemperaturskydd",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Fel på luftintagstemperatursensor",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Fel på luftutloppsgivare",
+          "sunster_ty_1": "E-01: Start misslyckades",
+          "sunster_ty_2": "E-02: Slut på bränsle, avstängning",
+          "sunster_ty_3": "E-03: Spänningsavvikelse",
+          "sunster_ty_4": "E-04: Avgasgivaranomali",
+          "sunster_ty_5": "E-05: Avvikelse i insugningssensor",
+          "sunster_ty_6": "E-06: Oljepumpsavvikelse",
+          "sunster_ty_7": "E-07: Fläktavvikelse",
+          "sunster_ty_8": "E-08: Tändstiftsavvikelse",
+          "sunster_ty_9": "E-09: Överhettningsskydd",
+          "sunster_ty_10": "E-10: Avvikelse i temperaturen på värmesensorn",
+          "sunster_ty_11": "E-11: CO Över gränsen",
+          "sunster_ty_50": "Batteri lågt",
+          "sunster_xmz_1": "E-01: Spänningsavvikelse",
+          "sunster_xmz_2": "Batteri lågt",
+          "sunster_xmz_3": "E-03: Tändstiftsavvikelse",
+          "sunster_xmz_4": "E-04: Oljepumpsavvikelse",
+          "sunster_xmz_5": "E-05: Överhettningsskydd",
+          "sunster_xmz_6": "E-06: Fläktavvikelse",
+          "sunster_xmz_7": "E-07, Inloppsluftsensor onormal",
+          "sunster_xmz_8": "E-08: Slut på bränsle, avstängning",
+          "sunster_xmz_9": "E-09: Överhettningsskyddssensor",
+          "sunster_xmz_10": "E-10: Andra uppstarten misslyckades",
+          "sunster_xmz_11": "E-11: CO Över gränsen",
+          "sunster_jw_0": "E-00, Förbränningssensor öppen krets",
+          "sunster_jw_1": "E-01, Ladda kortslutning",
+          "sunster_jw_2": "E-02, Matningsspänning för hög",
+          "sunster_jw_3": "E-03, Matningsspänningen är för låg",
+          "sunster_jw_4": "E-04, Förbränningssensor kortslutning (motstånd för lågt)",
+          "sunster_jw_5": "E-05, Överhettningssensor öppen krets",
+          "sunster_jw_6": "E-06, Överhettningssensor kortslutning",
+          "sunster_jw_8": "E-08, elektromagnetisk pump kortslutning",
+          "sunster_jw_13": "E-13, tändfel",
+          "sunster_jw_14": "E-14, Förbränningsavbrott",
+          "sunster_jw_18": "E-18, tändstiftskrets öppen",
+          "sunster_jw_19": "E-19, Tändstiftskortslutning",
+          "sunster_jw_21": "E-21, Huvudmotor kortslutning",
+          "sunster_jw_25": "E-25, Utgångsspänning för atmosfärstryckssensor för låg",
+          "sunster_jw_26": "E-26, Utdataspänning från atmosfärstryckssensor för hög",
+          "sunster_jw_27": "E-27, Värmaren överhettas",
+          "sunster_jw_29": "E-29, Huvudmotorn roterar inte",
+          "sunster_jw_32": "E-32, fel på värmekontroll. Möjliga orsaker: skadad strömbrytare, skadad värmekontroll eller problem med ledningsnätet mellan strömbrytare och värmekontroll",
+          "sunster_twx_1": "E-01: Start misslyckades",
+          "sunster_twx_2": "E-02: Slut på bränsle, avstängning",
+          "sunster_twx_3": "E-03: Spänningsavvikelse",
+          "sunster_twx_4": "E-04: Avgasgivaranomali",
+          "sunster_twx_6": "E-06: Avvikelse i insugningssensor",
+          "sunster_twx_7": "E-07: Oljepumpsavvikelse",
+          "sunster_twx_8": "E-08: Fläktavvikelse",
+          "sunster_twx_9": "E-09: Tändstiftsavvikelse",
+          "sunster_twx_10": "E-10: Överhettningsskydd",
+          "sunster_twx_11": "E-11: Avvikelse i värmarens temperatursensor"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Beräknad timförbrukning av bränsle"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Beräknad daglig bränsleförbrukning"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Beräknad total bränsleförbrukning"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Beräknad daglig bränslehistorik"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Daglig körtid"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Total körtid"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Daglig körhistorik"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Beräknad återstående bränsle"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Senast tankad"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Beräknad bränsle sedan påfyllning"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Kolmonoxid"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Hårdvaruversion"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Programvaruversion"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Återstående körtid"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Starta Temp Skillnad"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Avstängning Temperaturdifferens"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Protokoll"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Bränna av resterande"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Värmecykler sedan avbränning"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Värmetimmar sedan förbränning"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Signalstyrka"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Bluetooth-anslutningskälla"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Sen fel",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Spänning",
+          "fdik_e03_glow_plug": "E03 - Glödstift",
+          "fdik_e04_fuel_pump": "E04 - Bränslepump",
+          "fdik_e05_overheating": "E05 - Överhettning",
+          "fdik_e06_fan": "E06 - Fläkt",
+          "fdik_e08_flameout": "E08 - Motorstopp",
+          "fdik_e09_temperature_sensor": "E09 - Temperaturgivare",
+          "fdik_e10_ignition_failed": "E10 - Tändning misslyckades"
         }
       },
       "cronus_mode": {
         "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Varaktighet"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Måltemperatur"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Bihjälptemperatur"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Lufttryck"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Motors hastighet"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Pumpfrekvens"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Aktiv"
       },
       "problem": {
         "name": "Problem"
       },
       "connected": {
-        "name": "Connected"
+        "name": "Ansluten"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Automatisk start/stop"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Bränna av Aktiv"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Avbränning väntar"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Sammanlås"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Kontinuerlig körning"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Värmare"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Värmarinställning"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Nivå"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Måltemperatur"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Temperaturförskjutning"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Tankkapacitet"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Aktuell bränslenivå"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Brinntid"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Förbränning efter cykler"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Bränna av Efter Kontorstid"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Temperaturförskjutning"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Körläge",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "Manuell",
+          "auto": "Termostat"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Värmenivå"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Körläge",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
+          "off": "Av",
+          "level": "Nivå",
+          "temperature": "Temperatur",
           "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "max_heat": "Maximal värme",
+          "max_heat_aa": "Maximal värme"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Språk",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "Engelska",
+          "chinese": "Kinesiska",
+          "russian": "Ryska",
+          "silent": "Tyst",
+          "german": "Tyska",
+          "turkish": "Turkiska",
+          "korean": "Koreansk",
+          "off": "Av",
+          "french": "Franska",
+          "polish": "Polska"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Pump Typ",
         "state": {
           "pump_16ul": "Pump 16Ul",
           "pump_22ul": "Pump 22Ul",
           "pump_28ul": "Pump 28Ul",
           "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_flow_16ml": "Pumpflöde 16 ml",
+          "pump_flow_22ml": "Pumpflöde 22Ml",
+          "pump_flow_28ml": "Pumpflöde 28 ml",
+          "pump_flow_32ml": "Pumpflöde 32 ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Tankvolym",
         "state": {
-          "tank_none": "NONE",
+          "tank_none": "INGEN",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -645,50 +645,50 @@
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Bakgrundsbelysning"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Hög höjd-läge",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Hög höjd inaktiverad",
+          "high_altitude_mode_1": "Hög höjd-läge 1",
+          "high_altitude_mode_2": "Hög höjd-läge 2"
         }
       },
       "cronus_mode": {
         "name": "Mode",
         "state": {
-          "cronus_heating": "Heating",
+          "cronus_heating": "Uppvärmning",
           "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_boost": "Öka",
+          "cronus_eco": "Eko"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Kraft"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Automatisk start/stop"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Automatisk temperaturavvikelse"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Fahrenheit-läge"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Fötter-läge"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Hög höjd-läge"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Automatisk bränning"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Maximal värme"
       },
       "timer": {
         "name": "Timer"
@@ -696,81 +696,81 @@
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Synkronisera tid"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Återställ beräknad återstående bränsle"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Stäng av nu"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Kör avbränning"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Välj temperaturläge"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Stoppa bränsleprimering"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Nedgradera"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Välj nivåläge"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Primär bränslepump"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Nivå upp"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Skicka kommando",
+      "description": "Skicka ett protokolls-specifikt rått BLE-kommando för felsökning. Använd endast med den aktiva kontrollerfamiljens protokollreferens.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "Enhets-ID",
+          "description": "Fullständig MAC-adress för värmaren, eller en unik MAC-suffix. Krävs när mer än en matchande värmare är konfigurerad."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Kommando",
+          "description": "Kommandonummer (0-255). Betydelsen varierar beroende på protokoll; se protokollreferensen innan du använder denna diagnostiska åtgärd."
         },
         "argument": {
           "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "description": "Argumentvärde (-128 till 127). Negativa värden kodas som tvåkomplements."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Ställ in timer",
+      "description": "Ställ in starttid och varaktighet på en AA55- eller AA66-krypterad värmare.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "Enhets-ID",
+          "description": "Fullständig MAC-adress för värmaren, eller en unik MAC-suffix. Krävs när mer än en matchande värmare är konfigurerad."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Starttid",
+          "description": "Timer starttid i 24-timmars HH:MM-format."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Varaktighet",
+          "description": "Timerens varaktighet i minuter."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Återställ Bluetooth-adapter",
+      "description": "Återställ en namngiven lokal Bluetooth-adapter på kernel-nivå (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB-återställning) för att kringgå ett BlueZ-skannerstopp. Använd detta när värmaren är otillgänglig men adaptern fortfarande verkar vara laddad i Home Assistant.",
       "fields": {
         "adapter": {
           "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "description": "HCI-adapter för att återställa, till exempel hci0."
         }
       }
     }

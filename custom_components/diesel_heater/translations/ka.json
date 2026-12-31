@@ -1,776 +1,776 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "მოწყობილობასთვის ვერ მოიძებნა შესაბამისი გამაცხელებელი: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "ვერ მოხდა ბრძანების გაგზავნა გამათბობელზე {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "გადმოაჭერეთ device_id როდესაც რამდენიმე გამათბობელია კონფიგურირებული ({count} გამათბობელი ნაპოვნია)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "მოწყობილობის ID {device_id} ემთხვევა ერთზე მეტ нагревателю. გამოიყენეთ სრული MAC მისამართი."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "ადგილობრივი Bluetooth ადაპტერი {adapter} სახელით არ მოიძებნა"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "სამოწყალო სითბოს გამათბობელი ვერ მოიძებნა მოწყობილობისთვის: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "არასწორი ტაიმერის დაწყების დრო {time}. გამოიყენეთ 24-საათიანი ფორმატი HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "გაფუჭდა გამთენიისდროის დაყენება გათბობის აპარატზე {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "MaXpeedingRods ბლუთუზ გამათბობელი",
+        "description": "თუ კონტოლერი ბლუთუზის წყვილში შესვლის რეჟიმშია და არ არის დაკავშირებული, დატოვეთ ველები ცარიელი. თუ უკვე დაკავშირებულია, შეიყვანეთ ამ გათბობის აღჭურვილობის არსებული სერთიფიკატები ან პირველად ჩააყენეთ კონტოლერი წყვილში შესვლის რეჟიმში.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "მოწყობილობის ID",
+          "local_key": "ადგილობრივი გასაღები",
+          "sec_key": "მეორეული გასაღები (თუ გაიცვა)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "გინდა შექმნა {name}?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "ტემპერატურის სხვაობა (°C)",
+          "pin": "პინ კოდი",
+          "neo_password": "Sunster Neo დაკავშირების პაროლი"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "კალიბრაციის გადახრა საშინაო ტემპერატურის სენსორისთვის. გამოიყენეთ უარყოფითი মানი, თუ წამოწეული ვალები ზედმეტად მაღალია, დადებითი თუ დაბალია. დიაპაზონი: -20 დან +20°C.",
+          "pin": "PIN გამათბობლის ავთენტიფიკაციისთვის. სტანდარტულად ჩვეულებრივია 1234. Hcalory MVP2 ქარხნული PIN 0000 იქმნება როგორც 0. თუ შეცვალეთ PIN გამათბობლის აპში, შეიყვანეთ თქვენი საკუთარი PIN აქ.",
+          "neo_password": "კავშირის პაროლი, რომელიც ნაჩვენებია Sunster Neo კონტროლერით. Neo აპლიკაციის გაფართოებული ნაგულისხმები მნიშვნელობაა 100000000. ეს პარამეტრი უგულებელყოფილია სხვა ნამცხვრის პროტოკოლების მიერ."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "მოწყობილობა",
+          "temperature_offset": "ტემპერატურის სხვაობა (°C)",
+          "pin": "პინ კოდი",
+          "neo_password": "Sunster Neo დაკავშირების პაროლი"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "აირჩიეთ თქვენი დიზელური हीთერი სიიდან.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "კალიბრაციის გადახრა საშინაო ტემპერატურის სენსორისთვის. გამოიყენეთ უარყოფითი মানი, თუ წამოწეული ვალები ზედმეტად მაღალია, დადებითი თუ დაბალია. დიაპაზონი: -20 დან +20°C.",
+          "pin": "PIN გამათბობლის ავთენტიფიკაციისთვის. სტანდარტულად ჩვეულებრივია 1234. Hcalory MVP2 ქარხნული PIN 0000 იქმნება როგორც 0. თუ შეცვალეთ PIN გამათბობლის აპში, შეიყვანეთ თქვენი საკუთარი PIN აქ.",
+          "neo_password": "კავშირის პაროლი, რომელიც ნაჩვენებია Sunster Neo კონტროლერით. Neo აპლიკაციის გაფართოებული ნაგულისხმები მნიშვნელობაა 100000000. ეს პარამეტრი უგულებელყოფილია სხვა ნამცხვრის პროტოკოლების მიერ."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "გადამისამართება / JP Heater Bluetooth კონტროლერი",
+          "address": "ბლუთუზის MAC მისამართი",
+          "temperature_offset": "ტემპერატურის სხვაობა (°C)",
+          "pin": "პინ კოდი",
+          "neo_password": "Sunster Neo დაკავშირების პაროლი"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "შეიყვანეთ თქვენი გამათბობლის Bluetooth MAC მისამართი (მაგ., A4:C1:37:24:B8:64). თქვენ შეგიძლიათ იპოვოთ ეს Bluetooth ლოგებში ან გამოიყენოთ BLE სკანერის აპი.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "აირჩიეთ ეს Belief-ის ან JP Heater-ის კონტროლერისთვის, რომელიც იყენებს Belief-ის პარკინგი გამათბობლის აპლიკაციას. PIN კოდი საჭირო არაა.",
+          "temperature_offset": "კალიბრაციის გადახრა საშინაო ტემპერატურის სენსორისთვის. გამოიყენეთ უარყოფითი মানი, თუ წამოწეული ვალები ზედმეტად მაღალია, დადებითი თუ დაბალია. დიაპაზონი: -20 დან +20°C.",
+          "pin": "PIN გამათბობლის ავთენტიფიკაციისთვის. სტანდარტულად ჩვეულებრივია 1234. Hcalory MVP2 ქარხნული PIN 0000 იქმნება როგორც 0. თუ შეცვალეთ PIN გამათბობლის აპში, შეიყვანეთ თქვენი საკუთარი PIN აქ.",
+          "neo_password": "კავშირის პაროლი, რომელიც ნაჩვენებია Sunster Neo კონტროლერით. Neo აპლიკაციის გაფართოებული ნაგულისხმები მნიშვნელობაა 100000000. ეს პარამეტრი უგულებელყოფილია სხვა ნამცხვრის პროტოკოლების მიერ."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "ფარხელი უკვე კონფიგურირებულია",
+      "not_supported": "ეს ბლუთუზის მოწყობილობა მხარდაჭერილი დიზელის ہیტერი არ არის."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "გადამცემი სითბოს მარკეტინგის ბლუთუზი ხელმისაწვდომი არაა.",
+      "mxr_credentials": "შეიყვანეთ ამ გამათბობლის ვალიდური მოწყობილობის ID და ლოკალური გასაღები.",
+      "mxr_connect": "ბლუთუზის საშუალებით გამათბობლის ვერ დადასტურება. ახალი ინსტალაციისთვის ჩართეთ კონტროლერი წყვილურ რეჟიმში. დაბმული გამათბობლის შემთხვევაში შეამოწმეთ მისი სერთიფიკატები.",
+      "invalid_mac": "არასწორი MAC მისამართის ფორმატი. გთხოვთ გამოიყენოთ ფორმატი AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "ვერ იქნა მიღებული არანაირი ვალიდური გამათბობლის სტატუსი. გადახედეთ, რომ გამათბობელი ხელმისაწვდომია და შეიყვანეთ მისი კავშირის მონაცემები, თუ ნაგულისხმები შეიცვალა."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "ამ გამათბობელს არ აქვს დამატებითი ინტეგრაციის პარამეტრები."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "ტემპერატურის სხვაობა (°C)",
+          "pin": "პინ კოდი",
+          "neo_password": "Sunster Neo დაკავშირების პაროლი",
+          "preset_away_temp": "გადამისამართებულ დისტანციური ტემპერატურა (°C)",
+          "preset_comfort_temp": "კომფორტის წინასწარ დაყენებული ტემპერატურა (°C)",
+          "external_temp_sensor": "გარე ტემპერატურის სენსორი",
+          "auto_offset_max": "მაქს. ავტომატური ოფსეტი (°C)",
+          "force_temp_unit": "ძალის ტემპერატურის ერთეული",
+          "cronus_heater_model": "Webasto Cronus გამათბობელი მოდელი",
+          "connection_policy": "ბლუთუზის კავშირის პოლიტიკა",
+          "automatic_adapter_recovery": "ავტომატურად აღადგინე ბლუტუზის კავშირი",
+          "bluetooth_source": "ბლუთუზის წყარო"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "თითით ტემპერატურის კალიბრაციის ოფსეტი. ცვლილებები ამოქმედდება 30 წამში. დიაპაზონი: -20 დან +20°C.",
+          "pin": "გადამცემი სითბურის ავთენტიფიკაციისთვის. სტანდარტული PIN ჩვეულებრივია 1234. Hcalory MVP2 ქარხნული PIN 0000 იქმნება როგორც 0. ცვლილებები საჭიროებს ინტეგრაციის გადატვირთვას.",
+          "neo_password": "კავშირის პაროლი, რომელიც აჩვენა Sunster Neo კონტროლერმა. Neo აპლიკაციის ნაგულისხმები მნიშვნელობაა 100000000. ცვლილებისთვის საჭიროა ინტეგრაციის გადატვირთვა.",
+          "preset_away_temp": "ტემპერატურა ლოგინისთვის (ანტიპაუზური დაცვა). ნაგულისხმები: 8°C.",
+          "preset_comfort_temp": "ტემპერატურა კომფორტისთვის წინასწარ დაყენებული (ნორმალური გათბობა). ნაგულისხმები: 21°C.",
+          "external_temp_sensor": "აირჩიეთ გარე ტემპერატურის სენსორი, რომ ავტომატურად კალიბრირდეს გამათბობლის შიდა სენსორი. დატოვეთ ცარიელი ავტომატური კალიბრაციის გასათიშად.",
+          "auto_offset_max": "მაქსიმალური ავტომატური ოფსეტი °C-მდე. იცავს რამდენად შეიძლება ტემპერატურის რეგულირება გარე სენსორის მიხედვით. ნაგლუვი: 5°C.",
+          "force_temp_unit": "გადაიწერეთ გამათბობლის ფერუომის ტემპერატურის ერთეულის დროშა. გამოიყენეთ ცელსიუსი ან ფარენჰაიტი მხოლოდ იმ შემთხვევებში, თუ ფირმუერი არასწორად ასახავს ერთეულს (ნახეთ პრობლემა #64). ავტომატური ინარჩუნებს მიმდინარე ქმედებას.",
+          "cronus_heater_model": "აირჩიეთ დაყენებული დიზელის გამათბობლის მოდელი, რათა გააქტიუროთ მისი ადგილობრივი საწვავის შეფასება. არ არის კონფიგურირებული დატოვებს შეფასებას შეწყვეტილი, რადგან Cronus არ აცნობებს დაკავშირებული გამათბობლის მოდელს.",
+          "connection_policy": "შეინარჩუნეთ მუდმივი Bluetooth კავშირი ან დიდი პერიოდით გათიშეთ სტატუსის გასაყვანი გამოკითხვებს შორის. კავშირის გათიშვა შეიძლება დააყოვნოს პირდაპირი განახლებები. კავშირი შენარჩუნებულია აქტიური დაწვის დროს. გამაგრილებელი პერიოდის შემოწმება გაგრძელდება ჩვეულებრივ ინტერვალზე.",
+          "automatic_adapter_recovery": "უბრუნეთ გამათბობელზე გამოყენებული ადაპტერი რამდენჯერმე წარუმატებელი ცადის შემდეგ. ESPHome-ისთვის ეს შეიძლება გამოიწვიოს შესაბამისი პროქსის გადატვირთვა და დააწყვეტინოს სხვა მოწყობილობები. საჭიროებს ხელმისაწვდომ გადატვირთვის ღილაკს. გამორთეთ ადაპტერის გადატვირთვისა და პროქსის გადატვირთვის თავიდან ასაცილებლად.",
+          "bluetooth_source": "ავტომატური საშუალებას აძლევს Home Assistant-ს, გამოუყვას ադაპტერი ან პროქსი თითოეულ კავშირზე. აირჩიეთ ერთი წყარო, რათა ეს გათბობი დარჩეს იმ ადაპტერზე ან პროქსიზე. ნაგულისხმები არის ავტომატური."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "საწვავის შეფასება (ლიტრი საათში)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "საფეხური 1 (ლ/სთ)",
+              "level_2": "საფეხური 2 (ლ/სთ)",
+              "level_3": "საფეხური 3 (ლ/სთ)",
+              "level_4": "საფეხური 4 (ლ/სთ)",
+              "level_5": "საფეხური 5 (ლ/სთ)",
+              "level_6": "საფეხური 6 (ლ/სთ)",
+              "level_7": "საფეხური 7 (ლ/სთ)",
+              "level_8": "საფეხური 8 (ლ/სთ)",
+              "level_9": "საფეხური 9 (ლ/სთ)",
+              "level_10": "საფეხური 10 (ლ/სთ)",
+              "pump_delivery_ul": "პომპის მიწოდება (მიკროლიტრი თითო დარტყმაზე)",
+              "neo_fan_rpm_fuel": "გამოიყენეთ ქარის სიჩქარის შეფასება, როდესაც ტუმბოს სიხშირე მიუწვდომელია"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_2": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_3": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_4": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_5": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_6": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_7": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_8": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_9": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "level_10": "ადგილობრივი შეფასება ამ სიმძლავრის დონეზე. სტანდარტული პარამეტრები ინარჩუნებს არსებული ცხრილს. ამის შეცვლა არ ცვლის გამათბობლის პარამეტრებს, წინა ჯამებს ან კონტროლერების მიერ დაფიქსირებულ საწვავის დათვალს.",
+              "pump_delivery_ul": "ნაგულისხმები კონტროლერის ნომინალური ტუმბოს მიწოდებაა (22 მიკროლიტრი სტანდარტული ტუმბოსთვის). შეიყვანეთ თქვენი გაზომილი კალიბრაცია. გამოიყენება მხოლოდ მომავალი ტუმბოს სიხშირისა და მแฟნის სიჩქარის საწვავის შეფასებებისთვის; წარსული ჯამები და გამათბობლის პარამეტრები უცვლელია.",
+              "neo_fan_rpm_fuel": "ფარვით ჩართული. როდესაც კონტროლერი ზრდის რეჟიმში არც ერთ ტუმბოს არ იტყობინება, წვრთნეთ საწვავი მთრთოლავის სიჩქარისა და კონფიგურირებული ტუმბოსა და საჰაერო სიჩქარის დიაპაზონებით. ეს არის შეფასება, არა ტუმბოს გაზომვა."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "კავშირის პარამეტრები",
+            "description": "ბლუთუზის კავშირის პოლიტიკა, წყარო და სერთიფიკატები ამ გამათბობელისთვის.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "ბლუთუზის კავშირის პოლიტიკა",
+              "automatic_adapter_recovery": "ავტომატურად აღადგინე ბლუტუზის კავშირი",
+              "pin": "პინ კოდი",
+              "neo_password": "Sunster Neo დაკავშირების პაროლი",
+              "bluetooth_source": "ბლუთუზის წყარო"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "შეინარჩუნეთ მუდმივი Bluetooth კავშირი ან დიდი პერიოდით გათიშეთ სტატუსის გასაყვანი გამოკითხვებს შორის. კავშირის გათიშვა შეიძლება დააყოვნოს პირდაპირი განახლებები. კავშირი შენარჩუნებულია აქტიური დაწვის დროს. გამაგრილებელი პერიოდის შემოწმება გაგრძელდება ჩვეულებრივ ინტერვალზე.",
+              "automatic_adapter_recovery": "უბრუნეთ გამათბობელზე გამოყენებული ადაპტერი რამდენჯერმე წარუმატებელი ცადის შემდეგ. ESPHome-ისთვის ეს შეიძლება გამოიწვიოს შესაბამისი პროქსის გადატვირთვა და დააწყვეტინოს სხვა მოწყობილობები. საჭიროებს ხელმისაწვდომ გადატვირთვის ღილაკს. გამორთეთ ადაპტერის გადატვირთვისა და პროქსის გადატვირთვის თავიდან ასაცილებლად.",
+              "pin": "გადამცემი სითბურის ავთენტიფიკაციისთვის. სტანდარტული PIN ჩვეულებრივია 1234. Hcalory MVP2 ქარხნული PIN 0000 იქმნება როგორც 0. ცვლილებები საჭიროებს ინტეგრაციის გადატვირთვას.",
+              "neo_password": "კავშირის პაროლი, რომელიც აჩვენა Sunster Neo კონტროლერმა. Neo აპლიკაციის ნაგულისხმები მნიშვნელობაა 100000000. ცვლილებისთვის საჭიროა ინტეგრაციის გადატვირთვა.",
+              "bluetooth_source": "ავტომატური საშუალებას აძლევს Home Assistant-ს, გამოუყვას ադაპტერი ან პროქსი თითოეულ კავშირზე. აირჩიეთ ერთი წყარო, რათა ეს გათბობი დარჩეს იმ ადაპტერზე ან პროქსიზე. ნაგულისხმები არის ავტომატური."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "შეიყვანეთ დადებითი, ფინიტური პომპის მიწოდება მიკროლიტრებში თითო მოჭერისთვის.",
+      "invalid_fuel_rate": "შეიყვანეთ განუსაზღვრელი, არასატრანსპორტო საწვავის მოხმარება ლიტრებში საათში თითოეული დონისთვის."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
+        "unconfigured": "არ არის კონფიგურირებული (წვისვის შეფასება გამორთულია)",
+        "air_top_evo_40_diesel": "ეირ ტოპ ევო 40 დიზელი",
+        "air_top_evo_55_diesel": "ეირ ტოპ ევო 55 დიზელი",
+        "thermo_top_evo_4_diesel": "თერმო ტოპ ევო 4 კვ დიზელი",
+        "thermo_top_evo_5_diesel": "თერმო ტოპ ევო 5 კვ დიზელი"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "ავტო (დაეგულე ფირმუარზე)",
+        "celsius": "გადაქცევა ცელსიუსში",
+        "fahrenheit": "ძალი ფარენხეიტი"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "სტაბილური (ნაგულისხმევი)",
+        "release_between_polls": "გადმოსცა გამოკითხვებს შორის (ექსპერიმენტული)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "გაგრილების გამცვლელის ტემპერატურა"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "პროტოკოლი"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "კეისის ტემპერატურა"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "შიდა ტემპერატურა"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "შიდა ტემპერატურა (სამზარეულო/უხეში)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "ტემპერატურის სხვაობა"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "მიწოდების ძაბვა"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "რბენის ნაბიჯი",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Თავსება",
+          "self_test": "საკუთარი ტესტი",
+          "ignition": "გადატყორცნა",
+          "running": "რბენა",
+          "cooldown": "გადამისამართება",
+          "ventilation": "ვენტილაცია"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "ᨆᨎᨘᨐᨙᨌ ᨂᨘᨑᨗ",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "გამორთვა",
+          "level": "საფეხური",
+          "temperature": "ტემპერატურა",
+          "ventilation": "ვენტილაცია",
+          "max_heat": "მაქსიმალური სითბო",
+          "max_heat_aa": "მაქსიმალური სითბო",
+          "fault": "დაფიქრება",
+          "heatgenie_resetting": "გადაყენება",
+          "heatgenie_ignition": "გადატყორცნა",
+          "heatgenie_temperature_control": "ტემპერატურის კონტროლი",
+          "heatgenie_manual_control": "მანუალური კონტროლი",
+          "heatgenie_cooldown": "გადამისამართება",
+          "heatgenie_standby": "Თავსება",
+          "heatgenie_error": "შეცდომა",
+          "heatgenie_manual_fuel_pump": "მექანიკური საწვავის პომპა",
+          "heatgenie_ventilation": "ვენტილაცია",
+          "heatgenie_start_stop_mode": "სტარტი/სტოპი რეჟიმი"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "გადაწყვიტე დონე"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "სიმაღლე"
       },
       "error_code": {
-        "name": "Error",
+        "name": "შეცდომა",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "არავინ დაასაჯო",
+          "unknown": "უცნობი",
+          "standby": "Თავსება",
+          "self_test": "საკუთარი ტესტი",
+          "ignition": "გადატყორცნა",
+          "running": "რბენა",
+          "cooldown": "გადამისამართება",
+          "ventilation": "ვენტილაცია",
+          "off": "გამორთვა",
+          "level": "საფეხური",
+          "temperature": "ტემპერატურა",
+          "max_heat": "მაქსიმალური სითბო",
+          "max_heat_aa": "მაქსიმალური სითბო",
+          "fault": "დაფიქრება",
+          "heatgenie_resetting": "გადაყენება",
+          "heatgenie_ignition": "გადატყორცნა",
+          "heatgenie_temperature_control": "ტემპერატურის კონტროლი",
+          "heatgenie_manual_control": "მანუალური კონტროლი",
+          "heatgenie_cooldown": "გადამისამართება",
+          "heatgenie_standby": "Თავსება",
+          "heatgenie_error": "შეცდომა",
+          "heatgenie_manual_fuel_pump": "მექანიკური საწვავის პომპა",
+          "heatgenie_ventilation": "ვენტილაცია",
+          "heatgenie_start_stop_mode": "სტარტი/სტოპი რეჟიმი",
+          "aa55_startup_failure": "სტარტაპის წარუმატებლობა",
+          "aa55_lack_of_fuel": "საწვავის ნაკლებობა",
+          "aa55_supply_voltage_overrun": "მომარაგების ვოლტაჟის გადაჭარბება",
+          "aa55_outlet_sensor_fault": "Სასადენი სენსორის შეცდომა",
+          "aa55_inlet_sensor_fault": "შესასვლელი სენსორის შეცდომა",
+          "aa55_pulse_pump_fault": "პულსის ტუმბოს დაზიანება",
+          "aa55_fan_fault": "Ჰაერის გამამშრალებლის წარუმატებლობა",
+          "aa55_ignition_unit_fault": "გახსნის ერთეულის შეცდომა",
+          "aa55_overheating": "გახურება",
+          "aa55_overheat_sensor_fault": "თერმოსენსორის დეფექტი",
+          "aa55_co_warning": "ნახშირმონოქსიდის გაფრთხილება",
+          "aa55_low_battery": "დაბალი ბატარეა",
+          "abba_no_fault": "არავინ დაასაჯო",
+          "abba_voltage_fault": "E2 - ძაბვის შეცდომა",
+          "abba_igniter_fault": "E3 - გამთბობელის დეფექტი",
+          "abba_fuel_pump_fault": "E4 - საწვავის ტუმბოს შეცდომა",
+          "abba_over_temperature": "E5 - გადაჭარბებული ტემპერატურა",
+          "abba_fan_fault": "E6 - გულის შეცდომა",
+          "abba_communication_fault": "E7 - კომუნიკაციის შეცდომა",
+          "abba_flameout": "E8 - წრთობა",
+          "abba_sensor_fault": "E9 - სენსორის შეცდომა",
+          "abba_startup_failure": "E10 - სტარტაპის შეცდომა",
+          "abba_co_alarm": "ECO - ნახშირწყალბადის მონოქსიდის სიგნალიზატორი",
+          "aa66_voltage_fault": "Ვოლტაჟის ხარვეზი",
+          "aa66_low_battery": "დაბალი ბატარეა",
+          "aa66_ignition_unit_fault": "გახსნის ერთეულის შეცდომა",
+          "aa66_fuel_pump_fault": "საწვავის წამყვანი პომპის დეფექტი",
+          "aa66_overheating": "გახურება",
+          "aa66_fan_fault": "Ჰაერის გამამშრალებლის წარუმატებლობა",
+          "aa66_intake_air_sensor_fault": "ამომავალი ჰაერის სენსორის შეცდომა",
+          "aa66_lack_of_fuel_flameout": "საწვავის / ალის უკმარისობა",
+          "aa66_overheat_sensor_fault": "თერმოსენსორის დეფექტი",
+          "aa66_second_startup_failure": "მეორე სტარტაპის წარუმატებლობა",
+          "aa66_co_warning": "ნახშირმონოქსიდის გაფრთხილება",
+          "warm_drive_no_fault": "არავინ დაასაჯო",
+          "warm_drive_supply_voltage_low": "მომარაგების ვოლტაჟი დაბალია",
+          "warm_drive_supply_voltage_high": "მომარაგების ვოლტაჟი მაღალი",
+          "warm_drive_igniter_fault": "გახვევის დეფექტი",
+          "warm_drive_fuel_pump_fault": "საწვავის წამყვანი პომპის დეფექტი",
+          "warm_drive_overheating": "გახურება",
+          "warm_drive_fan_motor_fault": "ᨆიტორის მოტორის დაზიანება",
+          "warm_drive_wiring_fault": "Თარასამართი ელექტროგაწყვეტილება",
+          "warm_drive_flame_out": "გახურება",
+          "warm_drive_case_temperature_sensor_fault": "საქმის ტემპერატურის სენსორის შეცდომა",
+          "warm_drive_ignition_failure": "გახვევის უკმარისობა",
+          "heatgenie_no_fault": "არავინ დაასაჯო",
+          "heatgenie_undervoltage_fault": "E01 - დაბალი ძაბვის შეცდომა",
+          "heatgenie_overvoltage_fault": "E02 - დაგროვილი ძაბვის შეცდომა",
+          "heatgenie_ignition_plug_fault": "E03 - აუხსნელი ჯვრის გამორთვის შეცდომა",
+          "heatgenie_oil_pump_failure": "E04 - ზეთის ტუმბოს გაუმართაობა",
+          "heatgenie_machine_overheating_fault": "E05 - აპარატის გადათბობის დაზიანება",
+          "heatgenie_motor_fault": "E06 - ძრავის დეფექტი",
+          "heatgenie_short_line_fault": "E07 - მოკლე ხაზის დეფექტი",
+          "heatgenie_flame_extinction_fault": "E08 - ალის ჩაქრობის შეცდომა",
+          "heatgenie_sensor_fault": "E09 - სენსორის შეცდომა",
+          "heatgenie_ignition_fault": "E10 - მიზნის დაზიანება",
+          "heatgenie_temperature_sensor_fault": "E11 - ტემპერატურის სენსორის შეცდომა",
+          "heatgenie_overtemperature_fault": "E12 - ზედმეტი ტემპერატურის შეცდომა",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - ჰაერის შესავალი მაღალი ტემპერატურის დაცვის",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - ჰაერის გამავალი მაღალი ტემპერატურის დაცვის",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - საჰაერო შესასვლელის ტემპერატურის სენსორის შეცდომა",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - საჰაეროს გამონაბოლქვის ტემპერატურის სენსორის შეცდომა",
+          "sunster_ty_1": "E-01: სტარტაპი ვერ მოხდა",
+          "sunster_ty_2": "E-02: საწვავი ამოეწურა, გამორთვა",
+          "sunster_ty_3": "E-03: ძაბვის ანომალია",
+          "sunster_ty_4": "E-04: გამონაბოლქვი სენსორის არასწორობანი",
+          "sunster_ty_5": "E-05: შეყვანის სენსორის ანომალია",
+          "sunster_ty_6": "E-06: ზეთით სარქველი ავტომატური",
+          "sunster_ty_7": "E-07: გამოფერული პრობლემა მაკარლამენტში",
+          "sunster_ty_8": "E-08: გამთბობის ვიმპის ანომალია",
+          "sunster_ty_9": "E-09: გადახურებისგან დაცვის სისტემა",
+          "sunster_ty_10": "E-10: გამათბობელის ტემპერატურის სენსორის ანომალია",
+          "sunster_ty_11": "E-11: CO შეზღვევის ზემოთ",
+          "sunster_ty_50": "დაბალი ბატარეა",
+          "sunster_xmz_1": "E-01: ძაბვის ანომალია",
+          "sunster_xmz_2": "დაბალი ბატარეა",
+          "sunster_xmz_3": "E-03: ანძის წამრთელავი პლაგის ანომალია",
+          "sunster_xmz_4": "E-04: ნავთობის სანომრე ტუმბოს ანომალია",
+          "sunster_xmz_5": "E-05: გადახურებისგან დაცვის სისტემა",
+          "sunster_xmz_6": "E-06: მაყვინის ანომალია",
+          "sunster_xmz_7": "E-07, შაქარი შესასუნთქი ჰაერის სენსორი არაჩვეულებრივი",
+          "sunster_xmz_8": "E-08: საწვავი ამოეწურა, გამორთვა",
+          "sunster_xmz_9": "E-09: ზედმეტი გათბობის დაცვის სენსორი",
+          "sunster_xmz_10": "E-10: მეორე სტარტაპი ვერ მოხდა",
+          "sunster_xmz_11": "E-11: CO შეზღვევის ზემოთ",
+          "sunster_jw_0": "E-00, წვის სენსორის ღია წრე",
+          "sunster_jw_1": "E-01, დატვირთვა მოკლე ჩართვა",
+          "sunster_jw_2": "E-02, ელექტრომომარაგების ძაბვა ძალიან მაღალია",
+          "sunster_jw_3": "E-03, კვების ძაბვა ძალიან დაბალია",
+          "sunster_jw_4": "E-04, წვის სენსორის მოკლე წრე (ძალა ძალიან დაბალია)",
+          "sunster_jw_5": "E-05, გადაღების სენსორის ღია წრე",
+          "sunster_jw_6": "E-06, გადახურების სენსორის קצרი წრე",
+          "sunster_jw_8": "E-08, ელექტრომაგნიტური ტუმბო მოკლე ჩართვა",
+          "sunster_jw_13": "E-13, გამნთების გაუმართაობა",
+          "sunster_jw_14": "E-14, წვის ალი მოშლა",
+          "sunster_jw_18": "E-18, ჩახხმა პლაგის ღია სიხლძარხი",
+          "sunster_jw_19": "E-19, საცხურის წრეწირული მოკლე ჯაფ",
+          "sunster_jw_21": "E-21, მთავარი ძრავის მოკლე ჯაფი",
+          "sunster_jw_25": "E-25, ატმოსფერული წნევის სენსორის გამომავალი ძაბვა ძალიან დაბალია",
+          "sunster_jw_26": "E-26, ატმოსფერული წნევის სენსორის გამომავალი ძაბვა ძალიან მაღალია",
+          "sunster_jw_27": "E-27, გათბობის ელემენტის გადახურება",
+          "sunster_jw_29": "E-29, მთავარი მტორში არ ბრუნავს",
+          "sunster_jw_32": "E-32, გამთბობის კონტროლის ექსცესი. შესაძლო მიზეზები: გამრთველის დაზიანება, გამათბობელი კონტროლერის დაზიანება, ან კაბელის პრობლემა გამრთველსა და გამათბობელ კონტროლერს შორის",
+          "sunster_twx_1": "E-01: სტარტაპი ვერ მოხდა",
+          "sunster_twx_2": "E-02: საწვავი ამოეწურა, გამორთვა",
+          "sunster_twx_3": "E-03: ძაბვის ანომალია",
+          "sunster_twx_4": "E-04: გამონაბოლქვი სენსორის არასწორობანი",
+          "sunster_twx_6": "E-06: შერევის სენსორის ანომალია",
+          "sunster_twx_7": "E-07: ზეთის პომპის ანომალია",
+          "sunster_twx_8": "E-08: ენთუზიასტის მექანიზმის აცდენა",
+          "sunster_twx_9": "E-09: წვის სანთლის ანომალია",
+          "sunster_twx_10": "E-10: ზედმეტი გათბობისგან დაცვა",
+          "sunster_twx_11": "E-11: გამათბობელის ტემპერატურის სენსორის ანომალია"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "გასაწვავი საწვავის სავარაუდო საათობრივი ხარჯი"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "გასაწვავი საწვავის სავარაუდო ყოველდღიური კონსუმცია"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "გასაწვავი საწვავის სავარაუდო საერთო რაოდენობა"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "გასაშვები საწვავის შეფასებული ყოველდღიური ისტორია"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "ყოველდღიური შესრულების დრო"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "სრული ხანგრძლივობა"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "ყოველდღიური შესრულების ჩანაწერები"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "გათვლილი დარჩენილი საწვავი"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "უკანასკნელად ავსებული"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "გასაწვავი საწვავის შეფასებული ოდენობა"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "ნახშირბადმონოქსიდი"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "სამუშაო ვერსია"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Მෘදු ფერის ვერსია"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "დარჩენილი მუშაობის დრო"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "სტარტაპის ტემპერატურის სხვაობა"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "გათიშვის ტემპერატურის სხვაობა"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "პროტოკოლი"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "დაკარგვის დარჩენილი"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "გადახურების ციკლები წვის შემდეგ"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "თერმული საათები წვის შემდეგ"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "სიგნალის ძალა"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "ბლუთუზის კავშირის წყარო"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "ბოლო შეცდომა",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - ძაბვა",
+          "fdik_e03_glow_plug": "E03 - განათების პლუგი",
+          "fdik_e04_fuel_pump": "E04 - საწვავის პომპა",
+          "fdik_e05_overheating": "E05 - გადახურება",
+          "fdik_e06_fan": "E06 - ქვა",
+          "fdik_e08_flameout": "E08 - იძაბება",
+          "fdik_e09_temperature_sensor": "E09 - ტემპერატურის სენსორი",
+          "fdik_e10_ignition_failed": "E10 - მიზნები ვერ დამოკიდებულა"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "რეჟიმი"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "ხანგრძლივობა"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "სამიზნე ტემპერატურა"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "დამხმარე ტემპერატურა"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "ჰაერის წნევა"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "ძრავის სიჩქარე"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "ტუმბოს სიხშირე"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "აქტიური"
       },
       "problem": {
-        "name": "Problem"
+        "name": "პრობლემა"
       },
       "connected": {
-        "name": "Connected"
+        "name": "დაკავშირებულია"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "ავტომატური ჩართვა/ გამორთვა"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "გარბენის აქტიური"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "გადაწვის პროცესი ერთპიროვნულად"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "გადაჯვარედინება"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "უწყვეტი გაშვება"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "გადამრთველი"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "გრილის დონე"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "საფეხური"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "სამიზნე ტემპერატურა"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "ტემპერატურის სხვაობა"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "ტანკის მოცულობა"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "მიმდინარე საწვავის დონე"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "გაწვა ხანგრძლივობა"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "გასაწმენდად ციკლების შემდეგ"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "გასაშვები საათის შემდეგ"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "ტემპერატურის სხვაობა"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "ᨆარბიტების რეჟიმი",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "მანუალი",
+          "auto": "ტერმოსტატი"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "ტემპერატურის დონე"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "ᨆᨎᨘᨐᨙᨌ ᨂᨘᨑᨗ",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "გამორთვა",
+          "level": "საფეხური",
+          "temperature": "ტემპერატურა",
+          "ventilation": "ვენტილაცია",
+          "max_heat": "მაქსიმალური სითბო",
+          "max_heat_aa": "მაქსიმალური სითბო"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "ენა",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "ინგლისური",
+          "chinese": "ჩინური",
+          "russian": "რუსული",
+          "silent": "მშვიდი",
+          "german": "გერმანული",
+          "turkish": "თურქული",
+          "korean": "კორეული",
+          "off": "გამორთვა",
+          "french": "ფრანგული",
+          "polish": "პოლონური"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "ტუმბოს ტიპი",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "ამწე 16_ul",
+          "pump_22ul": "ამწე 22ულ",
+          "pump_28ul": "ამწე 28ულ",
+          "pump_32ul": "ამწე 32ულ",
+          "pump_flow_16ml": "ამომფრქვევის დინება 16 მლ",
+          "pump_flow_22ml": "ამომფრქვევის დინება 22მლ",
+          "pump_flow_28ml": "ამომფრქვევის დინება 28მლ",
+          "pump_flow_32ml": "ამომფრქვევის დინება 32მლ"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "ტანკის მოცულობა",
         "state": {
-          "tank_none": "NONE",
-          "tank_5l": "5L",
-          "tank_10l": "10L",
-          "tank_15l": "15L",
-          "tank_20l": "20L",
-          "tank_25l": "25L",
-          "tank_30l": "30L",
-          "tank_35l": "35L",
-          "tank_40l": "40L",
-          "tank_45l": "45L",
-          "tank_50l": "50L"
+          "tank_none": "არცერთი",
+          "tank_5l": "5 ლ",
+          "tank_10l": "10ლ",
+          "tank_15l": "15 ლ",
+          "tank_20l": "20 ლ",
+          "tank_25l": "25ლ",
+          "tank_30l": "30ლ",
+          "tank_35l": "35ლ",
+          "tank_40l": "40ლ",
+          "tank_45l": "45ლ",
+          "tank_50l": "50ლ"
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "უკანა განათება"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "მაღალმთიანი რეჟიმი",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "მაღალმთიანი შეზღუდული შესაძლებლობები",
+          "high_altitude_mode_1": "მაღალმთიანი რეჟიმი 1",
+          "high_altitude_mode_2": "მაღალმთიანი რეჟიმი 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "რეჟიმი",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "გათბობა",
+          "cronus_ventilation": "ვენტილაცია",
+          "cronus_boost": "გადახტომა",
+          "cronus_eco": "ეკო"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "ძალი"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "ავტომატური ჩართვა/ გამორთვა"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "ავტომატური ტემპერატურის გადახრა"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "ფარნჰეიტის რეჟიმი"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "ფეხის რეჟიმი"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "მაღალმთიანი რეჟიმი"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "ავტომატური დაწვა"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "მაქსიმალური სითბო"
       },
       "timer": {
-        "name": "Timer"
+        "name": "ტაიმერი"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "დაფიქსირება დრო"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "გასაყვანად გათვლილი საწვავის დარჩენილი რაოდენობა"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "გახურეთ ახლა"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "გარბენი წვის მოსაშორებლად"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "აირჩიეთ ტემპერატურის რეჟიმი"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "გასაჩერებელია საწვავის მომზადება"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "გადმოსვლა ერთ დონეზე"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "აირჩიე დონე აპარატი"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "პრაიმ საწვავის პომპა"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "გადადგი ნაბიჯი მაღლა"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "გაგზავნეთ ბრძანება",
+      "description": "გაგზავნეთ პროტოკოლზე სპეციფიკური ნედლი BLE ბრძანება დებაგინგისთვის. გამოიყენეთ მხოლოდ აქტიური კონტროლერის ოჯახური პროტოკოლის მითითებით.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "მოწყობილობის ID",
+          "description": "სრული გამათბობელის MAC მისამართი ან უნიკალური MAC სუფიქსი. გადაჭარბებულად გაწერილი გამათბობელების შემთხვევაში საჭიროა."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "კომანდა",
+          "description": "კომანდის ნომერი (0-255). მნიშვნელობები განსხვავდება პროტოკოლების მიხედვით; გამოიყენებამდე იხილეთ პროტოკოლის მითითება ამ დიაგნოსტიკური ქმედების შესახებ."
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "არგუმენტი",
+          "description": "არგუმენტის მნიშვნელობა (-128 დან 127-მდე). უარყოფითი მნიშვნელობები ენკოდირებულია როგორც ორ-complement."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "გადაწესე დროერი",
+      "description": "გადაწყვიტეთ დაწყების დრო და ხანგრძლივობა AA55 ან AA66 დაშიფრულ ტენიანობაზე.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "მოწყობილობის ID",
+          "description": "სრული გამათბობელის MAC მისამართი ან უნიკალური MAC სუფიქსი. გადაჭარბებულად გაწერილი გამათბობელების შემთხვევაში საჭიროა."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Წყების დრო",
+          "description": "ტაიმერის დაწყების დრო 24-საათიან HH:MM ფორმატში."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "ხანგრძლივობა",
+          "description": "თაიმერის ხანგრძლივობა წუთებში."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "გადატვირთეთ ბლუთუზ ადაპტერი",
+      "description": "გააკეთეთ ერთ სახელით ცნობილი ადგილობრივი Bluetooth ადაპტერის გადატვირთვა კერნელის დონეზე (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset), რათა მოაგვაროთ BlueZ სკანერის შეჩერება. გამოიყენეთ ეს მას მერე, რაც გამათბობელი მიუწვდომელია, მაგრამ ადაპტერის გამოჩენა Home Assistant-ში კვლავ დატვირთული ჩანს.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "ადაპტერი",
+          "description": "HCI ადაპტერი აღსადგენად, მაგალითად hci0."
         }
       }
     }

@@ -1,193 +1,193 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "No matching heater found for device: {device_id}"
+      "message": "Không tìm thấy bộ sưởi phù hợp cho thiết bị: {device_id}"
     },
     "command_failed": {
-      "message": "Failed to send command to heater {address}: {error}"
+      "message": "Không gửi được lệnh đến bộ sưởi {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
+      "message": "Chỉ định device_id khi có hơn một thiết bị sưởi được cấu hình ({count} thiết bị sưởi được tìm thấy)"
     },
     "heater_target_ambiguous": {
-      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
+      "message": "ID thiết bị {device_id} khớp với nhiều hơn một máy sưởi. Vui lòng sử dụng địa chỉ MAC đầy đủ."
     },
     "adapter_not_found": {
-      "message": "No local Bluetooth adapter named {adapter} was found"
+      "message": "Không tìm thấy bộ điều hợp Bluetooth cục bộ nào tên là {adapter}"
     },
     "no_timer_heater_found": {
-      "message": "No matching timer-capable heater found for device: {device_id}"
+      "message": "Không tìm thấy thiết bị sưởi có khả năng hẹn giờ phù hợp cho thiết bị: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
+      "message": "Thời gian bắt đầu hẹn giờ {time} không hợp lệ. Sử dụng định dạng 24 giờ HH:MM."
     },
     "timer_set_failed": {
-      "message": "Failed to set the timer on heater {address}: {error}"
+      "message": "Không thể đặt hẹn giờ trên bộ sưởi {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth heater",
-        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
+        "title": "Bộ sưởi Bluetooth MaXpeedingRods",
+        "description": "Đối với bộ điều khiển chưa được liên kết ở chế độ ghép nối Bluetooth, hãy để trống các trường. Nếu đã được liên kết, hãy nhập thông tin xác thực hiện có của máy sưởi này hoặc đưa bộ điều khiển vào chế độ ghép nối trước.",
         "data": {
-          "device_id": "Device ID",
-          "local_key": "Local key",
-          "sec_key": "Secondary key (if issued)"
+          "device_id": "ID thiết bị",
+          "local_key": "Khóa cục bộ",
+          "sec_key": "Khóa phụ (nếu được cấp)"
         }
       },
       "confirm": {
-        "description": "Do you want to set up {name}?",
+        "description": "Bạn có muốn thiết lập {name} không?",
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "temperature_offset": "Độ lệch nhiệt độ (°C)",
+          "pin": "Mã PIN",
+          "neo_password": "Mật khẩu kết nối Sunster Neo"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Bù trừ hiệu chuẩn cho cảm biến nhiệt độ trong nhà. Sử dụng giá trị âm nếu các phép đo quá cao, giá trị dương nếu quá thấp. Phạm vi: -20 đến +20°C.",
+          "pin": "Mã PIN để xác thực máy sưởi. Mặc định thường là 1234. Mã PIN nhà máy Hcalory MVP2 0000 được nhập là 0. Nếu bạn đã thay đổi mã PIN trong ứng dụng máy sưởi, hãy nhập mã PIN tùy chỉnh của bạn tại đây.",
+          "neo_password": "Mật khẩu kết nối được hiển thị bởi bộ điều khiển Sunster Neo. Giá trị mặc định của ứng dụng Neo là 100000000. Cài đặt này bị bỏ qua bởi các giao thức máy sưởi khác."
         }
       },
       "user": {
         "data": {
-          "address": "Device",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "address": "Thiết bị",
+          "temperature_offset": "Độ lệch nhiệt độ (°C)",
+          "pin": "Mã PIN",
+          "neo_password": "Mật khẩu kết nối Sunster Neo"
         },
-        "description": "Select your Diesel Heater from the list.",
+        "description": "Chọn Máy Sưởi Diesel của bạn từ danh sách.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "temperature_offset": "Bù trừ hiệu chuẩn cho cảm biến nhiệt độ trong nhà. Sử dụng giá trị âm nếu các phép đo quá cao, giá trị dương nếu quá thấp. Phạm vi: -20 đến +20°C.",
+          "pin": "Mã PIN để xác thực máy sưởi. Mặc định thường là 1234. Mã PIN nhà máy Hcalory MVP2 0000 được nhập là 0. Nếu bạn đã thay đổi mã PIN trong ứng dụng máy sưởi, hãy nhập mã PIN tùy chỉnh của bạn tại đây.",
+          "neo_password": "Mật khẩu kết nối được hiển thị bởi bộ điều khiển Sunster Neo. Giá trị mặc định của ứng dụng Neo là 100000000. Cài đặt này bị bỏ qua bởi các giao thức máy sưởi khác."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth controller",
-          "address": "Bluetooth MAC Address",
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password"
+          "blf": "Bộ điều khiển Bluetooth Belief / JP Heater",
+          "address": "Địa chỉ MAC Bluetooth",
+          "temperature_offset": "Độ lệch nhiệt độ (°C)",
+          "pin": "Mã PIN",
+          "neo_password": "Mật khẩu kết nối Sunster Neo"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
+        "description": "Nhập địa chỉ MAC Bluetooth của máy sưởi của bạn (ví dụ: A4:C1:37:24:B8:64). Bạn có thể tìm thấy điều này trong nhật ký Bluetooth hoặc sử dụng ứng dụng quét BLE.",
         "data_description": {
-          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
+          "blf": "Chọn mục này cho bộ điều khiển Belief hoặc JP Heater sử dụng ứng dụng máy sưởi Belief. Không cần mã PIN.",
+          "temperature_offset": "Bù trừ hiệu chuẩn cho cảm biến nhiệt độ trong nhà. Sử dụng giá trị âm nếu các phép đo quá cao, giá trị dương nếu quá thấp. Phạm vi: -20 đến +20°C.",
+          "pin": "Mã PIN để xác thực máy sưởi. Mặc định thường là 1234. Mã PIN nhà máy Hcalory MVP2 0000 được nhập là 0. Nếu bạn đã thay đổi mã PIN trong ứng dụng máy sưởi, hãy nhập mã PIN tùy chỉnh của bạn tại đây.",
+          "neo_password": "Mật khẩu kết nối được hiển thị bởi bộ điều khiển Sunster Neo. Giá trị mặc định của ứng dụng Neo là 100000000. Cài đặt này bị bỏ qua bởi các giao thức máy sưởi khác."
         }
       }
     },
     "abort": {
-      "already_configured": "Device is already configured",
-      "not_supported": "This Bluetooth device is not a supported diesel heater."
+      "already_configured": "Thiết bị đã được cấu hình",
+      "not_supported": "Thiết bị Bluetooth này không phải là máy sưởi diesel được hỗ trợ."
     },
     "error": {
-      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
-      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
-      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
-      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
+      "mxr_not_in_range": "Quảng cáo Bluetooth của máy sưởi không khả dụng.",
+      "mxr_credentials": "Nhập ID thiết bị và khóa cục bộ hợp lệ cho máy sưởi này.",
+      "mxr_connect": "Không thể xác minh máy sưởi qua Bluetooth. Đối với thiết lập mới, đưa bộ điều khiển vào chế độ ghép đôi. Đối với máy sưởi đã liên kết, kiểm tra thông tin xác thực của nó.",
+      "invalid_mac": "Định dạng địa chỉ MAC không hợp lệ. Vui lòng sử dụng định dạng AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "Không nhận được trạng thái bộ gia nhiệt hợp lệ. Kiểm tra xem bộ gia nhiệt có thể kết nối được và nhập thông tin đăng nhập nếu mặc định đã bị thay đổi."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "This heater has no additional integration settings."
+      "mxr_no_options": "Bộ sưởi này không có cài đặt tích hợp bổ sung nào."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperature Offset (°C)",
-          "pin": "PIN Code",
-          "neo_password": "Sunster Neo Connection Password",
-          "preset_away_temp": "Away Preset Temperature (°C)",
-          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
-          "external_temp_sensor": "External Temperature Sensor",
-          "auto_offset_max": "Max Auto Offset (°C)",
-          "force_temp_unit": "Force Temperature Unit",
-          "cronus_heater_model": "Webasto Cronus Heater Model",
-          "connection_policy": "Bluetooth connection policy",
-          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-          "bluetooth_source": "Bluetooth source"
+          "temperature_offset": "Độ lệch nhiệt độ (°C)",
+          "pin": "Mã PIN",
+          "neo_password": "Mật khẩu kết nối Sunster Neo",
+          "preset_away_temp": "Nhiệt độ cài sẵn khi vắng nhà (°C)",
+          "preset_comfort_temp": "Nhiệt độ cài đặt sẵn thoải mái (°C)",
+          "external_temp_sensor": "Cảm biến nhiệt độ ngoài",
+          "auto_offset_max": "Bù tự động tối đa (°C)",
+          "force_temp_unit": "Đơn vị nhiệt độ lực",
+          "cronus_heater_model": "Mẫu Máy sưởi Webasto Cronus",
+          "connection_policy": "Chính sách kết nối Bluetooth",
+          "automatic_adapter_recovery": "Tự động khôi phục kết nối Bluetooth",
+          "bluetooth_source": "Nguồn Bluetooth"
         },
         "data_description": {
-          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
-          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
-          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
-          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+          "temperature_offset": "Bù nhiệt độ bằng tay. Thay đổi có hiệu lực trong vòng 30 giây. Phạm vi: -20 đến +20°C.",
+          "pin": "Mã PIN để xác thực bộ sưởi. Mặc định thường là 1234. Mã PIN nhà máy Hcalory MVP2 0000 được nhập là 0. Thay đổi yêu cầu tải lại tích hợp.",
+          "neo_password": "Mật khẩu kết nối do bộ điều khiển Sunster Neo hiển thị. Giá trị mặc định của ứng dụng Neo là 100000000. Thay đổi yêu cầu tải lại tích hợp.",
+          "preset_away_temp": "Nhiệt độ cho chế độ Away (bảo vệ chống đóng băng). Mặc định: 8°C.",
+          "preset_comfort_temp": "Nhiệt độ cho chế độ thoải mái đã đặt trước (sưởi bình thường). Mặc định: 21°C.",
+          "external_temp_sensor": "Chọn một cảm biến nhiệt độ bên ngoài để tự động hiệu chuẩn cảm biến bên trong của bộ gia nhiệt. Để trống để vô hiệu hóa hiệu chuẩn tự động.",
+          "auto_offset_max": "Độ lệch tự động tối đa tính bằng °C. Giới hạn mức độ nhiệt độ có thể được điều chỉnh dựa trên cảm biến bên ngoài. Mặc định: 5°C.",
+          "force_temp_unit": "Ghi đè cờ đơn vị nhiệt độ của phần mềm thiết bị sưởi. Chỉ sử dụng Celsius hoặc Fahrenheit nếu phần mềm báo sai đơn vị (xem sự cố #64). Tự động giữ nguyên hành vi hiện tại.",
+          "cronus_heater_model": "Chọn mô hình máy sưởi diesel đã cài đặt để bật ước tính nhiên liệu tại chỗ của nó. Không được cấu hình sẽ để ước tính bị vô hiệu vì Cronus không báo cáo mô hình máy sưởi được kết nối.",
+          "connection_policy": "Duy trì kết nối Bluetooth liên tục hoặc ngắt kết nối giữa các lần kiểm tra trạng thái. Giải phóng kết nối có thể làm chậm các cập nhật trực tiếp. Kết nối được giữ trong quá trình đốt cháy hoạt động. Thời gian làm mát vẫn tiếp tục được kiểm tra theo khoảng thời gian bình thường.",
+          "automatic_adapter_recovery": "Khôi phục bộ chuyển đổi được sử dụng bởi máy sưởi sau nhiều lần lỗi. Đối với ESPHome, điều này có thể khởi động lại proxy ghép nối và làm gián đoạn các thiết bị khác. Yêu cầu có nút khởi động lại sẵn có. Tắt để tránh việc đặt lại bộ chuyển đổi và khởi động lại proxy.",
+          "bluetooth_source": "Tự động cho phép Home Assistant chọn bộ điều hợp hoặc proxy cho mỗi kết nối. Chọn một nguồn để giữ bộ sưởi này trên bộ điều hợp hoặc proxy đó. Mặc định là Tự động."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Fuel estimates (litres per hour)",
+            "name": "Ước tính nhiên liệu (lít mỗi giờ)",
             "data": {
-              "level_1": "Level 1 (L/h)",
-              "level_2": "Level 2 (L/h)",
-              "level_3": "Level 3 (L/h)",
-              "level_4": "Level 4 (L/h)",
-              "level_5": "Level 5 (L/h)",
-              "level_6": "Level 6 (L/h)",
-              "level_7": "Level 7 (L/h)",
-              "level_8": "Level 8 (L/h)",
-              "level_9": "Level 9 (L/h)",
-              "level_10": "Level 10 (L/h)",
-              "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
+              "level_1": "Cấp độ 1 (L/h)",
+              "level_2": "Cấp độ 2 (L/h)",
+              "level_3": "Cấp độ 3 (L/h)",
+              "level_4": "Cấp độ 4 (L/h)",
+              "level_5": "Cấp độ 5 (L/h)",
+              "level_6": "Cấp độ 6 (L/h)",
+              "level_7": "Cấp độ 7 (L/h)",
+              "level_8": "Cấp 8 (L/h)",
+              "level_9": "Cấp 9 (L/h)",
+              "level_10": "Cấp 10 (L/h)",
+              "pump_delivery_ul": "Lưu lượng bơm (µL mỗi lần bơm)",
+              "neo_fan_rpm_fuel": "Sử dụng ước lượng tốc độ quạt khi tần số bơm không có sẵn"
             },
             "data_description": {
-              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
-              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
+              "level_1": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_2": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_3": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_4": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_5": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_6": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_7": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_8": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_9": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "level_10": "Ước lượng địa phương ở mức công suất này. Các giá trị mặc định giữ nguyên bảng hiện tại. Thay đổi điều này không làm thay đổi cài đặt bộ gia nhiệt, tổng số trong quá khứ hoặc bộ đếm nhiên liệu do bộ điều khiển báo cáo.",
+              "pump_delivery_ul": "Mặc định là lưu lượng bơm danh nghĩa của bộ điều khiển (22 µL cho bơm tiêu chuẩn). Nhập giá trị hiệu chuẩn bạn đã đo. Chỉ áp dụng cho các ước tính nhiên liệu dựa trên tần số bơm và tốc độ quạt trong tương lai; tổng số liệu và cài đặt bộ gia nhiệt trước đó không thay đổi.",
+              "neo_fan_rpm_fuel": "Bật theo mặc định. Khi bộ điều khiển báo không có tần số bơm trực tiếp, ước tính nhiên liệu dựa trên tốc độ quạt và các dải bơm và quạt đã cấu hình. Đây là một ước tính, không phải là đo lường bơm."
             }
           },
           "connection_settings": {
-            "name": "Connection settings",
-            "description": "Bluetooth connection policy, source, and credentials for this heater.",
+            "name": "Cài đặt kết nối",
+            "description": "Chính sách kết nối Bluetooth, nguồn và thông tin xác thực cho máy sưởi này.",
             "data": {
-              "connection_policy": "Bluetooth connection policy",
-              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
-              "pin": "PIN Code",
-              "neo_password": "Sunster Neo Connection Password",
-              "bluetooth_source": "Bluetooth source"
+              "connection_policy": "Chính sách kết nối Bluetooth",
+              "automatic_adapter_recovery": "Tự động khôi phục kết nối Bluetooth",
+              "pin": "Mã PIN",
+              "neo_password": "Mật khẩu kết nối Sunster Neo",
+              "bluetooth_source": "Nguồn Bluetooth"
             },
             "data_description": {
-              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
-              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
-              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
+              "connection_policy": "Duy trì kết nối Bluetooth liên tục hoặc ngắt kết nối giữa các lần kiểm tra trạng thái. Giải phóng kết nối có thể làm chậm các cập nhật trực tiếp. Kết nối được giữ trong quá trình đốt cháy hoạt động. Thời gian làm mát vẫn tiếp tục được kiểm tra theo khoảng thời gian bình thường.",
+              "automatic_adapter_recovery": "Khôi phục bộ chuyển đổi được sử dụng bởi máy sưởi sau nhiều lần lỗi. Đối với ESPHome, điều này có thể khởi động lại proxy ghép nối và làm gián đoạn các thiết bị khác. Yêu cầu có nút khởi động lại sẵn có. Tắt để tránh việc đặt lại bộ chuyển đổi và khởi động lại proxy.",
+              "pin": "Mã PIN để xác thực bộ sưởi. Mặc định thường là 1234. Mã PIN nhà máy Hcalory MVP2 0000 được nhập là 0. Thay đổi yêu cầu tải lại tích hợp.",
+              "neo_password": "Mật khẩu kết nối do bộ điều khiển Sunster Neo hiển thị. Giá trị mặc định của ứng dụng Neo là 100000000. Thay đổi yêu cầu tải lại tích hợp.",
+              "bluetooth_source": "Tự động cho phép Home Assistant chọn bộ điều hợp hoặc proxy cho mỗi kết nối. Chọn một nguồn để giữ bộ sưởi này trên bộ điều hợp hoặc proxy đó. Mặc định là Tự động."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
-      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
+      "invalid_pump_delivery": "Nhập giá trị bơm dương, hữu hạn theo µL mỗi lần bơm.",
+      "invalid_fuel_rate": "Nhập mức tiêu thụ nhiên liệu hữu hạn, không âm tính bằng lít mỗi giờ cho mỗi cấp độ."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Not configured (fuel estimate off)",
+        "unconfigured": "Chưa được cấu hình (ước tính nhiên liệu tắt)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
         "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
@@ -196,442 +196,442 @@
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (follow firmware)",
-        "celsius": "Force Celsius",
-        "fahrenheit": "Force Fahrenheit"
+        "auto": "Tự động (theo phần mềm điều khiển)",
+        "celsius": "Lực Celsius",
+        "fahrenheit": "Ép Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Persistent (default)",
-        "release_between_polls": "Release between polls (experimental)"
+        "persistent": "Bền bỉ (mặc định)",
+        "release_between_polls": "Phát hành giữa các cuộc thăm dò (thử nghiệm)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Heat exchanger temperature"
+        "name": "Nhiệt độ bộ trao đổi nhiệt"
       },
       "mxr_protocol": {
-        "name": "Protocol"
+        "name": "Giao thức"
       },
       "case_temp": {
-        "name": "Case Temperature"
+        "name": "Nhiệt độ vỏ"
       },
       "cab_temp": {
-        "name": "Interior Temperature"
+        "name": "Nhiệt độ bên trong"
       },
       "cab_temp_raw": {
-        "name": "Interior Temperature (Raw)"
+        "name": "Nhiệt độ bên trong (Thô)"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Bù nhiệt độ"
       },
       "supply_voltage": {
-        "name": "Supply Voltage"
+        "name": "Điện áp cung cấp"
       },
       "running_step": {
-        "name": "Running Step",
+        "name": "Bước chạy",
         "state": {
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation"
+          "standby": "Chờ",
+          "self_test": "Tự kiểm tra",
+          "ignition": "Sự đánh lửa",
+          "running": "Chạy",
+          "cooldown": "Thời gian hồi chiêu",
+          "ventilation": "Thông gió"
         }
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Chế độ Chạy",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode"
+          "off": "Tắt",
+          "level": "Cấp độ",
+          "temperature": "Nhiệt độ",
+          "ventilation": "Thông gió",
+          "max_heat": "Nhiệt độ tối đa",
+          "max_heat_aa": "Nhiệt độ tối đa",
+          "fault": "Lỗi",
+          "heatgenie_resetting": "Đang đặt lại",
+          "heatgenie_ignition": "Sự đánh lửa",
+          "heatgenie_temperature_control": "Kiểm soát nhiệt độ",
+          "heatgenie_manual_control": "Điều khiển thủ công",
+          "heatgenie_cooldown": "Thời gian hồi chiêu",
+          "heatgenie_standby": "Chờ",
+          "heatgenie_error": "Lỗi",
+          "heatgenie_manual_fuel_pump": "Bơm nhiên liệu bằng tay",
+          "heatgenie_ventilation": "Thông gió",
+          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt"
         }
       },
       "set_level": {
-        "name": "Set Level"
+        "name": "Đặt cấp độ"
       },
       "altitude": {
-        "name": "Altitude"
+        "name": "Độ cao"
       },
       "error_code": {
-        "name": "Error",
+        "name": "Lỗi",
         "state": {
-          "no_fault": "No fault",
-          "unknown": "Unknown",
-          "standby": "Standby",
-          "self_test": "Self-test",
-          "ignition": "Ignition",
-          "running": "Running",
-          "cooldown": "Cooldown",
-          "ventilation": "Ventilation",
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat",
-          "fault": "Fault",
-          "heatgenie_resetting": "Resetting",
-          "heatgenie_ignition": "Ignition",
-          "heatgenie_temperature_control": "Temperature Control",
-          "heatgenie_manual_control": "Manual Control",
-          "heatgenie_cooldown": "Cooldown",
-          "heatgenie_standby": "Standby",
-          "heatgenie_error": "Error",
-          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
-          "heatgenie_ventilation": "Ventilation",
-          "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "aa55_startup_failure": "Startup failure",
-          "aa55_lack_of_fuel": "Lack of fuel",
-          "aa55_supply_voltage_overrun": "Supply voltage overrun",
-          "aa55_outlet_sensor_fault": "Outlet sensor fault",
-          "aa55_inlet_sensor_fault": "Inlet sensor fault",
-          "aa55_pulse_pump_fault": "Pulse pump fault",
-          "aa55_fan_fault": "Fan fault",
-          "aa55_ignition_unit_fault": "Ignition unit fault",
-          "aa55_overheating": "Overheating",
-          "aa55_overheat_sensor_fault": "Overheat sensor fault",
-          "aa55_co_warning": "CO warning",
-          "aa55_low_battery": "Low battery",
-          "abba_no_fault": "No fault",
-          "abba_voltage_fault": "E2 - Voltage fault",
-          "abba_igniter_fault": "E3 - Igniter fault",
-          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Over-temperature",
-          "abba_fan_fault": "E6 - Fan fault",
-          "abba_communication_fault": "E7 - Communication fault",
-          "abba_flameout": "E8 - Flameout",
-          "abba_sensor_fault": "E9 - Sensor fault",
-          "abba_startup_failure": "E10 - Startup failure",
-          "abba_co_alarm": "ECO - Carbon monoxide alarm",
-          "aa66_voltage_fault": "Voltage fault",
-          "aa66_low_battery": "Low battery",
-          "aa66_ignition_unit_fault": "Ignition unit fault",
-          "aa66_fuel_pump_fault": "Fuel pump fault",
-          "aa66_overheating": "Overheating",
-          "aa66_fan_fault": "Fan fault",
-          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
-          "aa66_overheat_sensor_fault": "Overheat sensor fault",
-          "aa66_second_startup_failure": "Second startup failure",
-          "aa66_co_warning": "CO warning",
-          "warm_drive_no_fault": "No fault",
-          "warm_drive_supply_voltage_low": "Supply voltage low",
-          "warm_drive_supply_voltage_high": "Supply voltage high",
-          "warm_drive_igniter_fault": "Igniter fault",
-          "warm_drive_fuel_pump_fault": "Fuel pump fault",
-          "warm_drive_overheating": "Overheating",
-          "warm_drive_fan_motor_fault": "Fan motor fault",
-          "warm_drive_wiring_fault": "Wiring fault",
-          "warm_drive_flame_out": "Flame-out",
-          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
-          "warm_drive_ignition_failure": "Ignition failure",
-          "heatgenie_no_fault": "No fault",
-          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
-          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
-          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
-          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
-          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
-          "heatgenie_motor_fault": "E06 - Motor fault",
-          "heatgenie_short_line_fault": "E07 - Short line fault",
-          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
-          "heatgenie_sensor_fault": "E09 - Sensor fault",
-          "heatgenie_ignition_fault": "E10 - Ignition fault",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
-          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
-          "sunster_ty_1": "E-01: Startup failed",
-          "sunster_ty_2": "E-02: Out of fuel, shutdown",
-          "sunster_ty_3": "E-03: Voltage anomaly",
-          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
-          "sunster_ty_5": "E-05: Intake sensor anomaly",
-          "sunster_ty_6": "E-06: Oil pump anomaly",
-          "sunster_ty_7": "E-07: Fan anomaly",
-          "sunster_ty_8": "E-08: Ignition plug anomaly",
-          "sunster_ty_9": "E-09: Overheat protection",
-          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
-          "sunster_ty_11": "E-11: CO Over limit",
-          "sunster_ty_50": "Low battery",
-          "sunster_xmz_1": "E-01: Voltage anomaly",
-          "sunster_xmz_2": "Low battery",
-          "sunster_xmz_3": "E-03: Ignition plug anomaly",
-          "sunster_xmz_4": "E-04: Oil pump anomaly",
-          "sunster_xmz_5": "E-05: Overheat protection",
-          "sunster_xmz_6": "E-06: Fan anomaly",
-          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
-          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
-          "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second startup failed",
-          "sunster_xmz_11": "E-11: CO Over limit",
-          "sunster_jw_0": "E-00, Combustion sensor open circuit",
-          "sunster_jw_1": "E-01, Load short circuit",
-          "sunster_jw_2": "E-02, Power supply voltage too high",
-          "sunster_jw_3": "E-03, Power supply voltage too low",
-          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
-          "sunster_jw_5": "E-05, Overheat sensor open circuit",
-          "sunster_jw_6": "E-06, Overheat sensor short circuit",
-          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, Ignition failure",
-          "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, Ignition plug open circuit",
-          "sunster_jw_19": "E-19, Ignition plug short circuit",
-          "sunster_jw_21": "E-21, Main motor short circuit",
-          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
-          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
-          "sunster_jw_27": "E-27, Heater overheating",
-          "sunster_jw_29": "E-29, Main motor not rotating",
-          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
-          "sunster_twx_1": "E-01: Startup failed",
-          "sunster_twx_2": "E-02: Out of fuel, shutdown",
-          "sunster_twx_3": "E-03: Voltage anomaly",
-          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
-          "sunster_twx_6": "E-06: Intake sensor anomaly",
-          "sunster_twx_7": "E-07: Oil pump anomaly",
-          "sunster_twx_8": "E-08: Fan anomaly",
-          "sunster_twx_9": "E-09: Ignition plug anomaly",
-          "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "no_fault": "Không có lỗi",
+          "unknown": "Không xác định",
+          "standby": "Chờ",
+          "self_test": "Tự kiểm tra",
+          "ignition": "Sự đánh lửa",
+          "running": "Chạy",
+          "cooldown": "Thời gian hồi chiêu",
+          "ventilation": "Thông gió",
+          "off": "Tắt",
+          "level": "Cấp độ",
+          "temperature": "Nhiệt độ",
+          "max_heat": "Nhiệt độ tối đa",
+          "max_heat_aa": "Nhiệt độ tối đa",
+          "fault": "Lỗi",
+          "heatgenie_resetting": "Đang đặt lại",
+          "heatgenie_ignition": "Sự đánh lửa",
+          "heatgenie_temperature_control": "Kiểm soát nhiệt độ",
+          "heatgenie_manual_control": "Điều khiển thủ công",
+          "heatgenie_cooldown": "Thời gian hồi chiêu",
+          "heatgenie_standby": "Chờ",
+          "heatgenie_error": "Lỗi",
+          "heatgenie_manual_fuel_pump": "Bơm nhiên liệu bằng tay",
+          "heatgenie_ventilation": "Thông gió",
+          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt",
+          "aa55_startup_failure": "Thất bại của công ty khởi nghiệp",
+          "aa55_lack_of_fuel": "Thiếu nhiên liệu",
+          "aa55_supply_voltage_overrun": "Điện áp nguồn vượt mức",
+          "aa55_outlet_sensor_fault": "Lỗi cảm biến ổ cắm",
+          "aa55_inlet_sensor_fault": "Lỗi cảm biến đầu vào",
+          "aa55_pulse_pump_fault": "Lỗi bơm xung",
+          "aa55_fan_fault": "Lỗi quạt",
+          "aa55_ignition_unit_fault": "Lỗi bộ đánh lửa",
+          "aa55_overheating": "Bị quá nhiệt",
+          "aa55_overheat_sensor_fault": "Lỗi cảm biến quá nhiệt",
+          "aa55_co_warning": "Cảnh báo CO",
+          "aa55_low_battery": "Pin yếu",
+          "abba_no_fault": "Không có lỗi",
+          "abba_voltage_fault": "E2 - Lỗi điện áp",
+          "abba_igniter_fault": "E3 - Lỗi bộ đánh lửa",
+          "abba_fuel_pump_fault": "E4 - Lỗi bơm nhiên liệu",
+          "abba_over_temperature": "E5 - Quá nhiệt",
+          "abba_fan_fault": "E6 - Lỗi quạt",
+          "abba_communication_fault": "E7 - Lỗi giao tiếp",
+          "abba_flameout": "E8 - Cháy động cơ",
+          "abba_sensor_fault": "E9 - Lỗi cảm biến",
+          "abba_startup_failure": "E10 - Lỗi khởi động",
+          "abba_co_alarm": "ECO - Báo động khí carbon monoxide",
+          "aa66_voltage_fault": "Sự cố điện áp",
+          "aa66_low_battery": "Pin yếu",
+          "aa66_ignition_unit_fault": "Lỗi bộ đánh lửa",
+          "aa66_fuel_pump_fault": "Lỗi bơm nhiên liệu",
+          "aa66_overheating": "Bị quá nhiệt",
+          "aa66_fan_fault": "Lỗi quạt",
+          "aa66_intake_air_sensor_fault": "Lỗi cảm biến khí nạp",
+          "aa66_lack_of_fuel_flameout": "Hết nhiên liệu / tắt động cơ",
+          "aa66_overheat_sensor_fault": "Lỗi cảm biến quá nhiệt",
+          "aa66_second_startup_failure": "Thất bại khởi nghiệp lần thứ hai",
+          "aa66_co_warning": "Cảnh báo CO",
+          "warm_drive_no_fault": "Không có lỗi",
+          "warm_drive_supply_voltage_low": "Điện áp cung cấp thấp",
+          "warm_drive_supply_voltage_high": "Điện áp cung cấp cao",
+          "warm_drive_igniter_fault": "Lỗi bộ đánh lửa",
+          "warm_drive_fuel_pump_fault": "Lỗi bơm nhiên liệu",
+          "warm_drive_overheating": "Bị quá nhiệt",
+          "warm_drive_fan_motor_fault": "Lỗi động cơ quạt",
+          "warm_drive_wiring_fault": "Lỗi đấu dây",
+          "warm_drive_flame_out": "Tắt ngọn lửa",
+          "warm_drive_case_temperature_sensor_fault": "Lỗi cảm biến nhiệt độ vỏ",
+          "warm_drive_ignition_failure": "Hỏng đánh lửa",
+          "heatgenie_no_fault": "Không có lỗi",
+          "heatgenie_undervoltage_fault": "E01 - Lỗi thấp áp",
+          "heatgenie_overvoltage_fault": "E02 - Lỗi quá điện áp",
+          "heatgenie_ignition_plug_fault": "E03 - Lỗi bugi đánh lửa",
+          "heatgenie_oil_pump_failure": "E04 - Hỏng bơm dầu",
+          "heatgenie_machine_overheating_fault": "E05 - Lỗi quá nhiệt máy",
+          "heatgenie_motor_fault": "E06 - Lỗi động cơ",
+          "heatgenie_short_line_fault": "E07 - Lỗi đường dây ngắn mạch",
+          "heatgenie_flame_extinction_fault": "E08 - Lỗi tắt ngọn lửa",
+          "heatgenie_sensor_fault": "E09 - Lỗi cảm biến",
+          "heatgenie_ignition_fault": "E10 - Lỗi đánh lửa",
+          "heatgenie_temperature_sensor_fault": "E11 - Lỗi cảm biến nhiệt độ",
+          "heatgenie_overtemperature_fault": "E12 - Lỗi quá nhiệt",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Bảo vệ nhiệt độ cao của cửa hút khí",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Bảo vệ nhiệt độ cao của cửa thoát khí",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Lỗi cảm biến nhiệt độ đầu vào không khí",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Lỗi cảm biến nhiệt độ đầu ra khí",
+          "sunster_ty_1": "E-01: Khởi động thất bại",
+          "sunster_ty_2": "E-02: Hết nhiên liệu, tắt máy",
+          "sunster_ty_3": "E-03: Dị thường điện áp",
+          "sunster_ty_4": "E-04: Bất thường cảm biến khí thải",
+          "sunster_ty_5": "E-05: Bất thường cảm biến nạp",
+          "sunster_ty_6": "E-06: Bất thường bơm dầu",
+          "sunster_ty_7": "E-07: Lỗi quạt",
+          "sunster_ty_8": "E-08: Bất thường bugi đánh lửa",
+          "sunster_ty_9": "E-09: Bảo vệ quá nhiệt",
+          "sunster_ty_10": "E-10: Bất thường cảm biến nhiệt độ lò sưởi",
+          "sunster_ty_11": "E-11: CO Vượt quá giới hạn",
+          "sunster_ty_50": "Pin yếu",
+          "sunster_xmz_1": "E-01: Bất thường điện áp",
+          "sunster_xmz_2": "Pin yếu",
+          "sunster_xmz_3": "E-03: Bất thường bugi đánh lửa",
+          "sunster_xmz_4": "E-04: Bất thường bơm dầu",
+          "sunster_xmz_5": "E-05: Bảo vệ quá nhiệt",
+          "sunster_xmz_6": "E-06: Lỗi quạt",
+          "sunster_xmz_7": "E-07, Cảm biến khí nạp không bình thường",
+          "sunster_xmz_8": "E-08: Hết nhiên liệu, tắt máy",
+          "sunster_xmz_9": "E-09: Cảm biến bảo vệ quá nhiệt",
+          "sunster_xmz_10": "E-10: Khởi động lần thứ hai thất bại",
+          "sunster_xmz_11": "E-11: CO Vượt quá giới hạn",
+          "sunster_jw_0": "E-00, Cảm biến đốt cháy bị hở mạch",
+          "sunster_jw_1": "E-01, Ngắn mạch tải",
+          "sunster_jw_2": "E-02, Điện áp nguồn quá cao",
+          "sunster_jw_3": "E-03, Điện áp nguồn quá thấp",
+          "sunster_jw_4": "E-04, Cảm biến đốt cháy bị chập mạch (trở kháng quá thấp)",
+          "sunster_jw_5": "E-05, Cảm biến quá nhiệt bị hở mạch",
+          "sunster_jw_6": "E-06, Cảm biến quá nhiệt bị chập mạch",
+          "sunster_jw_8": "E-08, Máy bơm điện từ bị chập mạch",
+          "sunster_jw_13": "E-13, Hỏng đánh lửa",
+          "sunster_jw_14": "E-14, Sự tắt ngọn lửa cháy",
+          "sunster_jw_18": "E-18, Mạch hở bugi đánh lửa",
+          "sunster_jw_19": "E-19, Chập mạch bugi",
+          "sunster_jw_21": "E-21, Động cơ chính bị chập",
+          "sunster_jw_25": "E-25, Điện áp đầu ra cảm biến áp suất khí quyển quá thấp",
+          "sunster_jw_26": "E-26, Điện áp đầu ra cảm biến áp suất khí quyển quá cao",
+          "sunster_jw_27": "E-27, Máy sưởi quá nhiệt",
+          "sunster_jw_29": "E-29, Động cơ chính không quay",
+          "sunster_jw_32": "E-32, điều khiển bộ gia nhiệt bất thường. Nguyên nhân có thể: hỏng công tắc, hỏng bộ điều khiển bộ gia nhiệt, hoặc sự cố dây điện giữa công tắc và bộ điều khiển bộ gia nhiệt",
+          "sunster_twx_1": "E-01: Khởi động thất bại",
+          "sunster_twx_2": "E-02: Hết nhiên liệu, tắt máy",
+          "sunster_twx_3": "E-03: Dị thường điện áp",
+          "sunster_twx_4": "E-04: Bất thường cảm biến khí thải",
+          "sunster_twx_6": "E-06: Lỗi cảm biến khí nạp",
+          "sunster_twx_7": "E-07: Bất thường bơm dầu",
+          "sunster_twx_8": "E-08: Bất thường quạt",
+          "sunster_twx_9": "E-09: Bugi đánh lửa bất thường",
+          "sunster_twx_10": "E-10: Bảo vệ quá nhiệt",
+          "sunster_twx_11": "E-11: Bất thường cảm biến nhiệt độ lò sưởi"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Estimated Hourly Fuel Consumption"
+        "name": "Tiêu thụ nhiên liệu theo giờ ước tính"
       },
       "est_daily_fuel_consumed": {
-        "name": "Estimated Daily Fuel Consumed"
+        "name": "Ước tính lượng nhiên liệu tiêu thụ hàng ngày"
       },
       "est_total_fuel_consumed": {
-        "name": "Estimated Total Fuel Consumed"
+        "name": "Tổng nhiên liệu ước tính đã tiêu thụ"
       },
       "est_daily_fuel_history": {
-        "name": "Estimated Daily Fuel History"
+        "name": "Lịch sử nhiên liệu hàng ngày ước tính"
       },
       "daily_runtime": {
-        "name": "Daily Runtime"
+        "name": "Thời gian chạy hàng ngày"
       },
       "total_runtime": {
-        "name": "Total Runtime"
+        "name": "Tổng thời lượng"
       },
       "daily_runtime_history": {
-        "name": "Daily Runtime History"
+        "name": "Lịch sử thời gian chạy hàng ngày"
       },
       "fuel_remaining": {
-        "name": "Estimated Fuel Remaining"
+        "name": "Ước lượng nhiên liệu còn lại"
       },
       "last_refueled": {
-        "name": "Last Refueled"
+        "name": "Đã đổ đầy nhiên liệu lần cuối"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refuel"
+        "name": "Ước tính nhiên liệu kể từ lần đổ xăng"
       },
       "co_ppm": {
-        "name": "Carbon Monoxide"
+        "name": "Khí Carbon Oxit"
       },
       "hardware_version": {
-        "name": "Hardware Version"
+        "name": "Phiên bản phần cứng"
       },
       "software_version": {
-        "name": "Software Version"
+        "name": "Phiên bản phần mềm"
       },
       "remain_run_time": {
-        "name": "Remaining Run Time"
+        "name": "Thời gian chạy còn lại"
       },
       "startup_temp_diff": {
-        "name": "Startup Temp Difference"
+        "name": "Chênh lệch nhiệt độ khởi động"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temp Difference"
+        "name": "Chênh lệch nhiệt độ khi tắt máy"
       },
       "protocol": {
-        "name": "Protocol"
+        "name": "Giao thức"
       },
       "burnoff_remaining": {
-        "name": "Burn-off Remaining"
+        "name": "Đốt sạch phần còn lại"
       },
       "burnoff_cycles": {
-        "name": "Heat Cycles Since Burn-off"
+        "name": "Số chu kỳ nhiệt kể từ lần đốt sạch"
       },
       "burnoff_hours": {
-        "name": "Heat Hours Since Burn-off"
+        "name": "Số giờ nhiệt kể từ khi đốt cháy"
       },
       "signal_strength": {
-        "name": "Signal Strength"
+        "name": "Cường độ tín hiệu"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth connection source"
+        "name": "Nguồn kết nối Bluetooth"
       },
       "fdik_fault_code": {
-        "name": "Last Fault",
+        "name": "Sai lầm cuối cùng",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltage",
-          "fdik_e03_glow_plug": "E03 - Glow plug",
-          "fdik_e04_fuel_pump": "E04 - Fuel pump",
-          "fdik_e05_overheating": "E05 - Overheating",
-          "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Flameout",
-          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
-          "fdik_e10_ignition_failed": "E10 - Ignition failed"
+          "fdik_e02_voltage": "E02 - Điện áp",
+          "fdik_e03_glow_plug": "E03 - Bugi sấy",
+          "fdik_e04_fuel_pump": "E04 - Bơm nhiên liệu",
+          "fdik_e05_overheating": "E05 - Quá nhiệt",
+          "fdik_e06_fan": "E06 - Quạt",
+          "fdik_e08_flameout": "E08 - Tắt máy",
+          "fdik_e09_temperature_sensor": "E09 - Cảm biến nhiệt độ",
+          "fdik_e10_ignition_failed": "E10 - Khởi động thất bại"
         }
       },
       "cronus_mode": {
-        "name": "Mode"
+        "name": "Chế độ"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Thời lượng"
       },
       "fdik_target_temperature": {
-        "name": "Target Temperature"
+        "name": "Nhiệt độ mục tiêu"
       },
       "aux_temp": {
-        "name": "Auxiliary Temperature"
+        "name": "Nhiệt độ phụ trợ"
       },
       "cronus_air_pressure": {
-        "name": "Air Pressure"
+        "name": "Áp suất không khí"
       },
       "motor_speed": {
-        "name": "Motor Speed"
+        "name": "Tốc độ động cơ"
       },
       "pump_frequency": {
-        "name": "Pump Frequency"
+        "name": "Tần số bơm"
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Active"
+        "name": "Hoạt động"
       },
       "problem": {
-        "name": "Problem"
+        "name": "Vấn đề"
       },
       "connected": {
-        "name": "Connected"
+        "name": "Đã kết nối"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto Start/Stop"
+        "name": "Tự động Bật/Tắt"
       },
       "burnoff_active": {
-        "name": "Burn-off Active"
+        "name": "Đang đốt cháy"
       },
       "burnoff_pending": {
-        "name": "Burn-off Pending"
+        "name": "Chờ xả"
       },
       "cronus_interlock": {
-        "name": "Interlock"
+        "name": "Khóa liên động"
       },
       "cronus_continuous_run": {
-        "name": "Continuous Run"
+        "name": "Chạy liên tục"
       }
     },
     "climate": {
       "climate": {
-        "name": "Heater"
+        "name": "Máy sưởi"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Heater Level"
+        "name": "Cấp độ lò sưởi"
       }
     },
     "number": {
       "level": {
-        "name": "Level"
+        "name": "Cấp độ"
       },
       "target_temp": {
-        "name": "Target Temperature"
+        "name": "Nhiệt độ mục tiêu"
       },
       "heater_offset_number": {
-        "name": "Temperature Offset"
+        "name": "Bù nhiệt độ"
       },
       "tank_capacity": {
-        "name": "Tank Capacity"
+        "name": "Dung tích bồn chứa"
       },
       "current_fuel_level": {
-        "name": "Current Fuel Level"
+        "name": "Mức nhiên liệu hiện tại"
       },
       "burnoff_duration": {
-        "name": "Burn-off Duration"
+        "name": "Thời gian đốt cháy"
       },
       "burnoff_after_cycles": {
-        "name": "Burn-off After Cycles"
+        "name": "Đốt sạch sau các chu kỳ"
       },
       "burnoff_after_hours": {
-        "name": "Burn-off After Hours"
+        "name": "Đốt cháy sau giờ làm"
       },
       "heater_offset": {
-        "name": "Temperature Offset"
+        "name": "Bù nhiệt độ"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Running mode",
+        "name": "Chế độ chạy",
         "state": {
-          "smart": "Manual",
-          "auto": "Thermostat"
+          "smart": "Sổ tay",
+          "auto": "Bộ điều chỉnh nhiệt"
         }
       },
       "mxr_level": {
-        "name": "Heat level"
+        "name": "Mức độ nhiệt"
       },
       "running_mode": {
-        "name": "Running Mode",
+        "name": "Chế độ Chạy",
         "state": {
-          "off": "Off",
-          "level": "Level",
-          "temperature": "Temperature",
-          "ventilation": "Ventilation",
-          "max_heat": "Max Heat",
-          "max_heat_aa": "Max Heat"
+          "off": "Tắt",
+          "level": "Cấp độ",
+          "temperature": "Nhiệt độ",
+          "ventilation": "Thông gió",
+          "max_heat": "Nhiệt độ tối đa",
+          "max_heat_aa": "Nhiệt độ tối đa"
         }
       },
       "language": {
-        "name": "Language",
+        "name": "Ngôn ngữ",
         "state": {
-          "english": "English",
-          "chinese": "Chinese",
-          "russian": "Russian",
-          "silent": "Silent",
-          "german": "German",
-          "turkish": "Turkish",
-          "korean": "Korean",
-          "off": "Off",
-          "french": "French",
-          "polish": "Polish"
+          "english": "Tiếng Anh",
+          "chinese": "Tiếng Trung",
+          "russian": "Nga",
+          "silent": "Im lặng",
+          "german": "Tiếng Đức",
+          "turkish": "Thổ Nhĩ Kỳ",
+          "korean": "Tiếng Hàn",
+          "off": "Tắt",
+          "french": "Tiếng Pháp",
+          "polish": "Ba Lan"
         }
       },
       "pump_type": {
-        "name": "Pump Type",
+        "name": "Loại bơm",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml"
+          "pump_16ul": "Bơm 16Ul",
+          "pump_22ul": "Bơm 22Ul",
+          "pump_28ul": "Bơm 28Ul",
+          "pump_32ul": "Bơm 32Ul",
+          "pump_flow_16ml": "Lưu lượng bơm 16Ml",
+          "pump_flow_22ml": "Lưu lượng bơm 22Ml",
+          "pump_flow_28ml": "Lưu lượng bơm 28Ml",
+          "pump_flow_32ml": "Lưu lượng bơm 32Ml"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Volume",
+        "name": "Thể tích bồn chứa",
         "state": {
-          "tank_none": "NONE",
+          "tank_none": "KHÔNG",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -645,132 +645,132 @@
         }
       },
       "backlight_select": {
-        "name": "Backlight"
+        "name": "Đèn nền"
       },
       "high_altitude_mode": {
-        "name": "High Altitude Mode",
+        "name": "Chế độ Độ cao Cao",
         "state": {
-          "high_altitude_disabled": "High Altitude Disabled",
-          "high_altitude_mode_1": "High Altitude Mode 1",
-          "high_altitude_mode_2": "High Altitude Mode 2"
+          "high_altitude_disabled": "Khuyết tật ở độ cao",
+          "high_altitude_mode_1": "Chế độ Độ cao Cao 1",
+          "high_altitude_mode_2": "Chế độ Độ cao Cao 2"
         }
       },
       "cronus_mode": {
-        "name": "Mode",
+        "name": "Chế độ",
         "state": {
-          "cronus_heating": "Heating",
-          "cronus_ventilation": "Ventilation",
-          "cronus_boost": "Boost",
-          "cronus_eco": "Eco"
+          "cronus_heating": "Sưởi ấm",
+          "cronus_ventilation": "Thông gió",
+          "cronus_boost": "Tăng cường",
+          "cronus_eco": "Sinh thái"
         }
       }
     },
     "switch": {
       "power": {
-        "name": "Power"
+        "name": "Sức mạnh"
       },
       "auto_start_stop": {
-        "name": "Auto Start/Stop"
+        "name": "Tự động Bật/Tắt"
       },
       "auto_offset": {
-        "name": "Auto Temperature Offset"
+        "name": "Bù nhiệt độ tự động"
       },
       "temp_unit": {
-        "name": "Fahrenheit Mode"
+        "name": "Chế độ Fahrenheit"
       },
       "altitude_unit": {
-        "name": "Feet Mode"
+        "name": "Chế độ Chân"
       },
       "high_altitude": {
-        "name": "High Altitude Mode"
+        "name": "Chế độ Độ cao Cao"
       },
       "automatic_burnoff": {
-        "name": "Automatic Burn-off"
+        "name": "Tự động đốt cháy"
       },
       "warm_drive_max_heat": {
-        "name": "Max Heat"
+        "name": "Nhiệt độ tối đa"
       },
       "timer": {
-        "name": "Timer"
+        "name": "Bộ hẹn giờ"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sync Time"
+        "name": "Đồng bộ thời gian"
       },
       "reset_est_fuel_remaining": {
-        "name": "Reset Estimated Fuel Remaining"
+        "name": "Đặt lại ước lượng nhiên liệu còn lại"
       },
       "power_off_now": {
-        "name": "Power Off Now"
+        "name": "Tắt nguồn ngay"
       },
       "run_burnoff": {
-        "name": "Run Burn-off"
+        "name": "Chạy đốt cháy"
       },
       "fdik_temperature_mode": {
-        "name": "Select Temperature Mode"
+        "name": "Chọn Chế Độ Nhiệt Độ"
       },
       "stop_fuel_priming": {
-        "name": "Stop Fuel Priming"
+        "name": "Dừng mồi nhiên liệu"
       },
       "fdik_level_down": {
-        "name": "Level Down"
+        "name": "Giảm cấp"
       },
       "fdik_level_mode": {
-        "name": "Select Level Mode"
+        "name": "Chọn Chế Độ Cấp Độ"
       },
       "start_fuel_priming": {
-        "name": "Prime Fuel Pump"
+        "name": "Bơm nhiên liệu mồi"
       },
       "fdik_level_up": {
-        "name": "Level Up"
+        "name": "Thăng cấp"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Send Command",
-      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
+      "name": "Gửi Lệnh",
+      "description": "Gửi một lệnh BLE thô theo giao thức cụ thể để gỡ lỗi. Chỉ sử dụng với tham chiếu giao thức của họ bộ điều khiển đang hoạt động.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID thiết bị",
+          "description": "Địa chỉ MAC đầy đủ của máy sưởi, hoặc một hậu tố MAC duy nhất. Bắt buộc khi có nhiều hơn một máy sưởi phù hợp được cấu hình."
         },
         "command": {
-          "name": "Command",
-          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
+          "name": "Lệnh",
+          "description": "Số lệnh (0-255). Ý nghĩa khác nhau tùy theo giao thức; xem tài liệu tham khảo giao thức trước khi sử dụng hành động chẩn đoán này."
         },
         "argument": {
-          "name": "Argument",
-          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
+          "name": "Tranh luận",
+          "description": "Giá trị đối số (-128 đến 127). Các giá trị âm được mã hóa dưới dạng bù hai."
         }
       }
     },
     "set_timer": {
-      "name": "Set Timer",
-      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
+      "name": "Đặt hẹn giờ",
+      "description": "Đặt thời gian bắt đầu và thời lượng trên bộ hâm nóng mã hóa AA55 hoặc AA66.",
       "fields": {
         "device_id": {
-          "name": "Device ID",
-          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
+          "name": "ID thiết bị",
+          "description": "Địa chỉ MAC đầy đủ của máy sưởi, hoặc một hậu tố MAC duy nhất. Bắt buộc khi có nhiều hơn một máy sưởi phù hợp được cấu hình."
         },
         "start_time": {
-          "name": "Start Time",
-          "description": "Timer start time in 24-hour HH:MM format."
+          "name": "Thời gian bắt đầu",
+          "description": "Thời gian bắt đầu bộ hẹn giờ theo định dạng 24 giờ HH:MM."
         },
         "duration": {
-          "name": "Duration",
-          "description": "Timer duration in minutes."
+          "name": "Thời lượng",
+          "description": "Thời lượng hẹn giờ tính bằng phút."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Recover Bluetooth adapter",
-      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "name": "Khôi phục bộ chuyển đổi Bluetooth",
+      "description": "Đặt lại một bộ điều hợp Bluetooth cục bộ có tên ở cấp hạt nhân (HCIDEVDOWN/HCIDEVUP + rfkill unblock + đặt lại USB) để khắc phục tình trạng treo máy quét BlueZ. Sử dụng điều này khi bộ làm nóng không thể truy cập nhưng bộ điều hợp vẫn xuất hiện đã tải trong Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adapter",
-          "description": "HCI adapter to recover, for example hci0."
+          "name": "Bộ chuyển đổi",
+          "description": "Bộ điều hợp HCI để phục hồi, ví dụ hci0."
         }
       }
     }
