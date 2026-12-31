@@ -214,6 +214,7 @@ def test_every_saved_sunster_mapping_reaches_sensor(family, number, label):
         mode = 6
     text, problem = display(mode, parsed)
     from custom_components.diesel_heater.state_keys import _sunster_fault_key
+
     expected = _sunster_fault_key(family, number)
     assert text == expected
     assert problem is True

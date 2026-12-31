@@ -394,6 +394,7 @@ async def test_select_direct_configuration_write_waits_for_scheduled_poll(kind, 
         WARM_DRIVE_PUMP_FLOW_OPTION_KEYS,
         WARM_DRIVE_TANK_VOLUME_OPTION_KEYS,
     )
+
     if kind == "tank":
         entity = platform.VevorHeaterTankVolumeSelect(h)
         option = WARM_DRIVE_TANK_VOLUME_OPTION_KEYS[2]

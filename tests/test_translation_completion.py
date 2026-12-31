@@ -15,17 +15,14 @@ SKIP_ENGLISH_CHECK = {"en", "en-GB"}
 
 def _leaves(data, prefix=()):
     if isinstance(data, dict):
-        return {
-            path: value
-            for key, child in data.items()
-            for path, value in _leaves(child, (*prefix, key)).items()
-        }
+        return {path: value for key, child in data.items() for path, value in _leaves(child, (*prefix, key)).items()}
     assert isinstance(data, str), prefix
     return {".".join(prefix): data}
 
 
 @pytest.mark.parametrize(
-    "path", sorted(p for p in TRANSLATIONS.glob("*.json") if p.stem not in SKIP_ENGLISH_CHECK),
+    "path",
+    sorted(p for p in TRANSLATIONS.glob("*.json") if p.stem not in SKIP_ENGLISH_CHECK),
     ids=lambda p: p.stem,
 )
 def test_no_english_catalog_reuse(path):

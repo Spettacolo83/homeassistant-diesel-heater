@@ -365,7 +365,6 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
         # Not available if RF433 mode is active (pump_type will be None)
         return self.coordinator.data.get("connected", False) and self.coordinator.data.get("pump_type") is not None
 
-
     @property
     def options(self) -> list[str]:
         """Return pump type option state keys."""
@@ -438,7 +437,6 @@ class VevorHeaterTankVolumeSelect(SelectEntity):
     def available(self) -> bool:
         """Return if entity is available."""
         return self.coordinator.data.get("connected", False)
-
 
     @property
     def options(self) -> list[str]:

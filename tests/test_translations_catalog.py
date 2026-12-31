@@ -47,9 +47,7 @@ def test_locale_has_same_keys_as_en(path: Path, en_keys: set[str]) -> None:
 
 def test_ha_language_file_count() -> None:
     catalog = json.loads(
-        (Path(__file__).resolve().parents[1] / "scripts" / "ha_language_stems.json").read_text(
-            encoding="utf-8"
-        )
+        (Path(__file__).resolve().parents[1] / "scripts" / "ha_language_stems.json").read_text(encoding="utf-8")
     )
     stems = {p.stem for p in TRANSLATIONS.glob("*.json")}
     assert stems == set(catalog)

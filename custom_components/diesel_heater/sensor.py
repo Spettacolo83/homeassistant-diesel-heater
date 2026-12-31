@@ -606,6 +606,7 @@ class FDIKFaultSensor(VevorSensorBase):
     """Report the last FDIK fault received from the controller."""
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
+
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
         super().__init__(coordinator, "fdik_fault_code")
 
