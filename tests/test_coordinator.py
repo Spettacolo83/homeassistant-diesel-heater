@@ -2031,6 +2031,7 @@ class TestAsyncConfigurationCommands:
         coordinator._send_command = AsyncMock(return_value=True)
         coordinator._is_abba_device = True  # Must be ABBA device
         coordinator.async_request_refresh = AsyncMock()
+        coordinator.data["high_altitude"] = 0
 
         await coordinator.async_set_high_altitude(True)
 
@@ -2038,6 +2039,20 @@ class TestAsyncConfigurationCommands:
         # Command 99 is high altitude toggle
         call_args = coordinator._send_command.call_args
         assert call_args[0][0] == 99
+
+    @pytest.mark.asyncio
+    async def test_async_set_high_altitude_skips_when_already_enabled(self):
+        """ABBA cmd 99 toggles; do not send when reported state already matches."""
+        coordinator = create_mock_coordinator()
+        coordinator._send_command = AsyncMock(return_value=True)
+        coordinator._is_abba_device = True
+        coordinator.async_request_refresh = AsyncMock()
+        coordinator.data["high_altitude"] = 1
+
+        await coordinator.async_set_high_altitude(True)
+
+        coordinator._send_command.assert_not_called()
+        coordinator.async_request_refresh.assert_not_called()
 
     @pytest.mark.asyncio
     async def test_async_set_high_altitude_skipped_non_abba(self):

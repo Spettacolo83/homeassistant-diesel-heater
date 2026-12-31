@@ -6004,6 +6004,15 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return
         state_name = "ON" if enabled else "OFF"
         self._logger.info("🏔️ Setting high altitude mode to %s", state_name)
+        if self.data.get("high_altitude") is None:
+            await self.async_request_refresh()
+        current = self.data.get("high_altitude")
+        if current is None:
+            self._logger.warning("High altitude toggle blocked without a known state")
+            return
+        if bool(current) == enabled:
+            self._logger.info("ABBA: high altitude already %s, no command sent", state_name)
+            return
         success = await self._send_command(99, 0)
         if success:
             self.data["high_altitude"] = 1 if enabled else 0
