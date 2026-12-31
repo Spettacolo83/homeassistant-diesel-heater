@@ -307,7 +307,7 @@ class TestVevorHeaterLanguageSelect:
         coordinator.data["language"] = 99  # Unknown
         select = VevorHeaterLanguageSelect(coordinator)
 
-        assert select.current_option == "unknown_language_99"
+        assert select.current_option == "unknown"
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""
@@ -432,7 +432,7 @@ class TestVevorHeaterPumpTypeSelect:
         coordinator.data["pump_type"] = 99  # Unknown
         select = VevorHeaterPumpTypeSelect(coordinator)
 
-        assert select.current_option == "unknown_pump_99"
+        assert select.current_option == "unknown"
 
     def test_options_not_empty(self):
         """Test _attr_options is not empty."""

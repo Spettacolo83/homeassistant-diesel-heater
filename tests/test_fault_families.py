@@ -17,7 +17,7 @@ from custom_components.diesel_heater.binary_sensor import VevorHeaterProblemSens
 from custom_components.diesel_heater.faults import SUNSTER_ERROR_NAMES
 from custom_components.diesel_heater.hcalory import HcaloryVariant, uses_extended_error_codes
 from custom_components.diesel_heater.sensor import VevorErrorCodeSensor
-from custom_components.diesel_heater.state_keys import WARM_DRIVE_FAULT_STATE_KEYS
+from custom_components.diesel_heater.state_keys import FAULT_UNKNOWN, WARM_DRIVE_FAULT_STATE_KEYS
 from tests.test_dz06_neo import coordinator_for_layout
 from tests.test_protocol import _make_abba_data, _make_cbff_data
 from tests.test_sensor import create_mock_coordinator
@@ -114,11 +114,11 @@ def cbff(display_byte, detail=0, encrypted=False):
         (65, 0, "TY", 1, "sunster_ty_1"),
         (3, 130, "JW", 3, "sunster_jw_3"),
         (33, 130, "JW", 33, "sunster_jw_0"),
-        (65, 128, "XMZ", 65, "sunster_unknown_xmz_65"),
-        (65, 129, "TY", 65, "sunster_unknown_ty_65"),
-        (129, 0, "DD1", 1, "sunster_unknown_dd1_1"),
-        (193, 0, "DD2", 1, "sunster_unknown_dd2_1"),
-        (7, 131, "unknown", 7, "sunster_unknown_unknown_7"),
+        (65, 128, "XMZ", 65, "unknown"),
+        (65, 129, "TY", 65, "unknown"),
+        (129, 0, "DD1", 1, "unknown"),
+        (193, 0, "DD2", 1, "unknown"),
+        (7, 131, "unknown", 7, "unknown"),
     ],
 )
 def test_cbff_family_override_encryption_and_unknowns(encrypted, byte, detail, family, code, label):
@@ -165,13 +165,13 @@ def test_legacy_neo_populates_fault_field_without_water_description_assumption(r
     frame[4] = raw
     c._handle_legacy_dz06_neo_status(frame)
     assert c.data["error_code"] == code
-    expected = "no_fault" if code == 0 else (f"warm_drive_e{code:02d}" if kind == "water" else None)
+    expected = "no_fault" if code == 0 else (FAULT_UNKNOWN if kind == "water" else None)
     text, problem = display(0, c.data, is_dz06_neo=True)
     if expected is not None:
         assert text == expected
     else:
         label = WARM_DRIVE_FAULT_STATE_KEYS.get(code)
-        assert text == (label or f"warm_drive_e{code:02d}")
+        assert text == (label or FAULT_UNKNOWN)
     assert problem is (code != 0)
 
 

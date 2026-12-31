@@ -249,7 +249,8 @@
           "heatgenie_error": "Fout",
           "heatgenie_manual_fuel_pump": "Handmatige brandstofpomp",
           "heatgenie_ventilation": "Ventilatie",
-          "heatgenie_start_stop_mode": "Start/Stop-modus"
+          "heatgenie_start_stop_mode": "Start/Stop-modus",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Fout",
           "heatgenie_manual_fuel_pump": "Handmatige brandstofpomp",
           "heatgenie_ventilation": "Ventilatie",
-          "heatgenie_start_stop_mode": "Start/Stop-modus"
+          "heatgenie_start_stop_mode": "Start/Stop-modus",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Koreaans",
           "off": "Uit",
           "french": "Frans",
-          "polish": "Pools"
+          "polish": "Pools",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pompstroom 16Ml",
           "pump_flow_22ml": "Pompstroom 22Ml",
           "pump_flow_28ml": "Pompstroom 28Ml",
-          "pump_flow_32ml": "Pompstroom 32Ml"
+          "pump_flow_32ml": "Pompstroom 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

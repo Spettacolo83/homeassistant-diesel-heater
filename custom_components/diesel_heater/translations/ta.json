@@ -249,7 +249,8 @@
           "heatgenie_error": "பிழை",
           "heatgenie_manual_fuel_pump": "கை இயக்கிய எரிபொருள் பம்ப்",
           "heatgenie_ventilation": "காற்றோட்டம்",
-          "heatgenie_start_stop_mode": "தொடக்கு/நிறுத்து முறை"
+          "heatgenie_start_stop_mode": "தொடக்கு/நிறுத்து முறை",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "பிழை",
           "heatgenie_manual_fuel_pump": "கை இயக்கிய எரிபொருள் பம்ப்",
           "heatgenie_ventilation": "காற்றோட்டம்",
-          "heatgenie_start_stop_mode": "தொடக்கு/நிறுத்து முறை"
+          "heatgenie_start_stop_mode": "தொடக்கு/நிறுத்து முறை",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "கோரியன்",
           "off": "ஓப்",
           "french": "பிரஞ்சு",
-          "polish": "போலிஷ்"
+          "polish": "போலிஷ்",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "பம்ப் ஓட்டம் 16மி.எல்",
           "pump_flow_22ml": "பம்ப் ஓட்டம் 22மிலி",
           "pump_flow_28ml": "பம்ப் ஓட்டம் 28 மிலீ",
-          "pump_flow_32ml": "பம்ப் ஓட்டம் 32மி.லி"
+          "pump_flow_32ml": "பம்ப் ஓட்டம் 32மி.லி",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

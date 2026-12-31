@@ -249,7 +249,8 @@
           "heatgenie_error": "Feeler",
           "heatgenie_manual_fuel_pump": "Manuell Brennstoffpompel",
           "heatgenie_ventilation": "Ventilatioun",
-          "heatgenie_start_stop_mode": "Start/Stop Modus"
+          "heatgenie_start_stop_mode": "Start/Stop Modus",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Feeler",
           "heatgenie_manual_fuel_pump": "Manuell Brennstoffpompel",
           "heatgenie_ventilation": "Ventilatioun",
-          "heatgenie_start_stop_mode": "Start/Stop Modus"
+          "heatgenie_start_stop_mode": "Start/Stop Modus",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Koreanesche",
           "off": "Aus",
           "french": "Franséisch",
-          "polish": "Polnesch"
+          "polish": "Polnesch",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pumpfluss 16Ml",
           "pump_flow_22ml": "Pumpfluss 22Ml",
           "pump_flow_28ml": "Pumpenfluss 28Ml",
-          "pump_flow_32ml": "Pumpfluss 32Ml"
+          "pump_flow_32ml": "Pumpfluss 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

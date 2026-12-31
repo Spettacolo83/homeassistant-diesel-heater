@@ -249,7 +249,8 @@
           "heatgenie_error": "Errore",
           "heatgenie_manual_fuel_pump": "Pompa manuale del carburante",
           "heatgenie_ventilation": "Ventilazione",
-          "heatgenie_start_stop_mode": "Modalità Avvio/Arresto"
+          "heatgenie_start_stop_mode": "Modalità Avvio/Arresto",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Errore",
           "heatgenie_manual_fuel_pump": "Pompa manuale del carburante",
           "heatgenie_ventilation": "Ventilazione",
-          "heatgenie_start_stop_mode": "Modalità Avvio/Arresto"
+          "heatgenie_start_stop_mode": "Modalità Avvio/Arresto",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Coreano",
           "off": "Spento",
           "french": "Francese",
-          "polish": "Polacco"
+          "polish": "Polacco",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Portata della pompa 16 ml",
           "pump_flow_22ml": "Portata della pompa 22 ml",
           "pump_flow_28ml": "Portata della pompa 28 ml",
-          "pump_flow_32ml": "Portata della pompa 32 ml"
+          "pump_flow_32ml": "Portata della pompa 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

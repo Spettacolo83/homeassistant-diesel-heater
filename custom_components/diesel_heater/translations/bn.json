@@ -249,7 +249,8 @@
           "heatgenie_error": "ত্রুটি",
           "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
           "heatgenie_ventilation": "বায়ুচলাচল",
-          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড"
+          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "ত্রুটি",
           "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
           "heatgenie_ventilation": "বায়ুচলাচল",
-          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড"
+          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "কোরিয়ান",
           "off": "বন্ধ",
           "french": "ফরাসি",
-          "polish": "পোলিশ"
+          "polish": "পোলিশ",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "পাম্প ফ্লো ১৬এমএল",
           "pump_flow_22ml": "পাম্প ফ্লো ২২মিলি",
           "pump_flow_28ml": "পাম্প ফ্লো ২৮ মিলি",
-          "pump_flow_32ml": "পাম্প ফ্লো ৩২মিলি"
+          "pump_flow_32ml": "পাম্প ফ্লো ৩২মিলি",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

@@ -249,7 +249,8 @@
           "heatgenie_error": "Hiba",
           "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
           "heatgenie_ventilation": "Szellőztetés",
-          "heatgenie_start_stop_mode": "Indítás/Leállítás mód"
+          "heatgenie_start_stop_mode": "Indítás/Leállítás mód",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Hiba",
           "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
           "heatgenie_ventilation": "Szellőztetés",
-          "heatgenie_start_stop_mode": "Indítás/Leállítás mód"
+          "heatgenie_start_stop_mode": "Indítás/Leállítás mód",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "koreai",
           "off": "Ki",
           "french": "Francia",
-          "polish": "Lengyel"
+          "polish": "Lengyel",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Szivattyú Áramlás 16Ml",
           "pump_flow_22ml": "Szivattyú Áramlás 22Ml",
           "pump_flow_28ml": "Szivattyú Áramlás 28Ml",
-          "pump_flow_32ml": "Szivattyú Áramlás 32Ml"
+          "pump_flow_32ml": "Szivattyú Áramlás 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

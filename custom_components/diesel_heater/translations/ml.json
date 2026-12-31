@@ -249,7 +249,8 @@
           "heatgenie_error": "പിഴവ്",
           "heatgenie_manual_fuel_pump": "മാനുവല്‍ ഇന്ധന പമ്പ്",
           "heatgenie_ventilation": "വാതിലേറ്റലിനം",
-          "heatgenie_start_stop_mode": "ആരംഭിക്കുക/നിര്‍ത്തുക മോഡ്"
+          "heatgenie_start_stop_mode": "ആരംഭിക്കുക/നിര്‍ത്തുക മോഡ്",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "പിഴവ്",
           "heatgenie_manual_fuel_pump": "മാനുവല്‍ ഇന്ധന പമ്പ്",
           "heatgenie_ventilation": "വാതിലേറ്റലിനം",
-          "heatgenie_start_stop_mode": "ആരംഭിക്കുക/നിര്‍ത്തുക മോഡ്"
+          "heatgenie_start_stop_mode": "ആരംഭിക്കുക/നിര്‍ത്തുക മോഡ്",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "കൊറിയൻ",
           "off": "ഓഫ്",
           "french": "ഫ്രഞ്ച്",
-          "polish": "പോളിഷ്"
+          "polish": "പോളിഷ്",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "പമ്പ് ഫ്ലോ 16 മില്ലി",
           "pump_flow_22ml": "പമ്പ് ഫ്ലോ 22 മ്ലി",
           "pump_flow_28ml": "പമ്പ് ഫ്ലോ 28 എംഎൽ",
-          "pump_flow_32ml": "പമ്പ് ഫ്ലോ 32എംഎല്‍"
+          "pump_flow_32ml": "പമ്പ് ഫ്ലോ 32എംഎല്‍",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

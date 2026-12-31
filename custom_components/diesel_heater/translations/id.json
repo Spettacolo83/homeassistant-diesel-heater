@@ -249,7 +249,8 @@
           "heatgenie_error": "Kesalahan",
           "heatgenie_manual_fuel_pump": "Pompa Bahan Bakar Manual",
           "heatgenie_ventilation": "Ventilasi",
-          "heatgenie_start_stop_mode": "Mode Mulai/Berhenti"
+          "heatgenie_start_stop_mode": "Mode Mulai/Berhenti",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Kesalahan",
           "heatgenie_manual_fuel_pump": "Pompa Bahan Bakar Manual",
           "heatgenie_ventilation": "Ventilasi",
-          "heatgenie_start_stop_mode": "Mode Mulai/Berhenti"
+          "heatgenie_start_stop_mode": "Mode Mulai/Berhenti",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korea",
           "off": "Mati",
           "french": "Prancis",
-          "polish": "Polandia"
+          "polish": "Polandia",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Aliran Pompa 16Ml",
           "pump_flow_22ml": "Aliran Pompa 22Ml",
           "pump_flow_28ml": "Aliran Pompa 28Ml",
-          "pump_flow_32ml": "Aliran Pompa 32Ml"
+          "pump_flow_32ml": "Aliran Pompa 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

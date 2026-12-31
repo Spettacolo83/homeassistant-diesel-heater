@@ -249,7 +249,8 @@
           "heatgenie_error": "Viga",
           "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
           "heatgenie_ventilation": "Ventilatsioon",
-          "heatgenie_start_stop_mode": "Käivita/Peata režiim"
+          "heatgenie_start_stop_mode": "Käivita/Peata režiim",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Viga",
           "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
           "heatgenie_ventilation": "Ventilatsioon",
-          "heatgenie_start_stop_mode": "Käivita/Peata režiim"
+          "heatgenie_start_stop_mode": "Käivita/Peata režiim",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "korealane",
           "off": "Väljas",
           "french": "Prantsuse",
-          "polish": "Poola"
+          "polish": "Poola",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pumba vool 16 ml",
           "pump_flow_22ml": "Pumba vool 22 ml",
           "pump_flow_28ml": "Pumba vool 28 ml",
-          "pump_flow_32ml": "Pumba vool 32 ml"
+          "pump_flow_32ml": "Pumba vool 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

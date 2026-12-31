@@ -249,7 +249,8 @@
           "heatgenie_error": "שגיאה",
           "heatgenie_manual_fuel_pump": "משאבת דלק ידנית",
           "heatgenie_ventilation": "אוורור",
-          "heatgenie_start_stop_mode": "מצב התחלה/עצירה"
+          "heatgenie_start_stop_mode": "מצב התחלה/עצירה",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "שגיאה",
           "heatgenie_manual_fuel_pump": "משאבת דלק ידנית",
           "heatgenie_ventilation": "אוורור",
-          "heatgenie_start_stop_mode": "מצב התחלה/עצירה"
+          "heatgenie_start_stop_mode": "מצב התחלה/עצירה",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "קוריאני",
           "off": "כבוי",
           "french": "צרפתית",
-          "polish": "פולני"
+          "polish": "פולני",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "זרימת משאבה 16 מ\"ל",
           "pump_flow_22ml": "זרימת משאבה 22 מ\"ל",
           "pump_flow_28ml": "זרימת משאבה 28 מ\"ל",
-          "pump_flow_32ml": "זרימת משאבה 32 מ\"ל"
+          "pump_flow_32ml": "זרימת משאבה 32 מ\"ל",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

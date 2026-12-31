@@ -249,7 +249,8 @@
           "heatgenie_error": "Virhe",
           "heatgenie_manual_fuel_pump": "Manuaalinen polttoainepumppu",
           "heatgenie_ventilation": "Ilmanvaihto",
-          "heatgenie_start_stop_mode": "Käynnistys/Pysäytys-tila"
+          "heatgenie_start_stop_mode": "Käynnistys/Pysäytys-tila",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Virhe",
           "heatgenie_manual_fuel_pump": "Manuaalinen polttoainepumppu",
           "heatgenie_ventilation": "Ilmanvaihto",
-          "heatgenie_start_stop_mode": "Käynnistys/Pysäytys-tila"
+          "heatgenie_start_stop_mode": "Käynnistys/Pysäytys-tila",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "korealainen",
           "off": "Pois",
           "french": "ranska",
-          "polish": "Puola"
+          "polish": "Puola",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pumpun virtaus 16 ml",
           "pump_flow_22ml": "Pumpun virtaus 22 ml",
           "pump_flow_28ml": "Pumpun virtaus 28 ml",
-          "pump_flow_32ml": "Pumpun virtaus 32 ml"
+          "pump_flow_32ml": "Pumpun virtaus 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

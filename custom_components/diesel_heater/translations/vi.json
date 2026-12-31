@@ -249,7 +249,8 @@
           "heatgenie_error": "Lỗi",
           "heatgenie_manual_fuel_pump": "Bơm nhiên liệu bằng tay",
           "heatgenie_ventilation": "Thông gió",
-          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt"
+          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Lỗi",
           "heatgenie_manual_fuel_pump": "Bơm nhiên liệu bằng tay",
           "heatgenie_ventilation": "Thông gió",
-          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt"
+          "heatgenie_start_stop_mode": "Chế độ Bật/Tắt",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Tiếng Hàn",
           "off": "Tắt",
           "french": "Tiếng Pháp",
-          "polish": "Ba Lan"
+          "polish": "Ba Lan",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Lưu lượng bơm 16Ml",
           "pump_flow_22ml": "Lưu lượng bơm 22Ml",
           "pump_flow_28ml": "Lưu lượng bơm 28Ml",
-          "pump_flow_32ml": "Lưu lượng bơm 32Ml"
+          "pump_flow_32ml": "Lưu lượng bơm 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

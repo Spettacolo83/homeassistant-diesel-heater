@@ -65,6 +65,9 @@ MODE_KEY_TO_INT["max_heat_aa"] = AA_MAX_HEAT_MODE
 
 FAULT_NO_FAULT: Final = "no_fault"
 FAULT_UNKNOWN: Final = "unknown"
+UNKNOWN_RUNNING_STEP: Final = "unknown_step"
+UNKNOWN_RUNNING_MODE: Final = "unknown_mode"
+SELECT_UNKNOWN_OPTION: Final = "unknown"
 
 AA55_FAULT_STATE_KEYS: Final = {
     0: FAULT_NO_FAULT,
@@ -232,11 +235,11 @@ CRONUS_MODE_OPTION_KEYS: Final = {
 
 
 def _unknown_step_key(step: int) -> str:
-    return f"unknown_step_{step}"
+    return UNKNOWN_RUNNING_STEP
 
 
 def _unknown_mode_key(mode: int) -> str:
-    return f"unknown_mode_{mode}"
+    return UNKNOWN_RUNNING_MODE
 
 
 def running_step_state_key(
@@ -303,45 +306,45 @@ def fault_state_key(coordinator: VevorHeaterCoordinator) -> str | None:
 
     if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller is True:
         if data.get("neo_controller_type") == "air":
-            return WARM_DRIVE_FAULT_STATE_KEYS.get(error, f"warm_drive_e{error:02d}")
-        return f"warm_drive_e{error:02d}"
+            return WARM_DRIVE_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+        return FAULT_UNKNOWN
 
     if mode == 8:
-        return HEATGENIE_FAULT_STATE_KEYS.get(error, f"heatgenie_unknown_{error}")
+        return HEATGENIE_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
 
     if mode == 7:
         extended = data.get("hcalory_error_extended") is True
         return _hcalory_fault_key(error, extended)
 
     if mode == 5:
-        return ABBA_FAULT_STATE_KEYS.get(error, f"abba_unknown_{error}")
+        return ABBA_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
 
     if mode in (0, 1, 2) and data.get("motherboard_version") != 6:
-        return AA55_FAULT_STATE_KEYS.get(error, f"aa55_unknown_{error}")
+        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
 
     family = data.get("error_family")
     if mode == 6 or family in ("JW", "TY", "TWX"):
         number = 0 if family == "JW" and error == 33 else error
         if family in SUNSTER_ERROR_NAMES and number in SUNSTER_ERROR_NAMES[family]:
             return _sunster_fault_key(family, number)
-        return f"sunster_unknown_{(family or 'none').lower()}_{error}"
+        return FAULT_UNKNOWN
 
     if mode in (3, 4):
         if family not in (None, "XMZ"):
-            return f"aa66_unknown_family_{family.lower()}_{error}"
-        return AA66_FAULT_STATE_KEYS.get(error, f"aa66_unknown_{error}")
+            return FAULT_UNKNOWN
+        return AA66_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
 
     if mode in (0, 1, 2):
-        return AA55_FAULT_STATE_KEYS.get(error, f"aa55_unknown_{error}")
+        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
 
-    return f"{FAULT_UNKNOWN}_{mode}_{error}"
+    return FAULT_UNKNOWN
 
 
 def fdik_fault_state_key(code: int | None) -> str | None:
     """Return FDIK last-fault telemetry key."""
     if code is None:
         return None
-    return FDIK_FAULT_STATE_KEYS.get(code, f"fdik_e{code:02d}")
+    return FDIK_FAULT_STATE_KEYS.get(code, FAULT_UNKNOWN)
 
 
 def reported_running_step(coordinator: VevorHeaterCoordinator) -> str | None:
@@ -470,4 +473,41 @@ def code_for_option_key(option: str, mapping: dict[int, str]) -> int | None:
     for code, key in mapping.items():
         if key == option:
             return code
+    return None
+
+
+def fault_detail_attributes(coordinator: VevorHeaterCoordinator) -> dict[str, int | str] | None:
+    """Report raw fault telemetry when the UI shows an unknown fault key."""
+    if fault_state_key(coordinator) != FAULT_UNKNOWN:
+        return None
+    data = coordinator.data
+    attrs: dict[str, int | str] = {"reported_protocol_mode": coordinator.protocol_mode}
+    error = data.get("error_code")
+    if isinstance(error, int) and not isinstance(error, bool):
+        attrs["reported_error_code"] = error
+    family = data.get("error_family")
+    if family:
+        attrs["reported_error_family"] = family
+    return attrs
+
+
+def running_step_detail_attributes(coordinator: VevorHeaterCoordinator) -> dict[str, int] | None:
+    """Expose the wire step when the running-step state is unknown."""
+    if reported_running_step(coordinator) != UNKNOWN_RUNNING_STEP:
+        return None
+    data = coordinator.data
+    step = data.get("heatgenie_raw_state") if coordinator.protocol_mode == 8 else data.get("running_step")
+    if isinstance(step, int) and not isinstance(step, bool):
+        return {"reported_running_step": step}
+    return None
+
+
+def running_mode_detail_attributes(coordinator: VevorHeaterCoordinator) -> dict[str, int] | None:
+    """Expose the wire mode when the running-mode state is unknown."""
+    mode = coordinator.data.get("running_mode")
+    key = running_mode_state_key(mode, coordinator.protocol_mode, coordinator)
+    if key != UNKNOWN_RUNNING_MODE:
+        return None
+    if isinstance(mode, int) and not isinstance(mode, bool):
+        return {"reported_running_mode": mode}
     return None

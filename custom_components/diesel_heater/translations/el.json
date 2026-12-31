@@ -249,7 +249,8 @@
           "heatgenie_error": "Σφάλμα",
           "heatgenie_manual_fuel_pump": "Χειροκίνητη Αντλία Καυσίμου",
           "heatgenie_ventilation": "Εξαερισμός",
-          "heatgenie_start_stop_mode": "Λειτουργία Εκκίνησης/Διακοπής"
+          "heatgenie_start_stop_mode": "Λειτουργία Εκκίνησης/Διακοπής",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Σφάλμα",
           "heatgenie_manual_fuel_pump": "Χειροκίνητη Αντλία Καυσίμου",
           "heatgenie_ventilation": "Εξαερισμός",
-          "heatgenie_start_stop_mode": "Λειτουργία Εκκίνησης/Διακοπής"
+          "heatgenie_start_stop_mode": "Λειτουργία Εκκίνησης/Διακοπής",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Κορεατικός",
           "off": "Εκτός",
           "french": "Γαλλικά",
-          "polish": "Πολωνικά"
+          "polish": "Πολωνικά",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Ροή Αντλίας 16ml",
           "pump_flow_22ml": "Ροή Αντλίας 22Μλ",
           "pump_flow_28ml": "Ροή Αντλίας 28ml",
-          "pump_flow_32ml": "Ροή αντλίας 32ml"
+          "pump_flow_32ml": "Ροή αντλίας 32ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

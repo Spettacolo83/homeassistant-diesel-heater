@@ -249,7 +249,8 @@
           "heatgenie_error": "Грешка",
           "heatgenie_manual_fuel_pump": "Мануелна пумпа за гориво",
           "heatgenie_ventilation": "Вентилација",
-          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Грешка",
           "heatgenie_manual_fuel_pump": "Мануелна пумпа за гориво",
           "heatgenie_ventilation": "Вентилација",
-          "heatgenie_start_stop_mode": "Режим Старт/Стоп"
+          "heatgenie_start_stop_mode": "Режим Старт/Стоп",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Кореец",
           "off": "Исклучено",
           "french": "Француски",
-          "polish": "Полски"
+          "polish": "Полски",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Проток на пумпа 16 мл",
           "pump_flow_22ml": "Проток на пумпа 22мл",
           "pump_flow_28ml": "Проток на пумпа 28 мл",
-          "pump_flow_32ml": "Проток на пумпа 32 мл"
+          "pump_flow_32ml": "Проток на пумпа 32 мл",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

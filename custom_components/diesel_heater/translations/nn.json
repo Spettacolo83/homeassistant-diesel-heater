@@ -249,7 +249,8 @@
           "heatgenie_error": "Feil",
           "heatgenie_manual_fuel_pump": "Manuell drivstoffpumpe",
           "heatgenie_ventilation": "Lufting",
-          "heatgenie_start_stop_mode": "Start/Stopp modus"
+          "heatgenie_start_stop_mode": "Start/Stopp modus",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Feil",
           "heatgenie_manual_fuel_pump": "Manuell drivstoffpumpe",
           "heatgenie_ventilation": "Lufting",
-          "heatgenie_start_stop_mode": "Start/Stopp modus"
+          "heatgenie_start_stop_mode": "Start/Stopp modus",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Koreask",
           "off": "Av av",
           "french": "Fransk",
-          "polish": "Polsk"
+          "polish": "Polsk",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pumpestrøm 16Ml",
           "pump_flow_22ml": "Pumpestrøm 22Ml",
           "pump_flow_28ml": "Pumpeflow 28Ml",
-          "pump_flow_32ml": "Pumpefly 32Ml"
+          "pump_flow_32ml": "Pumpefly 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

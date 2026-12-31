@@ -249,7 +249,8 @@
           "heatgenie_error": "Flater",
           "heatgenie_manual_fuel_pump": "Hânmjittige brânstofferpomp",
           "heatgenie_ventilation": "Fentilaasje",
-          "heatgenie_start_stop_mode": "Start/Stop modus"
+          "heatgenie_start_stop_mode": "Start/Stop modus",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Flater",
           "heatgenie_manual_fuel_pump": "Hânmjittige brânstofferpomp",
           "heatgenie_ventilation": "Fentilaasje",
-          "heatgenie_start_stop_mode": "Start/Stop modus"
+          "heatgenie_start_stop_mode": "Start/Stop modus",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Koreaansk",
           "off": "Útskeakele",
           "french": "Frânsk",
-          "polish": "Poolsk"
+          "polish": "Poolsk",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pompstream 16Ml",
           "pump_flow_22ml": "Pompstream 22Ml",
           "pump_flow_28ml": "Pompstream 28Ml",
-          "pump_flow_32ml": "Pompstream 32Ml"
+          "pump_flow_32ml": "Pompstream 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

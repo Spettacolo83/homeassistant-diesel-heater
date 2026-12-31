@@ -249,7 +249,8 @@
           "heatgenie_error": "ข้อผิดพลาด",
           "heatgenie_manual_fuel_pump": "ปั๊มน้ำมันเชื้อเพลิงแบบแมนนวล",
           "heatgenie_ventilation": "การระบายอากาศ",
-          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด"
+          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "ข้อผิดพลาด",
           "heatgenie_manual_fuel_pump": "ปั๊มน้ำมันเชื้อเพลิงแบบแมนนวล",
           "heatgenie_ventilation": "การระบายอากาศ",
-          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด"
+          "heatgenie_start_stop_mode": "โหมดเริ่ม/หยุด",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "เกาหลี",
           "off": "ปิด",
           "french": "ฝรั่งเศส",
-          "polish": "โปแลนด์"
+          "polish": "โปแลนด์",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "อัตราการไหลของปั๊ม 16 มล.",
           "pump_flow_22ml": "อัตราการไหลของปั๊ม 22 มล.",
           "pump_flow_28ml": "อัตราการไหลของปั๊ม 28 มล.",
-          "pump_flow_32ml": "อัตราการไหลของปั๊ม 32 มล."
+          "pump_flow_32ml": "อัตราการไหลของปั๊ม 32 มล.",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

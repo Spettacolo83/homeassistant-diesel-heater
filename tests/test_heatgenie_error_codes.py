@@ -93,9 +93,9 @@ def test_warm_drive_mapping_is_unchanged(error):
 def test_malformed_heatgenie_code_is_not_mislabeled(error):
     coordinator = create_mock_coordinator(protocol_mode=8)
     coordinator.data["error_code"] = error
-    expected = f"heatgenie_unknown_{error}" if isinstance(error, int) and error >= 0 else None
+    expected = "unknown" if isinstance(error, int) and error >= 0 else None
     assert VevorErrorCodeSensor(coordinator).native_value == expected
 
 
-AA55_KEYS = {i: AA55_FAULT_STATE_KEYS.get(i, f"aa55_unknown_{i}") for i in range(11)}
+AA55_KEYS = {i: AA55_FAULT_STATE_KEYS.get(i, "unknown") for i in range(11)}
 WARM_DRIVE_KEYS = WARM_DRIVE_FAULT_STATE_KEYS

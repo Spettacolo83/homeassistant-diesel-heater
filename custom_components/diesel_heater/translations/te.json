@@ -249,7 +249,8 @@
           "heatgenie_error": "లోపం",
           "heatgenie_manual_fuel_pump": "మాన్యువల్ ఇంధన పంప్",
           "heatgenie_ventilation": "వెంటిలేషన్",
-          "heatgenie_start_stop_mode": "ప్రారంభించు/నిరోధించు మోడ్"
+          "heatgenie_start_stop_mode": "ప్రారంభించు/నిరోధించు మోడ్",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "లోపం",
           "heatgenie_manual_fuel_pump": "మాన్యువల్ ఇంధన పంప్",
           "heatgenie_ventilation": "వెంటిలేషన్",
-          "heatgenie_start_stop_mode": "ప్రారంభించు/నిరోధించు మోడ్"
+          "heatgenie_start_stop_mode": "ప్రారంభించు/నిరోధించు మోడ్",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "కొరియన్",
           "off": "ఆఫ్",
           "french": "ఫ్రెంచ్",
-          "polish": "పొలిష్"
+          "polish": "పొలిష్",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "పంప్ పరిమాణం 16ఎమ్ఎల్",
           "pump_flow_22ml": "పంప్ పరిమాణం 22మి.లీ.",
           "pump_flow_28ml": "పంప్ పరిమాణం 28ఎమ్‌ఎల్",
-          "pump_flow_32ml": "పంప్ పరిమాణం 32మి.లీ."
+          "pump_flow_32ml": "పంప్ పరిమాణం 32మి.లీ.",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

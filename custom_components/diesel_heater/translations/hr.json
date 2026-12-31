@@ -249,7 +249,8 @@
           "heatgenie_error": "Greška",
           "heatgenie_manual_fuel_pump": "Ručna pumpa za gorivo",
           "heatgenie_ventilation": "Ventilacija",
-          "heatgenie_start_stop_mode": "Način pokretanja/zaustavljanja"
+          "heatgenie_start_stop_mode": "Način pokretanja/zaustavljanja",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Greška",
           "heatgenie_manual_fuel_pump": "Ručna pumpa za gorivo",
           "heatgenie_ventilation": "Ventilacija",
-          "heatgenie_start_stop_mode": "Način pokretanja/zaustavljanja"
+          "heatgenie_start_stop_mode": "Način pokretanja/zaustavljanja",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korejski",
           "off": "Isključeno",
           "french": "Francuski",
-          "polish": "Poljski"
+          "polish": "Poljski",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Protok pumpe 16 ml",
           "pump_flow_22ml": "Protok pumpe 22 ml",
           "pump_flow_28ml": "Protok pumpe 28 ml",
-          "pump_flow_32ml": "Protok pumpe 32 ml"
+          "pump_flow_32ml": "Protok pumpe 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

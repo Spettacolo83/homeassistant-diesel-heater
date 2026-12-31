@@ -153,6 +153,8 @@ def test_state_and_option_keys_exist_in_catalog() -> None:
     # Backlight off option and HeatGenie running steps are not in state_keys
     # mappings but are shown to users as state values.
     assert "backlight_off" in en["entity"]["select"]["backlight_select"]["state"]
+    assert "unknown_step" in en["entity"]["sensor"]["running_step"]["state"]
+    assert "unknown_mode" in en["entity"]["sensor"]["running_mode"]["state"]
     running_step_states = en["entity"]["sensor"]["running_step"]["state"]
     assert {key for key in en["entity"]["sensor"]["running_mode"]["state"] if key.startswith("heatgenie_")} <= set(
         running_step_states

@@ -249,7 +249,8 @@
           "heatgenie_error": "Eraro",
           "heatgenie_manual_fuel_pump": "Mana Fuelpumpilo",
           "heatgenie_ventilation": "Ventolado",
-          "heatgenie_start_stop_mode": "Komencu/Haltigi Reĝimon"
+          "heatgenie_start_stop_mode": "Komencu/Haltigi Reĝimon",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Eraro",
           "heatgenie_manual_fuel_pump": "Mana Fuelpumpilo",
           "heatgenie_ventilation": "Ventolado",
-          "heatgenie_start_stop_mode": "Komencu/Haltigi Reĝimon"
+          "heatgenie_start_stop_mode": "Komencu/Haltigi Reĝimon",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "korea",
           "off": "Malŝaltita",
           "french": "franca",
-          "polish": "pola"
+          "polish": "pola",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pumpilo Fluo 16Ml",
           "pump_flow_22ml": "Pumpila Fluo 22Ml",
           "pump_flow_28ml": "Pumpila Fluo 28Ml",
-          "pump_flow_32ml": "Pumpila Fluo 32Ml"
+          "pump_flow_32ml": "Pumpila Fluo 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

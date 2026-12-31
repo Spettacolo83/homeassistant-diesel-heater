@@ -249,7 +249,8 @@
           "heatgenie_error": "Սխալ",
           "heatgenie_manual_fuel_pump": "Ձեռքի վառելիքի պոմպ",
           "heatgenie_ventilation": "Շնչառություն",
-          "heatgenie_start_stop_mode": "Սկսել/կասեցնել ռեժիմը"
+          "heatgenie_start_stop_mode": "Սկսել/կասեցնել ռեժիմը",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Սխալ",
           "heatgenie_manual_fuel_pump": "Ձեռքի վառելիքի պոմպ",
           "heatgenie_ventilation": "Շնչառություն",
-          "heatgenie_start_stop_mode": "Սկսել/կասեցնել ռեժիմը"
+          "heatgenie_start_stop_mode": "Սկսել/կասեցնել ռեժիմը",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "կորյերեն",
           "off": "Անջատ",
           "french": "ֆրանսերեն",
-          "polish": "պոլշերեն"
+          "polish": "պոլշերեն",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Փրամբ հոսանք 16 մլ",
           "pump_flow_22ml": "Փրամբի Վերահոսք 22մլ",
           "pump_flow_28ml": "Փրամբի Վերահոսք 28Մլ",
-          "pump_flow_32ml": "Փրամբի Վերահոսք 32 մլ"
+          "pump_flow_32ml": "Փրամբի Վերահոսք 32 մլ",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

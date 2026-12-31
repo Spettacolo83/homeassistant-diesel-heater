@@ -249,7 +249,8 @@
           "heatgenie_error": "خرابی",
           "heatgenie_manual_fuel_pump": "دستی فیول پمپ",
           "heatgenie_ventilation": "ہوا کی آمد و رفت",
-          "heatgenie_start_stop_mode": "شروع/روک موڈ"
+          "heatgenie_start_stop_mode": "شروع/روک موڈ",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "خرابی",
           "heatgenie_manual_fuel_pump": "دستی فیول پمپ",
           "heatgenie_ventilation": "ہوا کی آمد و رفت",
-          "heatgenie_start_stop_mode": "شروع/روک موڈ"
+          "heatgenie_start_stop_mode": "شروع/روک موڈ",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "کورین",
           "off": "بند",
           "french": "فرانسیسی",
-          "polish": "پولش"
+          "polish": "پولش",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "پمپ کا بہاؤ 16 ملی لیٹر",
           "pump_flow_22ml": "پمپ کا بہاؤ 22 ملی لیٹر",
           "pump_flow_28ml": "پمپ کا بہاؤ 28 ملی لیٹر",
-          "pump_flow_32ml": "پمپ کا بہاؤ 32 ملی لیٹر"
+          "pump_flow_32ml": "پمپ کا بہاؤ 32 ملی لیٹر",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

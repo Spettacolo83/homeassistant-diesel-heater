@@ -226,7 +226,7 @@ class TestRunningStepSensor:
         sensor = VevorRunningStepSensor(coordinator)
 
         value = sensor.native_value
-        assert value == "unknown_step_99"
+        assert value == "unknown_step"
 
 
 class TestRunningModeSensor:

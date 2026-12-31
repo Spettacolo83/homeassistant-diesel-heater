@@ -249,7 +249,8 @@
           "heatgenie_error": "خطأ",
           "heatgenie_manual_fuel_pump": "مضخة وقود يدوية",
           "heatgenie_ventilation": "التهوية",
-          "heatgenie_start_stop_mode": "وضع التشغيل/الإيقاف"
+          "heatgenie_start_stop_mode": "وضع التشغيل/الإيقاف",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "خطأ",
           "heatgenie_manual_fuel_pump": "مضخة وقود يدوية",
           "heatgenie_ventilation": "التهوية",
-          "heatgenie_start_stop_mode": "وضع التشغيل/الإيقاف"
+          "heatgenie_start_stop_mode": "وضع التشغيل/الإيقاف",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "كوري",
           "off": "إيقاف",
           "french": "فرنسي",
-          "polish": "بولندي"
+          "polish": "بولندي",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "تدفق المضخة 16 مل",
           "pump_flow_22ml": "تدفق المضخة 22 مل",
           "pump_flow_28ml": "تدفق المضخة 28 مل",
-          "pump_flow_32ml": "تدفق المضخة 32 مل"
+          "pump_flow_32ml": "تدفق المضخة 32 مل",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

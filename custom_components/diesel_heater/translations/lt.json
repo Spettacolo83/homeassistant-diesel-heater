@@ -249,7 +249,8 @@
           "heatgenie_error": "Klaida",
           "heatgenie_manual_fuel_pump": "Rankinė kuro pompa",
           "heatgenie_ventilation": "Vėdinimas",
-          "heatgenie_start_stop_mode": "Paleisti/Stabdyti režimą"
+          "heatgenie_start_stop_mode": "Paleisti/Stabdyti režimą",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Klaida",
           "heatgenie_manual_fuel_pump": "Rankinė kuro pompa",
           "heatgenie_ventilation": "Vėdinimas",
-          "heatgenie_start_stop_mode": "Paleisti/Stabdyti režimą"
+          "heatgenie_start_stop_mode": "Paleisti/Stabdyti režimą",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korėjietis",
           "off": "Išjungta",
           "french": "Prancūzų",
-          "polish": "Lenkiškas"
+          "polish": "Lenkiškas",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Siurblio srautas 16 ml",
           "pump_flow_22ml": "Siurblio srautas 22 ml",
           "pump_flow_28ml": "Siurblio srautas 28 ml",
-          "pump_flow_32ml": "Siurblio srautas 32 ml"
+          "pump_flow_32ml": "Siurblio srautas 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

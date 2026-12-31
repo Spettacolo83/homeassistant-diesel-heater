@@ -249,7 +249,8 @@
           "heatgenie_error": "Earráid",
           "heatgenie_manual_fuel_pump": "Scairbh Ola Láimhe",
           "heatgenie_ventilation": "Scairdháil",
-          "heatgenie_start_stop_mode": "Modh Tosaigh/Stad"
+          "heatgenie_start_stop_mode": "Modh Tosaigh/Stad",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Earráid",
           "heatgenie_manual_fuel_pump": "Scairbh Ola Láimhe",
           "heatgenie_ventilation": "Scairdháil",
-          "heatgenie_start_stop_mode": "Modh Tosaigh/Stad"
+          "heatgenie_start_stop_mode": "Modh Tosaigh/Stad",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Cóiréis",
           "off": "As",
           "french": "Fraincis",
-          "polish": "Polainnis"
+          "polish": "Polainnis",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Sreabhadh Phumpa 16Ml",
           "pump_flow_22ml": "Sreabhadh Phumpa 22Ml",
           "pump_flow_28ml": "Sreabhadh Phumpa 28Ml",
-          "pump_flow_32ml": "Sreabhadh Phumpa 32Ml"
+          "pump_flow_32ml": "Sreabhadh Phumpa 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

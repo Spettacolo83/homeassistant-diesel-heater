@@ -249,7 +249,8 @@
           "heatgenie_error": "Hata",
           "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
           "heatgenie_ventilation": "Havalandırma",
-          "heatgenie_start_stop_mode": "Başlat/Durdur Modu"
+          "heatgenie_start_stop_mode": "Başlat/Durdur Modu",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Hata",
           "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
           "heatgenie_ventilation": "Havalandırma",
-          "heatgenie_start_stop_mode": "Başlat/Durdur Modu"
+          "heatgenie_start_stop_mode": "Başlat/Durdur Modu",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korece",
           "off": "Kapalı",
           "french": "Fransızca",
-          "polish": "Lehçe"
+          "polish": "Lehçe",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pompa Akışı 16Ml",
           "pump_flow_22ml": "Pompa Akışı 22Ml",
           "pump_flow_28ml": "Pompa Akışı 28Ml",
-          "pump_flow_32ml": "Pompa Akışı 32 Ml"
+          "pump_flow_32ml": "Pompa Akışı 32 Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

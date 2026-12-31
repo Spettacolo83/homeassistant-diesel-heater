@@ -249,7 +249,8 @@
           "heatgenie_error": "Chyba",
           "heatgenie_manual_fuel_pump": "Manuální palivové čerpadlo",
           "heatgenie_ventilation": "Ventilace",
-          "heatgenie_start_stop_mode": "Režim Start/Zastavení"
+          "heatgenie_start_stop_mode": "Režim Start/Zastavení",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Chyba",
           "heatgenie_manual_fuel_pump": "Manuální palivové čerpadlo",
           "heatgenie_ventilation": "Ventilace",
-          "heatgenie_start_stop_mode": "Režim Start/Zastavení"
+          "heatgenie_start_stop_mode": "Režim Start/Zastavení",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "korejský",
           "off": "Vypnuto",
           "french": "Francouzský",
-          "polish": "Polský"
+          "polish": "Polský",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Průtok pumpy 16 ml",
           "pump_flow_22ml": "Průtok pumpy 22 ml",
           "pump_flow_28ml": "Průtok pumpy 28 ml",
-          "pump_flow_32ml": "Průtok pumpy 32 ml"
+          "pump_flow_32ml": "Průtok pumpy 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

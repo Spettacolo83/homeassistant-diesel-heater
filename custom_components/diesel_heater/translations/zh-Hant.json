@@ -249,7 +249,8 @@
           "heatgenie_error": "錯誤",
           "heatgenie_manual_fuel_pump": "手動燃油泵",
           "heatgenie_ventilation": "通風",
-          "heatgenie_start_stop_mode": "啟動/停止模式"
+          "heatgenie_start_stop_mode": "啟動/停止模式",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "錯誤",
           "heatgenie_manual_fuel_pump": "手動燃油泵",
           "heatgenie_ventilation": "通風",
-          "heatgenie_start_stop_mode": "啟動/停止模式"
+          "heatgenie_start_stop_mode": "啟動/停止模式",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "韓國的",
           "off": "關閉",
           "french": "法語",
-          "polish": "波蘭語"
+          "polish": "波蘭語",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "泵流量 16毫升",
           "pump_flow_22ml": "泵流量 22毫升",
           "pump_flow_28ml": "泵流量 28毫升",
-          "pump_flow_32ml": "泵流量 32毫升"
+          "pump_flow_32ml": "泵流量 32毫升",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

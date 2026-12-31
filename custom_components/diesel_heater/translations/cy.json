@@ -249,7 +249,8 @@
           "heatgenie_error": "Gwall",
           "heatgenie_manual_fuel_pump": "Pwmp Tanwydd Llawlyfr",
           "heatgenie_ventilation": "Gwasanaethu Aer",
-          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio"
+          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Gwall",
           "heatgenie_manual_fuel_pump": "Pwmp Tanwydd Llawlyfr",
           "heatgenie_ventilation": "Gwasanaethu Aer",
-          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio"
+          "heatgenie_start_stop_mode": "Modd Cychwyn/Stopio",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Corea",
           "off": "I ffwrdd",
           "french": "Ffrangeg",
-          "polish": "Pwyleg"
+          "polish": "Pwyleg",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Ffrydiad Pwmp 16Ml",
           "pump_flow_22ml": "Ffowm Pwmp 22Ml",
           "pump_flow_28ml": "Ffrydiad Pwmp 28Ml",
-          "pump_flow_32ml": "Ffrydiad Pwmp 32Ml"
+          "pump_flow_32ml": "Ffrydiad Pwmp 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

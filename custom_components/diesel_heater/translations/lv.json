@@ -249,7 +249,8 @@
           "heatgenie_error": "Kļūda",
           "heatgenie_manual_fuel_pump": "Rokas degvielas sūknis",
           "heatgenie_ventilation": "Ventilācija",
-          "heatgenie_start_stop_mode": "Sākums/Apstāšanās režīms"
+          "heatgenie_start_stop_mode": "Sākums/Apstāšanās režīms",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Kļūda",
           "heatgenie_manual_fuel_pump": "Rokas degvielas sūknis",
           "heatgenie_ventilation": "Ventilācija",
-          "heatgenie_start_stop_mode": "Sākums/Apstāšanās režīms"
+          "heatgenie_start_stop_mode": "Sākums/Apstāšanās režīms",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "korejiešu",
           "off": "Izslēgts",
           "french": "franču",
-          "polish": "Poļu"
+          "polish": "Poļu",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Sūkņa plūsma 16 ml",
           "pump_flow_22ml": "Sūkņa plūsma 22 ml",
           "pump_flow_28ml": "Sūkņa plūsma 28 ml",
-          "pump_flow_32ml": "Sūkņa plūsma 32Ml"
+          "pump_flow_32ml": "Sūkņa plūsma 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

@@ -249,7 +249,8 @@
           "heatgenie_error": "오류",
           "heatgenie_manual_fuel_pump": "수동 연료 펌프",
           "heatgenie_ventilation": "환기",
-          "heatgenie_start_stop_mode": "시작/정지 모드"
+          "heatgenie_start_stop_mode": "시작/정지 모드",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "오류",
           "heatgenie_manual_fuel_pump": "수동 연료 펌프",
           "heatgenie_ventilation": "환기",
-          "heatgenie_start_stop_mode": "시작/정지 모드"
+          "heatgenie_start_stop_mode": "시작/정지 모드",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "한국어",
           "off": "꺼짐",
           "french": "프랑스어",
-          "polish": "폴란드어"
+          "polish": "폴란드어",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "펌프 유량 16ml",
           "pump_flow_22ml": "펌프 유량 22ml",
           "pump_flow_28ml": "펌프 유량 28ml",
-          "pump_flow_32ml": "펌프 유량 32ml"
+          "pump_flow_32ml": "펌프 유량 32ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

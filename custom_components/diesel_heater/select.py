@@ -32,6 +32,7 @@ from .state_keys import (
     LANGUAGE_OPTION_KEYS,
     PUMP_TYPE_OPTION_KEYS,
     RUNNING_MODE_STATE_KEYS,
+    SELECT_UNKNOWN_OPTION,
     TANK_VOLUME_OPTION_KEYS,
     WARM_DRIVE_PUMP_FLOW_OPTION_KEYS,
     WARM_DRIVE_TANK_VOLUME_OPTION_KEYS,
@@ -313,7 +314,7 @@ class VevorHeaterLanguageSelect(SelectEntity):
         if self.coordinator.protocol_mode == 6:
             return CBFF_LANGUAGE_OPTION_KEYS.get(language_code)
         if language_code is not None:
-            return LANGUAGE_OPTION_KEYS.get(language_code, f"unknown_language_{language_code}")
+            return LANGUAGE_OPTION_KEYS.get(language_code, SELECT_UNKNOWN_OPTION)
         return None
 
     async def async_select_option(self, option: str) -> None:
@@ -385,7 +386,7 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
                 if self.coordinator.is_warm_drive_controller is True
                 else PUMP_TYPE_OPTION_KEYS
             )
-            return mapping.get(pump_type, f"unknown_pump_{pump_type}")
+            return mapping.get(pump_type, SELECT_UNKNOWN_OPTION)
         return None
 
     async def async_select_option(self, option: str) -> None:

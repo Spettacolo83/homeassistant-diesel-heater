@@ -249,7 +249,8 @@
           "heatgenie_error": "Ralat",
           "heatgenie_manual_fuel_pump": "Pam Bahan Api Manual",
           "heatgenie_ventilation": "Pengudaraan",
-          "heatgenie_start_stop_mode": "Mod Mula/Henti"
+          "heatgenie_start_stop_mode": "Mod Mula/Henti",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Ralat",
           "heatgenie_manual_fuel_pump": "Pam Bahan Api Manual",
           "heatgenie_ventilation": "Pengudaraan",
-          "heatgenie_start_stop_mode": "Mod Mula/Henti"
+          "heatgenie_start_stop_mode": "Mod Mula/Henti",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korea",
           "off": "Mati",
           "french": "Perancis",
-          "polish": "Bahasa Poland"
+          "polish": "Bahasa Poland",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Aliran Pam 16Ml",
           "pump_flow_22ml": "Aliran Pam 22Ml",
           "pump_flow_28ml": "Aliran Pam 28Ml",
-          "pump_flow_32ml": "Aliran Pam 32Ml"
+          "pump_flow_32ml": "Aliran Pam 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

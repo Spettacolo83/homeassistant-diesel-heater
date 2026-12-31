@@ -249,7 +249,8 @@
           "heatgenie_error": "Villa",
           "heatgenie_manual_fuel_pump": "Handbók eldsneytispumpa",
           "heatgenie_ventilation": "Loftun",
-          "heatgenie_start_stop_mode": "Byrja/Stöðva Ham"
+          "heatgenie_start_stop_mode": "Byrja/Stöðva Ham",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Villa",
           "heatgenie_manual_fuel_pump": "Handbók eldsneytispumpa",
           "heatgenie_ventilation": "Loftun",
-          "heatgenie_start_stop_mode": "Byrja/Stöðva Ham"
+          "heatgenie_start_stop_mode": "Byrja/Stöðva Ham",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Kóreskur",
           "off": "Af",
           "french": "Franska",
-          "polish": "Pólska"
+          "polish": "Pólska",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Dæluhraði 16 ml",
           "pump_flow_22ml": "Dæluhraði 22 ml",
           "pump_flow_28ml": "Dælurennslis 28 ml",
-          "pump_flow_32ml": "Dæluhraði 32 ml"
+          "pump_flow_32ml": "Dæluhraði 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

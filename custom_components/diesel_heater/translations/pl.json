@@ -249,7 +249,8 @@
           "heatgenie_error": "Błąd",
           "heatgenie_manual_fuel_pump": "Ręczna pompa paliwa",
           "heatgenie_ventilation": "Wentylacja",
-          "heatgenie_start_stop_mode": "Tryb start/stop"
+          "heatgenie_start_stop_mode": "Tryb start/stop",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Błąd",
           "heatgenie_manual_fuel_pump": "Ręczna pompa paliwa",
           "heatgenie_ventilation": "Wentylacja",
-          "heatgenie_start_stop_mode": "Tryb start/stop"
+          "heatgenie_start_stop_mode": "Tryb start/stop",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Koreański",
           "off": "Wyłączone",
           "french": "Francuski",
-          "polish": "Polski"
+          "polish": "Polski",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Przepływ pompy 16 ml",
           "pump_flow_22ml": "Przepływ pompy 22 ml",
           "pump_flow_28ml": "Przepływ pompy 28 ml",
-          "pump_flow_32ml": "Przepływ pompy 32 ml"
+          "pump_flow_32ml": "Przepływ pompy 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

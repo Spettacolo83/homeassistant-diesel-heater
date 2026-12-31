@@ -249,7 +249,8 @@
           "heatgenie_error": "Eroare",
           "heatgenie_manual_fuel_pump": "Pompa de combustibil manuală",
           "heatgenie_ventilation": "Ventilație",
-          "heatgenie_start_stop_mode": "Mod Pornire/Oprire"
+          "heatgenie_start_stop_mode": "Mod Pornire/Oprire",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Eroare",
           "heatgenie_manual_fuel_pump": "Pompa de combustibil manuală",
           "heatgenie_ventilation": "Ventilație",
-          "heatgenie_start_stop_mode": "Mod Pornire/Oprire"
+          "heatgenie_start_stop_mode": "Mod Pornire/Oprire",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Coreean",
           "off": "Oprit",
           "french": "Franceză",
-          "polish": "Polonez"
+          "polish": "Polonez",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Debit pompă 16Ml",
           "pump_flow_22ml": "Debit pompă 22Ml",
           "pump_flow_28ml": "Debit pompă 28Ml",
-          "pump_flow_32ml": "Debit pompă 32Ml"
+          "pump_flow_32ml": "Debit pompă 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

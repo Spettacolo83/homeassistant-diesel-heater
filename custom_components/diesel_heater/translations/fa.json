@@ -249,7 +249,8 @@
           "heatgenie_error": "خطا",
           "heatgenie_manual_fuel_pump": "پمپ سوخت دستی",
           "heatgenie_ventilation": "تهویه",
-          "heatgenie_start_stop_mode": "حالت شروع/توقف"
+          "heatgenie_start_stop_mode": "حالت شروع/توقف",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "خطا",
           "heatgenie_manual_fuel_pump": "پمپ سوخت دستی",
           "heatgenie_ventilation": "تهویه",
-          "heatgenie_start_stop_mode": "حالت شروع/توقف"
+          "heatgenie_start_stop_mode": "حالت شروع/توقف",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "کره‌ای",
           "off": "خاموش",
           "french": "فرانسوی",
-          "polish": "لهستانی"
+          "polish": "لهستانی",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "جریان پمپ ۱۶ میلی‌لیتر",
           "pump_flow_22ml": "جریان پمپ ۲۲ میلی‌لیتر",
           "pump_flow_28ml": "جریان پمپ ۲۸ میلی‌لیتر",
-          "pump_flow_32ml": "جریان پمپ ۳۲ میلی‌لیتر"
+          "pump_flow_32ml": "جریان پمپ ۳۲ میلی‌لیتر",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

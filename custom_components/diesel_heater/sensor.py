@@ -35,9 +35,12 @@ from .coordinator import VevorHeaterCoordinator
 from .operating_state import reported_running_mode, reported_running_step
 from .signal_strength import SignalStrengthSensorMixin
 from .state_keys import (
+    fault_detail_attributes,
     fault_state_key,
     fdik_fault_state_key,
+    running_mode_detail_attributes,
     running_mode_state_key,
+    running_step_detail_attributes,
 )
 from .temperature import NativeTemperatureMixin
 
@@ -490,6 +493,10 @@ class VevorRunningStepSensor(VevorSensorBase):
         """Return the state."""
         return reported_running_step(self.coordinator)
 
+    @property
+    def extra_state_attributes(self) -> dict[str, int] | None:
+        return running_step_detail_attributes(self.coordinator)
+
 
 class VevorRunningModeSensor(VevorSensorBase):
     """Running mode sensor."""
@@ -513,6 +520,10 @@ class VevorRunningModeSensor(VevorSensorBase):
         if mode is None or mode == RUNNING_MODE_MANUAL:
             return None
         return running_mode_state_key(mode, self.coordinator.protocol_mode, self.coordinator)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, int] | None:
+        return running_mode_detail_attributes(self.coordinator)
 
 
 class VevorSetLevelSensor(VevorSensorBase):
@@ -629,6 +640,10 @@ class VevorErrorCodeSensor(VevorSensorBase):
     def native_value(self) -> str | None:
         """Return the state."""
         return fault_state_key(self.coordinator)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, int | str] | None:
+        return fault_detail_attributes(self.coordinator)
 
 
 # Fuel consumption sensors

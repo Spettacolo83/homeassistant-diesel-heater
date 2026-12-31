@@ -249,7 +249,8 @@
           "heatgenie_error": "त्रुटि",
           "heatgenie_manual_fuel_pump": "मैनुअल ईंधन पंप",
           "heatgenie_ventilation": "हवादारी",
-          "heatgenie_start_stop_mode": "स्टार्ट/स्टॉप मोड"
+          "heatgenie_start_stop_mode": "स्टार्ट/स्टॉप मोड",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "त्रुटि",
           "heatgenie_manual_fuel_pump": "मैनुअल ईंधन पंप",
           "heatgenie_ventilation": "हवादारी",
-          "heatgenie_start_stop_mode": "स्टार्ट/स्टॉप मोड"
+          "heatgenie_start_stop_mode": "स्टार्ट/स्टॉप मोड",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "कोरियाई",
           "off": "बंद",
           "french": "फ्रेंच",
-          "polish": "पोलिश"
+          "polish": "पोलिश",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "पंप प्रवाह 16 मिली",
           "pump_flow_22ml": "पंप प्रवाह 22मिl",
           "pump_flow_28ml": "पंप प्रवाह 28मि.ली.",
-          "pump_flow_32ml": "पंप प्रवाह 32 मिली"
+          "pump_flow_32ml": "पंप प्रवाह 32 मिली",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

@@ -249,7 +249,8 @@
           "heatgenie_error": "Ошибка",
           "heatgenie_manual_fuel_pump": "Ручной топливный насос",
           "heatgenie_ventilation": "Вентиляция",
-          "heatgenie_start_stop_mode": "Режим старт/стоп"
+          "heatgenie_start_stop_mode": "Режим старт/стоп",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Ошибка",
           "heatgenie_manual_fuel_pump": "Ручной топливный насос",
           "heatgenie_ventilation": "Вентиляция",
-          "heatgenie_start_stop_mode": "Режим старт/стоп"
+          "heatgenie_start_stop_mode": "Режим старт/стоп",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Корейский",
           "off": "Выкл",
           "french": "Французский",
-          "polish": "Польский"
+          "polish": "Польский",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Поток насоса 16 мл",
           "pump_flow_22ml": "Поток насоса 22 мл",
           "pump_flow_28ml": "Поток насоса 28 мл",
-          "pump_flow_32ml": "Поток насоса 32 мл"
+          "pump_flow_32ml": "Поток насоса 32 мл",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

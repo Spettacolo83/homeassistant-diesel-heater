@@ -8,8 +8,24 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -77,7 +93,41 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "ar": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "bg": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
       "reason": "Loanword/brand retained in machine translation"
@@ -91,13 +141,47 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "bn": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "bs": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -182,8 +266,16 @@
       "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.heatgenie_error": {
       "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.name": {
@@ -212,6 +304,14 @@
     },
     "entity.select.language.state.silent": {
       "text": "Silent",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -292,12 +392,28 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_running_mode.state.priming": {
       "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_45l": {
@@ -322,12 +438,28 @@
     }
   },
   "cy": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.auto": {
       "text": "Thermostat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -428,6 +560,10 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
@@ -438,6 +574,10 @@
     },
     "entity.sensor.running_mode.state.heatgenie_ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.standby": {
@@ -492,8 +632,16 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.pump_type.state.pump_16ul": {
       "text": "Pump 16Ul",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -610,8 +758,16 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.level": {
       "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.level": {
@@ -648,6 +804,14 @@
     },
     "entity.select.running_mode.state.level": {
       "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -732,6 +896,22 @@
     }
   },
   "el": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -1242,6 +1422,10 @@
       "text": "Start/Stop Mode",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.name": {
       "text": "Running Mode",
       "reason": "Loanword/brand retained in machine translation"
@@ -1312,6 +1496,10 @@
     },
     "entity.sensor.running_mode.state.heatgenie_start_stop_mode": {
       "text": "Start/Stop Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.set_level.name": {
@@ -2254,6 +2442,10 @@
       "text": "Polish",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.pump_type.name": {
       "text": "Pump Type",
       "reason": "Loanword/brand retained in machine translation"
@@ -2284,6 +2476,10 @@
     },
     "entity.select.pump_type.state.pump_flow_32ml": {
       "text": "Pump Flow 32Ml",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.name": {
@@ -2600,8 +2796,24 @@
     }
   },
   "eo": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_running_mode.state.priming": {
       "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -2678,12 +2890,20 @@
       "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.off": {
       "text": "Off",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.state.heatgenie_error": {
       "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.name": {
@@ -2756,6 +2976,14 @@
     },
     "entity.select.language.state.polish": {
       "text": "Polish",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_none": {
@@ -2840,12 +3068,20 @@
       "text": "Error",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.off": {
       "text": "Off",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.state.heatgenie_error": {
       "text": "Error",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.name": {
@@ -2918,6 +3154,14 @@
     },
     "entity.select.language.state.polish": {
       "text": "Polish",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_none": {
@@ -2994,8 +3238,20 @@
     }
   },
   "et": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.pump_type.state.pump_16ul": {
@@ -3012,6 +3268,10 @@
     },
     "entity.select.pump_type.state.pump_32ul": {
       "text": "Pump 32Ul",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3100,8 +3360,24 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_running_mode.state.priming": {
       "text": "Priming",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3169,6 +3445,24 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "fa": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "fi": {
     "selector.cronus_heater_model.options.air_top_evo_40_diesel": {
       "text": "Air Top Evo 40 Diesel",
@@ -3184,6 +3478,22 @@
     },
     "selector.cronus_heater_model.options.thermo_top_evo_5_diesel": {
       "text": "Thermo Top Evo 5 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3276,12 +3586,20 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.state.heatgenie_ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.altitude.name": {
@@ -3322,6 +3640,14 @@
     },
     "entity.select.running_mode.state.ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_none": {
@@ -3410,6 +3736,14 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
       "reason": "Loanword/brand retained in machine translation"
@@ -3420,6 +3754,14 @@
     },
     "entity.binary_sensor.auto_start_stop_sensor.name": {
       "text": "Auto Start/Stop",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3504,12 +3846,28 @@
     }
   },
   "ga": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.fan_active.name": {
       "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3578,12 +3936,28 @@
       "text": "Air Top Evo 55 Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.altitude.name": {
       "text": "Altitude",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
       "text": "Manual",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3668,6 +4042,14 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
       "reason": "Loanword/brand retained in machine translation"
@@ -3686,6 +4068,14 @@
     },
     "entity.select.mxr_mode.state.auto": {
       "text": "Thermostat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3765,19 +4155,69 @@
       "reason": "Loanword/brand retained in machine translation"
     }
   },
+  "he": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
   "hi": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "hr": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -3854,6 +4294,22 @@
       "text": "Air Top Evo 55 Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_5l": {
       "text": "5L",
       "reason": "Loanword/brand retained in machine translation"
@@ -3916,6 +4372,22 @@
     }
   },
   "hy": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -3942,8 +4414,16 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.level": {
       "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.level": {
@@ -3972,6 +4452,14 @@
     },
     "entity.select.running_mode.state.level": {
       "text": "Level",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4048,6 +4536,22 @@
     }
   },
   "is": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_5l": {
       "text": "5L",
       "reason": "Loanword/brand retained in machine translation"
@@ -4126,12 +4630,28 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.error_code.state.unknown": {
       "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.language.state.silent": {
       "text": "Silent",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_none": {
@@ -4208,12 +4728,44 @@
     }
   },
   "ja": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "ka": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -4224,6 +4776,22 @@
     }
   },
   "ko": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -4254,6 +4822,14 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_running_mode.state.priming": {
       "text": "Priming",
       "reason": "Loanword/brand retained in machine translation"
@@ -4276,6 +4852,14 @@
     },
     "entity.select.mxr_mode.state.auto": {
       "text": "Thermostat",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4364,6 +4948,22 @@
     }
   },
   "lt": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_15l": {
       "text": "15L",
       "reason": "Loanword/brand retained in machine translation"
@@ -4402,8 +5002,24 @@
     }
   },
   "lv": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.cronus_mode.name": {
       "text": "Mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4472,6 +5088,22 @@
     }
   },
   "mk": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_40l": {
       "text": "40L",
       "reason": "Loanword/brand retained in machine translation"
@@ -4482,6 +5114,24 @@
     },
     "entity.select.blf_water_preset.state.preset_60c": {
       "text": "60 °C",
+      "reason": "Loanword/brand retained in machine translation"
+    }
+  },
+  "ml": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
@@ -4502,8 +5152,24 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.mxr_mode.state.smart": {
       "text": "Manual",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4592,8 +5258,16 @@
       "text": "Standby",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.heatgenie_standby": {
       "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.standby": {
@@ -4618,6 +5292,14 @@
     },
     "entity.binary_sensor.fan_active.name": {
       "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4730,8 +5412,16 @@
       "text": "Standby",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.heatgenie_standby": {
       "text": "Standby",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.standby": {
@@ -4768,6 +5458,14 @@
     },
     "entity.binary_sensor.fan_active.name": {
       "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4872,12 +5570,28 @@
     }
   },
   "nn": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.fan_active.name": {
       "text": "Fan",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -4950,8 +5664,24 @@
     }
   },
   "pl": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.blf_water_preset.state.preset_40c": {
@@ -4976,12 +5706,28 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.altitude.name": {
       "text": "Altitude",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
       "text": "Manual",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5058,12 +5804,28 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.altitude.name": {
       "text": "Altitude",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
       "text": "Manual",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5148,12 +5910,28 @@
       "text": "Protocol",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.protocol.name": {
       "text": "Protocol",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.mxr_mode.state.smart": {
       "text": "Manual",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5226,6 +6004,22 @@
     }
   },
   "ru": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5248,6 +6042,22 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5266,12 +6076,28 @@
       "text": "Air Top Evo 40 Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5352,6 +6178,14 @@
       "text": "Thermo Top Evo 5 kW Diesel",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
@@ -5366,6 +6200,14 @@
     },
     "entity.select.language.state.korean": {
       "text": "Korean",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5434,12 +6276,28 @@
     }
   },
   "sr-Latn": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.blf_error.state.alarm": {
       "text": "Alarm",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5516,6 +6374,22 @@
     }
   },
   "sr": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5550,12 +6424,20 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.running_mode.state.ventilation": {
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.running_mode.state.heatgenie_ventilation": {
       "text": "Ventilation",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.sensor.error_code.state.ventilation": {
@@ -5594,6 +6476,10 @@
       "text": "Ventilation",
       "reason": "Loanword/brand retained in machine translation"
     },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.pump_type.state.pump_16ul": {
       "text": "Pump 16Ul",
       "reason": "Loanword/brand retained in machine translation"
@@ -5608,6 +6494,10 @@
     },
     "entity.select.pump_type.state.pump_32ul": {
       "text": "Pump 32Ul",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5700,18 +6590,66 @@
     }
   },
   "ta": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.tank_volume_select.state.tank_45l": {
       "text": "45L",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "te": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
     }
   },
   "th": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5722,6 +6660,14 @@
     }
   },
   "tr": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.sensor.fdik_fault_code.state.fdik_e06_fan": {
       "text": "E06 - Fan",
       "reason": "Loanword/brand retained in machine translation"
@@ -5732,6 +6678,14 @@
     },
     "entity.binary_sensor.problem.name": {
       "text": "Problem",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5796,6 +6750,22 @@
     }
   },
   "uk": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5806,6 +6776,22 @@
     }
   },
   "ur": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_60c": {
       "text": "60 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5826,6 +6812,22 @@
     },
     "selector.cronus_heater_model.options.thermo_top_evo_5_diesel": {
       "text": "Thermo Top Evo 5 kW Diesel",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
       "reason": "Loanword/brand retained in machine translation"
     },
     "entity.select.tank_volume_select.state.tank_5l": {
@@ -5890,6 +6892,22 @@
     }
   },
   "zh-Hans": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"
@@ -5900,6 +6918,22 @@
     }
   },
   "zh-Hant": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "Loanword/brand retained in machine translation"
+    },
     "entity.select.blf_water_preset.state.preset_40c": {
       "text": "40 °C",
       "reason": "Loanword/brand retained in machine translation"

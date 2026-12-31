@@ -249,7 +249,8 @@
           "heatgenie_error": "Gabim",
           "heatgenie_manual_fuel_pump": "Pompa manuale e karburantit",
           "heatgenie_ventilation": "Ventilim",
-          "heatgenie_start_stop_mode": "Modaliteti Start/Stop"
+          "heatgenie_start_stop_mode": "Modaliteti Start/Stop",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Gabim",
           "heatgenie_manual_fuel_pump": "Pompa manuale e karburantit",
           "heatgenie_ventilation": "Ventilim",
-          "heatgenie_start_stop_mode": "Modaliteti Start/Stop"
+          "heatgenie_start_stop_mode": "Modaliteti Start/Stop",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korean",
           "off": "Fikur",
           "french": "Frëngjisht",
-          "polish": "Polak"
+          "polish": "Polak",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Rryma e Pompos 16Ml",
           "pump_flow_22ml": "Rrjedha e pompes 22ml",
           "pump_flow_28ml": "Rryma e Pompos 28Ml",
-          "pump_flow_32ml": "Rryma e Pompos 32Ml"
+          "pump_flow_32ml": "Rryma e Pompos 32Ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {

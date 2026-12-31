@@ -249,7 +249,8 @@
           "heatgenie_error": "Napaka",
           "heatgenie_manual_fuel_pump": "Ročna črpalka za gorivo",
           "heatgenie_ventilation": "Prezračevanje",
-          "heatgenie_start_stop_mode": "Način za zagon/ustavitev"
+          "heatgenie_start_stop_mode": "Način za zagon/ustavitev",
+          "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
@@ -271,7 +272,8 @@
           "heatgenie_error": "Napaka",
           "heatgenie_manual_fuel_pump": "Ročna črpalka za gorivo",
           "heatgenie_ventilation": "Prezračevanje",
-          "heatgenie_start_stop_mode": "Način za zagon/ustavitev"
+          "heatgenie_start_stop_mode": "Način za zagon/ustavitev",
+          "unknown_mode": "Unknown mode"
         }
       },
       "set_level": {
@@ -682,7 +684,8 @@
           "korean": "Korejski",
           "off": "Izklopljeno",
           "french": "Francosko",
-          "polish": "Poljsko"
+          "polish": "Poljsko",
+          "unknown": "Unknown"
         }
       },
       "pump_type": {
@@ -695,7 +698,8 @@
           "pump_flow_16ml": "Pretok črpalke 16 ml",
           "pump_flow_22ml": "Pretok črpalke 22 ml",
           "pump_flow_28ml": "Pretok črpalke 28Ml",
-          "pump_flow_32ml": "Pretok črpalke 32 ml"
+          "pump_flow_32ml": "Pretok črpalke 32 ml",
+          "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
