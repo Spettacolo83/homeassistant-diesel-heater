@@ -20,9 +20,7 @@ TRANSLATIONS = ROOT / "custom_components" / "diesel_heater" / "translations"
 ENGLISH_PATH = TRANSLATIONS / "en.json"
 ENGLISH_TEXT = ENGLISH_PATH.read_text(encoding="utf-8")
 ENGLISH = json.loads(ENGLISH_TEXT)
-ALLOWLIST = json.loads(
-    (ROOT / "tests" / "fixtures" / "translation_identical_terms.json").read_text(encoding="utf-8")
-)
+ALLOWLIST = json.loads((ROOT / "tests" / "fixtures" / "translation_identical_terms.json").read_text(encoding="utf-8"))
 
 
 def _leaves(data, prefix=()):

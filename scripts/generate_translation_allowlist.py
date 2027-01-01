@@ -6,6 +6,7 @@ tests/test_translation_completion.py looks up. Run from anywhere:
 
     python3 scripts/generate_translation_allowlist.py
 """
+
 from __future__ import annotations
 
 import json

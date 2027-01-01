@@ -32,9 +32,7 @@ def homeassistant_languages() -> list[str]:
 
 def main() -> None:
     en = json.loads(STRINGS.read_text(encoding="utf-8"))
-    (TRANSLATIONS / "en.json").write_text(
-        json.dumps(en, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    (TRANSLATIONS / "en.json").write_text(json.dumps(en, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     allowed = set(homeassistant_languages()) | {"en"}
     for path in list(TRANSLATIONS.glob("*.json")):

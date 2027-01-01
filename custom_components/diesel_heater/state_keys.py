@@ -301,7 +301,6 @@ def _warm_drive_water_fault_key(error: int) -> str:
     return f"warm_drive_e{error:02d}"
 
 
-
 def fault_state_key(coordinator: VevorHeaterCoordinator) -> str | None:
     """Return a stable fault state key for the active error telemetry."""
     data = coordinator.data
@@ -466,7 +465,6 @@ for family, table in SUNSTER_ERROR_NAMES.items():
         STATE_LABELS.setdefault(_sunster_fault_key(family, number), label)
 
 
-
 # Hcalory fault keys (mode 7) need catalog entries matching legacy E-labels.
 for _hc_code in range(1, 12):
     _hc_key = _hcalory_fault_key(_hc_code, False)
@@ -485,6 +483,7 @@ for _hc_major in range(0, 16):
 for _wd_code in range(1, 100):  # E01–E99
     _wd_key = f"warm_drive_e{_wd_code:02d}"
     STATE_LABELS.setdefault(_wd_key, f"E{_wd_code:02d}")
+
 
 def language_option_keys(cbff: bool) -> dict[int, str]:
     """Return the language wire-code mapping for this controller family."""

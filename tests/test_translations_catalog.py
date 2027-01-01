@@ -163,6 +163,7 @@ def test_state_and_option_keys_exist_in_catalog() -> None:
         running_step_states
     )
 
+
 def test_protocol_fault_keys_exist_in_error_code_catalog() -> None:
     """Every fault key emitters can return must appear in error_code.state."""
     from custom_components.diesel_heater.state_keys import (
@@ -199,4 +200,3 @@ def test_protocol_fault_keys_exist_in_error_code_catalog() -> None:
                 emitted.add(_hcalory_fault_key(err, True))
     missing = sorted(emitted - set(fault_states))
     assert not missing, missing[:20]
-

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Ensure strings.json state labels are human-readable English, then resync catalogs."""
+
 from __future__ import annotations
 
 import json
