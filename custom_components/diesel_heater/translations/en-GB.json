@@ -44,8 +44,8 @@
           "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use a negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. The default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
@@ -58,8 +58,8 @@
         },
         "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use a negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. The default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
@@ -71,11 +71,11 @@
           "pin": "PIN Code",
           "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or by using a BLE scanner app.",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
           "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
-          "temperature_offset": "Calibration offset for interior temperature sensor. Use a negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. The default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
@@ -114,17 +114,17 @@
         },
         "data_description": {
           "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
-          "pin": "PIN for heater authentication. The default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require an integration reload.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
           "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
           "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
           "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
           "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
-          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on an external sensor. Default: 5°C.",
-          "force_temp_unit": "Override the heater firmware temperature unit flag. Use Celsius or Fahrenheit only if the firmware misreports the unit (see issue #64). Auto preserves the current behaviour.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
           "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
-          "connection_policy": "Maintain a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
           "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Select one source to keep this heater on that adapter or proxy. The default is Auto."
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
@@ -141,7 +141,7 @@
               "level_9": "Level 9 (L/h)",
               "level_10": "Level 10 (L/h)",
               "pump_delivery_ul": "Pump delivery (µL per stroke)",
-              "neo_fan_rpm_fuel": "Use fan speed estimate when pump frequency is unavailable"
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
               "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
@@ -154,7 +154,7 @@
               "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
               "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
               "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
-              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings remain unchanged.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
               "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
@@ -169,11 +169,11 @@
               "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "Maintain a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
               "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
-              "pin": "PIN for heater authentication. The default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require an integration reload.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
               "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
-              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Select one source to keep this heater on that adapter or proxy. The default is Auto."
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
@@ -197,7 +197,7 @@
     "force_temp_unit": {
       "options": {
         "auto": "Auto (follow firmware)",
-        "celsius": "Celsius",
+        "celsius": "Force Celsius",
         "fahrenheit": "Force Fahrenheit"
       }
     },
@@ -273,7 +273,9 @@
           "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
           "heatgenie_ventilation": "Ventilation",
           "heatgenie_start_stop_mode": "Start/Stop Mode",
-          "unknown_mode": "Unknown mode"
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
@@ -286,7 +288,6 @@
         "name": "Error",
         "state": {
           "no_fault": "No fault",
-          "unknown": "Unknown",
           "standby": "Standby",
           "self_test": "Self-test",
           "ignition": "Ignition",
@@ -325,7 +326,7 @@
           "abba_voltage_fault": "E2 - Voltage fault",
           "abba_igniter_fault": "E3 - Igniter fault",
           "abba_fuel_pump_fault": "E4 - Fuel pump fault",
-          "abba_over_temperature": "E5 - Overtemperature",
+          "abba_over_temperature": "E5 - Over-temperature",
           "abba_fan_fault": "E6 - Fan fault",
           "abba_communication_fault": "E7 - Communication fault",
           "abba_flameout": "E8 - Flameout",
@@ -339,7 +340,7 @@
           "aa66_overheating": "Overheating",
           "aa66_fan_fault": "Fan fault",
           "aa66_intake_air_sensor_fault": "Intake air sensor fault",
-          "aa66_lack_of_fuel_flameout": "Lack of fuel / engine flameout",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
           "aa66_overheat_sensor_fault": "Overheat sensor fault",
           "aa66_second_startup_failure": "Second startup failure",
           "aa66_co_warning": "CO warning",
@@ -392,7 +393,7 @@
           "sunster_xmz_7": "E-07, Intake air sensor abnormal",
           "sunster_xmz_8": "E-08: Out of fuel, shutdown",
           "sunster_xmz_9": "E-09: Overheat protection sensor",
-          "sunster_xmz_10": "E-10: Second start-up failed",
+          "sunster_xmz_10": "E-10: Second startup failed",
           "sunster_xmz_11": "E-11: CO Over limit",
           "sunster_jw_0": "E-00, Combustion sensor open circuit",
           "sunster_jw_1": "E-01, Load short circuit",
@@ -402,9 +403,9 @@
           "sunster_jw_5": "E-05, Overheat sensor open circuit",
           "sunster_jw_6": "E-06, Overheat sensor short circuit",
           "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
-          "sunster_jw_13": "E-13, ignition failure",
+          "sunster_jw_13": "E-13, Ignition failure",
           "sunster_jw_14": "E-14, Combustion flameout",
-          "sunster_jw_18": "E-18, ignition plug open circuit",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
           "sunster_jw_19": "E-19, Ignition plug short circuit",
           "sunster_jw_21": "E-21, Main motor short circuit",
           "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
@@ -421,7 +422,263 @@
           "sunster_twx_8": "E-08: Fan anomaly",
           "sunster_twx_9": "E-09: Ignition plug anomaly",
           "sunster_twx_10": "E-10: Overheat protection",
-          "sunster_twx_11": "E-11: Heater temperature sensor anomaly"
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
@@ -440,19 +697,19 @@
         "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Total Running Time"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "Daily Run Time History"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
         "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "Last Refuelled"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "Estimated Fuel Since Refill"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
         "name": "Carbon Monoxide"
@@ -467,16 +724,16 @@
         "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Startup Temperature Difference"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "Shutdown Temperature Difference"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
         "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Remaining Burn-off"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
         "name": "Heat Cycles Since Burn-off"
@@ -507,7 +764,7 @@
         "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Duration"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
         "name": "Target Temperature"
@@ -691,12 +948,12 @@
       "pump_type": {
         "name": "Pump Type",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
           "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
           "pump_flow_28ml": "Pump Flow 28Ml",
           "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
@@ -767,6 +1024,10 @@
           "priming": "Priming",
           "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
@@ -800,13 +1061,13 @@
     },
     "button": {
       "sync_time": {
-        "name": "Synchronise Time"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
         "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Switch Off Now"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
         "name": "Run Burn-off"
@@ -873,10 +1134,10 @@
     },
     "recover_bluetooth": {
       "name": "Recover Bluetooth adapter",
-      "description": "Reset a named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adaptor",
+          "name": "Adapter",
           "description": "HCI adapter to recover, for example hci0."
         }
       }

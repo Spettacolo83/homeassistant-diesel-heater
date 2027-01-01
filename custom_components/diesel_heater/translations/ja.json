@@ -1,883 +1,1144 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "デバイスに対応するヒーターが見つかりません: {device_id}"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "ヒーター {address} にコマンドを送信できませんでした: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "複数のヒーターが設定されている場合は device_id を指定してください（{count} 台のヒーターが見つかりました）"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "デバイスID {device_id} は複数のヒーターと一致します。完全なMACアドレスを使用してください。"
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "名前が {adapter} のローカル Bluetooth アダプターが見つかりませんでした"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "デバイス {device_id} に対応するタイマー機能付きヒーターが見つかりません"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "無効なタイマー開始時刻 {time}。24時間表記のHH:MMを使用してください。"
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "ヒーター {address} のタイマー設定に失敗しました: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods ブルートゥース ヒーター",
-        "description": "Bluetoothペアリングモードの未接続コントローラーの場合、フィールドは空のままにしてください。すでに接続済みの場合は、このヒーターの既存の認証情報を入力するか、まずコントローラーをペアリングモードにしてください。",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "デバイスID",
-          "local_key": "ローカルキー",
-          "sec_key": "副キー（発行されている場合）"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "{name} を設定しますか？",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "温度オフセット (°C)",
-          "pin": "暗証番号",
-          "neo_password": "サンスター ネオ 接続パスワード"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "室内温度センサーのキャリブレーションオフセット。測定値が高すぎる場合は負の値、低すぎる場合は正の値を使用してください。範囲：-20～+20°C。",
-          "pin": "ヒーター認証用のPIN。デフォルトは通常1234です。Hcalory MVP2の工場出荷時PIN 0000は0として入力します。ヒーターアプリでPINを変更した場合は、ここにカスタムPINを入力してください。",
-          "neo_password": "Sunster Neoコントローラーによって表示される接続パスワード。Neoアプリのデフォルト値は100000000です。その他のヒータープロトコルではこの設定は無視されます。"
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "デバイス",
-          "temperature_offset": "温度オフセット (°C)",
-          "pin": "暗証番号",
-          "neo_password": "サンスター ネオ 接続パスワード"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "リストからディーゼルヒーターを選択してください。",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "室内温度センサーのキャリブレーションオフセット。測定値が高すぎる場合は負の値、低すぎる場合は正の値を使用してください。範囲：-20～+20°C。",
-          "pin": "ヒーター認証用のPIN。デフォルトは通常1234です。Hcalory MVP2の工場出荷時PIN 0000は0として入力します。ヒーターアプリでPINを変更した場合は、ここにカスタムPINを入力してください。",
-          "neo_password": "Sunster Neoコントローラーによって表示される接続パスワード。Neoアプリのデフォルト値は100000000です。その他のヒータープロトコルではこの設定は無視されます。"
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP ヒーター Bluetooth コントローラー",
-          "address": "BluetoothのMACアドレス",
-          "temperature_offset": "温度オフセット (°C)",
-          "pin": "暗証番号",
-          "neo_password": "サンスター ネオ 接続パスワード"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "ヒーターのBluetooth MACアドレスを入力してください（例：A4:C1:37:24:B8:64）。これはBluetoothログやBLEスキャナーアプリで確認できます。",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "Beliefのパーキングヒーターアプリを使用するBeliefまたはJPヒーターコントローラーの場合は、これを選択してください。PINは必要ありません。",
-          "temperature_offset": "室内温度センサーのキャリブレーションオフセット。測定値が高すぎる場合は負の値、低すぎる場合は正の値を使用してください。範囲：-20～+20°C。",
-          "pin": "ヒーター認証用のPIN。デフォルトは通常1234です。Hcalory MVP2の工場出荷時PIN 0000は0として入力します。ヒーターアプリでPINを変更した場合は、ここにカスタムPINを入力してください。",
-          "neo_password": "Sunster Neoコントローラーによって表示される接続パスワード。Neoアプリのデフォルト値は100000000です。その他のヒータープロトコルではこの設定は無視されます。"
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "デバイスはすでに設定されています",
-      "not_supported": "このBluetoothデバイスはサポートされているディーゼルヒーターではありません。"
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "ヒーターのBluetooth広告は利用できません。",
-      "mxr_credentials": "このヒーターの有効なデバイスIDとローカルキーを入力してください。",
-      "mxr_connect": "Bluetoothでヒーターを確認できませんでした。新しい設定の場合は、コントローラーをペアリングモードにしてください。既存のヒーターの場合は、ヒーターの認証情報を確認してください。",
-      "invalid_mac": "無効なMACアドレスの形式です。フォーマットAA:BB:CC:DD:EE:FFを使用してください",
-      "cannot_connect": "有効なヒーターの状態が受信されませんでした。ヒーターに接続できることを確認し、デフォルトが変更されている場合は接続資格情報を入力してください。"
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "このヒーターには追加の統合設定はありません。"
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "温度オフセット (°C)",
-          "pin": "暗証番号",
-          "neo_password": "サンスター ネオ 接続パスワード",
-          "preset_away_temp": "不在時の設定温度（°C）",
-          "preset_comfort_temp": "快適プリセット温度（°C）",
-          "external_temp_sensor": "外部温度センサー",
-          "auto_offset_max": "最大自動オフセット (°C)",
-          "force_temp_unit": "力温度単位",
-          "cronus_heater_model": "ウェバスト クロンゥス ヒーター モデル",
-          "connection_policy": "Bluetooth接続ポリシー",
-          "automatic_adapter_recovery": "Bluetooth接続を自動的に回復",
-          "bluetooth_source": "Bluetoothソース"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "手動温度補正オフセット。変更は30秒以内に反映されます。範囲：-20～+20°C。",
-          "pin": "ヒーター認証用のPIN。デフォルトは通常1234です。Hcalory MVP2の工場出荷時PIN 0000は0として入力します。変更には統合のリロードが必要です。",
-          "neo_password": "Sunster Neoコントローラーによって表示される接続パスワード。Neoアプリのデフォルト値は100000000です。変更には統合のリロードが必要です。",
-          "preset_away_temp": "離席時プリセットの温度（凍結防止用）。デフォルト: 8°C。",
-          "preset_comfort_temp": "快適な温度設定（通常の暖房）。デフォルト：21°C。",
-          "external_temp_sensor": "ヒーターの内部センサーを自動的に校正するために外部温度センサーを選択します。自動校正を無効にする場合は空欄のままにしてください。",
-          "auto_offset_max": "最大自動オフセット（°C）。外部センサーに基づいて温度をどれだけ調整できるかを制限します。デフォルト: 5°C。",
-          "force_temp_unit": "ヒーターのファームウェア温度単位フラグを上書きします。ファームウェアが単位を誤って報告する場合のみ、摂氏または華氏を使用します（問題 #64 を参照）。自動は現在の動作を維持します。",
-          "cronus_heater_model": "インストールされているディーゼルヒーターモデルを選択して、ローカル燃料推定を有効にします。「未設定」のままにすると、接続されているヒーターモデルがCronusによって報告されないため、推定は無効のままになります。",
-          "connection_policy": "状態ポーリングの間、Bluetooth 接続を保持するか、切断してください。接続を解除するとライブ更新が遅れる可能性があります。アクティブな消火中は接続が維持されます。クールダウンは通常の間隔で引き続きチェックされます。",
-          "automatic_adapter_recovery": "ヒーターで使用されるアダプターを、繰り返し故障した後に回復させます。ESPHomeの場合、これは対応するプロキシを再起動し、他のデバイスを中断させることがあります。利用可能な再起動ボタンが必要です。アダプターのリセットやプロキシの再起動を防ぐために、電源を切ってください。",
-          "bluetooth_source": "自動では、Home Assistant が各接続のアダプターまたはプロキシを選択します。このヒーターを特定のアダプターまたはプロキシで使用し続けたい場合は、1つのソースを選択してください。デフォルトは自動です。"
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "燃料の見積もり（リットル／時間）",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "レベル 1 (L/時)",
-              "level_2": "レベル2（L/時）",
-              "level_3": "レベル3（L/時）",
-              "level_4": "レベル4（L/時）",
-              "level_5": "レベル5（L/時）",
-              "level_6": "レベル6（L/時）",
-              "level_7": "レベル7（L/時）",
-              "level_8": "レベル8（L/時）",
-              "level_9": "レベル9（L/時）",
-              "level_10": "レベル10（L/時）",
-              "pump_delivery_ul": "ポンプ送液量（1ストロークあたりµL）",
-              "neo_fan_rpm_fuel": "ポンプの周波数が利用できない場合は、ファンの速度の推定値を使用してください"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_2": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_3": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_4": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_5": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_6": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_7": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_8": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_9": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "level_10": "この出力レベルでのローカル推定値。デフォルトは既存の表を保持します。これを変更しても、ヒーター設定、過去の合計、またはコントローラー報告の燃料カウンターには影響しません。",
-              "pump_delivery_ul": "標準ポンプの場合、コントローラーの公称ポンプ供給量（22 µL）をデフォルトとします。測定した校正値を入力してください。これは将来のポンプ周波数およびファンスピードの燃料推定にのみ適用されます。過去の合計値やヒーター設定には影響しません。",
-              "neo_fan_rpm_fuel": "デフォルトでオン。コントローラーがライブポンプ周波数を報告しない場合、ファンスピードと設定されたポンプおよびファンの範囲から燃料を推定します。これは推定値であり、ポンプの測定値ではありません。"
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "接続設定",
-            "description": "このヒーターのBluetooth接続ポリシー、ソース、および認証情報。",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth接続ポリシー",
-              "automatic_adapter_recovery": "Bluetooth接続を自動的に回復",
-              "pin": "暗証番号",
-              "neo_password": "サンスター ネオ 接続パスワード",
-              "bluetooth_source": "Bluetoothソース"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "状態ポーリングの間、Bluetooth 接続を保持するか、切断してください。接続を解除するとライブ更新が遅れる可能性があります。アクティブな消火中は接続が維持されます。クールダウンは通常の間隔で引き続きチェックされます。",
-              "automatic_adapter_recovery": "ヒーターで使用されるアダプターを、繰り返し故障した後に回復させます。ESPHomeの場合、これは対応するプロキシを再起動し、他のデバイスを中断させることがあります。利用可能な再起動ボタンが必要です。アダプターのリセットやプロキシの再起動を防ぐために、電源を切ってください。",
-              "pin": "ヒーター認証用のPIN。デフォルトは通常1234です。Hcalory MVP2の工場出荷時PIN 0000は0として入力します。変更には統合のリロードが必要です。",
-              "neo_password": "Sunster Neoコントローラーによって表示される接続パスワード。Neoアプリのデフォルト値は100000000です。変更には統合のリロードが必要です。",
-              "bluetooth_source": "自動では、Home Assistant が各接続のアダプターまたはプロキシを選択します。このヒーターを特定のアダプターまたはプロキシで使用し続けたい場合は、1つのソースを選択してください。デフォルトは自動です。"
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "1ストロークあたりの正の有限ポンプ吐出量をµL単位で入力してください。",
-      "invalid_fuel_rate": "各レベルごとに、有限で非負の燃料消費量（リットル／時間）を入力してください。"
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "未設定（燃料見積もりオフ）",
-        "air_top_evo_40_diesel": "エアトップ エボ 40 ディーゼル",
-        "air_top_evo_55_diesel": "エアトップ エボ 55 ディーゼル",
-        "thermo_top_evo_4_diesel": "サーモトップエヴォ 4 kW ディーゼル",
-        "thermo_top_evo_5_diesel": "サーモトップエヴォ 5 kW ディーゼル"
+        "unconfigured": "Not configured (fuel estimate off)",
+        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "自動（ファームウェアに従う）",
-        "celsius": "セルシウスを強制する",
-        "fahrenheit": "ファーレンハイトを強制する"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "持続的（デフォルト）",
-        "release_between_polls": "世論調査の間のリリース（実験的）"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "熱交換器温度"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "プロトコル"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "ケース温度"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "室内温度"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "室内温度（生データ）"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "温度オフセット"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "電源電圧"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "ランニングステップ",
+        "name": "Running Step",
         "state": {
-          "standby": "待機",
-          "self_test": "自己テスト",
-          "ignition": "点火",
-          "running": "走ること",
-          "cooldown": "クールダウン",
-          "ventilation": "換気",
-          "heatgenie_resetting": "リセット中",
-          "heatgenie_ignition": "点火",
-          "heatgenie_temperature_control": "温度調節",
-          "heatgenie_manual_control": "手動制御",
-          "heatgenie_cooldown": "クールダウン",
-          "heatgenie_standby": "待機",
-          "heatgenie_error": "エラー",
-          "heatgenie_manual_fuel_pump": "手動燃料ポンプ",
-          "heatgenie_ventilation": "換気",
-          "heatgenie_start_stop_mode": "スタート/ストップモード",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "ランニングモード",
+        "name": "Running Mode",
         "state": {
-          "off": "オフ",
-          "level": "レベル",
-          "temperature": "温度",
-          "ventilation": "換気",
-          "max_heat": "マックスヒート",
-          "max_heat_aa": "マックスヒート",
-          "fault": "故障",
-          "heatgenie_resetting": "リセット中",
-          "heatgenie_ignition": "点火",
-          "heatgenie_temperature_control": "温度調節",
-          "heatgenie_manual_control": "手動制御",
-          "heatgenie_cooldown": "クールダウン",
-          "heatgenie_standby": "待機",
-          "heatgenie_error": "エラー",
-          "heatgenie_manual_fuel_pump": "手動燃料ポンプ",
-          "heatgenie_ventilation": "換気",
-          "heatgenie_start_stop_mode": "スタート/ストップモード",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "レベルを設定"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "高度"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "エラー",
+        "name": "Error",
         "state": {
-          "no_fault": "過失なし",
-          "unknown": "不明",
-          "standby": "待機",
-          "self_test": "自己テスト",
-          "ignition": "点火",
-          "running": "走ること",
-          "cooldown": "クールダウン",
-          "ventilation": "換気",
-          "off": "オフ",
-          "level": "レベル",
-          "temperature": "温度",
-          "max_heat": "マックスヒート",
-          "max_heat_aa": "マックスヒート",
-          "fault": "故障",
-          "heatgenie_resetting": "リセット中",
-          "heatgenie_ignition": "点火",
-          "heatgenie_temperature_control": "温度調節",
-          "heatgenie_manual_control": "手動制御",
-          "heatgenie_cooldown": "クールダウン",
-          "heatgenie_standby": "待機",
-          "heatgenie_error": "エラー",
-          "heatgenie_manual_fuel_pump": "手動燃料ポンプ",
-          "heatgenie_ventilation": "換気",
-          "heatgenie_start_stop_mode": "スタート/ストップモード",
-          "aa55_startup_failure": "スタートアップの失敗",
-          "aa55_lack_of_fuel": "燃料不足",
-          "aa55_supply_voltage_overrun": "電源電圧のオーバーラン",
-          "aa55_outlet_sensor_fault": "アウトレットセンサー故障",
-          "aa55_inlet_sensor_fault": "吸入口センサー異常",
-          "aa55_pulse_pump_fault": "パルスポンプ故障",
-          "aa55_fan_fault": "ファン故障",
-          "aa55_ignition_unit_fault": "点火装置故障",
-          "aa55_overheating": "過熱",
-          "aa55_overheat_sensor_fault": "過熱センサー故障",
-          "aa55_co_warning": "一酸化炭素警告",
-          "aa55_low_battery": "バッテリー残量が少ない",
-          "abba_no_fault": "過失なし",
-          "abba_voltage_fault": "E2 - 電圧異常",
-          "abba_igniter_fault": "E3 - 点火装置故障",
-          "abba_fuel_pump_fault": "E4 - 燃料ポンプ故障",
-          "abba_over_temperature": "E5 - 過熱",
-          "abba_fan_fault": "E6 - ファン故障",
-          "abba_communication_fault": "E7 - 通信障害",
-          "abba_flameout": "E8 - 消火",
-          "abba_sensor_fault": "E9 - センサー故障",
-          "abba_startup_failure": "E10 - 起動失敗",
-          "abba_co_alarm": "ECO - 一酸化炭素警報器",
-          "aa66_voltage_fault": "電圧故障",
-          "aa66_low_battery": "バッテリー残量が少ない",
-          "aa66_ignition_unit_fault": "点火装置故障",
-          "aa66_fuel_pump_fault": "燃料ポンプの故障",
-          "aa66_overheating": "過熱",
-          "aa66_fan_fault": "ファン故障",
-          "aa66_intake_air_sensor_fault": "吸気センサー故障",
-          "aa66_lack_of_fuel_flameout": "燃料不足／炎上停止",
-          "aa66_overheat_sensor_fault": "過熱センサー故障",
-          "aa66_second_startup_failure": "2回目の起動失敗",
-          "aa66_co_warning": "一酸化炭素警告",
-          "warm_drive_no_fault": "過失なし",
-          "warm_drive_supply_voltage_low": "電源電圧が低い",
-          "warm_drive_supply_voltage_high": "電源電圧が高い",
-          "warm_drive_igniter_fault": "イグナイタ故障",
-          "warm_drive_fuel_pump_fault": "燃料ポンプの故障",
-          "warm_drive_overheating": "過熱",
-          "warm_drive_fan_motor_fault": "ファンモーターの故障",
-          "warm_drive_wiring_fault": "配線の故障",
-          "warm_drive_flame_out": "炎上",
-          "warm_drive_case_temperature_sensor_fault": "ケース温度センサー故障",
-          "warm_drive_ignition_failure": "点火不良",
-          "heatgenie_no_fault": "過失なし",
-          "heatgenie_undervoltage_fault": "E01 - 低電圧故障",
-          "heatgenie_overvoltage_fault": "E02 - 過電圧故障",
-          "heatgenie_ignition_plug_fault": "E03 - 点火プラグの故障",
-          "heatgenie_oil_pump_failure": "E04 - オイルポンプ故障",
-          "heatgenie_machine_overheating_fault": "E05 - 機械の過熱故障",
-          "heatgenie_motor_fault": "E06 - モーター故障",
-          "heatgenie_short_line_fault": "E07 - 短絡故障",
-          "heatgenie_flame_extinction_fault": "E08 - 火炎消失故障",
-          "heatgenie_sensor_fault": "E09 - センサー故障",
-          "heatgenie_ignition_fault": "E10 - 点火故障",
-          "heatgenie_temperature_sensor_fault": "E11 - 温度センサー故障",
-          "heatgenie_overtemperature_fault": "E12 - 過熱故障",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - 吸気口高温保護",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - 排気口高温保護",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - 吸気温度センサー故障",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - 送風口温度センサー故障",
-          "sunster_ty_1": "E-01: 起動に失敗しました",
-          "sunster_ty_2": "E-02：燃料切れ、停止",
-          "sunster_ty_3": "E-03: 電圧異常",
-          "sunster_ty_4": "E-04: 排気センサー異常",
-          "sunster_ty_5": "E-05: 吸気センサー異常",
-          "sunster_ty_6": "E-06: オイルポンプ異常",
-          "sunster_ty_7": "E-07: ファン異常",
-          "sunster_ty_8": "E-08: 点火プラグ異常",
-          "sunster_ty_9": "E-09：過熱保護",
-          "sunster_ty_10": "E-10: ヒーター温度センサー異常",
-          "sunster_ty_11": "E-11: CO 超過",
-          "sunster_ty_50": "バッテリー残量が少ない",
-          "sunster_xmz_1": "E-01: 電圧異常",
-          "sunster_xmz_2": "バッテリー残量が少ない",
-          "sunster_xmz_3": "E-03: 点火プラグ異常",
-          "sunster_xmz_4": "E-04: オイルポンプ異常",
-          "sunster_xmz_5": "E-05：過熱保護",
-          "sunster_xmz_6": "E-06: ファン異常",
-          "sunster_xmz_7": "E-07、吸気空気センサー異常",
-          "sunster_xmz_8": "E-08: 燃料切れ、停止",
-          "sunster_xmz_9": "E-09：過熱保護センサー",
-          "sunster_xmz_10": "E-10: 2回目の起動に失敗しました",
-          "sunster_xmz_11": "E-11: CO 超過",
-          "sunster_jw_0": "E-00、燃焼センサー回路開放",
-          "sunster_jw_1": "E-01、負荷短絡",
-          "sunster_jw_2": "E-02、電源電圧が高すぎます",
-          "sunster_jw_3": "E-03、電源電圧が低すぎます",
-          "sunster_jw_4": "E-04、燃焼センサー短絡（抵抗が低すぎる）",
-          "sunster_jw_5": "E-05、過熱センサー開回路",
-          "sunster_jw_6": "E-06、過熱センサー短絡",
-          "sunster_jw_8": "E-08、電磁ポンプ短絡",
-          "sunster_jw_13": "E-13、点火失敗",
-          "sunster_jw_14": "E-14、燃焼消火",
-          "sunster_jw_18": "E-18、点火プラグ回路開放",
-          "sunster_jw_19": "E-19、点火プラグ短絡",
-          "sunster_jw_21": "E-21、メインモーター短絡",
-          "sunster_jw_25": "E-25、大気圧センサー出力電圧が低すぎます",
-          "sunster_jw_26": "E-26、大気圧センサー出力電圧が高すぎます",
-          "sunster_jw_27": "E-27、ヒーター過熱",
-          "sunster_jw_29": "E-29、メインモーターが回転していません",
-          "sunster_jw_32": "E-32、ヒーター制御異常。考えられる原因：スイッチの故障、ヒーターコントローラーの故障、またはスイッチとヒーターコントローラー間の配線ハーネスの問題",
-          "sunster_twx_1": "E-01: 起動に失敗しました",
-          "sunster_twx_2": "E-02：燃料切れ、停止",
-          "sunster_twx_3": "E-03: 電圧異常",
-          "sunster_twx_4": "E-04: 排気センサー異常",
-          "sunster_twx_6": "E-06: 吸気センサー異常",
-          "sunster_twx_7": "E-07: オイルポンプ異常",
-          "sunster_twx_8": "E-08: ファン異常",
-          "sunster_twx_9": "E-09: 点火プラグ異常",
-          "sunster_twx_10": "E-10: 過熱保護",
-          "sunster_twx_11": "E-11：ヒーター温度センサー異常"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "推定時間当たり燃料消費量"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "推定日次燃料消費量"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "推定総燃料消費量"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "推定日次燃料履歴"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "毎日の実行時間"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "総再生時間"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "毎日の実行履歴"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "推定残燃料"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "最後に給油した"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "給油後の推定燃料"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "一酸化炭素"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "ハードウェアバージョン"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "ソフトウェアバージョン"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "残りの実行時間"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "起動時温度差"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "シャットダウン温度差"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "プロトコル"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "残りを燃焼"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "焼き切り後の熱サイクル数"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "バーナー点火後の加熱時間"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "信号強度"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth接続元"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "最後の過ち",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - 電圧",
-          "fdik_e03_glow_plug": "E03 - グロープラグ",
-          "fdik_e04_fuel_pump": "E04 - 燃料ポンプ",
-          "fdik_e05_overheating": "E05 - 過熱",
-          "fdik_e06_fan": "E06 - ファン",
-          "fdik_e08_flameout": "E08 - 火炎消失",
-          "fdik_e09_temperature_sensor": "E09 - 温度センサー",
-          "fdik_e10_ignition_failed": "E10 - 点火に失敗しました"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "モード"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "期間"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "目標温度"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "気圧"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "モーター速度"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "ポンプ周波数"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "外気温"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "冷却液温度"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "最大実行時間"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "火の温度"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "温水の温度"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "水温"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "吸気温度"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "出口温度"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "稼働状態",
+        "name": "Running state",
         "state": {
-          "temperature": "温度",
-          "level": "レベル",
-          "ventilation": "換気",
-          "coolant_heat": "冷却液の熱",
-          "air_heat": "空気熱",
-          "water_heat": "水の熱",
-          "air_and_water_heat": "空気と水の熱",
-          "standby": "待機",
-          "cooldown": "クールダウン",
-          "priming": "プライミング",
-          "cooking": "料理"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "エラー",
+        "name": "Error",
         "state": {
-          "no_fault": "過失なし",
-          "fault": "故障",
-          "alarm": "アラーム"
+          "no_fault": "No fault",
+          "fault": "Fault",
+          "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "アクティブ"
+        "name": "Active"
       },
       "problem": {
-        "name": "問題"
+        "name": "Problem"
       },
       "connected": {
-        "name": "接続済み"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "自動スタート/ストップ"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "バーンオフアクティブ"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "消化待ち"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "インターロック"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "連続運転"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "燃料ポンプ"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "ファン"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "グロープラグ"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "ヒーター"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "ヒーターレベル"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "レベル"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "目標温度"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "タンク容量"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "現在の燃料レベル"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "燃焼時間"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "サイクル後の燃焼"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "アフターアワーズのバーンオフ"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "温度オフセット"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "目標室温"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "目標水温"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "目標冷却水温度"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "ランニングモード",
+        "name": "Running mode",
         "state": {
-          "smart": "マニュアル",
-          "auto": "サーモスタット"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "熱レベル"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "ランニングモード",
+        "name": "Running Mode",
         "state": {
-          "off": "オフ",
-          "level": "レベル",
-          "temperature": "温度",
-          "ventilation": "換気",
-          "max_heat": "マックスヒート",
-          "max_heat_aa": "マックスヒート"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "言語",
+        "name": "Language",
         "state": {
-          "english": "英語",
-          "chinese": "中国語",
-          "russian": "ロシア語",
-          "silent": "静か",
-          "german": "ドイツ語",
-          "turkish": "トルコ語",
-          "korean": "韓国語",
-          "off": "オフ",
-          "french": "フランス語",
-          "polish": "ポーランド語",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "ポンプタイプ",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "16μLをポンプで送る",
-          "pump_22ul": "ポンプ22Ul",
-          "pump_28ul": "ポンプ 28Ul",
-          "pump_32ul": "ポンプ 32Ul",
-          "pump_flow_16ml": "ポンプ流量 16ml",
-          "pump_flow_22ml": "ポンプ流量 22ml",
-          "pump_flow_28ml": "ポンプ流量 28ml",
-          "pump_flow_32ml": "ポンプ流量 32ml",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "タンク容量",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "なし",
-          "tank_5l": "5リットル",
-          "tank_10l": "10リットル",
-          "tank_15l": "15リットル",
-          "tank_20l": "20リットル",
-          "tank_25l": "25リットル",
-          "tank_30l": "30リットル",
-          "tank_35l": "35リットル",
-          "tank_40l": "40リットル",
+          "tank_none": "NONE",
+          "tank_5l": "5L",
+          "tank_10l": "10L",
+          "tank_15l": "15L",
+          "tank_20l": "20L",
+          "tank_25l": "25L",
+          "tank_30l": "30L",
+          "tank_35l": "35L",
+          "tank_40l": "40L",
           "tank_45l": "45L",
-          "tank_50l": "50リットル",
-          "tank_4l": "4リットル",
-          "tank_7l": "7リットル",
-          "tank_9l": "9リットル"
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "バックライト",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "オフ"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "高高度モード",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "高高度無効",
-          "high_altitude_mode_1": "高高度モード1",
-          "high_altitude_mode_2": "高高度モード2"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "モード",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "加熱",
-          "cronus_ventilation": "換気",
-          "cronus_boost": "ブースト",
-          "cronus_eco": "エコ"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "水温プリセット",
+        "name": "Water temperature preset",
         "state": {
-          "preset_40c": "40℃",
-          "preset_60c": "60°C",
-          "boost": "ブースト"
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "ランニングモード",
+        "name": "Running mode",
         "state": {
-          "temperature": "温度",
-          "level": "レベル",
-          "ventilation": "換気",
-          "coolant_heat": "冷却液の熱",
-          "air_heat": "空気熱",
-          "water_heat": "水の熱",
-          "air_and_water_heat": "空気と水の熱",
-          "standby": "待機",
-          "cooldown": "クールダウン",
-          "priming": "プライミング",
-          "cooking": "料理"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "力"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "自動スタート/ストップ"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "自動温度補正"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "華氏モード"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "フットモード"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "高高度モード"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "自動燃焼"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "マックスヒート"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "タイマー"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "時刻を同期"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "推定残燃料をリセット"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "今すぐ電源を切る"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "バーンオフを実行"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "燃料プライミングを停止"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "プライム燃料ポンプ"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "レベルアップ"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "レベルダウン"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "レベルモードを選択"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "温度モードを選択"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "止まれ"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "コマンドを送信",
-      "description": "デバッグ用にプロトコル固有の生のBLEコマンドを送信します。アクティブなコントローラーファミリープロトコルリファレンスと一緒にのみ使用してください。",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "デバイスID",
-          "description": "フルヒーターMACアドレス、または一意のMACサフィックス。複数の一致するヒーターが設定されている場合に必要です。"
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "命令",
-          "description": "コマンド番号（0-255）。意味はプロトコルによって異なります。診断アクションを使用する前に、プロトコルのリファレンスを参照してください。"
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "議論",
-          "description": "引数の値（-128から127）。負の値は二の補数としてエンコードされます。"
+          "name": "Argument",
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "タイマーを設定",
-      "description": "AA55またはAA66暗号化ヒーターで開始時間と持続時間を設定します。",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "デバイスID",
-          "description": "フルヒーターMACアドレス、または一意のMACサフィックス。複数の一致するヒーターが設定されている場合に必要です。"
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "開始時間",
-          "description": "タイマー開始時刻（24時間制 HH:MM 形式）"
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "期間",
-          "description": "タイマーの時間（分単位）。"
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Bluetoothアダプターを回復する",
-      "description": "カーネルレベルで名前付きのローカルBluetoothアダプタをリセットする（HCIDEVDOWN/HCIDEVUP + rfkillアンブロック + USBリセット）ことで、BlueZスキャナの停止を回避します。アダプタはHome Assistantで読み込まれているように見えるが、ヒーターに接続できない場合にこれを使用してください。",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "アダプター",
-          "description": "例えば hci0 のような HCI アダプターを回復するためのもの。"
+          "name": "Adapter",
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

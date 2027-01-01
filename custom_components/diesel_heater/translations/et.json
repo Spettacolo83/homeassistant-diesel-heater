@@ -1,711 +1,968 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "Seadet {device_id} jaoks sobivat kütet ei leitud"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "Soojendi {address} käsu saatmine ebaõnnestus: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Määrake device_id, kui on konfigureeritud rohkem kui üks radiaator ({count} radiaatorit leitud)"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "Seadme ID {device_id} vastab rohkem kui ühele küttekehale. Kasutage kogu MAC-aadressi."
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "Ühtegi kohalikku Bluetooth-adapterit nimega {adapter} ei leitud"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "Seadme jaoks {device_id} ei leitud sobivat taimeriga kütteseadet"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Vigane taimeri algusaeg {time}. Kasutage 24-tunnist HH:MM vormingut."
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "Ei õnnestunud seadistada küttekeha {address} taimerit: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth-küte",
-        "description": "Bluetoothi sidumisrežiimis oleva sidumata kontrolleri puhul jätke väljad tühjaks. Kui see on juba seotud, sisestage selle soojendi olemasolevad mandaadid või pange kontroller esmalt sidumisrežiimi.",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "Seadme ID",
-          "local_key": "Kohalik võti",
-          "sec_key": "Teine võti (kui väljastatud)"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "Kas soovite seadistada {name}?",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "Temperatuuri nihe (°C)",
-          "pin": "PIN-kood",
-          "neo_password": "Sunster Neo ühenduse parool"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "Sisemise temperatuurianduri kalibreerimise nihe. Kasutage negatiivset väärtust, kui näidud on liiga kõrged, positiivset, kui liiga madalad. Vahemik: -20 kuni +20°C.",
-          "pin": "Soojendi autentimiseks PIN-kood. Vaikimisi on tavaliselt 1234. Hcalory MVP2 tehase PIN 0000 sisestatakse kui 0. Kui muutsite PIN-koodi soojendi rakenduses, sisestage siia oma kohandatud PIN.",
-          "neo_password": "Ühenduse parool, mida näitab Sunster Neo kontroller. Neo rakenduse vaikimisi väärtus on 100000000. Seda seadet teiste kütteprotokollide puhul eiratakse."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "Seade",
-          "temperature_offset": "Temperatuuri nihe (°C)",
-          "pin": "PIN-kood",
-          "neo_password": "Sunster Neo ühenduse parool"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Valige oma diiselkütteseade loendist.",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "Sisemise temperatuurianduri kalibreerimise nihe. Kasutage negatiivset väärtust, kui näidud on liiga kõrged, positiivset, kui liiga madalad. Vahemik: -20 kuni +20°C.",
-          "pin": "Soojendi autentimiseks PIN-kood. Vaikimisi on tavaliselt 1234. Hcalory MVP2 tehase PIN 0000 sisestatakse kui 0. Kui muutsite PIN-koodi soojendi rakenduses, sisestage siia oma kohandatud PIN.",
-          "neo_password": "Ühenduse parool, mida näitab Sunster Neo kontroller. Neo rakenduse vaikimisi väärtus on 100000000. Seda seadet teiste kütteprotokollide puhul eiratakse."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heateri Bluetooth-kontroller",
-          "address": "Bluetoothi MAC-aadress",
-          "temperature_offset": "Temperatuuri nihe (°C)",
-          "pin": "PIN-kood",
-          "neo_password": "Sunster Neo ühenduse parool"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Sisestage oma kütteseadme Bluetoothi MAC-aadress (nt A4:C1:37:24:B8:64). Selle leiate Bluetoothi logidest või kasutades BLE-skänneri rakendust.",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "Valige see Beliefi või JP kütteri kontrolleri jaoks, mis kasutab Beliefi parkimiskütte rakendust. PIN-koodi ei ole vaja.",
-          "temperature_offset": "Sisemise temperatuurianduri kalibreerimise nihe. Kasutage negatiivset väärtust, kui näidud on liiga kõrged, positiivset, kui liiga madalad. Vahemik: -20 kuni +20°C.",
-          "pin": "Soojendi autentimiseks PIN-kood. Vaikimisi on tavaliselt 1234. Hcalory MVP2 tehase PIN 0000 sisestatakse kui 0. Kui muutsite PIN-koodi soojendi rakenduses, sisestage siia oma kohandatud PIN.",
-          "neo_password": "Ühenduse parool, mida näitab Sunster Neo kontroller. Neo rakenduse vaikimisi väärtus on 100000000. Seda seadet teiste kütteprotokollide puhul eiratakse."
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "Seade on juba seadistatud",
-      "not_supported": "See Bluetooth-seade ei ole toetatud diiselküttekeha."
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "Küttekeha Bluetooth-reklaam ei ole saadaval.",
-      "mxr_credentials": "Sisestage selle soojendi jaoks kehtiv seadme ID ja kohaliku võtme.",
-      "mxr_connect": "Ei saanud kütteseadet Bluetoothi kaudu kinnitada. Uue seadistuse jaoks seadista kontroller sidumise režiimi. Sidutud kütteseadme puhul kontrolli selle mandaate.",
-      "invalid_mac": "Vigane MAC-aadressi formaat. Palun kasutage formaati AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "Kehtivat küttekeha olekut ei saadud. Kontrollige, kas küttekeha on kättesaadav, ja sisestage selle ühenduse mandaat, kui vaikeseade on muudetud."
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "Sellel kütteseadmel puuduvad täiendavad integratsiooniseaded."
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Temperatuuri nihe (°C)",
-          "pin": "PIN-kood",
-          "neo_password": "Sunster Neo ühenduse parool",
-          "preset_away_temp": "Eemal oleku eelhäälestuse temperatuur (°C)",
-          "preset_comfort_temp": "Mugavustemperatuuri eelseadistatud väärtus (°C)",
-          "external_temp_sensor": "Välise temperatuuriandur",
-          "auto_offset_max": "Maksimaalne automaatne nihke väärtus (°C)",
-          "force_temp_unit": "Jõu temperatuuri ühik",
-          "cronus_heater_model": "Webasto Cronus küttekeha mudel",
-          "connection_policy": "Bluetooth-ühenduse poliitika",
-          "automatic_adapter_recovery": "Bluetooth-ühenduse automaatne taastamine",
-          "bluetooth_source": "Bluetoothi allikas"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "Soojusanduri manuaalne kalibreerimisnihe. Muudatused jõustuvad 30 sekundi jooksul. Vahemik: -20 kuni +20°C.",
-          "pin": "Küttekeha autentimiseks määratud PIN. Vaikimisi on tavaliselt 1234. Hcalory MVP2 tehase PIN 0000 sisestatakse kui 0. Muudatuste tegemiseks on vaja integratsiooni taaskäivitamist.",
-          "neo_password": "Ühenduse parool, mida näitab Sunster Neo kontroller. Neo rakenduse vaikimisi väärtus on 100000000. Muudatuste tegemiseks on vajalik integratsiooni taaskäivitamine.",
-          "preset_away_temp": "Kaugseadistuse temperatuur (külmakaitse). Vaikimisi: 8°C.",
-          "preset_comfort_temp": "Mugavustemperatuuri eelhäälestus (tavaline kütmine). Vaikimisi: 21°C.",
-          "external_temp_sensor": "Valige välistemperatuuri andur, et automaatselt kalibreerida kütte sisemist andurit. Jätke tühi, et automaatset kalibreerimist keelata.",
-          "auto_offset_max": "Maksimaalne automaatne nihe °C. Piirab, kui palju temperatuuri saab välise anduri põhjal reguleerida. Vaikimisi: 5°C.",
-          "force_temp_unit": "Ülekirjuta kütteseadme püsitarkvara temperatuuriühiku lipp. Kasuta Celsiust või Fahrenheiti ainult siis, kui püsitarkvara näitab ühikut valesti (vt probleemi #64). Auto säilitab praeguse käitumise.",
-          "cronus_heater_model": "Valige paigaldatud diiselküttekeha mudel, et lubada selle kohalik kütusehinnang. Kui see pole konfigureeritud, jääb hinnang keelatuks, kuna Cronus ei anna ühendatud küttekeha mudelit teada.",
-          "connection_policy": "Hoia püsivat Bluetooth-ühendust või katkesta see oleku küsitluste vahel. Ühenduse vabastamine võib edasi lükata reaalajas uuendusi. Ühendus säilitatakse aktiivse põlemise ajal. Jahutus jätkatakse tavapärase intervalli järel kontrollimist.",
-          "automatic_adapter_recovery": "Taastage kütteseadme poolt kasutatav adapter pärast korduvaid rikkeid. ESPHome puhul võib see taaskäivitada vastava proksi ja katkestada selle teiste seadmete töö. Nõuab kasutatavat taaskäivitamisnuppu. Lülitage välja, et vältida adapteri lähtestamist ja proksi taaskäivitamist.",
-          "bluetooth_source": "Auto laseb Home Assistantil valida iga ühenduse jaoks adapteri või proksi. Valige üks allikas, et hoida see küttekeha sellel adapteril või proksil. Vaikimisi on Auto."
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Kütuse hinnangud (liitrit tunnis)",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "Tase 1 (L/h)",
-              "level_2": "Tase 2 (L/t)",
-              "level_3": "Tase 3 (L/h)",
-              "level_4": "Tase 4 (L/h)",
-              "level_5": "Tase 5 (l/h)",
-              "level_6": "Tase 6 (L/h)",
-              "level_7": "Tase 7 (L/h)",
-              "level_8": "Tase 8 (L/h)",
-              "level_9": "Tase 9 (L/h)",
-              "level_10": "Tase 10 (L/h)",
-              "pump_delivery_ul": "Pumba väljavool (µL löögi kohta)",
-              "neo_fan_rpm_fuel": "Kasutage ventilaatori kiiruse hinnangut, kui pumba sagedus pole saadaval"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_2": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_3": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_4": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_5": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_6": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_7": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_8": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_9": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "level_10": "Selle võimsustaseme kohalik hinnang. Vaikesätted säilitavad olemasoleva tabeli. Selle muutmine ei muuda küttekeha seadistusi, varasemaid koguseid ega kontrolleri aruandlust kütusenäitajate kohta.",
-              "pump_delivery_ul": "Vaikimisi kasutatakse kontrolleri nimivooliku tarnet (22 µL tavapumba puhul). Sisestage oma mõõdetud kalibreerimine. Kehtib ainult tulevaste pumba sageduse ja ventilaatori kiiruse kütusehinnangute kohta; varasemad kogud ja küttekeha seaded jäävad muutmata.",
-              "neo_fan_rpm_fuel": "Vaikimisi on sisse lülitatud. Kui kontroller teatab, et reaalajas pumba sagedust ei ole, hinnake kütust ventilaatori kiiruse ja seadistatud pumba ning ventilaatori vahemike põhjal. See on hinnang, mitte pumba mõõtmine."
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "Ühenduse seaded",
-            "description": "Selle kütteseadme Bluetooth-ühenduse poliitika, allikas ja volitused.",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth-ühenduse poliitika",
-              "automatic_adapter_recovery": "Bluetooth-ühenduse automaatne taastamine",
-              "pin": "PIN-kood",
-              "neo_password": "Sunster Neo ühenduse parool",
-              "bluetooth_source": "Bluetoothi allikas"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "Hoia püsivat Bluetooth-ühendust või katkesta see oleku küsitluste vahel. Ühenduse vabastamine võib edasi lükata reaalajas uuendusi. Ühendus säilitatakse aktiivse põlemise ajal. Jahutus jätkatakse tavapärase intervalli järel kontrollimist.",
-              "automatic_adapter_recovery": "Taastage kütteseadme poolt kasutatav adapter pärast korduvaid rikkeid. ESPHome puhul võib see taaskäivitada vastava proksi ja katkestada selle teiste seadmete töö. Nõuab kasutatavat taaskäivitamisnuppu. Lülitage välja, et vältida adapteri lähtestamist ja proksi taaskäivitamist.",
-              "pin": "Küttekeha autentimiseks määratud PIN. Vaikimisi on tavaliselt 1234. Hcalory MVP2 tehase PIN 0000 sisestatakse kui 0. Muudatuste tegemiseks on vaja integratsiooni taaskäivitamist.",
-              "neo_password": "Ühenduse parool, mida näitab Sunster Neo kontroller. Neo rakenduse vaikimisi väärtus on 100000000. Muudatuste tegemiseks on vajalik integratsiooni taaskäivitamine.",
-              "bluetooth_source": "Auto laseb Home Assistantil valida iga ühenduse jaoks adapteri või proksi. Valige üks allikas, et hoida see küttekeha sellel adapteril või proksil. Vaikimisi on Auto."
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Sisestage positiivne, lõplik pumba väljastus µL iga löögi kohta.",
-      "invalid_fuel_rate": "Sisestage iga taseme jaoks lõplik, mitteselvekütusekulu liitrites tunnis."
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Pole konfigureeritud (kütuse hinnang välja lülitatud)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 diisel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 diisel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW diisel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW diisel"
+        "unconfigured": "Not configured (fuel estimate off)",
+        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Auto (järgi püsivara)",
-        "celsius": "Sundkraad",
-        "fahrenheit": "Fahrenheit kraad"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Püsiv (vaikimisi)",
-        "release_between_polls": "Väljalase küsitluste vahel (katseväljund)"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Soojusvaheti temperatuur"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "Protokoll"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "Korpuse temperatuur"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "Sisemine temperatuur"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "Sisemine temperatuur (toor)"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "Temperatuuri nihe"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "Toitepinge"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "Jooksusamm",
+        "name": "Running Step",
         "state": {
-          "standby": "Valmisolek",
-          "self_test": "Isetest",
-          "ignition": "Süüte",
-          "running": "Jooksmine",
-          "cooldown": "Jahutusaeg",
-          "ventilation": "Ventilatsioon",
-          "heatgenie_resetting": "Lähtestamine",
-          "heatgenie_ignition": "Süüte",
-          "heatgenie_temperature_control": "Temperatuuri kontroll",
-          "heatgenie_manual_control": "Käsitsi juhtimine",
-          "heatgenie_cooldown": "Jahutusaeg",
-          "heatgenie_standby": "Valmisolek",
-          "heatgenie_error": "Viga",
-          "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
-          "heatgenie_ventilation": "Ventilatsioon",
-          "heatgenie_start_stop_mode": "Käivita/Peata režiim",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "Jooksurežiim",
+        "name": "Running Mode",
         "state": {
-          "off": "Väljas",
-          "level": "Tase",
-          "temperature": "Temperatuur",
-          "ventilation": "Ventilatsioon",
-          "max_heat": "Maksimaalne kuumus",
-          "max_heat_aa": "Maksimaalne kuumus",
-          "fault": "Süü",
-          "heatgenie_resetting": "Lähtestamine",
-          "heatgenie_ignition": "Süüte",
-          "heatgenie_temperature_control": "Temperatuuri kontroll",
-          "heatgenie_manual_control": "Käsitsi juhtimine",
-          "heatgenie_cooldown": "Jahutusaeg",
-          "heatgenie_standby": "Valmisolek",
-          "heatgenie_error": "Viga",
-          "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
-          "heatgenie_ventilation": "Ventilatsioon",
-          "heatgenie_start_stop_mode": "Käivita/Peata režiim",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "Seadista tase"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "Kõrgus"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "Viga",
+        "name": "Error",
         "state": {
-          "no_fault": "Süütu",
-          "unknown": "Tundmatu",
-          "standby": "Valmisolek",
-          "self_test": "Isetest",
-          "ignition": "Süüte",
-          "running": "Jooksmine",
-          "cooldown": "Jahutusaeg",
-          "ventilation": "Ventilatsioon",
-          "off": "Väljas",
-          "level": "Tase",
-          "temperature": "Temperatuur",
-          "max_heat": "Maksimaalne kuumus",
-          "max_heat_aa": "Maksimaalne kuumus",
-          "fault": "Süü",
-          "heatgenie_resetting": "Lähtestamine",
-          "heatgenie_ignition": "Süüte",
-          "heatgenie_temperature_control": "Temperatuuri kontroll",
-          "heatgenie_manual_control": "Käsitsi juhtimine",
-          "heatgenie_cooldown": "Jahutusaeg",
-          "heatgenie_standby": "Valmisolek",
-          "heatgenie_error": "Viga",
-          "heatgenie_manual_fuel_pump": "Käsipump kütuse jaoks",
-          "heatgenie_ventilation": "Ventilatsioon",
-          "heatgenie_start_stop_mode": "Käivita/Peata režiim",
-          "aa55_startup_failure": "Idufirma ebaõnnestumine",
-          "aa55_lack_of_fuel": "Kütuse puudus",
-          "aa55_supply_voltage_overrun": "Toitepinge ületamine",
-          "aa55_outlet_sensor_fault": "Väljalaskeanduri rike",
-          "aa55_inlet_sensor_fault": "Sissevooluanduri rike",
-          "aa55_pulse_pump_fault": "Impulsipumba rike",
-          "aa55_fan_fault": "Fänni rike",
-          "aa55_ignition_unit_fault": "Süüteploki rike",
-          "aa55_overheating": "Ülekuumenemine",
-          "aa55_overheat_sensor_fault": "Liigkuumenemise anduri rike",
-          "aa55_co_warning": "CO hoiatus",
-          "aa55_low_battery": "Aku tühjenemas",
-          "abba_no_fault": "Süütu",
-          "abba_voltage_fault": "E2 - Pinge viga",
-          "abba_igniter_fault": "E3 - Süütaja viga",
-          "abba_fuel_pump_fault": "E4 - Kütusepumpa rike",
-          "abba_over_temperature": "E5 - Ülekuumenemine",
-          "abba_fan_fault": "E6 - Ventilaatori rike",
-          "abba_communication_fault": "E7 - Kommunikatsioonirike",
-          "abba_flameout": "E8 - Mootori seiskumine",
-          "abba_sensor_fault": "E9 - Anduri rike",
-          "abba_startup_failure": "E10 - Käivituse tõrge",
-          "abba_co_alarm": "ECO - Süsinikmonooksiidi alarm",
-          "aa66_voltage_fault": "Pingetõrge",
-          "aa66_low_battery": "Aku tühjenemas",
-          "aa66_ignition_unit_fault": "Süüteploki rike",
-          "aa66_fuel_pump_fault": "Kütusepumba rike",
-          "aa66_overheating": "Ülekuumenemine",
-          "aa66_fan_fault": "Fänni rike",
-          "aa66_intake_air_sensor_fault": "Sisselaskõhu anduri rike",
-          "aa66_lack_of_fuel_flameout": "Kütuse puudus / leegikadu",
-          "aa66_overheat_sensor_fault": "Liigkuumenemise anduri rike",
-          "aa66_second_startup_failure": "Teine idufirma ebaõnnestumine",
-          "aa66_co_warning": "CO hoiatus",
-          "warm_drive_no_fault": "Süütu",
-          "warm_drive_supply_voltage_low": "Toitepinge madal",
-          "warm_drive_supply_voltage_high": "Toitepinge kõrge",
-          "warm_drive_igniter_fault": "Süütepea rike",
-          "warm_drive_fuel_pump_fault": "Kütusepumba rike",
-          "warm_drive_overheating": "Ülekuumenemine",
-          "warm_drive_fan_motor_fault": "Ventilaatori mootori rike",
-          "warm_drive_wiring_fault": "Juhtme viga",
-          "warm_drive_flame_out": "Leek kustus",
-          "warm_drive_case_temperature_sensor_fault": "Korpuse temperatuurianduri rike",
-          "warm_drive_ignition_failure": "Süüte rike",
-          "heatgenie_no_fault": "Süütu",
-          "heatgenie_undervoltage_fault": "E01 - Alapinge rike",
-          "heatgenie_overvoltage_fault": "E02 - Ülepinge rike",
-          "heatgenie_ignition_plug_fault": "E03 - Süüteküünla rike",
-          "heatgenie_oil_pump_failure": "E04 - Õlipumpade rike",
-          "heatgenie_machine_overheating_fault": "E05 - Masina ülekuumenemise rike",
-          "heatgenie_motor_fault": "E06 - Mootoririke",
-          "heatgenie_short_line_fault": "E07 - Lühikese säraga rike",
-          "heatgenie_flame_extinction_fault": "E08 - Leegi kustumise viga",
-          "heatgenie_sensor_fault": "E09 - Anduri rike",
-          "heatgenie_ignition_fault": "E10 - Süüte rike",
-          "heatgenie_temperature_sensor_fault": "E11 - Temperatuurianduri rike",
-          "heatgenie_overtemperature_fault": "E12 - Ülekuumenemise viga",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Õhu sissetuleku kõrge temperatuuri kaitse",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Õhu väljalaskeava kõrge temperatuuri kaitse",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Õhu sissetuleku temperatuurianduri rike",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Õhu väljalaske temperatuurianduri rike",
-          "sunster_ty_1": "E-01: Käivitamine ebaõnnestus",
-          "sunster_ty_2": "E-02: Kütus otsas, väljalülitus",
-          "sunster_ty_3": "E-03: Pinge anomaalia",
-          "sunster_ty_4": "E-04: Heitgaasisensori anomaalia",
-          "sunster_ty_5": "E-05: Sissevõtusensori anomaalia",
-          "sunster_ty_6": "E-06: Õlipumba anomaalia",
-          "sunster_ty_7": "E-07: Ventilaatori anomaalia",
-          "sunster_ty_8": "E-08: Süütenõela anomaalia",
-          "sunster_ty_9": "E-09: Ülekuumenemise kaitse",
-          "sunster_ty_10": "E-10: Kütteseadme temperatuurianduri anomaalia",
-          "sunster_ty_11": "E-11: CO ületab piiri",
-          "sunster_ty_50": "Aku tühjenemas",
-          "sunster_xmz_1": "E-01: Pinge anomaalia",
-          "sunster_xmz_2": "Aku tühjenemas",
-          "sunster_xmz_3": "E-03: Süüteküünla anomaalia",
-          "sunster_xmz_4": "E-04: Õlipumba anomaalia",
-          "sunster_xmz_5": "E-05: Ülekuumenemise kaitse",
-          "sunster_xmz_6": "E-06: Ventilaatori anomaalia",
-          "sunster_xmz_7": "E-07, Sissevõtuvabaanduri ebatavaline",
-          "sunster_xmz_8": "E-08: Kütus otsas, väljalülitus",
-          "sunster_xmz_9": "E-09: Ülekuumenemise kaitsesensor",
-          "sunster_xmz_10": "E-10: Teine käivitamine ebaõnnestus",
-          "sunster_xmz_11": "E-11: CO ületab piiri",
-          "sunster_jw_0": "E-00, põlemisanduri avatud ahel",
-          "sunster_jw_1": "E-01, koormuse lühis",
-          "sunster_jw_2": "E-02, Toitepinge liiga kõrge",
-          "sunster_jw_3": "E-03, Toitepinge liiga madal",
-          "sunster_jw_4": "E-04, Põlemisanduri lühis (takistus liiga madal)",
-          "sunster_jw_5": "E-05, Ülekuumenemise anduri avatud ahel",
-          "sunster_jw_6": "E-06, Ülekuumenemise anduri lühis",
-          "sunster_jw_8": "E-08, elektromagnetilise pumba lühis",
-          "sunster_jw_13": "E-13, süttimise rike",
-          "sunster_jw_14": "E-14, põlemise kustumine",
-          "sunster_jw_18": "E-18, süüteküünla avatud vooluring",
-          "sunster_jw_19": "E-19, süüteküünla lühis",
-          "sunster_jw_21": "E-21, peamine mootor lühis",
-          "sunster_jw_25": "E-25, Atmosfäärirõhuanduri väljundpinge liiga madal",
-          "sunster_jw_26": "E-26, Atmosfäärirõhuanduri väljundpinge on liiga kõrge",
-          "sunster_jw_27": "E-27, Küttekeha ülekuumenemine",
-          "sunster_jw_29": "E-29, peamine mootor ei pöörle",
-          "sunster_jw_32": "E-32, kütte juhtimise kõrvalekalle. Võimalikud põhjused: lüliti kahjustus, kütte kontrolleri kahjustus või juhtmestiku probleem lüliti ja kütte kontrolleri vahel",
-          "sunster_twx_1": "E-01: Käivitamine ebaõnnestus",
-          "sunster_twx_2": "E-02: Kütus otsas, väljalülitus",
-          "sunster_twx_3": "E-03: Pinge anomaalia",
-          "sunster_twx_4": "E-04: Heitgaasisensori anomaalia",
-          "sunster_twx_6": "E-06: Sissevõtusensori anomaalia",
-          "sunster_twx_7": "E-07: Õlipumba anomaalia",
-          "sunster_twx_8": "E-08: Ventilaatori anomaalia",
-          "sunster_twx_9": "E-09: Süüteküünla anomaalia",
-          "sunster_twx_10": "E-10: Ülekuumenemise kaitse",
-          "sunster_twx_11": "E-11: Küttekeha temperatuurianduri anomaalia"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Hinnanguline tunnipõhine kütusekulu"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "Hinnanguline päevane kütusekulu"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "Hinnanguline kogukütuse tarbimine"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "Hinnanguline päevane kütuseajalugu"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "Päevane tööaeg"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Kogukestus"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "Igapäevane tööaja ajalugu"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "Hinnanguline järelejäänud kütus"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "Viimati tankitud"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "Hinnanguline kütus pärast tankimist"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "Süsinikmonooksiid"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "Riistvara versioon"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "Tarkvara versioon"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "Järelejäänud tööaeg"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Käivitus temperatuuride erinevus"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "Seiskamise temperatuuride erinevus"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "Protokoll"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Ülejäänu põletamine"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "Kuumutsüklid pärast põlemist"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "Soojuse tunnid pärast põlemist"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "Signaali tugevus"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth-ühenduse allikas"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "Viimane tõrge",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - Pinge",
-          "fdik_e03_glow_plug": "E03 - Süüteküünal",
-          "fdik_e04_fuel_pump": "E04 - Kütusepump",
-          "fdik_e05_overheating": "E05 - Ülekuumenemine",
-          "fdik_e06_fan": "E06 - Fänn",
-          "fdik_e08_flameout": "E08 - Mootorikustutus",
-          "fdik_e09_temperature_sensor": "E09 - Temperatuuriandur",
-          "fdik_e10_ignition_failed": "E10 - Süütamine ebaõnnestus"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "Režiim"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Kestus"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "Sihttemperatuur"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "Õhurõhk"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "Mootori kiirus"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "Pumba sagedus"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "Väline temperatuur"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "Jahutusvedeliku temperatuur"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "Maksimaalne jooksu kestus"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "Tule temperatuur"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "Kuuma vee temperatuur"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "Veetemperatuur"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "Sissevõtu temperatuur"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "Väljalaske temperatuuri"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "Jooksev seisund",
+        "name": "Running state",
         "state": {
-          "temperature": "Temperatuur",
-          "level": "Tase",
-          "ventilation": "Ventilatsioon",
-          "coolant_heat": "Jahutusvedeliku kuumus",
-          "air_heat": "Õkuumus",
-          "water_heat": "Vee soojus",
-          "air_and_water_heat": "Õhu- ja veesoojendus",
-          "standby": "Valmisolek",
-          "cooldown": "Jahutusaeg",
-          "priming": "Eelhäälestus",
-          "cooking": "Kokkamine"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "Viga",
+        "name": "Error",
         "state": {
-          "no_fault": "Süütu",
-          "fault": "Süü",
+          "no_fault": "No fault",
+          "fault": "Fault",
           "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Aktiivne"
+        "name": "Active"
       },
       "problem": {
-        "name": "Probleem"
+        "name": "Problem"
       },
       "connected": {
-        "name": "Ühendatud"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Auto käivitamine/peatus"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "Põlemine aktiivne"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "Põlemine ootab"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "Ühendus"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "Jätkuv jooks"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "Kütusepump"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "Fänn"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "Küüdeplokk"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "Kütteseade"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Kütte tasand"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "Tase"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "Sihttemperatuur"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "Paagi maht"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "Praegune kütuse tase"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "Põlemise kestus"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "Põlemine pärast tsükleid"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "Puhastuspõletus pärast tööaega"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "Temperatuuri nihe"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "Sihttoatemperatuur"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "Sihtveetemperatuur"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "Sihtjahutusvedeliku temperatuur"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Jooksurežiim",
+        "name": "Running mode",
         "state": {
-          "smart": "Käsiraamat",
-          "auto": "Termostaat"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Kuumus"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "Jooksurežiim",
+        "name": "Running Mode",
         "state": {
-          "off": "Väljas",
-          "level": "Tase",
-          "temperature": "Temperatuur",
-          "ventilation": "Ventilatsioon",
-          "max_heat": "Maksimaalne kuumus",
-          "max_heat_aa": "Maksimaalne kuumus"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "Keel",
+        "name": "Language",
         "state": {
-          "english": "Inglise",
-          "chinese": "Hiina",
-          "russian": "vene",
-          "silent": "Vaikne",
-          "german": "Saksa",
-          "turkish": "Türgi",
-          "korean": "korealane",
-          "off": "Väljas",
-          "french": "Prantsuse",
-          "polish": "Poola",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "Pumba tüüp",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "Pump 16Ul",
-          "pump_22ul": "Pump 22Ul",
-          "pump_28ul": "Pump 28Ul",
-          "pump_32ul": "Pump 32Ul",
-          "pump_flow_16ml": "Pumba vool 16 ml",
-          "pump_flow_22ml": "Pumba vool 22 ml",
-          "pump_flow_28ml": "Pumba vool 28 ml",
-          "pump_flow_32ml": "Pumba vool 32 ml",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "Mahuti maht",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "EI",
+          "tank_none": "NONE",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -722,162 +979,166 @@
         }
       },
       "backlight_select": {
-        "name": "Taustvalgus",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "Väljas"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "Suurkõrguse režiim",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "Suurkõrguslik puudega",
-          "high_altitude_mode_1": "Kõrge kõrguse režiim 1",
-          "high_altitude_mode_2": "Kõrgmäe režiim 2"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "Režiim",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "Küte",
-          "cronus_ventilation": "Ventilatsioon",
-          "cronus_boost": "Suurendama",
-          "cronus_eco": "Öko"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "Veetemperatuuri eelhäälestus",
+        "name": "Water temperature preset",
         "state": {
           "preset_40c": "40 °C",
           "preset_60c": "60 °C",
-          "boost": "Suurendama"
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "Jooksurežiim",
+        "name": "Running mode",
         "state": {
-          "temperature": "Temperatuur",
-          "level": "Tase",
-          "ventilation": "Ventilatsioon",
-          "coolant_heat": "Jahutusvedeliku kuumus",
-          "air_heat": "Õkuumus",
-          "water_heat": "Vee soojus",
-          "air_and_water_heat": "Õhu- ja veesoojendus",
-          "standby": "Valmisolek",
-          "cooldown": "Jahutusaeg",
-          "priming": "Eelhäälestus",
-          "cooking": "Kokkamine"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "Jõud"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "Auto käivitamine/peatus"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "Auto temperatuuri nihe"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "Fahrenheiti režiim"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "Jalarežiim"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "Suurkõrguse režiim"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "Automaatne põletamine"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "Maksimaalne kuumus"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "Taimer"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Sünkroniseeri aeg"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "Lähtesta hinnanguline kütusejääk"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Lülita kohe välja"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "Käivita põlemine"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "Peata kütuse eelkäivitamine"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "Esmane kütusepump"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "Tõuse tasemele"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "Tasemelt alla"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "Vali taseme režiim"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "Vali temperatüüri režiim"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "Peatu"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Saada käsk",
-      "description": "Saada protokollispetsiifiline rohke BLE käsk silumiseks. Kasuta ainult aktiivse kontrolleri perekonna protokolli viitega.",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "Seadme ID",
-          "description": "Täispikk kütteseadme MAC-aadress või ainulaadne MAC-lõpp. Nõutav, kui on seadistatud rohkem kui üks vastav küttekeha."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "Käsk",
-          "description": "Käsu number (0–255). Tähendused varieeruvad sõltuvalt protokollist; enne selle diagnostilise toimingu kasutamist vaadake protokolli viidet."
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
           "name": "Argument",
-          "description": "Argumenti väärtus (-128 kuni 127). Negatiivsed väärtused kodeeritakse kahendsüsteemi täiendina."
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "Seadista taimer",
-      "description": "Seadistage AA55 või AA66 krüpteeritud kütteseadmel käivitusaeg ja kestus.",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "Seadme ID",
-          "description": "Täispikk kütteseadme MAC-aadress või ainulaadne MAC-lõpp. Nõutav, kui on seadistatud rohkem kui üks vastav küttekeha."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "Algusaeg",
-          "description": "Taimeri algusaeg 24-tunnises HH:MM formaadis."
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "Kestus",
-          "description": "Taimeri kestus minutites."
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Taasta Bluetooth-adapter",
-      "description": "Lähtesta üks nimetatud kohalik Bluetooth-adapter kerneli tasemel (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB lähtestamine), et mööduda BlueZ skanneri ummikust. Kasuta seda, kui radiaator ei ole kättesaadav, kuid adapter näib endiselt Home Assistantis laetuna.",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
           "name": "Adapter",
-          "description": "HCI-adapteri taastamiseks, näiteks hci0."
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

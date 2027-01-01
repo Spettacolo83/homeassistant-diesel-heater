@@ -30,17 +30,15 @@ def flat(d: dict, p: str = "") -> dict[str, str]:
 def main() -> None:
     en = flat(json.loads((TRANS / "en.json").read_text(encoding="utf-8")))
     allowlist: dict[str, dict[str, dict[str, str]]] = {}
-    for path in sorted(TRANS.glob("*.json")):
+    for path in sorted(TRANS.glob("pl.json")):
         code = path.stem
-        if code == "en":
-            continue
         loc = flat(json.loads(path.read_text(encoding="utf-8")))
         exemptions = {}
         for key in en:
             if loc.get(key) == en[key]:
                 exemptions[key] = {
                     "text": en[key],
-                    "reason": "Loanword/brand retained in machine translation",
+                    "reason": "English loanword retained in reviewed Polish translation",
                 }
         if exemptions:
             allowlist[code] = exemptions

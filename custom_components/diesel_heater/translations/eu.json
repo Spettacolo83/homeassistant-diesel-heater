@@ -1,193 +1,193 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "Ez da berogailu egokirik aurkitu gailuarentzat: {device_id}"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "Berogailuari {address} komandoa bidaltzea huts egin da: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Zehaztu device_id bat baino gehiago bero-agente konfiguratzen denean ({count} bero-agente aurkitu dira)"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "Gailuaren IDa {device_id} baino gehiago berogailurekin bat dator. Erabili MAC helbide osoa."
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "Ez da {adapter} izeneko tokiko Bluetooth egokigailurik aurkitu"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "Ez da aurkitu timer gaitasunez hornitutako berogailurik gailur honetarako: {device_id}"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Hasierako denbora baliogabea {time}. Erabili 24 orduko HH:MM."
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "Berogailuaren {address} denbora-timerra ezarpena huts egin du: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth berogailua",
-        "description": "Bluetooth parekatze moduan dagoen kontrolatzaile lotu gabe baten kasuan, utzi eremuak hutsik. Dagoeneko lotuta badago, sartu berogailu honen egungo kredentzialak edo jarri kontrolatzailea lehenik parekatze moduan.",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "Gailu IDa",
-          "local_key": "Gako lokal",
-          "sec_key": "Bigarren mailako gakoa (emaitzen bada)"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "Ba al duzu {name} ezarri nahi?",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "Tenperatura Desbideratzea (°C)",
-          "pin": "PIN Kodea",
-          "neo_password": "Sunster Neo Konexio Pasahitza"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "Barruko tenperatura sentsorerako kalibratze desplazamendua. Irakurketa gehiegi badira balio negatiboa erabili, gehiegi baxuak badira positiboa. Tartea: -20tik +20°C-ra.",
-          "pin": "Berogailuaren autentikaziorako PINa. Lehenetsia normalean 1234 da. Hcalory MVP2 fabrikan ezarritako PINa 0000 0 bezala sartzen da. Berogailuaren aplikazioan PIN-a aldatu baduzu, hemen zure PIN pertsonalizatua sartu.",
-          "neo_password": "Sakonera pasahitza Sunster Neo kontrolagailu batek erakusten duena. Neo aplikazioaren hasierako balioa 100000000 da. Ezarpen hau beste berogailu protokoloek ez dute kontuan hartzen."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "Gailu",
-          "temperature_offset": "Tenperatura Desbideratzea (°C)",
-          "pin": "PIN Kodea",
-          "neo_password": "Sunster Neo Konexio Pasahitza"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Hautatu zure diesel berogailua zerrendatik.",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "Barruko tenperatura sentsorerako kalibratze desplazamendua. Irakurketa gehiegi badira balio negatiboa erabili, gehiegi baxuak badira positiboa. Tartea: -20tik +20°C-ra.",
-          "pin": "Berogailuaren autentikaziorako PINa. Lehenetsia normalean 1234 da. Hcalory MVP2 fabrikan ezarritako PINa 0000 0 bezala sartzen da. Berogailuaren aplikazioan PIN-a aldatu baduzu, hemen zure PIN pertsonalizatua sartu.",
-          "neo_password": "Sakonera pasahitza Sunster Neo kontrolagailu batek erakusten duena. Neo aplikazioaren hasierako balioa 100000000 da. Ezarpen hau beste berogailu protokoloek ez dute kontuan hartzen."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Sinesmena / JP Heater Bluetooth kontrolagailua",
-          "address": "Bluetooth MAC helbidea",
-          "temperature_offset": "Tenperatura Desbideratzea (°C)",
-          "pin": "PIN Kodea",
-          "neo_password": "Sunster Neo Konexio Pasahitza"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Sartu zure berogailuaren Bluetooth MAC helbidea (adibidez, A4:C1:37:24:B8:64). Hau aurki dezakezu Bluetooth erregistroetan edo BLE eskaneatzaile aplikazio baten bidez.",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "Hau hautatu Belief edo JP Berogailu kontroladore baterako, Belief aparkaleku berogailuaren aplikazioa erabiltzen duena. EZ da PINik behar.",
-          "temperature_offset": "Barruko tenperatura sentsorerako kalibratze desplazamendua. Irakurketa gehiegi badira balio negatiboa erabili, gehiegi baxuak badira positiboa. Tartea: -20tik +20°C-ra.",
-          "pin": "Berogailuaren autentikaziorako PINa. Lehenetsia normalean 1234 da. Hcalory MVP2 fabrikan ezarritako PINa 0000 0 bezala sartzen da. Berogailuaren aplikazioan PIN-a aldatu baduzu, hemen zure PIN pertsonalizatua sartu.",
-          "neo_password": "Sakonera pasahitza Sunster Neo kontrolagailu batek erakusten duena. Neo aplikazioaren hasierako balioa 100000000 da. Ezarpen hau beste berogailu protokoloek ez dute kontuan hartzen."
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "Gailua dagoeneko konfiguraturik dago",
-      "not_supported": "Bluetooth gailu hau ez da babestutako diesel berogailu bat."
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "Berogailuaren Bluetooth iragarkia ez dago eskuragarri.",
-      "mxr_credentials": "Sartu berogailu honetarako gailu ID eta tokiko gakoa balioduna.",
-      "mxr_connect": "Ezin izan da berogailua Bluetooth bidez egiaztatu. Ezarpen berri baterako, jarri kontrolatzailea parekatze moduan. Berogailu lotua bada, egiaztatu bere kredentzialak.",
-      "invalid_mac": "MAC helbidearen formatua ez da zuzena. Mesedez, erabili formatu hau: AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "Ez zen berogailuaren egoera baliogarririk jaso. Egiaztatu berogailua eskuragarri dagoela eta sartu bere konexio kredentzialak lehenetsia aldatuz gero."
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "Berogailu honek ez du integrazio ezarpen osagarririk."
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Tenperatura Desbideratzea (°C)",
-          "pin": "PIN Kodea",
-          "neo_password": "Sunster Neo Konexio Pasahitza",
-          "preset_away_temp": "Kanpoan Aurrezarritako Tenperatura (°C)",
-          "preset_comfort_temp": "Erosi aurrez ezarritako tenperatura (°C)",
-          "external_temp_sensor": "Kanpoko Tenperatura Sentsorea",
-          "auto_offset_max": "Max Auto Desplazamendua (°C)",
-          "force_temp_unit": "Indar Tenperatura Unitatea",
-          "cronus_heater_model": "Webasto Cronus Berogailu Eredua",
-          "connection_policy": "Bluetooth konexio politika",
-          "automatic_adapter_recovery": "Berreskuratu Bluetooth konexioa automatikoki",
-          "bluetooth_source": "Bluetooth iturria"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "Tenperatura eskuzko doikuntza desplazamendua. Aldaketek 30 segundo barru eragiten dute. Tarifa: -20tik +20°C-ra.",
-          "pin": "Berogailuaren autentikaziorako PINa. Lehenetsia normalean 1234 da. Hcalory MVP2 fabrikako PIN 0000 0 bezala sartzen da. Aldaketek integrazioaren berrargitalpena eskatzen dute.",
-          "neo_password": "Sunster Neo kontroladore batek erakusten duen konexio pasahitza. Neo aplikazioaren balio lehenetsia 100000000 da. Aldaketek integrazioa berriro kargatzea eskatzen dute.",
-          "preset_away_temp": "Tenperatura Atzetik presetarako (izoztearen aurkako babesa). Lehenetsia: 8°C.",
-          "preset_comfort_temp": "Erosi nahi den tenperatura erosotasunerako (berokuntza normala). Lehenetsia: 21°C.",
-          "external_temp_sensor": "Hautatu kanpoko tenperatura-sentsore bat berogailuaren barne-sentsorea automatikoki kalibratzeko. Hutsik utzi auto-kalibrazioa desgaitzeko.",
-          "auto_offset_max": "Tenperatura automatikoaren gehieneko desplazamendua °C-tan. Muga jartzen du kanpoko sentsorearen arabera tenperatura zenbat alda daitekeen. Lehenetsia: 5°C.",
-          "force_temp_unit": "Bikoiztu berogailuaren firmwarearen tenperatura-unitate bandera. Erabili Zelsius edo Fahrenheit firmwareak unitatea oker adierazten badu bakarrik (ikus arazoa #64). Auto-k egungo portaera gordetzen du.",
-          "cronus_heater_model": "Hautatu instalatutako diesel berogailuaren modeloak bere tokiko erregaien estimazioa gaitzeko. Ez konfiguratutakoak estimazioa desgaituta uzten du, Cronusek ez duelako konektatutako berogailuaren modeloaren berri ematen.",
-          "connection_policy": "Mantendu Bluetooth konexio iraunkorra edo deskonektatu egoera inkestak artean. Konexioa askatzeak eguneratze bizien atzerapena sor dezake. Konexioa aktibo dagoen erre-egitean mantentzen da. Hoztze-prozesua normala den tartean berriro egiaztatzen jarraitzen du.",
-          "automatic_adapter_recovery": "Berreskuratu berogailuak erabilitako egokitzailea porrota errepikatu ondoren. ESPHome-rako, honek bateratzen duen proxiaren berrabiaraztea ekar dezake eta bere gailu besteak eten ditzake. Berrabiarazteko botoi eskuragarria behar du. Itzali egokitzailea berrezartzea eta proxiaren berrabiarazteak saihesteko.",
-          "bluetooth_source": "Auto-ek Home Assistanti uzten dio konexio bakoitzerako egokitzailea edo proxy-a aukeratzen. Aukeratu iturri bat berogailu hau egokitzaile edo proxy horretan mantentzeko. Lehenetsia Auto da."
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Erregaien estimazioak (litro orduko)",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "Maila 1 (L/h)",
-              "level_2": "Maila 2 (L/h)",
-              "level_3": "Maila 3 (L/h)",
-              "level_4": "Maila 4 (L/h)",
-              "level_5": "5. maila (L/h)",
-              "level_6": "6. maila (L/h)",
-              "level_7": "7. maila (L/h)",
-              "level_8": "Maila 8 (L/h)",
-              "level_9": "9. maila (L/h)",
-              "level_10": "10. maila (L/h)",
-              "pump_delivery_ul": "Ponparen entrega (µL kolpe bakoitzeko)",
-              "neo_fan_rpm_fuel": "Erabili haizagailuaren abiadura-zenbaketa pumparen maiztasuna eskuragarri ez dagoenean"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_2": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_3": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_4": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_5": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_6": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_7": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_8": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_9": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "level_10": "Tokiko estimazioa potentzia maila honetan. Lehenetsiek taula existitzen dutena gordetzen dute. Hau aldatzeak ez du berogailuaren ezarpenak, aurreko totala edo kontrolagailuak jakinarazitako erregaien kontagailuak aldatzen.",
-              "pump_delivery_ul": "Kontroladorearen ponpa emari nominalera jotzen du lehenetsita (22 µL ponpa estandarrerako). Sartu zure kalibraketa neurtua. Etorkizuneko ponpa-maiztasun eta haizagailu-abiadurako fuelaren estimazioetan bakarrik aplikatzen da; iraganeko totala eta bero-jarraibideak ez dira aldatzen.",
-              "neo_fan_rpm_fuel": "Lehenetsita, piztuta. Kontrolagailuak ez badu ponparen maiztasun bizirik jakinarazten, fuel-a haizagailuaren abiaduratik eta konfiguratutako ponpa eta haizagailu tarteetatik estimatu. Hau estimazio bat da, ez ponparen neurketa bat."
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "Konnektibitate ezarpenak",
-            "description": "Berogailu honetarako Bluetooth konexio politika, iturburu eta kredentzialak.",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth konexio politika",
-              "automatic_adapter_recovery": "Berreskuratu Bluetooth konexioa automatikoki",
-              "pin": "PIN Kodea",
-              "neo_password": "Sunster Neo Konexio Pasahitza",
-              "bluetooth_source": "Bluetooth iturria"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "Mantendu Bluetooth konexio iraunkorra edo deskonektatu egoera inkestak artean. Konexioa askatzeak eguneratze bizien atzerapena sor dezake. Konexioa aktibo dagoen erre-egitean mantentzen da. Hoztze-prozesua normala den tartean berriro egiaztatzen jarraitzen du.",
-              "automatic_adapter_recovery": "Berreskuratu berogailuak erabilitako egokitzailea porrota errepikatu ondoren. ESPHome-rako, honek bateratzen duen proxiaren berrabiaraztea ekar dezake eta bere gailu besteak eten ditzake. Berrabiarazteko botoi eskuragarria behar du. Itzali egokitzailea berrezartzea eta proxiaren berrabiarazteak saihesteko.",
-              "pin": "Berogailuaren autentikaziorako PINa. Lehenetsia normalean 1234 da. Hcalory MVP2 fabrikako PIN 0000 0 bezala sartzen da. Aldaketek integrazioaren berrargitalpena eskatzen dute.",
-              "neo_password": "Sunster Neo kontroladore batek erakusten duen konexio pasahitza. Neo aplikazioaren balio lehenetsia 100000000 da. Aldaketek integrazioa berriro kargatzea eskatzen dute.",
-              "bluetooth_source": "Auto-ek Home Assistanti uzten dio konexio bakoitzerako egokitzailea edo proxy-a aukeratzen. Aukeratu iturri bat berogailu hau egokitzaile edo proxy horretan mantentzeko. Lehenetsia Auto da."
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Sartu positibo eta mugatutako ponparen entrega µL-n kolpe bakoitzeko.",
-      "invalid_fuel_rate": "Sartu kontsumo mugatu eta ez negatiboa litro orduko maila bakoitzerako."
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Ezarri gabe (erregaiaren estimazioa itzalita)",
+        "unconfigured": "Not configured (fuel estimate off)",
         "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
         "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
@@ -196,516 +196,773 @@
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Autoa (firmwarea jarraitu)",
-        "celsius": "Indar Celsius",
-        "fahrenheit": "Fahrenheit indartu"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Jarraitua (nahikoena)",
-        "release_between_polls": "Inkesten arteko askatzea (esperimentala)"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Berogailu-trukatzailearen tenperatura"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "Protokoloa"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "Kaxa Tenperatura"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "Barrerako Tenperatura"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "Barruko Tenperatura (Gordin)"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "Tenperatura Desbiderapena"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "Hornidura tentsioa"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "Igeriketa-paussua",
+        "name": "Running Step",
         "state": {
-          "standby": "Itxaron",
-          "self_test": "Norberaren bidezko proba",
-          "ignition": "Igeldura",
-          "running": "Korrika eginez",
-          "cooldown": "Berotze ondorena",
-          "ventilation": "Birmoldaketa",
-          "heatgenie_resetting": "Berrezartzen",
-          "heatgenie_ignition": "Igeldura",
-          "heatgenie_temperature_control": "Tenperatura Kontrola",
-          "heatgenie_manual_control": "Eskuzko Kontrola",
-          "heatgenie_cooldown": "Berotze ondorena",
-          "heatgenie_standby": "Itxaron",
-          "heatgenie_error": "Errorea",
-          "heatgenie_manual_fuel_pump": "Eskuzko erregai-pompa",
-          "heatgenie_ventilation": "Birmoldaketa",
-          "heatgenie_start_stop_mode": "Hasi/Gelditu Modua",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "Korrika Modua",
+        "name": "Running Mode",
         "state": {
-          "off": "Itzalita",
-          "level": "Maila",
-          "temperature": "Tenperatura",
-          "ventilation": "Birmoldaketa",
-          "max_heat": "Bero Maximoa",
-          "max_heat_aa": "Bero Maximoa",
-          "fault": "Akatsa",
-          "heatgenie_resetting": "Berrezartzen",
-          "heatgenie_ignition": "Igeldura",
-          "heatgenie_temperature_control": "Tenperatura Kontrola",
-          "heatgenie_manual_control": "Eskuzko Kontrola",
-          "heatgenie_cooldown": "Berotze ondorena",
-          "heatgenie_standby": "Itxaron",
-          "heatgenie_error": "Errorea",
-          "heatgenie_manual_fuel_pump": "Eskuzko erregai-pompa",
-          "heatgenie_ventilation": "Birmoldaketa",
-          "heatgenie_start_stop_mode": "Hasi/Gelditu Modua",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "Maila ezarri"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "Altuera"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "Errorea",
+        "name": "Error",
         "state": {
-          "no_fault": "Ez da inoren errua",
-          "unknown": "Ezezaguna",
-          "standby": "Itxaron",
-          "self_test": "Norberaren bidezko proba",
-          "ignition": "Igeldura",
-          "running": "Korrika eginez",
-          "cooldown": "Berotze ondorena",
-          "ventilation": "Birmoldaketa",
-          "off": "Itzalita",
-          "level": "Maila",
-          "temperature": "Tenperatura",
-          "max_heat": "Bero Maximoa",
-          "max_heat_aa": "Bero Maximoa",
-          "fault": "Akatsa",
-          "heatgenie_resetting": "Berrezartzen",
-          "heatgenie_ignition": "Igeldura",
-          "heatgenie_temperature_control": "Tenperatura Kontrola",
-          "heatgenie_manual_control": "Eskuzko Kontrola",
-          "heatgenie_cooldown": "Berotze ondorena",
-          "heatgenie_standby": "Itxaron",
-          "heatgenie_error": "Errorea",
-          "heatgenie_manual_fuel_pump": "Eskuzko erregai-pompa",
-          "heatgenie_ventilation": "Birmoldaketa",
-          "heatgenie_start_stop_mode": "Hasi/Gelditu Modua",
-          "aa55_startup_failure": "Hasierako enpresaren porrota",
-          "aa55_lack_of_fuel": "Suminte falta",
-          "aa55_supply_voltage_overrun": "Elikadura-tentsioaren gainkarga",
-          "aa55_outlet_sensor_fault": "Irteerako sentsorearen hutsik",
-          "aa55_inlet_sensor_fault": "Sarrerako sentsorearen hutsik",
-          "aa55_pulse_pump_fault": "Bihurritza-ponparen akatsa",
-          "aa55_fan_fault": "Bomboaren akatsa",
-          "aa55_ignition_unit_fault": "Sujetarako unitatearen akatsa",
-          "aa55_overheating": "Bero handia",
-          "aa55_overheat_sensor_fault": "Berotze-sentsorearen hutsik",
-          "aa55_co_warning": "CO ohartarazpena",
-          "aa55_low_battery": "Bateria baxua",
-          "abba_no_fault": "Ez da inoren errua",
-          "abba_voltage_fault": "E2 - Tentsio akatsa",
-          "abba_igniter_fault": "E3 - Ignizioaren akatsa",
-          "abba_fuel_pump_fault": "E4 - Hodi-ponparen akatsa",
-          "abba_over_temperature": "E5 - Gehiegizko tenperatura",
-          "abba_fan_fault": "E6 - Haizagailuaren akatsa",
-          "abba_communication_fault": "E7 - Komunikazio akatsa",
-          "abba_flameout": "E8 - Sua gelditzea",
-          "abba_sensor_fault": "E9 - Sentsorearen akatsa",
-          "abba_startup_failure": "E10 - Hasierako porrota",
-          "abba_co_alarm": "ECO - Karbono monoxidoaren alarma",
-          "aa66_voltage_fault": "Tentsio akatsa",
-          "aa66_low_battery": "Bateria baxua",
-          "aa66_ignition_unit_fault": "Sujetarako unitatearen akatsa",
-          "aa66_fuel_pump_fault": "Erregai ponparen akatsa",
-          "aa66_overheating": "Bero handia",
-          "aa66_fan_fault": "Bomboaren akatsa",
-          "aa66_intake_air_sensor_fault": "Sarrerako aire sentsorearen akatsa",
-          "aa66_lack_of_fuel_flameout": "Erregaia falta / sua itzali",
-          "aa66_overheat_sensor_fault": "Berotze-sentsorearen hutsik",
-          "aa66_second_startup_failure": "Bigarren hasierako porrota",
-          "aa66_co_warning": "CO ohartarazpena",
-          "warm_drive_no_fault": "Ez da inoren errua",
-          "warm_drive_supply_voltage_low": "Horniketa tentsioa baxua",
-          "warm_drive_supply_voltage_high": "Horniketa tentsioa altua",
-          "warm_drive_igniter_fault": "Igotzailearen akatsa",
-          "warm_drive_fuel_pump_fault": "Erregai ponparen akatsa",
-          "warm_drive_overheating": "Bero handia",
-          "warm_drive_fan_motor_fault": "Haizagailuaren motorren akatsa",
-          "warm_drive_wiring_fault": "Kableatze akatsa",
-          "warm_drive_flame_out": "Suhiltze",
-          "warm_drive_case_temperature_sensor_fault": "Kasuan tenperatura sentsorearen hutsunea",
-          "warm_drive_ignition_failure": "Iragazte hutsegitea",
-          "heatgenie_no_fault": "Ez da inoren errua",
-          "heatgenie_undervoltage_fault": "E01 - Tentsio baxuko akatsa",
-          "heatgenie_overvoltage_fault": "E02 - Gain-tentsio-akatsa",
-          "heatgenie_ignition_plug_fault": "E03 - Bonbilla pizteko akatsa",
-          "heatgenie_oil_pump_failure": "E04 - Olio ponpa hutsegitea",
-          "heatgenie_machine_overheating_fault": "E05 - Makina beroa pasatzeak eragindako akatsa",
-          "heatgenie_motor_fault": "E06 - Motor akats",
-          "heatgenie_short_line_fault": "E07 - Linea laburreko akatsa",
-          "heatgenie_flame_extinction_fault": "E08 - Sua itzaltzeko akatsa",
-          "heatgenie_sensor_fault": "E09 - Sentsorearen akatsa",
-          "heatgenie_ignition_fault": "E10 - Kitzikapen akatsa",
-          "heatgenie_temperature_sensor_fault": "E11 - Tenperatura sentsorearen akatsa",
-          "heatgenie_overtemperature_fault": "E12 - Berotze-akatsa",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Aire-sarrerako tenperatura altuko babesa",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Aire irteerako tenperatura altuaren babesa",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Aire-sarrera tenperatura sentsorearen akatsa",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Aire-irteerako tenperatura-sentsorearen akatsa",
-          "sunster_ty_1": "E-01: Hasierako abiarazpena huts egin du",
-          "sunster_ty_2": "E-02: Erregaia amaitu da, itzali",
-          "sunster_ty_3": "E-03: Tentsio-anomalia",
-          "sunster_ty_4": "E-04: Ihes-sentsorearen anomalia",
-          "sunster_ty_5": "E-05: Hartze sentsorearen anomalia",
-          "sunster_ty_6": "E-06: Olio-pumparen anomalia",
-          "sunster_ty_7": "E-07: Haizagailuaren anomalia",
-          "sunster_ty_8": "E-08: Sua pizteko bujia anomalia",
-          "sunster_ty_9": "E-09: Gehiegi berotzeari aurre egiteko babes",
-          "sunster_ty_10": "E-10: Berogailuaren tenperatura sentsorearen anomalia",
-          "sunster_ty_11": "E-11: CO Mugaren gainetik",
-          "sunster_ty_50": "Bateria baxua",
-          "sunster_xmz_1": "E-01: Tentsio-anomalia",
-          "sunster_xmz_2": "Bateria baxua",
-          "sunster_xmz_3": "E-03: Itzalgailu plakan anomalia",
-          "sunster_xmz_4": "E-04: Olio-pumparen anomalia",
-          "sunster_xmz_5": "E-05: Berotze gehiegiko babes",
-          "sunster_xmz_6": "E-06: Haizagailuaren anomalia",
-          "sunster_xmz_7": "E-07, Sarbide airearen sentsorea desorekatua",
-          "sunster_xmz_8": "E-08: Erregaia amaitu da, itzali",
-          "sunster_xmz_9": "E-09: Berotze gehiegiko babes-sentsorea",
-          "sunster_xmz_10": "E-10: Bigarren abiaraztea huts egin du",
-          "sunster_xmz_11": "E-11: CO Mugaren gainetik",
-          "sunster_jw_0": "E-00, Suzko sentsorearen zirkuitu irekia",
-          "sunster_jw_1": "E-01, Karga zirkuitu laburra",
-          "sunster_jw_2": "E-02, Bero-zirkuituaren tentsioa gehiegi handia",
-          "sunster_jw_3": "E-03, Elikadura korrontearen tentsioa oso baxua",
-          "sunster_jw_4": "E-04, Suzko sentsorearen zirkuitu laburra (erresistentzia oso baxua)",
-          "sunster_jw_5": "E-05, Berotze-sentsorearen zirkuitua irekita",
-          "sunster_jw_6": "E-06, Berotze-sentsorearen zirkuitu laburra",
-          "sunster_jw_8": "E-08, elektromagnetiko ponparen laburrezko zirkuitua",
-          "sunster_jw_13": "E-13, Suziri huts",
-          "sunster_jw_14": "E-14, Ihes-lurrun errekuntza",
-          "sunster_jw_18": "E-18, Ignizio-pluga zirkuitu irekia",
-          "sunster_jw_19": "E-19, pizteko plaken zirkuitu laburra",
-          "sunster_jw_21": "E-21, Motor nagusiaren korronte laburra",
-          "sunster_jw_25": "E-25, Presio atmosferikoko sentsorearen irteerako tentsioa oso baxua",
-          "sunster_jw_26": "E-26, Presio atmosferikoko sentsorearen irteerako tentsioa gehiegi",
-          "sunster_jw_27": "E-27, Berogailuaren berotzeaz gain",
-          "sunster_jw_29": "E-29, Motor nagusia ez dabil",
-          "sunster_jw_32": "E-32, bero-emaneko kontrola arraroa. Arrazoi posibleak: etengailuaren kaltea, bero-emate kontrolagailuaren kaltea, edo etengailuaren eta bero-emate kontrolagailuaren arteko kable-sarea arazo bat izatea",
-          "sunster_twx_1": "E-01: Hasierako abiarazpena huts egin du",
-          "sunster_twx_2": "E-02: Erregaia amaitu da, itzali",
-          "sunster_twx_3": "E-03: Tentsio-anomalia",
-          "sunster_twx_4": "E-04: Ihes-sentsorearen anomalia",
-          "sunster_twx_6": "E-06: Sarrerako sentsorearen anomalia",
-          "sunster_twx_7": "E-07: Olio-pumparen anomalia",
-          "sunster_twx_8": "E-08: Haizagailuaren anomalia",
-          "sunster_twx_9": "E-09: Igurtzi-torlojuaren anomalia",
-          "sunster_twx_10": "E-10: Berotze gehiegiko babes",
-          "sunster_twx_11": "E-11: Berogailuaren tenperatura sentsorearen anomalia"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Ordutako Erregaien Kontsumo Ehunekoa"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "Kontsumatutako eguneroko erregaia estimatua"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "Kontsumitutako Erregai Guztien Guztira"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "Eguneroko Erregaiaren Historia Estimatua"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "Eguneroko exekuzioa"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Baterako iraupena"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "Eguneroko Exekuzio Historia"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "Baliodun erregaia gutxi geratzen da"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "Azken aldiz hornitu zen"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "Berregarpenetik Goraikusia Den Petrolio Kantitatea"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "Karbono oxidoa"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "Hardware Bertsioa"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "Software Bertsioa"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "Geratzen den exekuzio-denbora"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Hasierako Tenperatura Aldea"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "Itzaltze Tenperatura Aldea"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "Protokoloa"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Geratzen den erretzea"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "Sukaldi-zikloak erre ondoren"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "Sutea piztu zenetik igaro diren bero-orduak"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "Seinalearen indarra"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth konexio iturria"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "Azken huts",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - Tentsioa",
-          "fdik_e03_glow_plug": "E03 - Berotze-plaka",
-          "fdik_e04_fuel_pump": "E04 - Erregaien ponpa",
-          "fdik_e05_overheating": "E05 - Berotze Beroa",
-          "fdik_e06_fan": "E06 - Hozgailua",
-          "fdik_e08_flameout": "E08 - Sua itzali",
-          "fdik_e09_temperature_sensor": "E09 - Tenperatura sentsorea",
-          "fdik_e10_ignition_failed": "E10 - Kitziketa huts egin du"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "Modu"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Iraupena"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "Helburu Tenperatura"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "Aire Presioa"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "Motor Abiadura"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "Ponparen maiztasuna"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "Kanpoko Tenperatura"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "Hoztagailuaren tenperatura"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "Iragarkiaren iraupen maximoa"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "Sute-tenperatura"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "Ur beroaren tenperatura"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "Uraren tenperatura"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "Sarrerako Tenperatura"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "Irteerako Tenperatura"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "Martxan dagoen egoera",
+        "name": "Running state",
         "state": {
-          "temperature": "Tenperatura",
-          "level": "Maila",
-          "ventilation": "Birmoldaketa",
-          "coolant_heat": "Hoztagailuaren beroa",
-          "air_heat": "Aire beroa",
-          "water_heat": "Uraren beroa",
-          "air_and_water_heat": "Aire eta ur berogailua",
-          "standby": "Itxaron",
-          "cooldown": "Berotze ondorena",
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
           "priming": "Priming",
-          "cooking": "Sukaldaritza"
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "Errorea",
+        "name": "Error",
         "state": {
-          "no_fault": "Ez da inoren errua",
-          "fault": "Akatsa",
-          "alarm": "Alarma"
+          "no_fault": "No fault",
+          "fault": "Fault",
+          "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Aktibo"
+        "name": "Active"
       },
       "problem": {
-        "name": "Arazo"
+        "name": "Problem"
       },
       "connected": {
-        "name": "Konektatuta"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Autoa Abiarazi/Gelditu"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "Erretze aktiboa"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "Erretzea Zain"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "Elkarkatu"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "Etengabeko korrika"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "Erregai-pompa"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "Bomboi"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "Berotze pizgailua"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "Berogailu"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Berogailuaren maila"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "Maila"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "Helburu Tenperatura"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "Ontziaren edukiera"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "Uneko erregai-maila"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "Erretze-denbora"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "Zikloen ondorengo errekuntza"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "Ordutegitik Kanpoko Erretzea"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "Tenperatura Desbiderapena"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "Helburu gela-tenperatura"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "Helburu uraren tenperatura"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "Helburu hozten duen tenperatura"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Korrika modua",
+        "name": "Running mode",
         "state": {
-          "smart": "Eskuliburua",
-          "auto": "Termostatoa"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Berotasun maila"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "Korrika Modua",
+        "name": "Running Mode",
         "state": {
-          "off": "Itzalita",
-          "level": "Maila",
-          "temperature": "Tenperatura",
-          "ventilation": "Birmoldaketa",
-          "max_heat": "Bero Maximoa",
-          "max_heat_aa": "Bero Maximoa"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "Hizkuntza",
+        "name": "Language",
         "state": {
-          "english": "Ingelesa",
-          "chinese": "Txinatar",
-          "russian": "Errusiar",
-          "silent": "Isilik",
-          "german": "Alemana",
-          "turkish": "Turkiar",
-          "korean": "Korearra",
-          "off": "Itzalita",
-          "french": "Frantsesa",
-          "polish": "Poloniar",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "Ponpa Mota",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "Ponpa 16Ul",
-          "pump_22ul": "Ponpa 22Ul",
-          "pump_28ul": "Ponpa 28Ul",
-          "pump_32ul": "Ponpa 32Ul",
-          "pump_flow_16ml": "Ponpa Flujoa 16Ml",
-          "pump_flow_22ml": "Ponpa Flujoa 22Ml",
-          "pump_flow_28ml": "Ponpa Flujoa 28Ml",
-          "pump_flow_32ml": "Ponpa Flujoa 32Ml",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "Ontziaren bolumena",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "EZ BATERE",
+          "tank_none": "NONE",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -722,162 +979,166 @@
         }
       },
       "backlight_select": {
-        "name": "Atzeargiko argia",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "Itzalita"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "Goi-altuerako modua",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "Goi-altuerako desgaitua",
-          "high_altitude_mode_1": "Altitude Handiko Modua 1",
-          "high_altitude_mode_2": "Altitude Handia Modua 2"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "Modu",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "Berokuntza",
-          "cronus_ventilation": "Birmoldaketa",
-          "cronus_boost": "Bultzatu",
-          "cronus_eco": "Eko"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "Uraren tenperatura aurrez ezarrita",
+        "name": "Water temperature preset",
         "state": {
           "preset_40c": "40 °C",
           "preset_60c": "60 °C",
-          "boost": "Bultzatu"
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "Korrika modua",
+        "name": "Running mode",
         "state": {
-          "temperature": "Tenperatura",
-          "level": "Maila",
-          "ventilation": "Birmoldaketa",
-          "coolant_heat": "Hoztagailuaren beroa",
-          "air_heat": "Aire beroa",
-          "water_heat": "Uraren beroa",
-          "air_and_water_heat": "Aire eta ur berogailua",
-          "standby": "Itxaron",
-          "cooldown": "Berotze ondorena",
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
           "priming": "Priming",
-          "cooking": "Sukaldaritza"
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "Botere"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "Autoa Abiarazi/Gelditu"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "Autoaren Tenperatura Desbiderapena"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "Fahrenheit modua"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "Oinen modua"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "Goi-altuerako modua"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "Errekuntza automatikoa"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "Bero Maximoa"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "Denbora-neurgailu"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Denbora sinkronizatu"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "Berrezarri Gordetako Erregaiaren Estimazioa"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Itzali orain"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "Korrika Kendu"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "Gelditu erregaien priming-a"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "Bono Fuel Ponpa"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "Maila igo"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "Maila Jeitsi"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "Hautatu Maila Modua"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "Hautatu Tenperatura Modua"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "Gelditu"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Agindua bidali",
-      "description": "Bidali protokolo zehatz bateko BLE komando gordina hutsegiteak konpontzeko. Erabili soilik kontrolatzaile aktiboaren familia protokoloaren erreferentziarekin.",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "Gailu IDa",
-          "description": "Berogailuaren MAC helbide osoa, edo MAC atzizki bakarra. Beharrezkoa da berogailu bat baino gehiago konfiguratutakoan."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "Agindu",
-          "description": "Aginduaren zenbakia (0-255). Bedeutasunak protokoloaren arabera aldatzen dira; erabili aurretik begiratu protokoloaren erreferentzia diagnostiko ekintza hau."
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "Argumentu",
-          "description": "Argumentuaren balioa (-128tik 127ra). Balio negatiboak bi osagarrizko osagarrien moduan kodetzen dira."
+          "name": "Argument",
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "Denbora-tresna ezarri",
-      "description": "Ezarri hasiera ordua eta iraupena AA55 edo AA66 segurtatuta dagoen berogailu batean.",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "Gailu IDa",
-          "description": "Berogailuaren MAC helbide osoa, edo MAC atzizki bakarra. Beharrezkoa da berogailu bat baino gehiago konfiguratutakoan."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "Hasiera Ordua",
-          "description": "Sakatzailearen hasierako ordua 24 ordutegiko HH:MM formatuan."
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "Iraupena",
-          "description": "Denbora neurria minututan."
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Berreskuratu Bluetooth egokitzailea",
-      "description": "Berrezarri kernel mailan izendatutako tokiko Bluetooth egokitzaile bat (HCIDEVDOWN/HCIDEVUP + rfkill desblokeatu + USB berrezarri) BlueZ eskaneatzailearen atzerapen batekin saihesteko. Hau erabili lurrun berogailua eskuragarri ez dagoenean baina egokitzailea oraindik Home Assistant-en kargatuta agertzen denean.",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Egokitzaile",
-          "description": "HCI egokigailua berreskuratzeko, adibidez hci0."
+          "name": "Adapter",
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

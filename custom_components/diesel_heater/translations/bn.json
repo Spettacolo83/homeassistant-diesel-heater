@@ -1,883 +1,1144 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "ডিভাইসের জন্য কোন মিল থাকা হিটার পাওয়া যায়নি: {device_id}"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "হিটার {address} এ কমান্ড পাঠাতে ব্যর্থ: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "যখন একাধিক হিটার কনফিগার করা থাকে তখন device_id নির্দিষ্ট করুন ({count} টি হিটার পাওয়া গেছে)"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "ডিভাইস আইডি {device_id} একাধিক হিটার এর সাথে মেলে। পূর্ণ MAC ঠিকানা ব্যবহার করুন।"
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "কোনো স্থানীয় ব্লুটুথ অ্যাডাপ্টার যার নাম {adapter} তা পাওয়া যায়নি"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "ডিভাইসের জন্য কোনও মিলনযোগ্য টাইমার সক্ষম হিটার পাওয়া যায়নি: {device_id}"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "অবৈধ টাইমার শুরু সময় {time}। ২৪-ঘণ্টার HH:MM ব্যবহার করুন।"
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "হিটার {address}-এ টাইমার সেট করতে ব্যর্থ: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods ব্লুটুথ হিটার",
-        "description": "ব্লুটুথ পেয়ারিং মোডে থাকা একটি অনবাউন্ড কন্ট্রোলারের জন্য, ফিল্ডগুলো খালি রেখে দিন। যদি ইতিমধ্যেই বাইন্ড করা হয়, তবে এই হিটারটির বিদ্যমান শংসাপত্রগুলো প্রবেশ করান বা প্রথমে কন্ট্রোলারটিকে পেয়ারিং মোডে রাখুন।",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "ডিভাইস আইডি",
-          "local_key": "স্থানীয় চাবি",
-          "sec_key": "দ্বিতীয়কীয় কী (যদি ইস্যু করা হয়)"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "আপনি কি {name} সেট আপ করতে চান?",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "তাপমাত্রা স্থানচ্যুতি (°C)",
-          "pin": "পিন কোড",
-          "neo_password": "সানস্টার নাও সংযোগ পাসওয়ার্ড"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "অভ্যন্তরীণ তাপমাত্রা সেন্সরের ক্যালিব্রেশন অফসেট। যদি রিডিং খুব বেশি হয় তবে ঋণাত্মক মান ব্যবহার করুন, যদি খুব কম হয় তবে ধনাত্মক মান ব্যবহার করুন। পরিসর: -২০ থেকে +২০°C।",
-          "pin": "হিটার প্রমাণীকরণের জন্য পিন। সাধারণত ডিফল্ট 1234। Hcalory MVP2 ফ্যাক্টরি পিন 0000 কে 0 হিসেবে প্রবেশ করানো হয়। যদি আপনি হিটার অ্যাপে পিন পরিবর্তন করে থাকেন, তাহলে এখানে আপনার কাস্টম পিন প্রবেশ করান।",
-          "neo_password": "সানস্টার নিও কন্ট্রোলার দ্বারা প্রদর্শিত সংযোগের পাসওয়ার্ড। নিও অ্যাপের ডিফল্ট মান হল ১০০০০০০০০। অন্যান্য হিটার প্রোটোকল দ্বারা এই সেটিংটি উপেক্ষা করা হয়।"
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "ডিভাইস",
-          "temperature_offset": "তাপমাত্রা স্থানচ্যুতি (°C)",
-          "pin": "পিন কোড",
-          "neo_password": "সানস্টার নাও সংযোগ পাসওয়ার্ড"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "তালিকা থেকে আপনার ডিজেল হিটার নির্বাচন করুন।",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "অভ্যন্তরীণ তাপমাত্রা সেন্সরের ক্যালিব্রেশন অফসেট। যদি রিডিং খুব বেশি হয় তবে ঋণাত্মক মান ব্যবহার করুন, যদি খুব কম হয় তবে ধনাত্মক মান ব্যবহার করুন। পরিসর: -২০ থেকে +২০°C।",
-          "pin": "হিটার প্রমাণীকরণের জন্য পিন। সাধারণত ডিফল্ট 1234। Hcalory MVP2 ফ্যাক্টরি পিন 0000 কে 0 হিসেবে প্রবেশ করানো হয়। যদি আপনি হিটার অ্যাপে পিন পরিবর্তন করে থাকেন, তাহলে এখানে আপনার কাস্টম পিন প্রবেশ করান।",
-          "neo_password": "সানস্টার নিও কন্ট্রোলার দ্বারা প্রদর্শিত সংযোগের পাসওয়ার্ড। নিও অ্যাপের ডিফল্ট মান হল ১০০০০০০০০। অন্যান্য হিটার প্রোটোকল দ্বারা এই সেটিংটি উপেক্ষা করা হয়।"
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "বিশ্বাস / জে পি হিটার ব্লুটুথ কন্ট্রোলার",
-          "address": "ব্লুটুথ এমএসি ঠিকানা",
-          "temperature_offset": "তাপমাত্রা স্থানচ্যুতি (°C)",
-          "pin": "পিন কোড",
-          "neo_password": "সানস্টার নাও সংযোগ পাসওয়ার্ড"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "আপনার হিটার-এর ব্লুটুথ MAC ঠিকানা লিখুন (উদাহরণস্বরূপ, A4:C1:37:24:B8:64)। আপনি এটি ব্লুটুথ লগ অথবা একটি BLE স্ক্যানার অ্যাপ ব্যবহার করে খুঁজে পেতে পারেন।",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "যদি একটি Belief বা JP হিটার কনট্রোলার থাকে যা Belief পার্কিং হিটার অ্যাপ ব্যবহার করে, তাহলে এটি নির্বাচন করুন। কোনো পিন প্রয়োজন নেই।",
-          "temperature_offset": "অভ্যন্তরীণ তাপমাত্রা সেন্সরের ক্যালিব্রেশন অফসেট। যদি রিডিং খুব বেশি হয় তবে ঋণাত্মক মান ব্যবহার করুন, যদি খুব কম হয় তবে ধনাত্মক মান ব্যবহার করুন। পরিসর: -২০ থেকে +২০°C।",
-          "pin": "হিটার প্রমাণীকরণের জন্য পিন। সাধারণত ডিফল্ট 1234। Hcalory MVP2 ফ্যাক্টরি পিন 0000 কে 0 হিসেবে প্রবেশ করানো হয়। যদি আপনি হিটার অ্যাপে পিন পরিবর্তন করে থাকেন, তাহলে এখানে আপনার কাস্টম পিন প্রবেশ করান।",
-          "neo_password": "সানস্টার নিও কন্ট্রোলার দ্বারা প্রদর্শিত সংযোগের পাসওয়ার্ড। নিও অ্যাপের ডিফল্ট মান হল ১০০০০০০০০। অন্যান্য হিটার প্রোটোকল দ্বারা এই সেটিংটি উপেক্ষা করা হয়।"
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "ডিভাইস ইতিমধ্যেই কনফিগার করা হয়েছে",
-      "not_supported": "এই ব্লুটুথ ডিভাইসটি একটি সমর্থিত ডিজেল হিটার নয়।"
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "হিটারের ব্লুটুথ বিজ্ঞাপন উপলব্ধ নয়।",
-      "mxr_credentials": "এই হিটারটির জন্য একটি বৈধ ডিভাইস আইডি এবং স্থানীয় কী প্রবেশ করুন।",
-      "mxr_connect": "ব্লুটুথের মাধ্যমে হিটার যাচাই করা যায়নি। নতুন সেটআপের জন্য, কন্ট্রোলারটিকে জোড়া প্রদানের মোডে রাখুন। একটি সংযুক্ত হিটারের জন্য, এর শংসাপত্রগুলি পরীক্ষা করুন।",
-      "invalid_mac": "অবৈধ MAC ঠিকানার ফরম্যাট। कृপয়া AA:BB:CC:DD:EE:FF ফরম্যাট ব্যবহার করুন",
-      "cannot_connect": "কোন বৈধ হিটার স্ট্যাটাস পাওয়া যায়নি। যাচাই করুন যে হিটারটি পৌঁছনো যায় কিনা এবং যদি ডিফল্ট পরিবর্তিত হয়ে থাকে তাহলে তার সংযোগের পরিচিতি প্রদান করুন।"
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "এই হিটারটিতে কোনো অতিরিক্ত ইন্টিগ্রেশন সেটিংস নেই।"
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "তাপমাত্রা স্থানচ্যুতি (°C)",
-          "pin": "পিন কোড",
-          "neo_password": "সানস্টার নাও সংযোগ পাসওয়ার্ড",
-          "preset_away_temp": "অ্যাওয়ে প্রিসেট তাপমাত্রা (°C)",
-          "preset_comfort_temp": "সুবিধাজনক পূর্বনির্ধারিত তাপমাত্রা (°C)",
-          "external_temp_sensor": "বহিরঙ্গন তাপমাত্রা সেন্সর",
-          "auto_offset_max": "সর্বাধিক স্বয়ংক্রিয় অফসেট (°C)",
-          "force_temp_unit": "বল তাপমাত্রা একক",
-          "cronus_heater_model": "ওয়েবাস্টো ক্রোনাস হিটার মডেল",
-          "connection_policy": "ব্লুটুথ সংযোগ নীতি",
-          "automatic_adapter_recovery": "স্বয়ংক্রিয়ভাবে ব্লুটুথ সংযোগ পুনরুদ্ধার করুন",
-          "bluetooth_source": "ব্লুটুথ উৎস"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "ম্যানুয়াল তাপমাত্রা ক্যালিব্রেশন অফসেট। পরিবর্তনগুলি ৩০ সেকেন্ডের মধ্যে কার্যকর হয়। পরিসর: -২০ থেকে +২০°C।",
-          "pin": "হিটার প্রমাণীকরণের জন্য পিন। সাধারণত ডিফল্ট 1234। Hcalory MVP2 ফ্যাক্টরি পিন 0000 হিসাবে 0 প্রবেশ করানো হয়। পরিবর্তনের জন্য ইন্টিগ্রেশন রিলোড প্রয়োজন।",
-          "neo_password": "একটি Sunster Neo কন্ট্রোলার দ্বারা প্রদর্শিত সংযোগপাসওয়ার্ড। Neo অ্যাপের ডিফল্ট মান হল 100000000। পরিবর্তনের জন্য ইন্টিগ্রেশন রিলোড প্রয়োজন।",
-          "preset_away_temp": "অ্যাওয়ে প্রিসেটের জন্য তাপমাত্রা (এন্টি-ফ্রিজ সুরক্ষা)। ডিফল্ট: ৮°সি।",
-          "preset_comfort_temp": "সুবিধাজনক তাপমাত্রা প্রিসেট (সাধারণ তাপমাত্রা)। ডিফল্ট: ২১°সেলসিয়াস।",
-          "external_temp_sensor": "হিটারটির অভ্যন্তরীণ সেন্সর স্বয়ংক্রিয়ভাবে ক্যালিব্রেট করতে একটি বাহ্যিক তাপমাত্রা সেন্সর নির্বাচন করুন। স্বয়ংক্রিয় ক্যালিব্রেশন নিষ্ক্রিয় করতে খাঁটি খালি রাখুন।",
-          "auto_offset_max": "সর্বোচ্চ স্বয়ংক্রিয় অফসেট °C এ। বাইরের সেন্সরের উপর ভিত্তি করে তাপমাত্রা কতটা সমন্বয় করা যায় তা সীমিত করে। ডিফল্ট: 5°C।",
-          "force_temp_unit": "হিটার ফার্মওয়্যার তাপমাত্রা-ইউনিট ফ্ল্যাগ ওভাররাইড করুন। শুধু তখনই সেলসিয়াস বা ফারেনহাইট ব্যবহার করুন যদি ফার্মওয়্যার ইউনিটটি ভুলভাবে রিপোর্ট করে (সমস্যা #64 দেখুন)। অটো বর্তমান আচরণ সংরক্ষণ করে।",
-          "cronus_heater_model": "স্থানীয় জ্বালানি অনুমান সক্ষম করতে ইনস্টল করা ডিজেল হিটার মডেল নির্বাচন করুন। কনফিগার করা না থাকলে অনুমান অক্ষম থাকে কারণ ক্রোনাস সংযুক্ত হিটার মডেল রিপোর্ট করে না।",
-          "connection_policy": "স্ট্যাটাস পোলগুলির মধ্যে একটি স্থায়ী ব্লুটুথ সংযোগ বজায় রাখুন বা সংযোগ বিচ্ছিন্ন করুন। সংযোগ মুক্ত করলে লাইভ আপডেট বিলম্বিত হতে পারে। সক্রিয় বার্ন-অফ চলাকালীন সংযোগটি বজায় রাখা হয়। কুলডাউন সাধারণ অন্তরালে পরীক্ষা চালিয়ে যায়।",
-          "automatic_adapter_recovery": "বারবার ব্যর্থতার পর হিটার দ্বারা ব্যবহৃত অ্যাডাপ্টারটি পুনরুদ্ধার করুন। ESPHome-এর জন্য, এটি মিলানো প্রক্সি পুনরায় চালু করতে পারে এবং এর অন্যান্য ডিভাইসগুলিতে বিঘ্ন ঘটাতে পারে। একটি উপলব্ধ পুনরায় চালু বোতাম প্রয়োজন। অ্যাডাপ্টার রিসেট এবং প্রক্সি পুনরায় চালু প্রতিরোধ করতে বন্ধ করুন।",
-          "bluetooth_source": "অটো হোম অ্যাসিস্ট্যান্টকে প্রতিটি সংযোগের জন্য অ্যাডাপ্টার বা প্রক্সি নির্বাচন করতে দেয়। এই হিটারটি ঐ অ্যাডাপ্টার বা প্রক্সিতে চালু রাখতে একটি উৎস নির্বাচন করুন। ডিফল্ট সেটিং হলো অটো।"
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "জ্বালানি অনুমান (লিটার প্রতি ঘন্টা)",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "স্তর ১ (লি/ঘণ্টা)",
-              "level_2": "লেভেল ২ (লি/ঘ)",
-              "level_3": "স্তর ৩ (লিটার/ঘণ্টা)",
-              "level_4": "স্তর ৪ (লিটার/ঘণ্টা)",
-              "level_5": "স্তর ৫ (লি/ঘণ্টা)",
-              "level_6": "স্তর ৬ (ল/ঘ)",
-              "level_7": "স্তর ৭ (ল/ঘ)",
-              "level_8": "স্তর ৮ (এল/ঘণ্টা)",
-              "level_9": "লেভেল ৯ (এল/ঘ)",
-              "level_10": "লেভেল ১০ (লিটার/ঘণ্টা)",
-              "pump_delivery_ul": "পাম্প ডেলিভারি (স্ট্রোক প্রতি মাইক্রোলিটার)",
-              "neo_fan_rpm_fuel": "পাম্পের ফ্রিকোয়েন্সি অনুপলব্ধ থাকলে ফ্যান-স্পিড অনুমান ব্যবহার করুন"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_2": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_3": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_4": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_5": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_6": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_7": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_8": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_9": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "level_10": "এই পাওয়ার স্তরে স্থানীয় অনুমান। ডিফল্টগুলি বিদ্যমান টেবিল বজায় রাখে। এটি পরিবর্তন করলে হিটার সেটিংস, পূর্বের মোট বা কন্ট্রোলার-রিপোর্ট করা জ্বালানীর কাউন্টার পরিবর্তিত হয় না।",
-              "pump_delivery_ul": "ডিফল্টভাবে কন্ট্রোলারের নোমিনাল পাম্প ডেলিভারিতে (স্ট্যান্ডার্ড পাম্পের জন্য ২২ µL) সেট করা থাকে। আপনার পরিমাপকৃত ক্যালিব্রেশন লিখুন। এটি শুধুমাত্র ভবিষ্যতের পাম্প-ফ্রিকোয়েন্সি এবং ফ্যান-স্পিড ইন্ধন অনুমানের জন্য প্রযোজ্য; অতীতের মোট এবং হিটার সেটিংস অপরিবর্তিত থাকে।",
-              "neo_fan_rpm_fuel": "ডিফল্টভাবে চালু। যখন কন্ট্রোলার কোনো লাইভ পাম্প ফ্রিকোয়েন্সি রিপোর্ট করে না, তখন ফ্যানের গতি এবং কনফিগার করা পাম্প ও ফ্যান রেঞ্জ থেকে জ্বালানি অনুমান করুন। এটি একটি অনুমান, পাম্পের মাপ নয়।"
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "সংযোগ সেটিংস",
-            "description": "এই হিটারের জন্য ব্লুটুথ সংযোগ নীতি, উৎস, এবং নির্ধারকগুলি।",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "ব্লুটুথ সংযোগ নীতি",
-              "automatic_adapter_recovery": "স্বয়ংক্রিয়ভাবে ব্লুটুথ সংযোগ পুনরুদ্ধার করুন",
-              "pin": "পিন কোড",
-              "neo_password": "সানস্টার নাও সংযোগ পাসওয়ার্ড",
-              "bluetooth_source": "ব্লুটুথ উৎস"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "স্ট্যাটাস পোলগুলির মধ্যে একটি স্থায়ী ব্লুটুথ সংযোগ বজায় রাখুন বা সংযোগ বিচ্ছিন্ন করুন। সংযোগ মুক্ত করলে লাইভ আপডেট বিলম্বিত হতে পারে। সক্রিয় বার্ন-অফ চলাকালীন সংযোগটি বজায় রাখা হয়। কুলডাউন সাধারণ অন্তরালে পরীক্ষা চালিয়ে যায়।",
-              "automatic_adapter_recovery": "বারবার ব্যর্থতার পর হিটার দ্বারা ব্যবহৃত অ্যাডাপ্টারটি পুনরুদ্ধার করুন। ESPHome-এর জন্য, এটি মিলানো প্রক্সি পুনরায় চালু করতে পারে এবং এর অন্যান্য ডিভাইসগুলিতে বিঘ্ন ঘটাতে পারে। একটি উপলব্ধ পুনরায় চালু বোতাম প্রয়োজন। অ্যাডাপ্টার রিসেট এবং প্রক্সি পুনরায় চালু প্রতিরোধ করতে বন্ধ করুন।",
-              "pin": "হিটার প্রমাণীকরণের জন্য পিন। সাধারণত ডিফল্ট 1234। Hcalory MVP2 ফ্যাক্টরি পিন 0000 হিসাবে 0 প্রবেশ করানো হয়। পরিবর্তনের জন্য ইন্টিগ্রেশন রিলোড প্রয়োজন।",
-              "neo_password": "একটি Sunster Neo কন্ট্রোলার দ্বারা প্রদর্শিত সংযোগপাসওয়ার্ড। Neo অ্যাপের ডিফল্ট মান হল 100000000। পরিবর্তনের জন্য ইন্টিগ্রেশন রিলোড প্রয়োজন।",
-              "bluetooth_source": "অটো হোম অ্যাসিস্ট্যান্টকে প্রতিটি সংযোগের জন্য অ্যাডাপ্টার বা প্রক্সি নির্বাচন করতে দেয়। এই হিটারটি ঐ অ্যাডাপ্টার বা প্রক্সিতে চালু রাখতে একটি উৎস নির্বাচন করুন। ডিফল্ট সেটিং হলো অটো।"
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "প্রতি স্ট্রোকে µL এ একটি ধনাত্মক, সসীম পাম্প সরবরাহ প্রবেশ করান।",
-      "invalid_fuel_rate": "প্রতিটি স্তরের জন্য প্রতি ঘন্টায় লিটারে একটি সীমিত, অ-ঋণাত্মক জ্বালানি খরচ লিখুন।"
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "কনফিগার করা হয়নি (ইন্ধনের অনুমান বন্ধ)",
-        "air_top_evo_40_diesel": "এয়ার টপ ইভো ৪০ ডিজেল",
-        "air_top_evo_55_diesel": "এয়ার টপ ইভো ৫৫ ডিজেল",
-        "thermo_top_evo_4_diesel": "থার্মো টপ ইভো ৪ কিলোওয়াটি ডিজেল",
-        "thermo_top_evo_5_diesel": "থমো টপ ইভো ৫ কেডব্লিউ ডিজেল"
+        "unconfigured": "Not configured (fuel estimate off)",
+        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "স্বয়ংক্রিয় (ফার্মওয়্যার অনুসরণ করুন)",
-        "celsius": "ফোর্স সেলসিয়াস",
-        "fahrenheit": "ফোর্স ফারেনহাইট"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "স্থায়ী (ডিফল্ট)",
-        "release_between_polls": "পোলের মধ্যে মুক্তি (প্রায়োগিক)"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "তাপ বিনিময়কারীর তাপমাত্রা"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "প্রটোকল"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "কেসের তাপমাত্রা"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "অভ্যন্তরীণ তাপমাত্রা"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "অভ্যন্তরীণ তাপমাত্রা (কাঁচা)"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "তাপমাত্রা স্থানচ্যুতি"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "সরবরাহ ভোল্টেজ"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "দৌড়ের ধাপ",
+        "name": "Running Step",
         "state": {
-          "standby": "প্রস্তুত",
-          "self_test": "স্ব-মূল্যায়ন",
-          "ignition": "ইগনিশন",
-          "running": "দৌড়ানো",
-          "cooldown": "শিথিল হওয়া",
-          "ventilation": "বায়ুচলাচল",
-          "heatgenie_resetting": "রিসেট করা",
-          "heatgenie_ignition": "ইগনিশন",
-          "heatgenie_temperature_control": "তাপমাত্রা নিয়ন্ত্রণ",
-          "heatgenie_manual_control": "ম্যানুয়াল নিয়ন্ত্রণ",
-          "heatgenie_cooldown": "শিথিল হওয়া",
-          "heatgenie_standby": "প্রস্তুত",
-          "heatgenie_error": "ত্রুটি",
-          "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
-          "heatgenie_ventilation": "বায়ুচলাচল",
-          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "চলমান মোড",
+        "name": "Running Mode",
         "state": {
-          "off": "বন্ধ",
-          "level": "স্তর",
-          "temperature": "তাপমাত্রা",
-          "ventilation": "বায়ুচলাচল",
-          "max_heat": "সর্বোচ্চ তাপ",
-          "max_heat_aa": "সর্বোচ্চ তাপ",
-          "fault": "ত্রুটি",
-          "heatgenie_resetting": "রিসেট করা",
-          "heatgenie_ignition": "ইগনিশন",
-          "heatgenie_temperature_control": "তাপমাত্রা নিয়ন্ত্রণ",
-          "heatgenie_manual_control": "ম্যানুয়াল নিয়ন্ত্রণ",
-          "heatgenie_cooldown": "শিথিল হওয়া",
-          "heatgenie_standby": "প্রস্তুত",
-          "heatgenie_error": "ত্রুটি",
-          "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
-          "heatgenie_ventilation": "বায়ুচলাচল",
-          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "স্তর সেট করুন"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "উচ্চতা"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "ত্রুটি",
+        "name": "Error",
         "state": {
-          "no_fault": "কোনও দোষ নেই",
-          "unknown": "অজানা",
-          "standby": "প্রস্তুত",
-          "self_test": "স্ব-মূল্যায়ন",
-          "ignition": "ইগনিশন",
-          "running": "দৌড়ানো",
-          "cooldown": "শিথিল হওয়া",
-          "ventilation": "বায়ুচলাচল",
-          "off": "বন্ধ",
-          "level": "স্তর",
-          "temperature": "তাপমাত্রা",
-          "max_heat": "সর্বোচ্চ তাপ",
-          "max_heat_aa": "সর্বোচ্চ তাপ",
-          "fault": "ত্রুটি",
-          "heatgenie_resetting": "রিসেট করা",
-          "heatgenie_ignition": "ইগনিশন",
-          "heatgenie_temperature_control": "তাপমাত্রা নিয়ন্ত্রণ",
-          "heatgenie_manual_control": "ম্যানুয়াল নিয়ন্ত্রণ",
-          "heatgenie_cooldown": "শিথিল হওয়া",
-          "heatgenie_standby": "প্রস্তুত",
-          "heatgenie_error": "ত্রুটি",
-          "heatgenie_manual_fuel_pump": "ম্যানুয়াল ফুয়েল পাম্প",
-          "heatgenie_ventilation": "বায়ুচলাচল",
-          "heatgenie_start_stop_mode": "স্টার্ট/স্টপ মোড",
-          "aa55_startup_failure": "স্টার্টআপ ব্যর্থতা",
-          "aa55_lack_of_fuel": "জ্বালানির অভাব",
-          "aa55_supply_voltage_overrun": "সাপ্লাই ভোল্টেজ অতিরিক্ত",
-          "aa55_outlet_sensor_fault": "আউটলেট সেন্সর ত্রুটি",
-          "aa55_inlet_sensor_fault": "ইনলেট সেন্সর ত্রুটি",
-          "aa55_pulse_pump_fault": "পালস পাম্প ত্রুটি",
-          "aa55_fan_fault": "ফ্যান ত্রুটি",
-          "aa55_ignition_unit_fault": "ইগনিশন ইউনিট ত্রুটি",
-          "aa55_overheating": "অতিরিক্ত গরম হওয়া",
-          "aa55_overheat_sensor_fault": "ওভারহিট সেন্সর ত্রুটি",
-          "aa55_co_warning": "কার্বন মনোক্সাইড সতর্কতা",
-          "aa55_low_battery": "কম ব্যাটারি",
-          "abba_no_fault": "কোনও দোষ নেই",
-          "abba_voltage_fault": "E2 - ভোল্টেজ ত্রুটি",
-          "abba_igniter_fault": "E3 - ইগনাইটার ত্রুটি",
-          "abba_fuel_pump_fault": "E4 - জ্বালানি পাম্প ত্রুটি",
-          "abba_over_temperature": "E5 - অতিরিক্ত তাপমাত্রা",
-          "abba_fan_fault": "E6 - ফ্যান ত্রুটি",
-          "abba_communication_fault": "E7 - যোগাযোগ ত্রুটি",
-          "abba_flameout": "E8 - আগুন নিভে যাওয়া",
-          "abba_sensor_fault": "E9 - সেন্সর ত্রুটি",
-          "abba_startup_failure": "E10 - স্টার্টআপ ব্যর্থতা",
-          "abba_co_alarm": "ইকো - কার্বন মনোক্সাইড এলার্ম",
-          "aa66_voltage_fault": "ভোল্টেজ ত্রুটি",
-          "aa66_low_battery": "কম ব্যাটারি",
-          "aa66_ignition_unit_fault": "ইগনিশন ইউনিট ত্রুটি",
-          "aa66_fuel_pump_fault": "ইন্ধন পাম্প ত্রুটি",
-          "aa66_overheating": "অতিরিক্ত গরম হওয়া",
-          "aa66_fan_fault": "ফ্যান ত্রুটি",
-          "aa66_intake_air_sensor_fault": "ইন্টেক এয়ার সেন্সর ত্রুটি",
-          "aa66_lack_of_fuel_flameout": "ইন্ধনের অভাব / অগ্নি নিভে যাওয়া",
-          "aa66_overheat_sensor_fault": "ওভারহিট সেন্সর ত্রুটি",
-          "aa66_second_startup_failure": "দ্বিতীয় স্টার্টআপ ব্যর্থতা",
-          "aa66_co_warning": "কার্বন মনোক্সাইড সতর্কতা",
-          "warm_drive_no_fault": "কোনও দোষ নেই",
-          "warm_drive_supply_voltage_low": "সরবরাহ ভোল্টেজ কম",
-          "warm_drive_supply_voltage_high": "সরবরাহ ভোল্টেজ উচ্চ",
-          "warm_drive_igniter_fault": "ইগনিটার ত্রুটি",
-          "warm_drive_fuel_pump_fault": "ইন্ধন পাম্প ত্রুটি",
-          "warm_drive_overheating": "অতিরিক্ত গরম হওয়া",
-          "warm_drive_fan_motor_fault": "ফ্যান মোটর ত্রুটি",
-          "warm_drive_wiring_fault": "তারের ত্রুটি",
-          "warm_drive_flame_out": "শিখা নিভে যাওয়া",
-          "warm_drive_case_temperature_sensor_fault": "কেস তাপমাত্রা সেন্সরের ত্রুটি",
-          "warm_drive_ignition_failure": "ইগনিশন ব্যর্থতা",
-          "heatgenie_no_fault": "কোনও দোষ নেই",
-          "heatgenie_undervoltage_fault": "E01 - অন্তর্বোল্টেজ ত্রুটি",
-          "heatgenie_overvoltage_fault": "E02 - অতিভোল্টেজ ত্রুটি",
-          "heatgenie_ignition_plug_fault": "E03 - ইগনিশন প্লাগ ত্রুটি",
-          "heatgenie_oil_pump_failure": "E04 - তেল পাম্প ব্যর্থতা",
-          "heatgenie_machine_overheating_fault": "E05 - মেশিন অতিরিক্ত উত্তাপ ত্রুটি",
-          "heatgenie_motor_fault": "E06 - মোটর ত্রুটি",
-          "heatgenie_short_line_fault": "E07 - সংক্ষিপ্ত সারির ত্রুটি",
-          "heatgenie_flame_extinction_fault": "E08 - শিখা নিভে যাওয়ার ত্রুটি",
-          "heatgenie_sensor_fault": "E09 - সেন্সর ত্রুটি",
-          "heatgenie_ignition_fault": "E10 - ইগনিশন ত্রুটি",
-          "heatgenie_temperature_sensor_fault": "E11 - তাপমাত্রা সেন্সরের ত্রুটি",
-          "heatgenie_overtemperature_fault": "E12 - অতিরিক্ত তাপমাত্রার ত্রুটি",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - এয়ার ইনলেট উচ্চ তাপমাত্রা সুরক্ষা",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - এয়ার আউটলেট উচ্চ তাপমাত্রা সুরক্ষা",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - এয়ার ইনলেট তাপমাত্রা সেন্সরের ত্রুটি",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - বিমান নির্গমনের তাপমাত্রা সেন্সরের ত্রুটি",
-          "sunster_ty_1": "E-01: স্টার্টআপ ব্যর্থ হয়েছে",
-          "sunster_ty_2": "E-02: জ্বালানি শেষ, বন্ধ",
-          "sunster_ty_3": "ই-০৩: ভোল্টেজ অস্বাভাবিকতা",
-          "sunster_ty_4": "ই-০৪: নির্গমন সেন্সরের অস্বাভাবিকতা",
-          "sunster_ty_5": "ই-০৫: ইনটেক সেন্সর ত্রুটি",
-          "sunster_ty_6": "ই-০৬: তেল পাম্পের অস্বাভাবিকতা",
-          "sunster_ty_7": "E-07: ফ্যান অস্বাভাবিকতা",
-          "sunster_ty_8": "ই-08: ইগনিশন প্লাগের অস্বাভাবিকতা",
-          "sunster_ty_9": "E-09: অতিরিক্ত উত্তাপ সুরক্ষা",
-          "sunster_ty_10": "E-10: হিটারের তাপমাত্রা সেন্সরের অস্বাভাবিকতা",
-          "sunster_ty_11": "E-11: CO সীমার অতিরিক্ত",
-          "sunster_ty_50": "কম ব্যাটারি",
-          "sunster_xmz_1": "E-01: ভোল্টেজ অস্বাভাবিকতা",
-          "sunster_xmz_2": "কম ব্যাটারি",
-          "sunster_xmz_3": "ই-০৩: ইগনিশন প্লাগের অস্বাভাবিকতা",
-          "sunster_xmz_4": "E-04: তেল পাম্পের অস্বাভাবিকতা",
-          "sunster_xmz_5": "E-05: অতিরিক্ত উত্তাপ সুরক্ষা",
-          "sunster_xmz_6": "E-06: ফ্যান অস্বাভাবিকতা",
-          "sunster_xmz_7": "E-07, ইনটেক এয়ার সেন্সর অস্বাভাবিক",
-          "sunster_xmz_8": "E-08: জ্বালানী শেষ, বন্ধ",
-          "sunster_xmz_9": "ই-০৯: অতিরিক্ত উত্তাপ সুরক্ষা সেন্সর",
-          "sunster_xmz_10": "E-10: দ্বিতীয় স্টার্টআপ ব্যর্থ হয়েছে",
-          "sunster_xmz_11": "E-11: CO সীমার অতিরিক্ত",
-          "sunster_jw_0": "E-00, চাষন সেন্সর খোলা সার্কিট",
-          "sunster_jw_1": "E-01, লোড শর্ট সার্কিট",
-          "sunster_jw_2": "E-02, পাওয়ার সাপ্লাই ভোল্টেজ অত্যধিক উচ্চ",
-          "sunster_jw_3": "E-03, পাওয়ার সাপ্লাই ভোল্টেজ খুব কম",
-          "sunster_jw_4": "E-04, দহন সেন্সর শর্ট সার্কিট (প্রতিরোধ খুব কম)",
-          "sunster_jw_5": "E-05, অতিরিক্ত উত্তাপ সেন্সর খোলা সার্কিট",
-          "sunster_jw_6": "E-06, অতিরিক্ত উত্তাপ সেন্সর শর্ট সার্কিট",
-          "sunster_jw_8": "ই-০৮, বৈদ্যুতচুম্বকীয় পাম্প শর্ট সার্কিট",
-          "sunster_jw_13": "ই-১৩, ইগনিশন ব্যর্থতা",
-          "sunster_jw_14": "ই-১৪, দহন ফ্লেমআউট",
-          "sunster_jw_18": "ই-১৮, ইগনিশন প্লাগ খোলা সার্কিট",
-          "sunster_jw_19": "ই-১৯, ইগনিশন প্লাগ শর্ট সার্কিট",
-          "sunster_jw_21": "E-২১, প্রধান মোটরের শর্ট সার্কিট",
-          "sunster_jw_25": "E-25, বায়ুমণ্ডলীয় চাপ সেন্সরের আউটপুট ভোল্টেজ খুব কম",
-          "sunster_jw_26": "E-26, বায়ুমণ্ডলীয় চাপ সেন্সরের আউটপুট ভোল্টেজ খুব বেশি",
-          "sunster_jw_27": "ই-২৭, হিটার অতিরিক্ত উত্তপ্ত",
-          "sunster_jw_29": "E-29, প্রধান মোটর ঘূর্ণিত হচ্ছে না",
-          "sunster_jw_32": "E-32, হিটার কনট্রোল অস্বাভাবিক। সম্ভাব্য কারণ: সুইচ ক্ষতিগ্রস্ত, হিটার কনট্রোলার ক্ষতিগ্রস্ত, অথবা সুইচ এবং হিটার কনট্রোলারের মধ্যে ওয়্যারিং হারনেস সমস্যা",
-          "sunster_twx_1": "E-01: স্টার্টআপ ব্যর্থ হয়েছে",
-          "sunster_twx_2": "E-02: জ্বালানি শেষ, বন্ধ",
-          "sunster_twx_3": "ই-০৩: ভোল্টেজ অস্বাভাবিকতা",
-          "sunster_twx_4": "ই-০৪: নির্গমন সেন্সরের অস্বাভাবিকতা",
-          "sunster_twx_6": "ই-০৬: ইনটেক সেন্সর অস্বাভাবিকতা",
-          "sunster_twx_7": "E-07: তেল পাম্পের অস্বাভাবিকতা",
-          "sunster_twx_8": "E-08: ফ্যান অস্বাভাবিকতা",
-          "sunster_twx_9": "ই-০৯: ইগনিশন প্লাগের অস্বাভাবিকতা",
-          "sunster_twx_10": "E-10: অতিরিক্ত উত্তাপ সুরক্ষা",
-          "sunster_twx_11": "ই-১১: হিটার তাপমাত্রা সেন্সরে অস্বাভাবিকতা"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "প্রায় অনুমিত ঘণ্টিক জ্বালানি খরচ"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "প্রায় নির্ধারিত দৈনিক জ্বালানি খরচ"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "প্রায় মোট জ্বালানি ব্যবহৃত"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "প্রাক্কলিত দৈনিক জ্বালানী ইতিহাস"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "দৈনিক চলাচল সময়"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "মোট সময়কাল"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "দৈনিক রানটাইম ইতিহাস"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "অনুমানিত অবশিষ্ট জ্বালানি"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "শেষবার জ্বালানি ভরা হয়েছে"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "জ্বালানি পুনঃভর্তি থেকে আনুমানিক"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "কার্বন মনোক্সাইড"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "হার্ডওয়্যার সংস্করণ"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "সফটওয়্যার সংস্করণ"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "বাকি চলার সময়"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "স্টার্টআপ তাপমাত্রার পার্থক্য"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "শাটডাউন তাপমাত্রার পার্থক্য"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "প্রটোকল"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "বাকি জ্বালানো"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "বার্ণ-অফের পর থেকে তাপ চক্র"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "জ্বালানি শেষ হওয়ার পর তাপ ঘণ্টা"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "সিগন্যাল শক্তি"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "ব্লুটুথ সংযোগ মূল"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "শেষ ত্রুটি",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - ভোল্টেজ",
-          "fdik_e03_glow_plug": "E03 - গ্লো প্লাগ",
-          "fdik_e04_fuel_pump": "E04 - ফুয়েল পাম্প",
-          "fdik_e05_overheating": "E05 - অতিরিক্ত তাপ",
-          "fdik_e06_fan": "E06 - ফ্যান",
-          "fdik_e08_flameout": "E08 - অগ্নিমান্থন",
-          "fdik_e09_temperature_sensor": "E09 - তাপমাত্রা সেন্সর",
-          "fdik_e10_ignition_failed": "E10 - ইগনিশন ব্যর্থ হয়েছে"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "মোড"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "সময়কাল"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "লক্ষ্য তাপমাত্রা"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "বায়ুচাপ"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "মোটরের গতি"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "পাম্প ফ্রিকোয়েন্সি"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "বাইরের তাপমাত্রা"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "কুলেন্ট তাপমাত্রা"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "সর্বোচ্চ রান সময়"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "আগুনের তাপমাত্রা"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "গরম পানির তাপমাত্রা"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "পানির তাপমাত্রা"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "ইনটেক তাপমাত্রা"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "আউটলেট তাপমাত্রা"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "চলমান অবস্থা",
+        "name": "Running state",
         "state": {
-          "temperature": "তাপমাত্রা",
-          "level": "স্তর",
-          "ventilation": "বায়ুচলাচল",
-          "coolant_heat": "কুলেন্ট তাপ",
-          "air_heat": "বায়ু তাপ",
-          "water_heat": "পানির উষ্ণতা",
-          "air_and_water_heat": "বায়ু এবং জল তাপ",
-          "standby": "প্রস্তুত",
-          "cooldown": "শিথিল হওয়া",
-          "priming": "প্রাইমিং",
-          "cooking": "রান্না"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "ত্রুটি",
+        "name": "Error",
         "state": {
-          "no_fault": "কোনও দোষ নেই",
-          "fault": "ত্রুটি",
-          "alarm": "সতর্কবার্তা"
+          "no_fault": "No fault",
+          "fault": "Fault",
+          "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "সক্রিয়"
+        "name": "Active"
       },
       "problem": {
-        "name": "সমস্যা"
+        "name": "Problem"
       },
       "connected": {
-        "name": "সংযুক্ত"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "স্বয়ংক্রিয় চালু/বন্ধ"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "বার্ণ-অফ সক্রিয়"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "বিসর্জনের অপেক্ষায়"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "ইন্টারলক"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "নিরবিচ্ছিন্ন চালনা"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "ইন্ধন পাম্প"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "পাখা"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "গ্লো প্লাগ"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "হিটার"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "হিটার স্তর"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "স্তর"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "লক্ষ্য তাপমাত্রা"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "ট্যাঙ্কের ক্ষমতা"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "বর্তমান জ্বালানির স্তর"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "জ্বালানি অপচয় সময়কাল"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "সাইকেলের পরে বার্ন-অফ"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "ঘণ্টার পর বার্ন-অফ"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "তাপমাত্রা স্থানচ্যুতি"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "লক্ষ্য কক্ষ তাপমাত্রা"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "লক্ষ্য পানি তাপমাত্রা"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "লক্ষ্য কুল্যান্ট তাপমাত্রা"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "চলমান মোড",
+        "name": "Running mode",
         "state": {
-          "smart": "ম্যানুয়াল",
-          "auto": "থার্মোস্ট্যাট"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "উষ্ণতার স্তর"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "চলমান মোড",
+        "name": "Running Mode",
         "state": {
-          "off": "বন্ধ",
-          "level": "স্তর",
-          "temperature": "তাপমাত্রা",
-          "ventilation": "বায়ুচলাচল",
-          "max_heat": "সর্বোচ্চ তাপ",
-          "max_heat_aa": "সর্বোচ্চ তাপ"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "ভাষা",
+        "name": "Language",
         "state": {
-          "english": "ইংরেজি",
-          "chinese": "চীনা",
-          "russian": "রাশিয়ান",
-          "silent": "নীরব",
-          "german": "জার্মান",
-          "turkish": "তুর্কি",
-          "korean": "কোরিয়ান",
-          "off": "বন্ধ",
-          "french": "ফরাসি",
-          "polish": "পোলিশ",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "পাম্পের ধরণ",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "পাম্প 16উল",
-          "pump_22ul": "পাম্প 22Ul",
-          "pump_28ul": "পাম্প 28ইউএল",
-          "pump_32ul": "পাম্প ৩২ইউএল",
-          "pump_flow_16ml": "পাম্প ফ্লো ১৬এমএল",
-          "pump_flow_22ml": "পাম্প ফ্লো ২২মিলি",
-          "pump_flow_28ml": "পাম্প ফ্লো ২৮ মিলি",
-          "pump_flow_32ml": "পাম্প ফ্লো ৩২মিলি",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "ট্যাঙ্ক ভলিউম",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "কিছুই নয়",
-          "tank_5l": "৫ এল",
-          "tank_10l": "১০ এল",
-          "tank_15l": "১৫এল",
-          "tank_20l": "২০ এল",
-          "tank_25l": "২৫ লি",
-          "tank_30l": "৩০ল",
-          "tank_35l": "৩৫এল",
-          "tank_40l": "৪০ লি",
-          "tank_45l": "৪৫এল",
-          "tank_50l": "৫০লিটার",
-          "tank_4l": "৪ এল",
-          "tank_7l": "৭ এল",
-          "tank_9l": "৯ এল"
+          "tank_none": "NONE",
+          "tank_5l": "5L",
+          "tank_10l": "10L",
+          "tank_15l": "15L",
+          "tank_20l": "20L",
+          "tank_25l": "25L",
+          "tank_30l": "30L",
+          "tank_35l": "35L",
+          "tank_40l": "40L",
+          "tank_45l": "45L",
+          "tank_50l": "50L",
+          "tank_4l": "4L",
+          "tank_7l": "7L",
+          "tank_9l": "9L"
         }
       },
       "backlight_select": {
-        "name": "পিছনের আলো",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "বন্ধ"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "উচ্চ উচ্চতার মোড",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "উচ্চ উচ্চতা অক্ষম",
-          "high_altitude_mode_1": "উচ্চ উচ্চতার মোড ১",
-          "high_altitude_mode_2": "উচ্চ উচ্চতার মোড ২"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "মোড",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "উষ্ণায়ন",
-          "cronus_ventilation": "বায়ুচলাচল",
-          "cronus_boost": "বৃদ্ধি",
-          "cronus_eco": "ইকো"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "পানির তাপমাত্রা পূর্বনির্ধারিত",
+        "name": "Water temperature preset",
         "state": {
-          "preset_40c": "৪০ °C",
-          "preset_60c": "৬০ °সে",
-          "boost": "বৃদ্ধি"
+          "preset_40c": "40 °C",
+          "preset_60c": "60 °C",
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "চলমান মোড",
+        "name": "Running mode",
         "state": {
-          "temperature": "তাপমাত্রা",
-          "level": "স্তর",
-          "ventilation": "বায়ুচলাচল",
-          "coolant_heat": "কুলেন্ট তাপ",
-          "air_heat": "বায়ু তাপ",
-          "water_heat": "পানির উষ্ণতা",
-          "air_and_water_heat": "বায়ু এবং জল তাপ",
-          "standby": "প্রস্তুত",
-          "cooldown": "শিথিল হওয়া",
-          "priming": "প্রাইমিং",
-          "cooking": "রান্না"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "শক্তি"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "স্বয়ংক্রিয় চালু/বন্ধ"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "স্বয়ংক্রিয় তাপমাত্রা অফসেট"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "ফারেনহাইট মোড"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "পা মোড"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "উচ্চ উচ্চতার মোড"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "স্বয়ংক্রিয় পোড়া বন্ধ"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "সর্বোচ্চ তাপ"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "টাইমার"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "সময় সিঙ্ক করুন"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "প্রাক্কলিত অবশিষ্ট জ্বালানি পুনরায় সেট করুন"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "এখন বন্ধ করুন"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "চলুন জ্বালাই"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "জ্বালানি প্রাইমিং বন্ধ করুন"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "প্রাইম ফুয়েল পাম্প"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "লেভেল আপ"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "স্তর হ্রাস"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "লেভেল মোড নির্বাচন করুন"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "তাপমাত্রা মোড নির্বাচন করুন"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "বন্ধ করো"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "কমান্ড পাঠান",
-      "description": "ডিবাগিংয়ের জন্য প্রোটোকল-নির্দিষ্ট কাঁচা BLE কমান্ড পাঠান। কেবল সক্রিয় কন্ট্রোলার ফ্যামিলি প্রোটোকল রেফারেন্সের সাথে ব্যবহার করুন।",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "ডিভাইস আইডি",
-          "description": "পূর্ণ হিটার MAC ঠিকানা, বা একটি অনন্য MAC পরিশিষ্ট। একটির বেশি সদৃশ হিটার কনফিগার করা হলে এটি প্রয়োজন।"
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "আদেশ",
-          "description": "কমান্ডের নম্বর (0-255)। অর্থ প্রোটোকল অনুযায়ী ভিন্ন হয়; এই ডায়াগনস্টিক ক্রিয়াটি ব্যবহারের আগে প্রোটোকল রেফারেন্স দেখুন।"
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "বিতর্ক",
-          "description": "আর্গুমেন্ট মান (-128 থেকে 127)। নেতিবাচক মানগুলো দুইয়ের সম্পূরক হিসাবে এনকোড করা হয়।"
+          "name": "Argument",
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "টাইমার সেট করুন",
-      "description": "একটি AA55 বা AA66 এনক্রিপ্ট করা হিটার-এ শুরু সময় এবং সময়কাল সেট করুন।",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "ডিভাইস আইডি",
-          "description": "পূর্ণ হিটার MAC ঠিকানা, বা একটি অনন্য MAC পরিশিষ্ট। একটির বেশি সদৃশ হিটার কনফিগার করা হলে এটি প্রয়োজন।"
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "শুরু সময়",
-          "description": "টাইমার শুরু সময় ২৪-ঘণ্টার HH:MM ফর্ম্যাটে।"
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "সময়কাল",
-          "description": "টাইমারের সময়কাল মিনিটে।"
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "ব্লুটুথ অ্যাডাপ্টার পুনরুদ্ধার করুন",
-      "description": "কর্ণেল স্তরে একটি নির্দিষ্ট স্থানীয় ব্লুটুথ অ্যাডাপ্টার রিসেট করুন (HCIDEVDOWN/HCIDEVUP + rfkill আনব্লক + ইউএসবি রিসেট) একটি ব্লুজ স্ক্যানার স্টল এড়াতে। এটি ব্যবহার করুন যখন হিটারটিতে পৌঁছানো যায় না কিন্তু অ্যাডাপ্টারটি এখনও হোম অ্যাসিস্টেন্টে লোড হওয়া হিসাবে দেখা যাচ্ছে।",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "অ্যাডাপ্টার",
-          "description": "উদাহরণস্বরূপ hci0 পুনরুদ্ধারের জন্য HCI অ্যাডাপ্টার।"
+          "name": "Adapter",
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

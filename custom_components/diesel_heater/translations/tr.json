@@ -1,711 +1,968 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "Cihaz için eşleşen ısıtıcı bulunamadı: {device_id}"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "Isıtıcıya {address} komutu gönderilemedi: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Birden fazla ısıtıcı yapılandırıldığında device_id belirtin ({count} ısıtıcı bulundu)"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "Cihaz kimliği {device_id} birden fazla ısıtıcı ile eşleşiyor. Tam MAC adresini kullanın."
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "Adı {adapter} olan yerel bir Bluetooth adaptörü bulunamadı"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "Cihaz için zamanlayıcı özellikli uygun ısıtıcı bulunamadı: {device_id}"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Geçersiz zamanlayıcı başlangıç zamanı {time}. 24 saatlik HH:MM formatını kullanın."
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "Isıtıcı {address} üzerinde zamanlayıcı ayarlanamadı: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth ısıtıcı",
-        "description": "Bluetooth eşleştirme modundaki bağlanmamış bir kontrolcü için alanları boş bırakın. Zaten bağlıysa, bu ısıtıcının mevcut bilgilerini girin veya önce kontrolcüyü eşleştirme moduna alın.",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "Cihaz Kimliği",
-          "local_key": "Yerel anahtar",
-          "sec_key": "İkincil anahtar (verildiyse)"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "{name}’i kurmak ister misiniz?",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "Sıcaklık Ofseti (°C)",
-          "pin": "PIN Kodu",
-          "neo_password": "Sunster Neo Bağlantı Parolası"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "İç sıcaklık sensörü için kalibrasyon ofseti. Ölçümler çok yüksekse negatif, çok düşükse pozitif değer kullanın. Aralık: -20 ila +20°C.",
-          "pin": "Isıtıcı doğrulaması için PIN. Varsayılan genellikle 1234'tür. Hcalory MVP2 fabrika PIN'i 0000, 0 olarak girilir. Isıtıcı uygulamasında PIN'i değiştirdiyseniz, özel PIN'inizi buraya girin.",
-          "neo_password": "Bir Sunster Neo kontrol cihazı tarafından gösterilen bağlantı şifresi. Neo uygulamasının varsayılan değeri 100000000'dir. Bu ayar diğer ısıtıcı protokolleri tarafından dikkate alınmaz."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "Cihaz",
-          "temperature_offset": "Sıcaklık Ofseti (°C)",
-          "pin": "PIN Kodu",
-          "neo_password": "Sunster Neo Bağlantı Parolası"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Listeden Dizel Isıtıcınızı seçin.",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "İç sıcaklık sensörü için kalibrasyon ofseti. Ölçümler çok yüksekse negatif, çok düşükse pozitif değer kullanın. Aralık: -20 ila +20°C.",
-          "pin": "Isıtıcı doğrulaması için PIN. Varsayılan genellikle 1234'tür. Hcalory MVP2 fabrika PIN'i 0000, 0 olarak girilir. Isıtıcı uygulamasında PIN'i değiştirdiyseniz, özel PIN'inizi buraya girin.",
-          "neo_password": "Bir Sunster Neo kontrol cihazı tarafından gösterilen bağlantı şifresi. Neo uygulamasının varsayılan değeri 100000000'dir. Bu ayar diğer ısıtıcı protokolleri tarafından dikkate alınmaz."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Isıtıcı Bluetooth kontrol cihazı",
-          "address": "Bluetooth MAC Adresi",
-          "temperature_offset": "Sıcaklık Ofseti (°C)",
-          "pin": "PIN Kodu",
-          "neo_password": "Sunster Neo Bağlantı Parolası"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Isıtıcınızın Bluetooth MAC adresini girin (örneğin, A4:C1:37:24:B8:64). Bunu Bluetooth günlüklerinde veya bir BLE tarayıcı uygulaması kullanarak bulabilirsiniz.",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "Belief park ısıtıcı uygulamasını kullanan bir Belief veya JP Isıtıcı kontrol cihazı için bunu seçin. PIN gerekmez.",
-          "temperature_offset": "İç sıcaklık sensörü için kalibrasyon ofseti. Ölçümler çok yüksekse negatif, çok düşükse pozitif değer kullanın. Aralık: -20 ila +20°C.",
-          "pin": "Isıtıcı doğrulaması için PIN. Varsayılan genellikle 1234'tür. Hcalory MVP2 fabrika PIN'i 0000, 0 olarak girilir. Isıtıcı uygulamasında PIN'i değiştirdiyseniz, özel PIN'inizi buraya girin.",
-          "neo_password": "Bir Sunster Neo kontrol cihazı tarafından gösterilen bağlantı şifresi. Neo uygulamasının varsayılan değeri 100000000'dir. Bu ayar diğer ısıtıcı protokolleri tarafından dikkate alınmaz."
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "Cihaz zaten yapılandırılmış",
-      "not_supported": "Bu Bluetooth cihazı desteklenen bir dizel ısıtıcı değildir."
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "Isıtıcının Bluetooth reklamı kullanılamıyor.",
-      "mxr_credentials": "Bu ısıtıcı için geçerli bir cihaz kimliği ve yerel anahtar girin.",
-      "mxr_connect": "Isıtıcı Bluetooth üzerinden doğrulanamadı. Yeni bir kurulum için kontrol cihazını eşleştirme moduna alın. Bağlı bir ısıtıcı için kimlik bilgilerini kontrol edin.",
-      "invalid_mac": "Geçersiz MAC adresi formatı. Lütfen AA:BB:CC:DD:EE:FF formatını kullanın",
-      "cannot_connect": "Geçerli bir ısıtıcı durumu alınamadı. Isıtıcının erişilebilir olduğundan emin olun ve varsayılan değiştirilmişse bağlantı bilgilerini girin."
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "Bu ısıtıcıda ek entegrasyon ayarları yok."
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Sıcaklık Ofseti (°C)",
-          "pin": "PIN Kodu",
-          "neo_password": "Sunster Neo Bağlantı Parolası",
-          "preset_away_temp": "Uzak Modu Ön Ayar Sıcaklığı (°C)",
-          "preset_comfort_temp": "Konfor Ön Ayarı Sıcaklığı (°C)",
-          "external_temp_sensor": "Dış Sıcaklık Sensörü",
-          "auto_offset_max": "Maksimum Otomatik Ofset (°C)",
-          "force_temp_unit": "Kuvvet Sıcaklık Birimi",
-          "cronus_heater_model": "Webasto Cronus Isıtıcı Modeli",
-          "connection_policy": "Bluetooth bağlantı politikası",
-          "automatic_adapter_recovery": "Bluetooth bağlantısını otomatik olarak kurtar",
-          "bluetooth_source": "Bluetooth kaynağı"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "Manuel sıcaklık kalibrasyon ofseti. Değişiklikler 30 saniye içinde geçerli olur. Aralık: -20 ila +20°C.",
-          "pin": "Isıtıcı doğrulaması için PIN. Varsayılan genellikle 1234'tür. Hcalory MVP2 fabrika PIN 0000 0 olarak girilir. Değişiklikler entegrasyonun yeniden yüklenmesini gerektirir.",
-          "neo_password": "Bir Sunster Neo kontrol cihazı tarafından gösterilen bağlantı şifresi. Neo uygulamasının varsayılan değeri 100000000'dir. Değişiklikler entegrasyonun yeniden yüklenmesini gerektirir.",
-          "preset_away_temp": "Dış mekan ön ayarı için sıcaklık (donmaya karşı koruma). Varsayılan: 8°C.",
-          "preset_comfort_temp": "Konfor için sıcaklık ön ayarı (normal ısınma). Varsayılan: 21°C.",
-          "external_temp_sensor": "Isıtıcının dahili sensörünü otomatik olarak kalibre etmek için harici bir sıcaklık sensörü seçin. Otomatik kalibrasyonu devre dışı bırakmak için boş bırakın.",
-          "auto_offset_max": "Maksimum otomatik ofset °C cinsindendir. Sıcaklığın harici sensöre göre ne kadar ayarlanabileceğini sınırlar. Varsayılan: 5°C.",
-          "force_temp_unit": "Isıtıcı yazılımı sıcaklık birimi bayrağını geçersiz kılın. Yazılım birimi yanlış bildiriyorsa yalnızca Santigrat veya Fahrenheit kullanın (bakınız sorun #64). Otomatik mevcut davranışı korur.",
-          "cronus_heater_model": "Yerel yakıt tahminini etkinleştirmek için kurulu dizel ısıtıcı modelini seçin. Yapılandırılmamış bırakıldığında tahmin devre dışı kalır çünkü Cronus bağlı ısıtıcı modelini rapor etmez.",
-          "connection_policy": "Durum sorgulamaları arasında kalıcı bir Bluetooth bağlantısı sürdürün veya bağlantıyı kesin. Bağlantıyı bırakmak canlı güncellemeleri geciktirebilir. Bağlantı, aktif yanma sırasında korunur. Soğuma, normal aralıklarla kontrol edilmeye devam eder.",
-          "automatic_adapter_recovery": "Sürekli arızalardan sonra ısıtıcı tarafından kullanılan adaptörü geri alın. ESPHome için, bu eşleşen proxy'yi yeniden başlatabilir ve diğer cihazlarını kesintiye uğratabilir. Kullanılabilir bir yeniden başlatma düğmesi gerekir. Adaptör sıfırlamalarını ve proxy yeniden başlatmalarını önlemek için kapatın.",
-          "bluetooth_source": "Otomatik, Home Assistant'ın her bağlantı için adaptörü veya vekili seçmesine izin verir. Bu ısıtıcının o adaptör veya vekil üzerinde açık kalmasını sağlamak için bir kaynak seçin. Varsayılan değer Otomatik'tir."
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Yakıt tahminleri (litre/saat)",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "Seviye 1 (L/saat)",
-              "level_2": "Seviye 2 (L/saat)",
-              "level_3": "Seviye 3 (L/saat)",
-              "level_4": "Seviye 4 (L/saat)",
-              "level_5": "Seviye 5 (L/saat)",
-              "level_6": "Seviye 6 (L/saat)",
-              "level_7": "Seviye 7 (L/saat)",
-              "level_8": "Seviye 8 (L/saat)",
-              "level_9": "Seviye 9 (L/saat)",
-              "level_10": "Seviye 10 (L/saat)",
-              "pump_delivery_ul": "Pompa teslimatı (µL / darbe başına)",
-              "neo_fan_rpm_fuel": "Pompa frekansı kullanılamadığında fan hızı tahminini kullanın"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_2": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_3": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_4": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_5": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_6": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_7": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_8": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_9": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "level_10": "Bu güç seviyesindeki yerel tahmin. Varsayılanlar mevcut tabloyu korur. Bunu değiştirmek, ısıtıcı ayarlarını, geçmiş toplamları veya kontrol cihazı tarafından bildirilen yakıt sayaçlarını değiştirmez.",
-              "pump_delivery_ul": "Varsayılan olarak kontrol ünitesinin nominal pompa debisine (standart pompa için 22 µL) ayarlanır. Ölçtüğünüz kalibrasyonu girin. Sadece gelecekteki pompa frekansı ve fan hızı yakıt tahminlerine uygulanır; geçmiş toplamlar ve ısıtıcı ayarları değişmez.",
-              "neo_fan_rpm_fuel": "Varsayılan olarak açık. Kontrol cihazı canlı pompa frekansı bildirmediğinde, yakıtı fan hızı ve yapılandırılmış pompa ile fan aralıklarından tahmin edin. Bu bir tahmindir, pompa ölçümü değildir."
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "Bağlantı ayarları",
-            "description": "Bu ısıtıcı için Bluetooth bağlantı politikası, kaynak ve kimlik bilgileri.",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth bağlantı politikası",
-              "automatic_adapter_recovery": "Bluetooth bağlantısını otomatik olarak kurtar",
-              "pin": "PIN Kodu",
-              "neo_password": "Sunster Neo Bağlantı Parolası",
-              "bluetooth_source": "Bluetooth kaynağı"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "Durum sorgulamaları arasında kalıcı bir Bluetooth bağlantısı sürdürün veya bağlantıyı kesin. Bağlantıyı bırakmak canlı güncellemeleri geciktirebilir. Bağlantı, aktif yanma sırasında korunur. Soğuma, normal aralıklarla kontrol edilmeye devam eder.",
-              "automatic_adapter_recovery": "Sürekli arızalardan sonra ısıtıcı tarafından kullanılan adaptörü geri alın. ESPHome için, bu eşleşen proxy'yi yeniden başlatabilir ve diğer cihazlarını kesintiye uğratabilir. Kullanılabilir bir yeniden başlatma düğmesi gerekir. Adaptör sıfırlamalarını ve proxy yeniden başlatmalarını önlemek için kapatın.",
-              "pin": "Isıtıcı doğrulaması için PIN. Varsayılan genellikle 1234'tür. Hcalory MVP2 fabrika PIN 0000 0 olarak girilir. Değişiklikler entegrasyonun yeniden yüklenmesini gerektirir.",
-              "neo_password": "Bir Sunster Neo kontrol cihazı tarafından gösterilen bağlantı şifresi. Neo uygulamasının varsayılan değeri 100000000'dir. Değişiklikler entegrasyonun yeniden yüklenmesini gerektirir.",
-              "bluetooth_source": "Otomatik, Home Assistant'ın her bağlantı için adaptörü veya vekili seçmesine izin verir. Bu ısıtıcının o adaptör veya vekil üzerinde açık kalmasını sağlamak için bir kaynak seçin. Varsayılan değer Otomatik'tir."
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Her stropta µL cinsinden pozitif, sonlu bir pompa çıkışı girin.",
-      "invalid_fuel_rate": "Her seviye için litre/saat cinsinden sonlu, negatif olmayan bir yakıt tüketimi girin."
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Yapılandırılmadı (yakıt tahmini kapalı)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 Dizel",
-        "air_top_evo_55_diesel": "Air Top Evo 55 Dizel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Dizel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Dizel"
+        "unconfigured": "Not configured (fuel estimate off)",
+        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
+        "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Otomatik (yazılımı takip et)",
-        "celsius": "Celsius Zorlamak",
-        "fahrenheit": "Fahrenheit Zorlamak"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Kalıcı (varsayılan)",
-        "release_between_polls": "Anketler arasında serbest bırakma (deneysel)"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Isı eşanjörü sıcaklığı"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "Protokol"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "Kasa Sıcaklığı"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "İç Sıcaklık"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "İç Sıcaklık (Ham)"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "Sıcaklık Ofseti"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "Besleme Voltajı"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "Koşu Adımı",
+        "name": "Running Step",
         "state": {
-          "standby": "Beklemede",
-          "self_test": "Kendi kendine test",
-          "ignition": "Ateşleme",
-          "running": "Koşmak",
-          "cooldown": "Bekleme süresi",
-          "ventilation": "Havalandırma",
-          "heatgenie_resetting": "Sıfırlanıyor",
-          "heatgenie_ignition": "Ateşleme",
-          "heatgenie_temperature_control": "Sıcaklık Kontrolü",
-          "heatgenie_manual_control": "Manuel Kontrol",
-          "heatgenie_cooldown": "Bekleme süresi",
-          "heatgenie_standby": "Beklemede",
-          "heatgenie_error": "Hata",
-          "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
-          "heatgenie_ventilation": "Havalandırma",
-          "heatgenie_start_stop_mode": "Başlat/Durdur Modu",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "Çalışma Modu",
+        "name": "Running Mode",
         "state": {
-          "off": "Kapalı",
-          "level": "Seviye",
-          "temperature": "Sıcaklık",
-          "ventilation": "Havalandırma",
-          "max_heat": "Maksimum Isı",
-          "max_heat_aa": "Maksimum Isı",
-          "fault": "Hata",
-          "heatgenie_resetting": "Sıfırlanıyor",
-          "heatgenie_ignition": "Ateşleme",
-          "heatgenie_temperature_control": "Sıcaklık Kontrolü",
-          "heatgenie_manual_control": "Manuel Kontrol",
-          "heatgenie_cooldown": "Bekleme süresi",
-          "heatgenie_standby": "Beklemede",
-          "heatgenie_error": "Hata",
-          "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
-          "heatgenie_ventilation": "Havalandırma",
-          "heatgenie_start_stop_mode": "Başlat/Durdur Modu",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "Seviye Ayarla"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "Rakım"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "Hata",
+        "name": "Error",
         "state": {
-          "no_fault": "Suç yok",
-          "unknown": "Bilinmeyen",
-          "standby": "Beklemede",
-          "self_test": "Kendi kendine test",
-          "ignition": "Ateşleme",
-          "running": "Koşmak",
-          "cooldown": "Bekleme süresi",
-          "ventilation": "Havalandırma",
-          "off": "Kapalı",
-          "level": "Seviye",
-          "temperature": "Sıcaklık",
-          "max_heat": "Maksimum Isı",
-          "max_heat_aa": "Maksimum Isı",
-          "fault": "Hata",
-          "heatgenie_resetting": "Sıfırlanıyor",
-          "heatgenie_ignition": "Ateşleme",
-          "heatgenie_temperature_control": "Sıcaklık Kontrolü",
-          "heatgenie_manual_control": "Manuel Kontrol",
-          "heatgenie_cooldown": "Bekleme süresi",
-          "heatgenie_standby": "Beklemede",
-          "heatgenie_error": "Hata",
-          "heatgenie_manual_fuel_pump": "Manuel Yakıt Pompası",
-          "heatgenie_ventilation": "Havalandırma",
-          "heatgenie_start_stop_mode": "Başlat/Durdur Modu",
-          "aa55_startup_failure": "Girişim başarısızlığı",
-          "aa55_lack_of_fuel": "Yakıt eksikliği",
-          "aa55_supply_voltage_overrun": "Besleme gerilimi aşımı",
-          "aa55_outlet_sensor_fault": "Priz sensörü arızası",
-          "aa55_inlet_sensor_fault": "Giriş sensörü arızası",
-          "aa55_pulse_pump_fault": "Darbe pompası arızası",
-          "aa55_fan_fault": "Fan arızası",
-          "aa55_ignition_unit_fault": "Ateşleme ünitesi arızası",
-          "aa55_overheating": "Aşırı ısınma",
-          "aa55_overheat_sensor_fault": "Aşırı ısınma sensörü arızası",
-          "aa55_co_warning": "CO uyarısı",
-          "aa55_low_battery": "Düşük pil",
-          "abba_no_fault": "Suç yok",
-          "abba_voltage_fault": "E2 - Voltaj arızası",
-          "abba_igniter_fault": "E3 - Ateşleyici arızası",
-          "abba_fuel_pump_fault": "E4 - Yakıt pompası arızası",
-          "abba_over_temperature": "E5 - Aşırı sıcaklık",
-          "abba_fan_fault": "E6 - Fan arızası",
-          "abba_communication_fault": "E7 - İletişim hatası",
-          "abba_flameout": "E8 - Motor Durması",
-          "abba_sensor_fault": "E9 - Sensör arızası",
-          "abba_startup_failure": "E10 - Başlatma hatası",
-          "abba_co_alarm": "ECO - Karbon monoksit alarmı",
-          "aa66_voltage_fault": "Gerilim arızası",
-          "aa66_low_battery": "Düşük pil",
-          "aa66_ignition_unit_fault": "Ateşleme ünitesi arızası",
-          "aa66_fuel_pump_fault": "Yakıt pompası arızası",
-          "aa66_overheating": "Aşırı ısınma",
-          "aa66_fan_fault": "Fan arızası",
-          "aa66_intake_air_sensor_fault": "Emme havası sensörü arızası",
-          "aa66_lack_of_fuel_flameout": "Yakıt eksikliği / alev kesilmesi",
-          "aa66_overheat_sensor_fault": "Aşırı ısınma sensörü arızası",
-          "aa66_second_startup_failure": "İkinci başlangıç hatası",
-          "aa66_co_warning": "CO uyarısı",
-          "warm_drive_no_fault": "Suç yok",
-          "warm_drive_supply_voltage_low": "Besleme gerilimi düşük",
-          "warm_drive_supply_voltage_high": "Besleme gerilimi yüksek",
-          "warm_drive_igniter_fault": "Ateşleyici arızası",
-          "warm_drive_fuel_pump_fault": "Yakıt pompası arızası",
-          "warm_drive_overheating": "Aşırı ısınma",
-          "warm_drive_fan_motor_fault": "Fan motor arızası",
-          "warm_drive_wiring_fault": "Kablolama hatası",
-          "warm_drive_flame_out": "Alev sönmesi",
-          "warm_drive_case_temperature_sensor_fault": "Kasa sıcaklık sensörü arızası",
-          "warm_drive_ignition_failure": "Ateşleme arızası",
-          "heatgenie_no_fault": "Suç yok",
-          "heatgenie_undervoltage_fault": "E01 - Düşük voltaj arızası",
-          "heatgenie_overvoltage_fault": "E02 - Aşırı gerilim arızası",
-          "heatgenie_ignition_plug_fault": "E03 - Ateşleme bujisi arızası",
-          "heatgenie_oil_pump_failure": "E04 - Yağ pompası arızası",
-          "heatgenie_machine_overheating_fault": "E05 - Makine aşırı ısınma arızası",
-          "heatgenie_motor_fault": "E06 - Motor arızası",
-          "heatgenie_short_line_fault": "E07 - Kısa hat arızası",
-          "heatgenie_flame_extinction_fault": "E08 - Alev sönme arızası",
-          "heatgenie_sensor_fault": "E09 - Sensör arızası",
-          "heatgenie_ignition_fault": "E10 - Ateşleme hatası",
-          "heatgenie_temperature_sensor_fault": "E11 - Sıcaklık sensörü arızası",
-          "heatgenie_overtemperature_fault": "E12 - Aşırı sıcaklık arızası",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Hava giriş yüksek sıcaklık koruması",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Hava çıkışı yüksek sıcaklık koruması",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Hava giriş sıcaklık sensörü arızası",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Hava çıkış sıcaklık sensörü arızası",
-          "sunster_ty_1": "E-01: Başlatma başarısız oldu",
-          "sunster_ty_2": "E-02: Yakıt bitti, kapanış",
-          "sunster_ty_3": "E-03: Voltaj anormalliği",
-          "sunster_ty_4": "E-04: Egzoz sensörü anomalisi",
-          "sunster_ty_5": "E-05: Emme sensörü anomalisi",
-          "sunster_ty_6": "E-06: Yağ pompası anormalliği",
-          "sunster_ty_7": "E-07: Fan anormalliği",
-          "sunster_ty_8": "E-08: Buji anormalliği",
-          "sunster_ty_9": "E-09: Aşırı ısınma koruması",
-          "sunster_ty_10": "E-10: Isıtıcı sıcaklık sensörü anormalliği",
-          "sunster_ty_11": "E-11: CO Limit Aşımı",
-          "sunster_ty_50": "Düşük pil",
-          "sunster_xmz_1": "E-01: Voltaj anormalliği",
-          "sunster_xmz_2": "Düşük pil",
-          "sunster_xmz_3": "E-03: Ateşleme bujisi anormalliği",
-          "sunster_xmz_4": "E-04: Yağ pompası anormalliği",
-          "sunster_xmz_5": "E-05: Aşırı ısınma koruması",
-          "sunster_xmz_6": "E-06: Fan anormalliği",
-          "sunster_xmz_7": "E-07, Emme havası sensörü anormal",
-          "sunster_xmz_8": "E-08: Yakıt bitti, kapanış",
-          "sunster_xmz_9": "E-09: Aşırı ısınma koruma sensörü",
-          "sunster_xmz_10": "E-10: İkinci başlatma başarısız oldu",
-          "sunster_xmz_11": "E-11: CO Limit Aşımı",
-          "sunster_jw_0": "E-00, Yanma sensörü açık devre",
-          "sunster_jw_1": "E-01, Yük kısa devresi",
-          "sunster_jw_2": "E-02, Güç kaynağı voltajı çok yüksek",
-          "sunster_jw_3": "E-03, Güç kaynağı voltajı çok düşük",
-          "sunster_jw_4": "E-04, Yanma sensörü kısa devre (direnç çok düşük)",
-          "sunster_jw_5": "E-05, Aşırı ısınma sensörü açık devre",
-          "sunster_jw_6": "E-06, Aşırı ısınma sensörü kısa devre",
-          "sunster_jw_8": "E-08, Elektromanyetik pompa kısa devre",
-          "sunster_jw_13": "E-13, Ateşleme hatası",
-          "sunster_jw_14": "E-14, Yanma alevi sönmesi",
-          "sunster_jw_18": "E-18, Buji açık devre",
-          "sunster_jw_19": "E-19, Ateşleme bujisi kısa devre",
-          "sunster_jw_21": "E-21, Ana motor kısa devre",
-          "sunster_jw_25": "E-25, Atmosfer basıncı sensörü çıkış voltajı çok düşük",
-          "sunster_jw_26": "E-26, Atmosfer basıncı sensörü çıkış voltajı çok yüksek",
-          "sunster_jw_27": "E-27, Isıtıcı aşırı ısınması",
-          "sunster_jw_29": "E-29, Ana motor dönmüyor",
-          "sunster_jw_32": "E-32, ısıtıcı kontrolü anormal. Olası nedenler: anahtar hasarı, ısıtıcı kontrol ünitesi hasarı veya anahtar ile ısıtıcı kontrol ünitesi arasındaki kablo demeti sorunu",
-          "sunster_twx_1": "E-01: Başlatma başarısız oldu",
-          "sunster_twx_2": "E-02: Yakıt bitti, kapanış",
-          "sunster_twx_3": "E-03: Voltaj anormalliği",
-          "sunster_twx_4": "E-04: Egzoz sensörü anomalisi",
-          "sunster_twx_6": "E-06: Emme sensörü anomalisi",
-          "sunster_twx_7": "E-07: Yağ pompası anormalliği",
-          "sunster_twx_8": "E-08: Fan anormalliği",
-          "sunster_twx_9": "E-09: Ateşleme bujisi anormalliği",
-          "sunster_twx_10": "E-10: Aşırı ısınma koruması",
-          "sunster_twx_11": "E-11: Isıtıcı sıcaklık sensörü anormalliği"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Tahmini Saatlik Yakıt Tüketimi"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "Tahmini Günlük Yakıt Tüketimi"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "Tahmini Toplam Yakıt Tüketimi"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "Tahmini Günlük Yakıt Geçmişi"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "Günlük Çalışma Süresi"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Toplam Süre"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "Günlük Çalışma Süresi Geçmişi"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "Tahmini Kalan Yakıt"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "Son Yakıt Doldurma"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "Yakıt Dolumundan Bu Yana Tahmini Yakıt"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "Karbondioksit"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "Donanım Sürümü"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "Yazılım Sürümü"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "Kalan Çalışma Süresi"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Başlangıç Sıcaklık Farkı"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "Kapanış Sıcaklık Farkı"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "Protokol"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Kalan Yakma"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "Yakma Sonrası Isı Döngüleri"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "Yanma Sonrası Isı Saatleri"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "Sinyal Gücü"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth bağlantı kaynağı"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "Son Hata",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - Voltaj",
-          "fdik_e03_glow_plug": "E03 - Isıtma bujisi",
-          "fdik_e04_fuel_pump": "E04 - Yakıt pompası",
-          "fdik_e05_overheating": "E05 - Aşırı Isınma",
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
           "fdik_e06_fan": "E06 - Fan",
-          "fdik_e08_flameout": "E08 - Motorun Sönmesi",
-          "fdik_e09_temperature_sensor": "E09 - Sıcaklık sensörü",
-          "fdik_e10_ignition_failed": "E10 - Ateşleme başarısız"
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "Mod"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Süre"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "Hedef Sıcaklık"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "Hava Basıncı"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "Motor Hızı"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "Pompa Frekansı"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "Dış Sıcaklık"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "Soğutma Suyu Sıcaklığı"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "Azami Çalışma Süresi"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "Ateş Sıcaklığı"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "Sıcak Su Sıcaklığı"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "Su Sıcaklığı"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "Giriş Sıcaklığı"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "Çıkış Sıcaklığı"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "Çalışma durumu",
+        "name": "Running state",
         "state": {
-          "temperature": "Sıcaklık",
-          "level": "Seviye",
-          "ventilation": "Havalandırma",
-          "coolant_heat": "Soğutucu ısısı",
-          "air_heat": "Hava ısısı",
-          "water_heat": "Su ısısı",
-          "air_and_water_heat": "Hava ve su ısıtması",
-          "standby": "Beklemede",
-          "cooldown": "Bekleme süresi",
-          "priming": "Hazırlama",
-          "cooking": "Yemek pişirme"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "Hata",
+        "name": "Error",
         "state": {
-          "no_fault": "Suç yok",
-          "fault": "Hata",
+          "no_fault": "No fault",
+          "fault": "Fault",
           "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Aktif"
+        "name": "Active"
       },
       "problem": {
         "name": "Problem"
       },
       "connected": {
-        "name": "Bağlı"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Otomatik Başlat/Durdur"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "Yakım Aktif"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "Yakma işlemi beklemede"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "Kilitlemek"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "Sürekli Çalışma"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "Yakıt Pompası"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "Vantilatör"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "Bujiyi Isıtıcı"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "Isıtıcı"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Isıtıcı Seviyesi"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "Seviye"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "Hedef Sıcaklık"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "Tank Kapasitesi"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "Mevcut Yakıt Seviyesi"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "Yakma Süresi"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "Döngüler Sonrası Yakma"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "Mesai Sonrası Yakma"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "Sıcaklık Ofseti"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "Hedef oda sıcaklığı"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "Hedef su sıcaklığı"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "Hedef soğutma sıvısı sıcaklığı"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Çalışma modu",
+        "name": "Running mode",
         "state": {
-          "smart": "Kılavuz",
-          "auto": "Termostat"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Isı seviyesi"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "Çalışma Modu",
+        "name": "Running Mode",
         "state": {
-          "off": "Kapalı",
-          "level": "Seviye",
-          "temperature": "Sıcaklık",
-          "ventilation": "Havalandırma",
-          "max_heat": "Maksimum Isı",
-          "max_heat_aa": "Maksimum Isı"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "Dil",
+        "name": "Language",
         "state": {
-          "english": "İngilizce",
-          "chinese": "Çince",
-          "russian": "Rus",
-          "silent": "Sessiz",
-          "german": "Almanca",
-          "turkish": "Türkçe",
-          "korean": "Korece",
-          "off": "Kapalı",
-          "french": "Fransızca",
-          "polish": "Lehçe",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "Pompa Tipi",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "Pompa 16Ul",
-          "pump_22ul": "Pompa 22Ul",
-          "pump_28ul": "Pompa 28Ul",
-          "pump_32ul": "Pompa 32Ul",
-          "pump_flow_16ml": "Pompa Akışı 16Ml",
-          "pump_flow_22ml": "Pompa Akışı 22Ml",
-          "pump_flow_28ml": "Pompa Akışı 28Ml",
-          "pump_flow_32ml": "Pompa Akışı 32 Ml",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "Tank Hacmi",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "HİÇBİR",
+          "tank_none": "NONE",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
@@ -722,162 +979,166 @@
         }
       },
       "backlight_select": {
-        "name": "Arka ışık",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "Kapalı"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "Yüksek İrtifa Modu",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "Yüksek İrtifa Engelli",
-          "high_altitude_mode_1": "Yüksek İrtifa Modu 1",
-          "high_altitude_mode_2": "Yüksek İrtifa Modu 2"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "Mod",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "Isıtma",
-          "cronus_ventilation": "Havalandırma",
-          "cronus_boost": "Artırmak",
-          "cronus_eco": "Eko"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "Su sıcaklığı ön ayarı",
+        "name": "Water temperature preset",
         "state": {
           "preset_40c": "40 °C",
           "preset_60c": "60 °C",
-          "boost": "Artırmak"
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "Çalışma modu",
+        "name": "Running mode",
         "state": {
-          "temperature": "Sıcaklık",
-          "level": "Seviye",
-          "ventilation": "Havalandırma",
-          "coolant_heat": "Soğutucu ısısı",
-          "air_heat": "Hava ısısı",
-          "water_heat": "Su ısısı",
-          "air_and_water_heat": "Hava ve su ısıtması",
-          "standby": "Beklemede",
-          "cooldown": "Bekleme süresi",
-          "priming": "Hazırlama",
-          "cooking": "Yemek pişirme"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "Güç"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "Otomatik Başlat/Durdur"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "Otomatik Sıcaklık Ofseti"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "Fahrenheit Modu"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "Ayak Modu"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "Yüksek İrtifa Modu"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "Otomatik Yakma"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "Maksimum Isı"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "Zamanlayıcı"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Zamanı Senkronize Et"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "Tahmini Kalan Yakıtı Sıfırla"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Şimdi Kapat"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "Yakma işlemini çalıştır"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "Yakıt Hazırlamayı Durdur"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "Yakıt Pompasını Önceden Çalıştır"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "Seviye Atla"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "Seviye Düşür"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "Seviye Modunu Seç"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "Sıcaklık Modunu Seç"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "Dur"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Komutu Gönder",
-      "description": "Hata ayıklama için protokole özel ham BLE komutu gönderin. Sadece aktif kontrolcü ailesi protokol referansıyla kullanın.",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "Cihaz Kimliği",
-          "description": "Tam ısıtıcı MAC adresi veya benzersiz bir MAC son eki. Birden fazla eşleşen ısıtıcı yapılandırıldığında gereklidir."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "Komut",
-          "description": "Komut numarası (0-255). Anlamlar protokole göre değişir; bu tanılamayı kullanmadan önce protokol referansına bakın."
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "Tartışma",
-          "description": "Argüman değeri (-128 ila 127). Negatif değerler ikinin tümleyeni olarak kodlanır."
+          "name": "Argument",
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "Zamanlayıcıyı Ayarla",
-      "description": "AA55 veya AA66 şifreli bir ısıtıcıda başlama zamanını ve süresini ayarlayın.",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "Cihaz Kimliği",
-          "description": "Tam ısıtıcı MAC adresi veya benzersiz bir MAC son eki. Birden fazla eşleşen ısıtıcı yapılandırıldığında gereklidir."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "Başlangıç Zamanı",
-          "description": "Zamanlayıcı başlatma zamanı 24 saatlik HH:MM formatında."
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "Süre",
-          "description": "Zamanlayıcı süresi dakikalar cinsindendir."
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Bluetooth adaptörünü kurtar",
-      "description": "BlueZ tarayıcı kilitlenmesini aşmak için isimlendirilmiş yerel bir Bluetooth adaptörünü çekirdek düzeyinde sıfırlayın (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB sıfırlama). Isıtıcıya ulaşılamadığında ancak adaptör Home Assistant'ta hâlâ yüklü görünüyorsa bunu kullanın.",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
-          "name": "Adaptör",
-          "description": "HCI adaptörünü kurtarmak için, örneğin hci0."
+          "name": "Adapter",
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

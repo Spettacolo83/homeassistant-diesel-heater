@@ -1,718 +1,975 @@
 {
   "exceptions": {
     "no_heater_found": {
-      "message": "Nem található egyező fűtőtest az eszközhöz: {device_id}"
+      "message": "No matching heater found for device: {device_id}"
     },
     "command_failed": {
-      "message": "Nem sikerült elküldeni a parancsot a {address} című fűtőberendezésnek: {error}"
+      "message": "Failed to send command to heater {address}: {error}"
     },
     "heater_target_required": {
-      "message": "Adja meg a device_id-t, ha több fűtőtest van konfigurálva ({count} fűtőtest található)"
+      "message": "Specify device_id when more than one heater is configured ({count} heaters found)"
     },
     "heater_target_ambiguous": {
-      "message": "A(z) {device_id} eszközazonosító több fűtőtesthez is illik. Használja a teljes MAC-címet."
+      "message": "Device ID {device_id} matches more than one heater. Use the full MAC address."
     },
     "adapter_not_found": {
-      "message": "Nem található helyi Bluetooth adapter a(z) {adapter} névvel"
+      "message": "No local Bluetooth adapter named {adapter} was found"
     },
     "no_timer_heater_found": {
-      "message": "Nem található időzítő-képes fűtőtest az eszközhöz: {device_id}"
+      "message": "No matching timer-capable heater found for device: {device_id}"
     },
     "invalid_time_format": {
-      "message": "Érvénytelen időzítő indítási idő {time}. Használjon 24 órás HH:MM formátumot."
+      "message": "Invalid timer start time {time}. Use 24-hour HH:MM."
     },
     "timer_set_failed": {
-      "message": "Sikertelen az időzítő beállítása a {address} fűtőtesten: {error}"
+      "message": "Failed to set the timer on heater {address}: {error}"
     }
   },
   "config": {
     "step": {
       "mxr": {
-        "title": "MaXpeedingRods Bluetooth fűtő",
-        "description": "Egy nem kötött vezérlő esetén Bluetooth párosítási módban hagyja üresen a mezőket. Ha már kötött, adja meg ennek a fűtőtestnek a meglévő hitelesítő adatait, vagy előbb állítsa a vezérlőt párosítási módba.",
+        "title": "MaXpeedingRods Bluetooth heater",
+        "description": "For an unbound controller in Bluetooth pairing mode, leave the fields empty. If already bound, enter this heater’s existing credentials or put the controller into pairing mode first.",
         "data": {
-          "device_id": "Eszközazonosító",
-          "local_key": "Helyi kulcs",
-          "sec_key": "Másodlagos kulcs (ha kiadták)"
+          "device_id": "Device ID",
+          "local_key": "Local key",
+          "sec_key": "Secondary key (if issued)"
         }
       },
       "confirm": {
-        "description": "Szeretnéd beállítani a {name}-t?",
+        "description": "Do you want to set up {name}?",
         "data": {
-          "temperature_offset": "Hőmérséklet-eltolás (°C)",
-          "pin": "PIN-kód",
-          "neo_password": "Sunster Neo kapcsolati jelszó"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
         "data_description": {
-          "temperature_offset": "Belső hőmérséklet-érzékelő kalibrációs eltérése. Használjon negatív értéket, ha a mérések túl magasak, pozitívat, ha túl alacsonyak. Tartomány: -20 és +20°C.",
-          "pin": "PIN a fűtőtest hitelesítéséhez. Az alapértelmezett általában 1234. A Hcalory MVP2 gyári PIN 0000 0-ként van megadva. Ha megváltoztatta a PIN-kódot a fűtőtest alkalmazásban, adja meg itt az egyéni PIN-kódját.",
-          "neo_password": "Kapcsolati jelszó, amelyet egy Sunster Neo vezérlő jelenít meg. A Neo alkalmazás alapértelmezett értéke 100000000. Ezt a beállítást más fűtőprotokollok figyelmen kívül hagyják."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "user": {
         "data": {
-          "address": "Eszköz",
-          "temperature_offset": "Hőmérséklet-eltolás (°C)",
-          "pin": "PIN-kód",
-          "neo_password": "Sunster Neo kapcsolati jelszó"
+          "address": "Device",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Válassza ki dízel fűtőberendezését a listából.",
+        "description": "Select your Diesel Heater from the list.",
         "data_description": {
-          "temperature_offset": "Belső hőmérséklet-érzékelő kalibrációs eltérése. Használjon negatív értéket, ha a mérések túl magasak, pozitívat, ha túl alacsonyak. Tartomány: -20 és +20°C.",
-          "pin": "PIN a fűtőtest hitelesítéséhez. Az alapértelmezett általában 1234. A Hcalory MVP2 gyári PIN 0000 0-ként van megadva. Ha megváltoztatta a PIN-kódot a fűtőtest alkalmazásban, adja meg itt az egyéni PIN-kódját.",
-          "neo_password": "Kapcsolati jelszó, amelyet egy Sunster Neo vezérlő jelenít meg. A Neo alkalmazás alapértelmezett értéke 100000000. Ezt a beállítást más fűtőprotokollok figyelmen kívül hagyják."
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       },
       "manual": {
         "data": {
-          "blf": "Belief / JP Heater Bluetooth vezérlő",
-          "address": "Bluetooth MAC-cím",
-          "temperature_offset": "Hőmérséklet-eltolás (°C)",
-          "pin": "PIN-kód",
-          "neo_password": "Sunster Neo kapcsolati jelszó"
+          "blf": "Belief / JP Heater Bluetooth controller",
+          "address": "Bluetooth MAC Address",
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password"
         },
-        "description": "Adja meg a fűtőtest Bluetooth MAC-címét (pl. A4:C1:37:24:B8:64). Ezt megtalálhatja a Bluetooth naplókban vagy egy BLE szkenner alkalmazás használatával.",
+        "description": "Enter the Bluetooth MAC address of your heater (e.g., A4:C1:37:24:B8:64). You can find this in the Bluetooth logs or using a BLE scanner app.",
         "data_description": {
-          "blf": "Válassza ezt egy Belief vagy JP fűtésvezérlőhöz, amely a Belief parkolófűtés alkalmazást használja. PIN kód nem szükséges.",
-          "temperature_offset": "Belső hőmérséklet-érzékelő kalibrációs eltérése. Használjon negatív értéket, ha a mérések túl magasak, pozitívat, ha túl alacsonyak. Tartomány: -20 és +20°C.",
-          "pin": "PIN a fűtőtest hitelesítéséhez. Az alapértelmezett általában 1234. A Hcalory MVP2 gyári PIN 0000 0-ként van megadva. Ha megváltoztatta a PIN-kódot a fűtőtest alkalmazásban, adja meg itt az egyéni PIN-kódját.",
-          "neo_password": "Kapcsolati jelszó, amelyet egy Sunster Neo vezérlő jelenít meg. A Neo alkalmazás alapértelmezett értéke 100000000. Ezt a beállítást más fűtőprotokollok figyelmen kívül hagyják."
+          "blf": "Select this for a Belief or JP Heater controller that uses the Belief parking heater app. No PIN is required.",
+          "temperature_offset": "Calibration offset for interior temperature sensor. Use negative value if readings are too high, positive if too low. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. If you changed the PIN in the heater app, enter your custom PIN here.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. This setting is ignored by other heater protocols."
         }
       }
     },
     "abort": {
-      "already_configured": "Az eszköz már konfigurálva van",
-      "not_supported": "Ez a Bluetooth-eszköz nem egy támogatott dízelmelegítő."
+      "already_configured": "Device is already configured",
+      "not_supported": "This Bluetooth device is not a supported diesel heater."
     },
     "error": {
-      "mxr_not_in_range": "A fűtőtest Bluetooth-hirdetése nem elérhető.",
-      "mxr_credentials": "Adjon meg egy érvényes eszközazonosítót és helyi kulcsot ehhez a fűtőhöz.",
-      "mxr_connect": "Nem sikerült ellenőrizni a fűtőt Bluetooth-on keresztül. Új beállítás esetén helyezze a vezérlőt párosítási módba. Egy már csatlakoztatott fűtőnél ellenőrizze a hitelesítő adatait.",
-      "invalid_mac": "Érvénytelen MAC-cím formátum. Kérjük, használja a következő formátumot: AA:BB:CC:DD:EE:FF",
-      "cannot_connect": "Nem érkezett érvényes fűtőtest-állapot. Ellenőrizze, hogy a fűtőtest elérhető-e, és adja meg a csatlakozási adatait, ha az alapértelmezettet megváltoztatták."
+      "mxr_not_in_range": "The heater’s Bluetooth advertisement is unavailable.",
+      "mxr_credentials": "Enter a valid device ID and local key for this heater.",
+      "mxr_connect": "Could not verify the heater over Bluetooth. For a new setup, put the controller in pairing mode. For a bound heater, check its credentials.",
+      "invalid_mac": "Invalid MAC address format. Please use format AA:BB:CC:DD:EE:FF",
+      "cannot_connect": "No valid heater status was received. Check that the heater is reachable and enter its connection credentials if the default was changed."
     }
   },
   "options": {
     "abort": {
-      "mxr_no_options": "Ennek a fűtőtestnek nincsenek további integrációs beállításai."
+      "mxr_no_options": "This heater has no additional integration settings."
     },
     "step": {
       "init": {
         "data": {
-          "temperature_offset": "Hőmérséklet-eltolás (°C)",
-          "pin": "PIN-kód",
-          "neo_password": "Sunster Neo kapcsolati jelszó",
-          "preset_away_temp": "Távoli előre beállított hőmérséklet (°C)",
-          "preset_comfort_temp": "Kényelmi előre beállított hőmérséklet (°C)",
-          "external_temp_sensor": "Külső hőmérséklet-érzékelő",
-          "auto_offset_max": "Maximális automatikus eltolás (°C)",
-          "force_temp_unit": "Erő hőmérsékleti egység",
-          "cronus_heater_model": "Webasto Cronus fűtőmodell",
-          "connection_policy": "Bluetooth kapcsolat politika",
-          "automatic_adapter_recovery": "Bluetooth-kapcsolat automatikus helyreállítása",
-          "bluetooth_source": "Bluetooth forrás"
+          "temperature_offset": "Temperature Offset (°C)",
+          "pin": "PIN Code",
+          "neo_password": "Sunster Neo Connection Password",
+          "preset_away_temp": "Away Preset Temperature (°C)",
+          "preset_comfort_temp": "Comfort Preset Temperature (°C)",
+          "external_temp_sensor": "External Temperature Sensor",
+          "auto_offset_max": "Max Auto Offset (°C)",
+          "force_temp_unit": "Force Temperature Unit",
+          "cronus_heater_model": "Webasto Cronus Heater Model",
+          "connection_policy": "Bluetooth connection policy",
+          "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+          "bluetooth_source": "Bluetooth source"
         },
         "data_description": {
-          "temperature_offset": "Kézi hőmérséklet-kalibrációs eltérés. A változások 30 másodpercen belül lépnek életbe. Tartomány: -20 és +20°C.",
-          "pin": "PIN a fűtőtest hitelesítéséhez. Az alapértelmezett általában 1234. A Hcalory MVP2 gyári PIN 0000 0-ként van megadva. A változtatások újraindítást igényelnek az integrációban.",
-          "neo_password": "Csatlakozási jelszó, amelyet egy Sunster Neo vezérlő jelenít meg. A Neo alkalmazás alapértelmezett értéke 100000000. A módosításokhoz az integráció újratöltése szükséges.",
-          "preset_away_temp": "Hőmérséklet távolléti előbeállításra (anti-fagy védelem). Alapértelmezett: 8°C.",
-          "preset_comfort_temp": "Kényelmi előbeállítás hőmérséklete (normál fűtés). Alapértelmezett: 21°C.",
-          "external_temp_sensor": "Válasszon egy külső hőmérséklet-érzékelőt a fűtő belső érzékelőjének automatikus kalibrálásához. Hagyja üresen az automatikus kalibrálás letiltásához.",
-          "auto_offset_max": "Maximális automatikus eltérés °C-ban. Korlátozza, hogy a hőmérsékletet mennyire lehet az külső érzékelő alapján beállítani. Alapértelmezett: 5°C.",
-          "force_temp_unit": "A fűtőtest firmware hőmérséklet-egység jelzőjének felülírása. Csak Celsius vagy Fahrenheit használata, ha a firmware hibásan jelzi az egységet (lásd #64 problémát). Az Auto megőrzi a jelenlegi viselkedést.",
-          "cronus_heater_model": "Válassza ki a telepített dízelmelegítő modellt a helyi üzemanyag-becslés engedélyezéséhez. Ha nincs konfigurálva, a becslés le van tiltva, mert a Cronus nem jelenti a csatlakoztatott fűtőtest modellt.",
-          "connection_policy": "Tartson fenn egy folyamatos Bluetooth-kapcsolatot, vagy válassza le a státusz lekérdezések között. A kapcsolat megszakítása késleltetheti az élő frissítéseket. A kapcsolat fennmarad az aktív égetés során. A hűtési periódust továbbra is a szokásos időközönként ellenőrzik.",
-          "automatic_adapter_recovery": "Szerelje vissza a fűtőberendezéshez használt adaptert ismételt meghibásodások után. ESPHome esetén ez újraindíthatja a párosító proxyt és megszakíthatja a többi eszköz működését. Elérhető újraindító gomb szükséges. Kapcsolja ki az adapter visszaállítások és a proxy újraindítások megakadályozásához.",
-          "bluetooth_source": "Az Auto lehetővé teszi a Home Assistant számára, hogy kiválassza az adaptert vagy a proxyt minden kapcsolatnál. Válasszon egy forrást, hogy ezt a fűtőt azon az adapteren vagy proxyn tartsa. Alapértelmezett az Auto."
+          "temperature_offset": "Manual temperature calibration offset. Changes take effect within 30 seconds. Range: -20 to +20°C.",
+          "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+          "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+          "preset_away_temp": "Temperature for Away preset (anti-freeze protection). Default: 8°C.",
+          "preset_comfort_temp": "Temperature for Comfort preset (normal heating). Default: 21°C.",
+          "external_temp_sensor": "Select an external temperature sensor to automatically calibrate the heater's internal sensor. Leave empty to disable auto calibration.",
+          "auto_offset_max": "Maximum automatic offset in °C. Limits how much the temperature can be adjusted based on external sensor. Default: 5°C.",
+          "force_temp_unit": "Override the heater firmware temperature-unit flag. Use Celsius or Fahrenheit only if the firmware mis-reports the unit (see issue #64). Auto preserves the current behavior.",
+          "cronus_heater_model": "Select the installed diesel heater model to enable its local fuel estimate. Not configured leaves the estimate disabled because Cronus does not report the connected heater model.",
+          "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+          "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+          "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
         },
         "sections": {
           "fuel_rates": {
-            "name": "Üzemanyag-becslések (liter/óra)",
+            "name": "Fuel estimates (litres per hour)",
             "data": {
-              "level_1": "Szint 1 (L/ó)",
-              "level_2": "2. szint (L/ó)",
-              "level_3": "3. szint (L/ó)",
-              "level_4": "4. szint (L/ó)",
-              "level_5": "5. szint (L/ó)",
-              "level_6": "6. szint (L/ó)",
-              "level_7": "7. szint (L/ó)",
-              "level_8": "8. szint (L/ó)",
-              "level_9": "9. szint (L/ó)",
-              "level_10": "10. szint (L/ó)",
-              "pump_delivery_ul": "Szivattyú adagolás (µL per ütés)",
-              "neo_fan_rpm_fuel": "Használja a ventilátorsebesség-becslést, ha a szivattyú frekvenciája nem elérhető"
+              "level_1": "Level 1 (L/h)",
+              "level_2": "Level 2 (L/h)",
+              "level_3": "Level 3 (L/h)",
+              "level_4": "Level 4 (L/h)",
+              "level_5": "Level 5 (L/h)",
+              "level_6": "Level 6 (L/h)",
+              "level_7": "Level 7 (L/h)",
+              "level_8": "Level 8 (L/h)",
+              "level_9": "Level 9 (L/h)",
+              "level_10": "Level 10 (L/h)",
+              "pump_delivery_ul": "Pump delivery (µL per stroke)",
+              "neo_fan_rpm_fuel": "Use fan-speed estimate when pump frequency is unavailable"
             },
             "data_description": {
-              "level_1": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_2": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_3": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_4": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_5": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_6": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_7": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_8": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_9": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "level_10": "Helyi becslés ezen a teljesítményszinten. Az alapértelmezett beállítások megtartják a meglévő táblázatot. Ennek megváltoztatása nem módosítja a fűtőbeállításokat, a korábbi összesítéseket vagy a vezérlő által jelzett tüzelőanyag-számlálókat.",
-              "pump_delivery_ul": "Alapértelmezés szerint a vezérlő névleges szivattyúteljesítményére vonatkozik (22 µL a standard szivattyú esetében). Adja meg a mért kalibrációját. Csak a jövőbeni szivattyú-frekvencia és ventilátorsebesség üzemanyag-becslésekre érvényes; a korábbi összesítések és a fűtőbeállítások változatlanok maradnak.",
-              "neo_fan_rpm_fuel": "Alapértelmezettként be van kapcsolva. Ha a vezérlő nem jelez élő szivattyúfrekvenciát, a tüzelőanyagot a ventilátor sebessége és a beállított szivattyú- és ventilátortartományok alapján becsüljük. Ez egy becslés, nem szivattyúmérés."
+              "level_1": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_2": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_3": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_4": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_5": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_6": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_7": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_8": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_9": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "level_10": "Local estimate at this power level. Defaults retain the existing table. Changing this does not alter heater settings, past totals or controller-reported fuel counters.",
+              "pump_delivery_ul": "Defaults to the controller’s nominal pump delivery (22 µL for the standard pump). Enter your measured calibration. Applies to future pump-frequency and fan-speed fuel estimates only; past totals and heater settings are unchanged.",
+              "neo_fan_rpm_fuel": "On by default. When the controller reports no live pump frequency, estimate fuel from fan speed and the configured pump and fan ranges. This is an estimate, not a pump measurement."
             }
           },
           "connection_settings": {
-            "name": "Kapcsolati beállítások",
-            "description": "A Bluetooth-kapcsolati szabályzat, forrás és hitelesítő adatok ehhez a fűtőhöz.",
+            "name": "Connection settings",
+            "description": "Bluetooth connection policy, source, and credentials for this heater.",
             "data": {
-              "connection_policy": "Bluetooth kapcsolat politika",
-              "automatic_adapter_recovery": "Bluetooth-kapcsolat automatikus helyreállítása",
-              "pin": "PIN-kód",
-              "neo_password": "Sunster Neo kapcsolati jelszó",
-              "bluetooth_source": "Bluetooth forrás"
+              "connection_policy": "Bluetooth connection policy",
+              "automatic_adapter_recovery": "Automatically recover Bluetooth connection",
+              "pin": "PIN Code",
+              "neo_password": "Sunster Neo Connection Password",
+              "bluetooth_source": "Bluetooth source"
             },
             "data_description": {
-              "connection_policy": "Tartson fenn egy folyamatos Bluetooth-kapcsolatot, vagy válassza le a státusz lekérdezések között. A kapcsolat megszakítása késleltetheti az élő frissítéseket. A kapcsolat fennmarad az aktív égetés során. A hűtési periódust továbbra is a szokásos időközönként ellenőrzik.",
-              "automatic_adapter_recovery": "Szerelje vissza a fűtőberendezéshez használt adaptert ismételt meghibásodások után. ESPHome esetén ez újraindíthatja a párosító proxyt és megszakíthatja a többi eszköz működését. Elérhető újraindító gomb szükséges. Kapcsolja ki az adapter visszaállítások és a proxy újraindítások megakadályozásához.",
-              "pin": "PIN a fűtőtest hitelesítéséhez. Az alapértelmezett általában 1234. A Hcalory MVP2 gyári PIN 0000 0-ként van megadva. A változtatások újraindítást igényelnek az integrációban.",
-              "neo_password": "Csatlakozási jelszó, amelyet egy Sunster Neo vezérlő jelenít meg. A Neo alkalmazás alapértelmezett értéke 100000000. A módosításokhoz az integráció újratöltése szükséges.",
-              "bluetooth_source": "Az Auto lehetővé teszi a Home Assistant számára, hogy kiválassza az adaptert vagy a proxyt minden kapcsolatnál. Válasszon egy forrást, hogy ezt a fűtőt azon az adapteren vagy proxyn tartsa. Alapértelmezett az Auto."
+              "connection_policy": "Keep a persistent Bluetooth connection or disconnect between status polls. Releasing the connection can delay live updates. The connection is retained during active burn-off. Cooldown continues to be checked at the normal interval.",
+              "automatic_adapter_recovery": "Recover the adapter used by the heater after repeated failures. For ESPHome, this may restart the matching proxy and interrupt its other devices. Requires an available restart button. Turn off to prevent adapter resets and proxy restarts.",
+              "pin": "PIN for heater authentication. Default is usually 1234. Hcalory MVP2 factory PIN 0000 is entered as 0. Changes require integration reload.",
+              "neo_password": "Connection password shown by a Sunster Neo controller. The Neo app's default value is 100000000. Changes require integration reload.",
+              "bluetooth_source": "Auto lets Home Assistant choose the adapter or proxy for each connection. Pick one source to keep this heater on that adapter or proxy. The default is Auto."
             }
           }
         }
       }
     },
     "error": {
-      "invalid_pump_delivery": "Adjon meg egy pozitív, véges szivattyúteljesítményt µL/ütem értékben.",
-      "invalid_fuel_rate": "Adjon meg egy véges, nem negatív üzemanyag-fogyasztást liter/óra egységben minden szinthez."
+      "invalid_pump_delivery": "Enter a positive, finite pump delivery in µL per stroke.",
+      "invalid_fuel_rate": "Enter a finite, non-negative fuel consumption in litres per hour for each level."
     }
   },
   "selector": {
     "cronus_heater_model": {
       "options": {
-        "unconfigured": "Nincs konfigurálva (üzemanyag-becslés ki)",
-        "air_top_evo_40_diesel": "Air Top Evo 40 dízel",
+        "unconfigured": "Not configured (fuel estimate off)",
+        "air_top_evo_40_diesel": "Air Top Evo 40 Diesel",
         "air_top_evo_55_diesel": "Air Top Evo 55 Diesel",
-        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW dízel",
-        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW dízel"
+        "thermo_top_evo_4_diesel": "Thermo Top Evo 4 kW Diesel",
+        "thermo_top_evo_5_diesel": "Thermo Top Evo 5 kW Diesel"
       }
     },
     "force_temp_unit": {
       "options": {
-        "auto": "Automatikus (kövesse a firmware-t)",
-        "celsius": "Kényszerítsd Celsiusra",
-        "fahrenheit": "Kényszerítsd Fahrenheit-re"
+        "auto": "Auto (follow firmware)",
+        "celsius": "Force Celsius",
+        "fahrenheit": "Force Fahrenheit"
       }
     },
     "connection_policy": {
       "options": {
-        "persistent": "Állandó (alapértelmezett)",
-        "release_between_polls": "Kiadás a szavazások között (kísérleti)"
+        "persistent": "Persistent (default)",
+        "release_between_polls": "Release between polls (experimental)"
       }
     }
   },
   "entity": {
     "sensor": {
       "mxr_exchanger": {
-        "name": "Hőcserélő hőmérséklete"
+        "name": "Heat exchanger temperature"
       },
       "mxr_protocol": {
-        "name": "Protokoll"
+        "name": "Protocol"
       },
       "case_temp": {
-        "name": "Ház hőmérséklete"
+        "name": "Case Temperature"
       },
       "cab_temp": {
-        "name": "Belső hőmérséklet"
+        "name": "Interior Temperature"
       },
       "cab_temp_raw": {
-        "name": "Belső hőmérséklet (nyers)"
+        "name": "Interior Temperature (Raw)"
       },
       "heater_offset": {
-        "name": "Hőmérséklet-eltolás"
+        "name": "Temperature Offset"
       },
       "supply_voltage": {
-        "name": "Tápfeszültség"
+        "name": "Supply Voltage"
       },
       "running_step": {
-        "name": "Futás lépés",
+        "name": "Running Step",
         "state": {
-          "standby": "Készenlét",
-          "self_test": "Önellenőrzés",
-          "ignition": "Gyújtás",
-          "running": "Futás",
-          "cooldown": "Lehűlés",
-          "ventilation": "Szellőztetés",
-          "heatgenie_resetting": "Visszaállítás",
-          "heatgenie_ignition": "Gyújtás",
-          "heatgenie_temperature_control": "Hőmérséklet-szabályozás",
-          "heatgenie_manual_control": "Kézi vezérlés",
-          "heatgenie_cooldown": "Lehűlés",
-          "heatgenie_standby": "Készenlét",
-          "heatgenie_error": "Hiba",
-          "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
-          "heatgenie_ventilation": "Szellőztetés",
-          "heatgenie_start_stop_mode": "Indítás/Leállítás mód",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
           "unknown_step": "Unknown step"
         }
       },
       "running_mode": {
-        "name": "Futás mód",
+        "name": "Running Mode",
         "state": {
-          "off": "Ki",
-          "level": "Szint",
-          "temperature": "Hőmérséklet",
-          "ventilation": "Szellőztetés",
-          "max_heat": "Maximális hő",
-          "max_heat_aa": "Maximális hő",
-          "fault": "Hiba",
-          "heatgenie_resetting": "Visszaállítás",
-          "heatgenie_ignition": "Gyújtás",
-          "heatgenie_temperature_control": "Hőmérséklet-szabályozás",
-          "heatgenie_manual_control": "Kézi vezérlés",
-          "heatgenie_cooldown": "Lehűlés",
-          "heatgenie_standby": "Készenlét",
-          "heatgenie_error": "Hiba",
-          "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
-          "heatgenie_ventilation": "Szellőztetés",
-          "heatgenie_start_stop_mode": "Indítás/Leállítás mód",
-          "unknown_mode": "Unknown mode"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "unknown_mode": "Unknown mode",
+          "standby": "Standby",
+          "cooldown": "Cooldown"
         }
       },
       "set_level": {
-        "name": "Szint beállítása"
+        "name": "Set Level"
       },
       "altitude": {
-        "name": "Magasság"
+        "name": "Altitude"
       },
       "error_code": {
-        "name": "Hiba",
+        "name": "Error",
         "state": {
-          "no_fault": "Nincs hiba",
-          "unknown": "Ismeretlen",
-          "standby": "Készenlét",
-          "self_test": "Önellenőrzés",
-          "ignition": "Gyújtás",
-          "running": "Futás",
-          "cooldown": "Lehűlés",
-          "ventilation": "Szellőztetés",
-          "off": "Ki",
-          "level": "Szint",
-          "temperature": "Hőmérséklet",
-          "max_heat": "Maximális hő",
-          "max_heat_aa": "Maximális hő",
-          "fault": "Hiba",
-          "heatgenie_resetting": "Visszaállítás",
-          "heatgenie_ignition": "Gyújtás",
-          "heatgenie_temperature_control": "Hőmérséklet-szabályozás",
-          "heatgenie_manual_control": "Kézi vezérlés",
-          "heatgenie_cooldown": "Lehűlés",
-          "heatgenie_standby": "Készenlét",
-          "heatgenie_error": "Hiba",
-          "heatgenie_manual_fuel_pump": "Kézi üzemanyag-szivattyú",
-          "heatgenie_ventilation": "Szellőztetés",
-          "heatgenie_start_stop_mode": "Indítás/Leállítás mód",
-          "aa55_startup_failure": "Startup bukás",
-          "aa55_lack_of_fuel": "Üzemanyaghiány",
-          "aa55_supply_voltage_overrun": "Tápfeszültség túllépés",
-          "aa55_outlet_sensor_fault": "Kimeneti érzékelő hiba",
-          "aa55_inlet_sensor_fault": "Bemeneti érzékelő hiba",
-          "aa55_pulse_pump_fault": "Impulzus szivattyú hiba",
-          "aa55_fan_fault": "Ventilátor hiba",
-          "aa55_ignition_unit_fault": "Gyújtásmodul hiba",
-          "aa55_overheating": "Túlmelegedés",
-          "aa55_overheat_sensor_fault": "Túlhevülésérzékelő hiba",
-          "aa55_co_warning": "CO figyelmeztetés",
-          "aa55_low_battery": "Alacsony akkumulátor",
-          "abba_no_fault": "Nincs hiba",
-          "abba_voltage_fault": "E2 - Feszültséghiba",
-          "abba_igniter_fault": "E3 - Gyújtóhiba",
-          "abba_fuel_pump_fault": "E4 - Üzemanyag-szivattyú hiba",
-          "abba_over_temperature": "E5 - Túlmelegedés",
-          "abba_fan_fault": "E6 - Ventilátor hiba",
-          "abba_communication_fault": "E7 - Kommunikációs hiba",
-          "abba_flameout": "E8 - Lángolás",
-          "abba_sensor_fault": "E9 - Érzékelőhiba",
-          "abba_startup_failure": "E10 - Indítási hiba",
-          "abba_co_alarm": "ECO - Szén-monoxid riasztó",
-          "aa66_voltage_fault": "Feszültséghiba",
-          "aa66_low_battery": "Alacsony akkumulátor",
-          "aa66_ignition_unit_fault": "Gyújtásmodul hiba",
-          "aa66_fuel_pump_fault": "Üzemanyag-szivattyú hiba",
-          "aa66_overheating": "Túlmelegedés",
-          "aa66_fan_fault": "Ventilátor hiba",
-          "aa66_intake_air_sensor_fault": "Beömlőlevegő-érzékelő hiba",
-          "aa66_lack_of_fuel_flameout": "Üzemanyag-hiány / lángolás megszűnése",
-          "aa66_overheat_sensor_fault": "Túlhevülésérzékelő hiba",
-          "aa66_second_startup_failure": "Második indítási hiba",
-          "aa66_co_warning": "CO figyelmeztetés",
-          "warm_drive_no_fault": "Nincs hiba",
-          "warm_drive_supply_voltage_low": "Alacsony tápfeszültség",
-          "warm_drive_supply_voltage_high": "Tápfeszültség magas",
-          "warm_drive_igniter_fault": "Gyújtóhiba",
-          "warm_drive_fuel_pump_fault": "Üzemanyag-szivattyú hiba",
-          "warm_drive_overheating": "Túlmelegedés",
-          "warm_drive_fan_motor_fault": "Ventilátormotor hiba",
-          "warm_drive_wiring_fault": "Vezetékhiba",
-          "warm_drive_flame_out": "Égéskimaradás",
-          "warm_drive_case_temperature_sensor_fault": "Ház hőmérséklet-érzékelő hiba",
-          "warm_drive_ignition_failure": "Gyújtás meghibásodás",
-          "heatgenie_no_fault": "Nincs hiba",
-          "heatgenie_undervoltage_fault": "E01 - Alulfeszültség hiba",
-          "heatgenie_overvoltage_fault": "E02 - Túlfeszültség hiba",
-          "heatgenie_ignition_plug_fault": "E03 - Gyújtógyertya hiba",
-          "heatgenie_oil_pump_failure": "E04 - Olajszivattyú meghibásodás",
-          "heatgenie_machine_overheating_fault": "E05 - Gép túlmelegedési hibája",
-          "heatgenie_motor_fault": "E06 - Motorhiba",
-          "heatgenie_short_line_fault": "E07 - Rövidzárlat",
-          "heatgenie_flame_extinction_fault": "E08 - Lángelnyomási hiba",
-          "heatgenie_sensor_fault": "E09 - Szenzorhiba",
-          "heatgenie_ignition_fault": "E10 - Gyújtás hiba",
-          "heatgenie_temperature_sensor_fault": "E11 - Hőmérséklet-érzékelő hiba",
-          "heatgenie_overtemperature_fault": "E12 - Túlhevülés hiba",
-          "heatgenie_air_inlet_high_temperature_protection": "E13 - Levegőbejárat magas hőmérséklet elleni védelem",
-          "heatgenie_air_outlet_high_temperature_protection": "E14 - Levegőkimenet magas hőmérséklet elleni védelem",
-          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Légbeömlő hőmérséklet-érzékelő hiba",
-          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Levegőkimeneti hőmérséklet-érzékelő hiba",
-          "sunster_ty_1": "E-01: Indítás sikertelen",
-          "sunster_ty_2": "E-02: Nincs üzemanyag, leállítás",
-          "sunster_ty_3": "E-03: Feszültség anomália",
-          "sunster_ty_4": "E-04: Kipufogó érzékelő rendellenesség",
-          "sunster_ty_5": "E-05: Befecskendező szenzor rendellenesség",
-          "sunster_ty_6": "E-06: Olajszivattyú rendellenesség",
-          "sunster_ty_7": "E-07: Ventilátor rendellenesség",
-          "sunster_ty_8": "E-08: Gyújtógyertya rendellenesség",
-          "sunster_ty_9": "E-09: Túlhevülés elleni védelem",
-          "sunster_ty_10": "E-10: Fűtőelem hőmérséklet-érzékelő rendellenesség",
-          "sunster_ty_11": "E-11: CO meghaladhatja a határértéket",
-          "sunster_ty_50": "Alacsony akkumulátor",
-          "sunster_xmz_1": "E-01: Feszültség anomália",
-          "sunster_xmz_2": "Alacsony akkumulátor",
-          "sunster_xmz_3": "E-03: Gyújtógyertya rendellenesség",
-          "sunster_xmz_4": "E-04: Olajszivattyú rendellenesség",
-          "sunster_xmz_5": "E-05: Túlhevülés elleni védelem",
-          "sunster_xmz_6": "E-06: Ventilátor rendellenesség",
-          "sunster_xmz_7": "E-07, A beszívott levegő érzékelő rendellenes",
-          "sunster_xmz_8": "E-08: Üzemanyag kifogyott, leállítás",
-          "sunster_xmz_9": "E-09: Túlhevülés elleni védelmi érzékelő",
-          "sunster_xmz_10": "E-10: A második indítás sikertelen",
-          "sunster_xmz_11": "E-11: CO meghaladhatja a határértéket",
-          "sunster_jw_0": "E-00, Égésérzékelő nyitott áramkör",
-          "sunster_jw_1": "E-01, Rövidzárlat terhelés",
-          "sunster_jw_2": "E-02, A tápegység feszültsége túl magas",
-          "sunster_jw_3": "E-03, A tápegység feszültsége túl alacsony",
-          "sunster_jw_4": "E-04, Égésérzékelő rövidzárlat (ellenállás túl alacsony)",
-          "sunster_jw_5": "E-05, Túlmelegedés érzékelő nyitott áramkör",
-          "sunster_jw_6": "E-06, Túlmelegedés érzékelő rövidzárlat",
-          "sunster_jw_8": "E-08, elektromágneses szivattyú rövidzárlat",
-          "sunster_jw_13": "E-13, Gyújtás meghibásodás",
-          "sunster_jw_14": "E-14, Égéstermék leállás",
-          "sunster_jw_18": "E-18, Gyújtógyertya nyitott áramkör",
-          "sunster_jw_19": "E-19, Gyújtógyertya rövidzárlat",
-          "sunster_jw_21": "E-21, Főmotor rövidzárlat",
-          "sunster_jw_25": "E-25, A légnyomás-érzékelő kimeneti feszültsége túl alacsony",
-          "sunster_jw_26": "E-26, A légnyomás-érzékelő kimeneti feszültsége túl magas",
-          "sunster_jw_27": "E-27, Fűtőelem túlmelegedés",
-          "sunster_jw_29": "E-29, A főmotor nem forog",
-          "sunster_jw_32": "E-32, a fűtésvezérlés rendellenes. Lehetséges okok: kapcsoló meghibásodása, a fűtésvezérlő meghibásodása, vagy a vezetékátkötés probléma a kapcsoló és a fűtésvezérlő között",
-          "sunster_twx_1": "E-01: Indítás sikertelen",
-          "sunster_twx_2": "E-02: Nincs üzemanyag, leállítás",
-          "sunster_twx_3": "E-03: Feszültség anomália",
-          "sunster_twx_4": "E-04: Kipufogó érzékelő rendellenesség",
-          "sunster_twx_6": "E-06: Befecskendező szenzor rendellenesség",
-          "sunster_twx_7": "E-07: Olajszivattyú rendellenesség",
-          "sunster_twx_8": "E-08: Ventilátor rendellenesség",
-          "sunster_twx_9": "E-09: Gyújtógyertya rendellenesség",
-          "sunster_twx_10": "E-10: Túlhevülés elleni védelem",
-          "sunster_twx_11": "E-11: Fűtőelem hőmérséklet-érzékelő rendellenesség"
+          "no_fault": "No fault",
+          "standby": "Standby",
+          "self_test": "Self-test",
+          "ignition": "Ignition",
+          "running": "Running",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat",
+          "fault": "Fault",
+          "heatgenie_resetting": "Resetting",
+          "heatgenie_ignition": "Ignition",
+          "heatgenie_temperature_control": "Temperature Control",
+          "heatgenie_manual_control": "Manual Control",
+          "heatgenie_cooldown": "Cooldown",
+          "heatgenie_standby": "Standby",
+          "heatgenie_error": "Error",
+          "heatgenie_manual_fuel_pump": "Manual Fuel Pump",
+          "heatgenie_ventilation": "Ventilation",
+          "heatgenie_start_stop_mode": "Start/Stop Mode",
+          "aa55_startup_failure": "Startup failure",
+          "aa55_lack_of_fuel": "Lack of fuel",
+          "aa55_supply_voltage_overrun": "Supply voltage overrun",
+          "aa55_outlet_sensor_fault": "Outlet sensor fault",
+          "aa55_inlet_sensor_fault": "Inlet sensor fault",
+          "aa55_pulse_pump_fault": "Pulse pump fault",
+          "aa55_fan_fault": "Fan fault",
+          "aa55_ignition_unit_fault": "Ignition unit fault",
+          "aa55_overheating": "Overheating",
+          "aa55_overheat_sensor_fault": "Overheat sensor fault",
+          "aa55_co_warning": "CO warning",
+          "aa55_low_battery": "Low battery",
+          "abba_no_fault": "No fault",
+          "abba_voltage_fault": "E2 - Voltage fault",
+          "abba_igniter_fault": "E3 - Igniter fault",
+          "abba_fuel_pump_fault": "E4 - Fuel pump fault",
+          "abba_over_temperature": "E5 - Over-temperature",
+          "abba_fan_fault": "E6 - Fan fault",
+          "abba_communication_fault": "E7 - Communication fault",
+          "abba_flameout": "E8 - Flameout",
+          "abba_sensor_fault": "E9 - Sensor fault",
+          "abba_startup_failure": "E10 - Startup failure",
+          "abba_co_alarm": "ECO - Carbon monoxide alarm",
+          "aa66_voltage_fault": "Voltage fault",
+          "aa66_low_battery": "Low battery",
+          "aa66_ignition_unit_fault": "Ignition unit fault",
+          "aa66_fuel_pump_fault": "Fuel pump fault",
+          "aa66_overheating": "Overheating",
+          "aa66_fan_fault": "Fan fault",
+          "aa66_intake_air_sensor_fault": "Intake air sensor fault",
+          "aa66_lack_of_fuel_flameout": "Lack of fuel / flameout",
+          "aa66_overheat_sensor_fault": "Overheat sensor fault",
+          "aa66_second_startup_failure": "Second startup failure",
+          "aa66_co_warning": "CO warning",
+          "warm_drive_no_fault": "No fault",
+          "warm_drive_supply_voltage_low": "Supply voltage low",
+          "warm_drive_supply_voltage_high": "Supply voltage high",
+          "warm_drive_igniter_fault": "Igniter fault",
+          "warm_drive_fuel_pump_fault": "Fuel pump fault",
+          "warm_drive_overheating": "Overheating",
+          "warm_drive_fan_motor_fault": "Fan motor fault",
+          "warm_drive_wiring_fault": "Wiring fault",
+          "warm_drive_flame_out": "Flame-out",
+          "warm_drive_case_temperature_sensor_fault": "Case temperature sensor fault",
+          "warm_drive_ignition_failure": "Ignition failure",
+          "heatgenie_no_fault": "No fault",
+          "heatgenie_undervoltage_fault": "E01 - Undervoltage fault",
+          "heatgenie_overvoltage_fault": "E02 - Overvoltage fault",
+          "heatgenie_ignition_plug_fault": "E03 - Ignition plug fault",
+          "heatgenie_oil_pump_failure": "E04 - Oil pump failure",
+          "heatgenie_machine_overheating_fault": "E05 - Machine overheating fault",
+          "heatgenie_motor_fault": "E06 - Motor fault",
+          "heatgenie_short_line_fault": "E07 - Short line fault",
+          "heatgenie_flame_extinction_fault": "E08 - Flame extinction fault",
+          "heatgenie_sensor_fault": "E09 - Sensor fault",
+          "heatgenie_ignition_fault": "E10 - Ignition fault",
+          "heatgenie_temperature_sensor_fault": "E11 - Temperature sensor fault",
+          "heatgenie_overtemperature_fault": "E12 - Overtemperature fault",
+          "heatgenie_air_inlet_high_temperature_protection": "E13 - Air inlet high temperature protection",
+          "heatgenie_air_outlet_high_temperature_protection": "E14 - Air outlet high temperature protection",
+          "heatgenie_air_inlet_temperature_sensor_fault": "E15 - Air inlet temperature sensor fault",
+          "heatgenie_air_outlet_temperature_sensor_fault": "E16 - Air outlet temperature sensor fault",
+          "sunster_ty_1": "E-01: Startup failed",
+          "sunster_ty_2": "E-02: Out of fuel, shutdown",
+          "sunster_ty_3": "E-03: Voltage anomaly",
+          "sunster_ty_4": "E-04: Exhaust sensor anomaly",
+          "sunster_ty_5": "E-05: Intake sensor anomaly",
+          "sunster_ty_6": "E-06: Oil pump anomaly",
+          "sunster_ty_7": "E-07: Fan anomaly",
+          "sunster_ty_8": "E-08: Ignition plug anomaly",
+          "sunster_ty_9": "E-09: Overheat protection",
+          "sunster_ty_10": "E-10: Heater temperature sensor anomaly",
+          "sunster_ty_11": "E-11: CO Over limit",
+          "sunster_ty_50": "Low battery",
+          "sunster_xmz_1": "E-01: Voltage anomaly",
+          "sunster_xmz_2": "Low battery",
+          "sunster_xmz_3": "E-03: Ignition plug anomaly",
+          "sunster_xmz_4": "E-04: Oil pump anomaly",
+          "sunster_xmz_5": "E-05: Overheat protection",
+          "sunster_xmz_6": "E-06: Fan anomaly",
+          "sunster_xmz_7": "E-07, Intake air sensor abnormal",
+          "sunster_xmz_8": "E-08: Out of fuel, shutdown",
+          "sunster_xmz_9": "E-09: Overheat protection sensor",
+          "sunster_xmz_10": "E-10: Second startup failed",
+          "sunster_xmz_11": "E-11: CO Over limit",
+          "sunster_jw_0": "E-00, Combustion sensor open circuit",
+          "sunster_jw_1": "E-01, Load short circuit",
+          "sunster_jw_2": "E-02, Power supply voltage too high",
+          "sunster_jw_3": "E-03, Power supply voltage too low",
+          "sunster_jw_4": "E-04, Combustion sensor short circuit (resistance too low)",
+          "sunster_jw_5": "E-05, Overheat sensor open circuit",
+          "sunster_jw_6": "E-06, Overheat sensor short circuit",
+          "sunster_jw_8": "E-08, Electromagnetic pump short circuit",
+          "sunster_jw_13": "E-13, Ignition failure",
+          "sunster_jw_14": "E-14, Combustion flameout",
+          "sunster_jw_18": "E-18, Ignition plug open circuit",
+          "sunster_jw_19": "E-19, Ignition plug short circuit",
+          "sunster_jw_21": "E-21, Main motor short circuit",
+          "sunster_jw_25": "E-25, Atmospheric pressure sensor output voltage too low",
+          "sunster_jw_26": "E-26, Atmospheric pressure sensor output voltage too high",
+          "sunster_jw_27": "E-27, Heater overheating",
+          "sunster_jw_29": "E-29, Main motor not rotating",
+          "sunster_jw_32": "E-32, heater control abnormal. Possible causes: switch damage, heater controller damage, or wiring harness issue between switch and heater controller",
+          "sunster_twx_1": "E-01: Startup failed",
+          "sunster_twx_2": "E-02: Out of fuel, shutdown",
+          "sunster_twx_3": "E-03: Voltage anomaly",
+          "sunster_twx_4": "E-04: Exhaust sensor anomaly",
+          "sunster_twx_6": "E-06: Intake sensor anomaly",
+          "sunster_twx_7": "E-07: Oil pump anomaly",
+          "sunster_twx_8": "E-08: Fan anomaly",
+          "sunster_twx_9": "E-09: Ignition plug anomaly",
+          "sunster_twx_10": "E-10: Overheat protection",
+          "sunster_twx_11": "E-11: Heater temperature sensor anomaly",
+          "unrecognised_fault": "Unrecognised fault",
+          "hcalory_e01": "E01",
+          "hcalory_e02": "E02",
+          "hcalory_e03": "E03",
+          "hcalory_e04": "E04",
+          "hcalory_e05": "E05",
+          "hcalory_e06": "E06",
+          "hcalory_e07": "E07",
+          "hcalory_e08": "E08",
+          "hcalory_e09": "E09",
+          "hcalory_e10": "E10",
+          "hcalory_e11": "E11",
+          "hcalory_e00_1": "E001",
+          "hcalory_e00_2": "E002",
+          "hcalory_e00_3": "E003",
+          "hcalory_e00_4": "E004",
+          "hcalory_e00_5": "E005",
+          "hcalory_e00_6": "E006",
+          "hcalory_e00_7": "E007",
+          "hcalory_e00_8": "E008",
+          "hcalory_e00_9": "E009",
+          "hcalory_e00_10": "E0010",
+          "hcalory_e00_11": "E0011",
+          "hcalory_e00_12": "E0012",
+          "hcalory_e00_13": "E0013",
+          "hcalory_e00_14": "E0014",
+          "hcalory_e00_15": "E0015",
+          "hcalory_e01_1": "E011",
+          "hcalory_e01_2": "E012",
+          "hcalory_e01_3": "E013",
+          "hcalory_e01_4": "E014",
+          "hcalory_e01_5": "E015",
+          "hcalory_e01_6": "E016",
+          "hcalory_e01_7": "E017",
+          "hcalory_e01_8": "E018",
+          "hcalory_e01_9": "E019",
+          "hcalory_e01_10": "E0110",
+          "hcalory_e01_11": "E0111",
+          "hcalory_e01_12": "E0112",
+          "hcalory_e01_13": "E0113",
+          "hcalory_e01_14": "E0114",
+          "hcalory_e01_15": "E0115",
+          "hcalory_e02_1": "E021",
+          "hcalory_e02_2": "E022",
+          "hcalory_e02_3": "E023",
+          "hcalory_e02_4": "E024",
+          "hcalory_e02_5": "E025",
+          "hcalory_e02_6": "E026",
+          "hcalory_e02_7": "E027",
+          "hcalory_e02_8": "E028",
+          "hcalory_e02_9": "E029",
+          "hcalory_e02_10": "E0210",
+          "hcalory_e02_11": "E0211",
+          "hcalory_e02_12": "E0212",
+          "hcalory_e02_13": "E0213",
+          "hcalory_e02_14": "E0214",
+          "hcalory_e02_15": "E0215",
+          "hcalory_e03_1": "E031",
+          "hcalory_e03_2": "E032",
+          "hcalory_e03_3": "E033",
+          "hcalory_e03_4": "E034",
+          "hcalory_e03_5": "E035",
+          "hcalory_e03_6": "E036",
+          "hcalory_e03_7": "E037",
+          "hcalory_e03_8": "E038",
+          "hcalory_e03_9": "E039",
+          "hcalory_e03_10": "E0310",
+          "hcalory_e03_11": "E0311",
+          "hcalory_e03_12": "E0312",
+          "hcalory_e03_13": "E0313",
+          "hcalory_e03_14": "E0314",
+          "hcalory_e03_15": "E0315",
+          "hcalory_e04_1": "E041",
+          "hcalory_e04_2": "E042",
+          "hcalory_e04_3": "E043",
+          "hcalory_e04_4": "E044",
+          "hcalory_e04_5": "E045",
+          "hcalory_e04_6": "E046",
+          "hcalory_e04_7": "E047",
+          "hcalory_e04_8": "E048",
+          "hcalory_e04_9": "E049",
+          "hcalory_e04_10": "E0410",
+          "hcalory_e04_11": "E0411",
+          "hcalory_e04_12": "E0412",
+          "hcalory_e04_13": "E0413",
+          "hcalory_e04_14": "E0414",
+          "hcalory_e04_15": "E0415",
+          "hcalory_e05_1": "E051",
+          "hcalory_e05_2": "E052",
+          "hcalory_e05_3": "E053",
+          "hcalory_e05_4": "E054",
+          "hcalory_e05_5": "E055",
+          "hcalory_e05_6": "E056",
+          "hcalory_e05_7": "E057",
+          "hcalory_e05_8": "E058",
+          "hcalory_e05_9": "E059",
+          "hcalory_e05_10": "E0510",
+          "hcalory_e05_11": "E0511",
+          "hcalory_e05_12": "E0512",
+          "hcalory_e05_13": "E0513",
+          "hcalory_e05_14": "E0514",
+          "hcalory_e05_15": "E0515",
+          "hcalory_e06_1": "E061",
+          "hcalory_e06_2": "E062",
+          "hcalory_e06_3": "E063",
+          "hcalory_e06_4": "E064",
+          "hcalory_e06_5": "E065",
+          "hcalory_e06_6": "E066",
+          "hcalory_e06_7": "E067",
+          "hcalory_e06_8": "E068",
+          "hcalory_e06_9": "E069",
+          "hcalory_e06_10": "E0610",
+          "hcalory_e06_11": "E0611",
+          "hcalory_e06_12": "E0612",
+          "hcalory_e06_13": "E0613",
+          "hcalory_e06_14": "E0614",
+          "hcalory_e06_15": "E0615",
+          "hcalory_e07_1": "E071",
+          "hcalory_e07_2": "E072",
+          "hcalory_e07_3": "E073",
+          "hcalory_e07_4": "E074",
+          "hcalory_e07_5": "E075",
+          "hcalory_e07_6": "E076",
+          "hcalory_e07_7": "E077",
+          "hcalory_e07_8": "E078",
+          "hcalory_e07_9": "E079",
+          "hcalory_e07_10": "E0710",
+          "hcalory_e07_11": "E0711",
+          "hcalory_e07_12": "E0712",
+          "hcalory_e07_13": "E0713",
+          "hcalory_e07_14": "E0714",
+          "hcalory_e07_15": "E0715",
+          "hcalory_e08_1": "E081",
+          "hcalory_e08_2": "E082",
+          "hcalory_e08_3": "E083",
+          "hcalory_e08_4": "E084",
+          "hcalory_e08_5": "E085",
+          "hcalory_e08_6": "E086",
+          "hcalory_e08_7": "E087",
+          "hcalory_e08_8": "E088",
+          "hcalory_e08_9": "E089",
+          "hcalory_e08_10": "E0810",
+          "hcalory_e08_11": "E0811",
+          "hcalory_e08_12": "E0812",
+          "hcalory_e08_13": "E0813",
+          "hcalory_e08_14": "E0814",
+          "hcalory_e08_15": "E0815",
+          "hcalory_e09_1": "E091",
+          "hcalory_e09_2": "E092",
+          "hcalory_e09_3": "E093",
+          "hcalory_e09_4": "E094",
+          "hcalory_e09_5": "E095",
+          "hcalory_e09_6": "E096",
+          "hcalory_e09_7": "E097",
+          "hcalory_e09_8": "E098",
+          "hcalory_e09_9": "E099",
+          "hcalory_e09_10": "E0910",
+          "hcalory_e09_11": "E0911",
+          "hcalory_e09_12": "E0912",
+          "hcalory_e09_13": "E0913",
+          "hcalory_e09_14": "E0914",
+          "hcalory_e09_15": "E0915",
+          "hcalory_e10_1": "E101",
+          "hcalory_e10_2": "E102",
+          "hcalory_e10_3": "E103",
+          "hcalory_e10_4": "E104",
+          "hcalory_e10_5": "E105",
+          "hcalory_e10_6": "E106",
+          "hcalory_e10_7": "E107",
+          "hcalory_e10_8": "E108",
+          "hcalory_e10_9": "E109",
+          "hcalory_e10_10": "E1010",
+          "hcalory_e10_11": "E1011",
+          "hcalory_e10_12": "E1012",
+          "hcalory_e10_13": "E1013",
+          "hcalory_e10_14": "E1014",
+          "hcalory_e10_15": "E1015",
+          "hcalory_e11_1": "E111",
+          "hcalory_e11_2": "E112",
+          "hcalory_e11_3": "E113",
+          "hcalory_e11_4": "E114",
+          "hcalory_e11_5": "E115",
+          "hcalory_e11_6": "E116",
+          "hcalory_e11_7": "E117",
+          "hcalory_e11_8": "E118",
+          "hcalory_e11_9": "E119",
+          "hcalory_e11_10": "E1110",
+          "hcalory_e11_11": "E1111",
+          "hcalory_e11_12": "E1112",
+          "hcalory_e11_13": "E1113",
+          "hcalory_e11_14": "E1114",
+          "hcalory_e11_15": "E1115",
+          "hcalory_e12": "E12",
+          "hcalory_e12_1": "E121",
+          "hcalory_e12_2": "E122",
+          "hcalory_e12_3": "E123",
+          "hcalory_e12_4": "E124",
+          "hcalory_e12_5": "E125",
+          "hcalory_e12_6": "E126",
+          "hcalory_e12_7": "E127",
+          "hcalory_e12_8": "E128",
+          "hcalory_e12_9": "E129",
+          "hcalory_e12_10": "E1210",
+          "hcalory_e12_11": "E1211",
+          "hcalory_e12_12": "E1212",
+          "hcalory_e12_13": "E1213",
+          "hcalory_e12_14": "E1214",
+          "hcalory_e12_15": "E1215",
+          "hcalory_e13": "E13",
+          "hcalory_e13_1": "E131",
+          "hcalory_e13_2": "E132",
+          "hcalory_e13_3": "E133",
+          "hcalory_e13_4": "E134",
+          "hcalory_e13_5": "E135",
+          "hcalory_e13_6": "E136",
+          "hcalory_e13_7": "E137",
+          "hcalory_e13_8": "E138",
+          "hcalory_e13_9": "E139",
+          "hcalory_e13_10": "E1310",
+          "hcalory_e13_11": "E1311",
+          "hcalory_e13_12": "E1312",
+          "hcalory_e13_13": "E1313",
+          "hcalory_e13_14": "E1314",
+          "hcalory_e13_15": "E1315",
+          "hcalory_e14": "E14",
+          "hcalory_e14_1": "E141",
+          "hcalory_e14_2": "E142",
+          "hcalory_e14_3": "E143",
+          "hcalory_e14_4": "E144",
+          "hcalory_e14_5": "E145",
+          "hcalory_e14_6": "E146",
+          "hcalory_e14_7": "E147",
+          "hcalory_e14_8": "E148",
+          "hcalory_e14_9": "E149",
+          "hcalory_e14_10": "E1410",
+          "hcalory_e14_11": "E1411",
+          "hcalory_e14_12": "E1412",
+          "hcalory_e14_13": "E1413",
+          "hcalory_e14_14": "E1414",
+          "hcalory_e14_15": "E1415",
+          "hcalory_e15": "E15",
+          "hcalory_e15_1": "E151",
+          "hcalory_e15_2": "E152",
+          "hcalory_e15_3": "E153",
+          "hcalory_e15_4": "E154",
+          "hcalory_e15_5": "E155",
+          "hcalory_e15_6": "E156",
+          "hcalory_e15_7": "E157",
+          "hcalory_e15_8": "E158",
+          "hcalory_e15_9": "E159",
+          "hcalory_e15_10": "E1510",
+          "hcalory_e15_11": "E1511",
+          "hcalory_e15_12": "E1512",
+          "hcalory_e15_13": "E1513",
+          "hcalory_e15_14": "E1514",
+          "hcalory_e15_15": "E1515"
         }
       },
       "est_hourly_fuel_consumption": {
-        "name": "Becsült óránkénti üzemanyag-fogyasztás"
+        "name": "Estimated Hourly Fuel Consumption"
       },
       "est_daily_fuel_consumed": {
-        "name": "Becsült napi üzemanyag-fogyasztás"
+        "name": "Estimated Daily Fuel Consumed"
       },
       "est_total_fuel_consumed": {
-        "name": "Becsült összes üzemanyag-felhasználás"
+        "name": "Estimated Total Fuel Consumed"
       },
       "est_daily_fuel_history": {
-        "name": "Becsült napi üzemanyag-történelem"
+        "name": "Estimated Daily Fuel History"
       },
       "daily_runtime": {
-        "name": "Napi futási idő"
+        "name": "Daily Runtime"
       },
       "total_runtime": {
-        "name": "Teljes futásidő"
+        "name": "Total Runtime"
       },
       "daily_runtime_history": {
-        "name": "Napi futási előzmények"
+        "name": "Daily Runtime History"
       },
       "fuel_remaining": {
-        "name": "Becsült fennmaradó üzemanyag"
+        "name": "Estimated Fuel Remaining"
       },
       "last_refueled": {
-        "name": "Utolsó feltöltés"
+        "name": "Last Refueled"
       },
       "est_fuel_since_refuel": {
-        "name": "Becsült üzemanyag a tankolás óta"
+        "name": "Estimated Fuel Since Refuel"
       },
       "co_ppm": {
-        "name": "Szén-monoxid"
+        "name": "Carbon Monoxide"
       },
       "hardware_version": {
-        "name": "Hardver verzió"
+        "name": "Hardware Version"
       },
       "software_version": {
-        "name": "Szoftververzió"
+        "name": "Software Version"
       },
       "remain_run_time": {
-        "name": "Hátralévő futási idő"
+        "name": "Remaining Run Time"
       },
       "startup_temp_diff": {
-        "name": "Indítási hőmérséklet-különbség"
+        "name": "Startup Temp Difference"
       },
       "shutdown_temp_diff": {
-        "name": "Leállítási hőmérséklet-különbség"
+        "name": "Shutdown Temp Difference"
       },
       "protocol": {
-        "name": "Protokoll"
+        "name": "Protocol"
       },
       "burnoff_remaining": {
-        "name": "Maradék égetése"
+        "name": "Burn-off Remaining"
       },
       "burnoff_cycles": {
-        "name": "Hőciklusok az égetés óta"
+        "name": "Heat Cycles Since Burn-off"
       },
       "burnoff_hours": {
-        "name": "Hőóra az elégetés óta"
+        "name": "Heat Hours Since Burn-off"
       },
       "signal_strength": {
-        "name": "Jelerősség"
+        "name": "Signal Strength"
       },
       "bluetooth_connection_source": {
-        "name": "Bluetooth kapcsolat forrás"
+        "name": "Bluetooth connection source"
       },
       "fdik_fault_code": {
-        "name": "Utolsó hiba",
+        "name": "Last Fault",
         "state": {
-          "fdik_e02_voltage": "E02 - Feszültség",
-          "fdik_e03_glow_plug": "E03 - Gyújtógyertya",
-          "fdik_e04_fuel_pump": "E04 - Üzemanyag-szivattyú",
-          "fdik_e05_overheating": "E05 - Túlmelegedés",
-          "fdik_e06_fan": "E06 - Ventilátor",
-          "fdik_e08_flameout": "E08 - Lángolás",
-          "fdik_e09_temperature_sensor": "E09 - Hőmérséklet-érzékelő",
-          "fdik_e10_ignition_failed": "E10 - Gyújtás sikertelen"
+          "fdik_e02_voltage": "E02 - Voltage",
+          "fdik_e03_glow_plug": "E03 - Glow plug",
+          "fdik_e04_fuel_pump": "E04 - Fuel pump",
+          "fdik_e05_overheating": "E05 - Overheating",
+          "fdik_e06_fan": "E06 - Fan",
+          "fdik_e08_flameout": "E08 - Flameout",
+          "fdik_e09_temperature_sensor": "E09 - Temperature sensor",
+          "fdik_e10_ignition_failed": "E10 - Ignition failed"
         }
       },
       "cronus_mode": {
-        "name": "Mód"
+        "name": "Mode"
       },
       "cronus_duration": {
-        "name": "Időtartam"
+        "name": "Configured run duration"
       },
       "fdik_target_temperature": {
-        "name": "Célhőmérséklet"
+        "name": "Target Temperature"
       },
       "cronus_air_pressure": {
-        "name": "Légnyomás"
+        "name": "Air Pressure"
       },
       "motor_speed": {
-        "name": "Motor sebesség"
+        "name": "Motor Speed"
       },
       "pump_frequency": {
-        "name": "Szivattyú frekvencia"
+        "name": "Pump Frequency"
       },
       "cronus_external_temperature": {
-        "name": "Külső hőmérséklet"
+        "name": "External Temperature"
       },
       "cronus_coolant_temperature": {
-        "name": "Hűtőfolyadék hőmérséklete"
+        "name": "Coolant Temperature"
       },
       "cronus_max_duration": {
-        "name": "Maximális futási idő"
+        "name": "Maximum Run Duration"
       },
       "fire_temperature": {
-        "name": "Tűz hőmérséklete"
+        "name": "Fire Temperature"
       },
       "hot_water_temperature": {
-        "name": "Forró víz hőmérséklete"
+        "name": "Hot Water Temperature"
       },
       "water_temperature": {
-        "name": "Víz hőmérséklete"
+        "name": "Water Temperature"
       },
       "intake_temperature": {
-        "name": "Bemeneti hőmérséklet"
+        "name": "Intake Temperature"
       },
       "outlet_temperature": {
-        "name": "Kimeneti hőmérséklet"
+        "name": "Outlet Temperature"
       },
       "blf_running_mode": {
-        "name": "Futó állapot",
+        "name": "Running state",
         "state": {
-          "temperature": "Hőmérséklet",
-          "level": "Szint",
-          "ventilation": "Szellőztetés",
-          "coolant_heat": "Hűtőfolyadék hőmérséklete",
-          "air_heat": "Levegő hő",
-          "water_heat": "Víz hő",
-          "air_and_water_heat": "Levegő- és vízhő",
-          "standby": "Készenlét",
-          "cooldown": "Lehűlés",
-          "priming": "Alapozás",
-          "cooking": "Főzés"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
       },
       "blf_error": {
-        "name": "Hiba",
+        "name": "Error",
         "state": {
-          "no_fault": "Nincs hiba",
-          "fault": "Hiba",
-          "alarm": "Riasztás"
+          "no_fault": "No fault",
+          "fault": "Fault",
+          "alarm": "Alarm"
         }
       }
     },
     "binary_sensor": {
       "active": {
-        "name": "Aktív"
+        "name": "Active"
       },
       "problem": {
-        "name": "Probléma"
+        "name": "Problem"
       },
       "connected": {
-        "name": "Csatlakoztatva"
+        "name": "Connected"
       },
       "auto_start_stop_sensor": {
-        "name": "Automatikus indítás/leállítás"
+        "name": "Auto Start/Stop"
       },
       "burnoff_active": {
-        "name": "Égés aktív"
+        "name": "Burn-off Active"
       },
       "burnoff_pending": {
-        "name": "Égés függőben"
+        "name": "Burn-off Pending"
       },
       "cronus_interlock": {
-        "name": "Közbeiktatás"
+        "name": "Interlock"
       },
       "cronus_continuous_run": {
-        "name": "Folyamatos futás"
+        "name": "Continuous Run"
       },
       "pump_active": {
-        "name": "Üzemanyag-szivattyú"
+        "name": "Fuel Pump"
       },
       "fan_active": {
-        "name": "Rajongó"
+        "name": "Fan"
       },
       "glow_plug_active": {
-        "name": "Befecskendező izzó"
+        "name": "Glow Plug"
       }
     },
     "climate": {
       "climate": {
-        "name": "Fűtőtest"
+        "name": "Heater"
       }
     },
     "fan": {
       "heater_level": {
-        "name": "Fűtőszint"
+        "name": "Heater Level"
       }
     },
     "number": {
       "level": {
-        "name": "Szint"
+        "name": "Level"
       },
       "target_temp": {
-        "name": "Célhőmérséklet"
+        "name": "Target Temperature"
       },
       "tank_capacity": {
-        "name": "Tartály kapacitása"
+        "name": "Tank Capacity"
       },
       "current_fuel_level": {
-        "name": "Jelenlegi üzemanyagszint"
+        "name": "Current Fuel Level"
       },
       "burnoff_duration": {
-        "name": "Égési időtartam"
+        "name": "Burn-off Duration"
       },
       "burnoff_after_cycles": {
-        "name": "Leégés a ciklusok után"
+        "name": "Burn-off After Cycles"
       },
       "burnoff_after_hours": {
-        "name": "Égés munkaidő után"
+        "name": "Burn-off After Hours"
       },
       "heater_offset": {
-        "name": "Hőmérséklet-eltolás"
+        "name": "Temperature Offset"
       },
       "room_target": {
-        "name": "Cél szobahőmérséklet"
+        "name": "Target room temperature"
       },
       "water_target": {
-        "name": "Célvízhőmérséklet"
+        "name": "Target water temperature"
       },
       "target_coolant_temperature": {
-        "name": "Cél hűtőfolyadék-hőmérséklet"
+        "name": "Target coolant temperature"
       }
     },
     "select": {
       "mxr_mode": {
-        "name": "Futás mód",
+        "name": "Running mode",
         "state": {
-          "smart": "Kézikönyv",
-          "auto": "Termosztát"
+          "smart": "Manual",
+          "auto": "Thermostat"
         }
       },
       "mxr_level": {
-        "name": "Hőfok"
+        "name": "Heat level"
       },
       "running_mode": {
-        "name": "Futás mód",
+        "name": "Running Mode",
         "state": {
-          "off": "Ki",
-          "level": "Szint",
-          "temperature": "Hőmérséklet",
-          "ventilation": "Szellőztetés",
-          "max_heat": "Maximális hő",
-          "max_heat_aa": "Maximális hő"
+          "off": "Off",
+          "level": "Level",
+          "temperature": "Temperature",
+          "ventilation": "Ventilation",
+          "max_heat": "Max Heat",
+          "max_heat_aa": "Max Heat"
         }
       },
       "language": {
-        "name": "Nyelv",
+        "name": "Language",
         "state": {
-          "english": "angol",
-          "chinese": "Kínai",
-          "russian": "Orosz",
-          "silent": "Csendes",
-          "german": "német",
-          "turkish": "Török",
-          "korean": "koreai",
-          "off": "Ki",
-          "french": "Francia",
-          "polish": "Lengyel",
+          "english": "English",
+          "chinese": "Chinese",
+          "russian": "Russian",
+          "silent": "Silent",
+          "german": "German",
+          "turkish": "Turkish",
+          "korean": "Korean",
+          "off": "Off",
+          "french": "French",
+          "polish": "Polish",
           "unknown": "Unknown"
         }
       },
       "pump_type": {
-        "name": "Szivattyútípus",
+        "name": "Pump Type",
         "state": {
-          "pump_16ul": "Pumpáljon 16 μl",
-          "pump_22ul": "22Ul szivattyú",
-          "pump_28ul": "Szivattyú 28Ul",
-          "pump_32ul": "Pumpa 32Ul",
-          "pump_flow_16ml": "Szivattyú Áramlás 16Ml",
-          "pump_flow_22ml": "Szivattyú Áramlás 22Ml",
-          "pump_flow_28ml": "Szivattyú Áramlás 28Ml",
-          "pump_flow_32ml": "Szivattyú Áramlás 32Ml",
+          "pump_16ul": "Pump 16 µL",
+          "pump_22ul": "Pump 22 µL",
+          "pump_28ul": "Pump 28 µL",
+          "pump_32ul": "Pump 32 µL",
+          "pump_flow_16ml": "Pump Flow 16Ml",
+          "pump_flow_22ml": "Pump Flow 22Ml",
+          "pump_flow_28ml": "Pump Flow 28Ml",
+          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
       "tank_volume_select": {
-        "name": "Tartály térfogata",
+        "name": "Tank Volume",
         "state": {
-          "tank_none": "NINCS",
+          "tank_none": "NONE",
           "tank_5l": "5L",
           "tank_10l": "10L",
           "tank_15l": "15L",
           "tank_20l": "20L",
           "tank_25l": "25L",
           "tank_30l": "30L",
-          "tank_35l": "35 liter",
+          "tank_35l": "35L",
           "tank_40l": "40L",
           "tank_45l": "45L",
           "tank_50l": "50L",
@@ -722,162 +979,166 @@
         }
       },
       "backlight_select": {
-        "name": "Háttérvilágítás",
+        "name": "Backlight",
         "state": {
-          "backlight_off": "Ki"
+          "backlight_off": "Off"
         }
       },
       "high_altitude_mode": {
-        "name": "Nagy Magasság Üzemmód",
+        "name": "High Altitude Mode",
         "state": {
-          "high_altitude_disabled": "Magas tengerszint feletti magasság letiltva",
-          "high_altitude_mode_1": "Nagy Magasság Üzemmód 1",
-          "high_altitude_mode_2": "Magas Helyzet Mód 2"
+          "high_altitude_disabled": "High Altitude Disabled",
+          "high_altitude_mode_1": "High Altitude Mode 1",
+          "high_altitude_mode_2": "High Altitude Mode 2"
         }
       },
       "cronus_mode": {
-        "name": "Mód",
+        "name": "Mode",
         "state": {
-          "cronus_heating": "Fűtés",
-          "cronus_ventilation": "Szellőztetés",
-          "cronus_boost": "Fokoz",
-          "cronus_eco": "Öko"
+          "cronus_heating": "Heating",
+          "cronus_ventilation": "Ventilation",
+          "cronus_boost": "Boost",
+          "cronus_eco": "Eco"
         }
       },
       "blf_water_preset": {
-        "name": "Víz hőmérséklet előbeállítás",
+        "name": "Water temperature preset",
         "state": {
           "preset_40c": "40 °C",
           "preset_60c": "60 °C",
-          "boost": "Fokoz"
+          "boost": "Boost"
         }
       },
       "blf_running_mode": {
-        "name": "Futás mód",
+        "name": "Running mode",
         "state": {
-          "temperature": "Hőmérséklet",
-          "level": "Szint",
-          "ventilation": "Szellőztetés",
-          "coolant_heat": "Hűtőfolyadék hőmérséklete",
-          "air_heat": "Levegő hő",
-          "water_heat": "Víz hő",
-          "air_and_water_heat": "Levegő- és vízhő",
-          "standby": "Készenlét",
-          "cooldown": "Lehűlés",
-          "priming": "Alapozás",
-          "cooking": "Főzés"
+          "temperature": "Temperature",
+          "level": "Level",
+          "ventilation": "Ventilation",
+          "coolant_heat": "Coolant heat",
+          "air_heat": "Air heat",
+          "water_heat": "Water heat",
+          "air_and_water_heat": "Air and water heat",
+          "standby": "Standby",
+          "cooldown": "Cooldown",
+          "priming": "Priming",
+          "cooking": "Cooking"
         }
+      },
+      "warm_drive_pump_flow": {
+        "state": {},
+        "name": "Pump flow"
       }
     },
     "switch": {
       "power": {
-        "name": "Erő"
+        "name": "Power"
       },
       "auto_start_stop": {
-        "name": "Automatikus indítás/leállítás"
+        "name": "Auto Start/Stop"
       },
       "auto_offset": {
-        "name": "Autó hőmérséklet-eltolás"
+        "name": "Auto Temperature Offset"
       },
       "temp_unit": {
-        "name": "Fahrenheit mód"
+        "name": "Fahrenheit Mode"
       },
       "altitude_unit": {
-        "name": "Láb mód"
+        "name": "Feet Mode"
       },
       "high_altitude": {
-        "name": "Nagy Magasság Üzemmód"
+        "name": "High Altitude Mode"
       },
       "automatic_burnoff": {
-        "name": "Automatikus leégés"
+        "name": "Automatic Burn-off"
       },
       "warm_drive_max_heat": {
-        "name": "Maximális hő"
+        "name": "Max Heat"
       },
       "timer": {
-        "name": "Időzítő"
+        "name": "Timer"
       }
     },
     "button": {
       "sync_time": {
-        "name": "Idő szinkronizálása"
+        "name": "Sync Time"
       },
       "reset_est_fuel_remaining": {
-        "name": "Becsült fennmaradó üzemanyag visszaállítása"
+        "name": "Reset Estimated Fuel Remaining"
       },
       "power_off_now": {
-        "name": "Azonnali kikapcsolás"
+        "name": "Power Off Now"
       },
       "run_burnoff": {
-        "name": "Fuss le a leégetést"
+        "name": "Run Burn-off"
       },
       "stop_fuel_priming": {
-        "name": "Állítsa le az üzemanyag-primert"
+        "name": "Stop Fuel Priming"
       },
       "start_fuel_priming": {
-        "name": "Üzemanyag-szivattyú előkészítése"
+        "name": "Prime Fuel Pump"
       },
       "level_up": {
-        "name": "Szintlépés"
+        "name": "Level Up"
       },
       "level_down": {
-        "name": "Szint csökkenés"
+        "name": "Level Down"
       },
       "level_mode": {
-        "name": "Szint mód kiválasztása"
+        "name": "Select Level Mode"
       },
       "temperature_mode": {
-        "name": "Hőmérséklet mód kiválasztása"
+        "name": "Select Temperature Mode"
       },
       "stop": {
-        "name": "Állj"
+        "name": "Stop"
       }
     }
   },
   "services": {
     "send_command": {
-      "name": "Parancs küldése",
-      "description": "Küldj protokoll-specifikus nyers BLE parancsot hibakereséshez. Csak az aktív vezérlőcsalád protokollreferenciájával használd.",
+      "name": "Send Command",
+      "description": "Send a protocol-specific raw BLE command for debugging. Use only with the active controller family protocol reference.",
       "fields": {
         "device_id": {
-          "name": "Eszközazonosító",
-          "description": "Teljes fűtőtest MAC-címe, vagy egy egyedi MAC-azonosító utótag. Szükséges, ha több azonosítóval rendelkező fűtőtest van konfigurálva."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "command": {
-          "name": "Parancs",
-          "description": "Parancsszám (0-255). A jelentés a protokolltól függően változik; használat előtt tekintse meg a protokollreferenciát ennél a diagnosztikai műveletnél."
+          "name": "Command",
+          "description": "Command number (0-255). Meanings vary by protocol; see the protocol reference before using this diagnostic action."
         },
         "argument": {
-          "name": "Érvelés",
-          "description": "Az argumentum értéke (-128-tól 127-ig). A negatív értékeket kettes komplemens formában kódolják."
+          "name": "Argument",
+          "description": "Argument value (-128 to 127). Negative values are encoded as two's complement."
         }
       }
     },
     "set_timer": {
-      "name": "Időzítő beállítása",
-      "description": "Állítsa be a kezdési időt és az időtartamot egy AA55 vagy AA66 titkosított fűtőn.",
+      "name": "Set Timer",
+      "description": "Set the start time and duration on an AA55 or AA66 encrypted heater.",
       "fields": {
         "device_id": {
-          "name": "Eszközazonosító",
-          "description": "Teljes fűtőtest MAC-címe, vagy egy egyedi MAC-azonosító utótag. Szükséges, ha több azonosítóval rendelkező fűtőtest van konfigurálva."
+          "name": "Device ID",
+          "description": "Full heater MAC address, or a unique MAC suffix. Required when more than one matching heater is configured."
         },
         "start_time": {
-          "name": "Kezdési idő",
-          "description": "Az időzítő kezdési ideje 24 órás HH:MM formátumban."
+          "name": "Start Time",
+          "description": "Timer start time in 24-hour HH:MM format."
         },
         "duration": {
-          "name": "Időtartam",
-          "description": "Időzítő időtartama percben."
+          "name": "Duration",
+          "description": "Timer duration in minutes."
         }
       }
     },
     "recover_bluetooth": {
-      "name": "Bluetooth-adapter helyreállítása",
-      "description": "Állítsa vissza egy névvel ellátott helyi Bluetooth adaptert kernel szinten (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset), hogy megkerülje egy BlueZ szkenner lefagyását. Ezt akkor használja, ha a fűtőtest nem elérhető, de az adapter továbbra is betöltve jelenik meg a Home Assistantban.",
+      "name": "Recover Bluetooth adapter",
+      "description": "Reset one named local Bluetooth adapter at kernel level (HCIDEVDOWN/HCIDEVUP + rfkill unblock + USB reset) to work around a BlueZ scanner stall. Use this when the heater is unreachable but the adapter still appears loaded in Home Assistant.",
       "fields": {
         "adapter": {
           "name": "Adapter",
-          "description": "HCI adapter, hogy helyreálljon, például hci0."
+          "description": "HCI adapter to recover, for example hci0."
         }
       }
     }

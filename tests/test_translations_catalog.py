@@ -159,3 +159,41 @@ def test_state_and_option_keys_exist_in_catalog() -> None:
     assert {key for key in en["entity"]["sensor"]["running_mode"]["state"] if key.startswith("heatgenie_")} <= set(
         running_step_states
     )
+
+def test_protocol_fault_keys_exist_in_error_code_catalog() -> None:
+    """Every fault key emitters can return must appear in error_code.state."""
+    from custom_components.diesel_heater.state_keys import (
+        AA55_FAULT_STATE_KEYS,
+        AA66_FAULT_STATE_KEYS,
+        ABBA_FAULT_STATE_KEYS,
+        FAULT_NO_FAULT,
+        FAULT_UNRECOGNISED,
+        FDIK_FAULT_STATE_KEYS,
+        HEATGENIE_FAULT_STATE_KEYS,
+        WARM_DRIVE_FAULT_STATE_KEYS,
+        _hcalory_fault_key,
+    )
+
+    en = json.loads((TRANSLATIONS / "en.json").read_text(encoding="utf-8"))
+    fault_states = en["entity"]["sensor"]["error_code"]["state"]
+    fault_states |= en["entity"]["sensor"]["fdik_fault_code"]["state"]
+    emitted: set[str] = {FAULT_NO_FAULT, FAULT_UNRECOGNISED}
+    for table in (
+        AA55_FAULT_STATE_KEYS,
+        AA66_FAULT_STATE_KEYS,
+        ABBA_FAULT_STATE_KEYS,
+        HEATGENIE_FAULT_STATE_KEYS,
+        WARM_DRIVE_FAULT_STATE_KEYS,
+    ):
+        emitted.update(table.values())
+    emitted.update(FDIK_FAULT_STATE_KEYS.values())
+    for code in range(1, 12):
+        emitted.add(_hcalory_fault_key(code, False))
+    for major in range(16):
+        for minor in range(16):
+            err = (major << 4) | minor
+            if err:
+                emitted.add(_hcalory_fault_key(err, True))
+    missing = sorted(emitted - set(fault_states))
+    assert not missing, missing[:20]
+

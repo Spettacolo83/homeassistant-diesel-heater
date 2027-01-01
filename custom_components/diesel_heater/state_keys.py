@@ -64,7 +64,7 @@ MODE_KEY_TO_INT: Final = {value: key for key, value in RUNNING_MODE_STATE_KEYS.i
 MODE_KEY_TO_INT["max_heat_aa"] = AA_MAX_HEAT_MODE
 
 FAULT_NO_FAULT: Final = "no_fault"
-FAULT_UNKNOWN: Final = "unknown"
+FAULT_UNRECOGNISED: Final = "unrecognised_fault"
 UNKNOWN_RUNNING_STEP: Final = "unknown_step"
 UNKNOWN_RUNNING_MODE: Final = "unknown_mode"
 SELECT_UNKNOWN_OPTION: Final = "unknown"
@@ -305,46 +305,44 @@ def fault_state_key(coordinator: VevorHeaterCoordinator) -> str | None:
         return FAULT_NO_FAULT
 
     if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller is True:
-        if data.get("neo_controller_type") == "air":
-            return WARM_DRIVE_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
-        return FAULT_UNKNOWN
+        return WARM_DRIVE_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
     if mode == 8:
-        return HEATGENIE_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+        return HEATGENIE_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
     if mode == 7:
         extended = data.get("hcalory_error_extended") is True
         return _hcalory_fault_key(error, extended)
 
     if mode == 5:
-        return ABBA_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+        return ABBA_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
     if mode in (0, 1, 2) and data.get("motherboard_version") != 6:
-        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
     family = data.get("error_family")
     if mode == 6 or family in ("JW", "TY", "TWX"):
         number = 0 if family == "JW" and error == 33 else error
         if family in SUNSTER_ERROR_NAMES and number in SUNSTER_ERROR_NAMES[family]:
             return _sunster_fault_key(family, number)
-        return FAULT_UNKNOWN
+        return FAULT_UNRECOGNISED
 
     if mode in (3, 4):
         if family not in (None, "XMZ"):
-            return FAULT_UNKNOWN
-        return AA66_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+            return FAULT_UNRECOGNISED
+        return AA66_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
     if mode in (0, 1, 2):
-        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNKNOWN)
+        return AA55_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
 
-    return FAULT_UNKNOWN
+    return FAULT_UNRECOGNISED
 
 
 def fdik_fault_state_key(code: int | None) -> str | None:
     """Return FDIK last-fault telemetry key."""
     if code is None:
         return None
-    return FDIK_FAULT_STATE_KEYS.get(code, FAULT_UNKNOWN)
+    return FDIK_FAULT_STATE_KEYS.get(code, FAULT_UNRECOGNISED)
 
 
 def reported_running_step(coordinator: VevorHeaterCoordinator) -> str | None:
@@ -419,7 +417,7 @@ STATE_LABELS: Final = {
     "max_heat_aa": "Max Heat",
     "fault": "Fault",
     "no_fault": "No fault",
-    FAULT_UNKNOWN: "Unknown",
+    FAULT_UNRECOGNISED: "Unrecognised fault",
     "heatgenie_resetting": "Resetting",
     "heatgenie_ignition": "Ignition",
     "heatgenie_temperature_control": "Temperature Control",
@@ -458,6 +456,21 @@ for family, table in SUNSTER_ERROR_NAMES.items():
         STATE_LABELS.setdefault(_sunster_fault_key(family, number), label)
 
 
+
+# Hcalory fault keys (mode 7) need catalog entries matching legacy E-labels.
+for _hc_code in range(1, 12):
+    _hc_key = _hcalory_fault_key(_hc_code, False)
+    _hc_label = f"E{_hc_code}" if _hc_code in (10, 11) else f"E0{_hc_code}"
+    STATE_LABELS.setdefault(_hc_key, _hc_label)
+for _hc_major in range(0, 16):
+    for _hc_minor in range(0, 16):
+        _hc_err = (_hc_major << 4) | _hc_minor
+        if _hc_err == 0:
+            continue
+        _hc_key = _hcalory_fault_key(_hc_err, True)
+        _hc_label = f"E{_hc_major:02d}" + (str(_hc_minor) if _hc_minor else "")
+        STATE_LABELS.setdefault(_hc_key, _hc_label)
+
 def language_option_keys(cbff: bool) -> dict[int, str]:
     """Return the language wire-code mapping for this controller family."""
     return CBFF_LANGUAGE_OPTION_KEYS if cbff else LANGUAGE_OPTION_KEYS
@@ -478,7 +491,7 @@ def code_for_option_key(option: str, mapping: dict[int, str]) -> int | None:
 
 def fault_detail_attributes(coordinator: VevorHeaterCoordinator) -> dict[str, int | str] | None:
     """Report raw fault telemetry when the UI shows an unknown fault key."""
-    if fault_state_key(coordinator) != FAULT_UNKNOWN:
+    if fault_state_key(coordinator) != FAULT_UNRECOGNISED:
         return None
     data = coordinator.data
     attrs: dict[str, int | str] = {"reported_protocol_mode": coordinator.protocol_mode}
