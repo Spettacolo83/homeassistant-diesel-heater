@@ -241,7 +241,9 @@ async def test_standby_settings_do_not_start_heater_and_apply_on_explicit_start(
     coordinator = install_fake(monkeypatch, client)
     coordinator.data = await coordinator._async_update_data()
     (running_mode,) = blf_entities.entities_for("select", coordinator)
-    await running_mode.async_select_option(blf.LEVEL)
+    assert running_mode._attr_translation_key == "blf_running_mode"
+    assert running_mode.options == ["temperature", "level", "ventilation", "standby"]
+    await running_mode.async_select_option("level")
     level = next(entity for entity in blf_entities.entities_for("number", coordinator) if entity._key == "level")
     assert level.available
     await level.async_set_native_value(4)

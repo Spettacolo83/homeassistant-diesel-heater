@@ -23,16 +23,33 @@ if TYPE_CHECKING:
 
     from .coordinator import VevorHeaterCoordinator
 
+# Internal BLF mode strings stay as the protocol layer defines them; entities
+# expose stable translation state keys instead of English display text.
+MODE_STATE_KEYS = {
+    blf.TEMPERATURE: "temperature",
+    blf.LEVEL: "level",
+    blf.VENTILATION: "ventilation",
+    blf.COOLANT: "coolant_heat",
+    blf.AIR: "air_heat",
+    blf.WATER: "water_heat",
+    blf.COMBINED: "air_and_water_heat",
+    blf.STANDBY: "standby",
+    blf.COOLDOWN: "cooldown",
+    blf.PRIMING: "priming",
+    blf.COOKING: "cooking",
+}
+MODE_KEY_TO_MODE = {value: key for key, value in MODE_STATE_KEYS.items()}
+
 
 class BLFEntity(CoordinatorEntity["VevorHeaterCoordinator"]):
     """Represent a capability of one identified BLF heater."""
 
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, name: str) -> None:
+    def __init__(self, coordinator: VevorHeaterCoordinator, key: str, translation_key: str) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.address}_blf_{key}"
-        self._attr_name = name
+        self._attr_translation_key = translation_key
         self._attr_device_info = {
             "identifiers": {(DOMAIN, coordinator.address)},
             "name": coordinator.config_entry.title,
@@ -60,7 +77,7 @@ class BLFPower(BLFEntity, SwitchEntity):
     """Start the selected mode, or request the controller's normal shutdown."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "power", "Power")
+        super().__init__(coordinator, "power", "power")
 
     @property
     def is_on(self) -> bool | None:
@@ -77,7 +94,7 @@ class BLFStop(BLFEntity, ButtonEntity):
     """Stop a CR14 that was started at the control panel."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "stop", "Stop")
+        super().__init__(coordinator, "stop", "stop")
 
     @property
     def available(self) -> bool:
@@ -91,27 +108,29 @@ class BLFMode(BLFEntity, SelectEntity):
     """Report the running mode and select a mode for the next start."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "running_mode", "Running mode")
+        super().__init__(coordinator, "running_mode", "blf_running_mode")
 
     @property
     def options(self) -> list[str]:
-        return [*self.status.modes, blf.STANDBY]
+        return [MODE_STATE_KEYS[mode] for mode in self.status.modes] + [MODE_STATE_KEYS[blf.STANDBY]]
 
     @property
     def current_option(self) -> str | None:
         if self.status.mode == blf.STANDBY:
-            return self.coordinator.data.get("blf_selected_mode", blf.STANDBY)
+            selected = self.coordinator.data.get("blf_selected_mode", blf.STANDBY)
+            return MODE_STATE_KEYS.get(selected)
         if self.status.mode in (blf.COOLDOWN, blf.PRIMING):
-            return blf.STANDBY
-        return self.status.mode
+            return MODE_STATE_KEYS[blf.STANDBY]
+        return MODE_STATE_KEYS.get(self.status.mode) if self.status.mode else None
 
     async def async_select_option(self, option: str) -> None:
-        if option == blf.STANDBY:
+        mode = MODE_KEY_TO_MODE.get(option)
+        if mode == blf.STANDBY:
             await self.control(power=False)
             return
-        if option not in self.status.modes:
+        if mode not in self.status.modes:
             raise HomeAssistantError(f"{option} is a reported heater state")
-        await self.control(mode=option)
+        await self.control(mode=mode)
 
 
 class BLFNumber(BLFEntity, NumberEntity):
@@ -123,12 +142,12 @@ class BLFNumber(BLFEntity, NumberEntity):
         self,
         coordinator: VevorHeaterCoordinator,
         key: str,
-        name: str,
+        translation_key: str,
         modes: tuple[str, ...],
         minimum: int,
         maximum: int,
     ) -> None:
-        super().__init__(coordinator, key, name)
+        super().__init__(coordinator, key, translation_key)
         self._key = key
         self._modes = modes
         self._attr_native_min_value = minimum
@@ -166,11 +185,11 @@ class BLFNumber(BLFEntity, NumberEntity):
 class BLFWaterPreset(BLFEntity, SelectEntity):
     """Select a CR12 water temperature preset in a water-capable mode."""
 
-    _presets = ("40 °C", "60 °C", "Boost")
+    _presets = ("preset_40c", "preset_60c", "boost")
     _attr_options = list(_presets)
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "water_preset", "Water temperature preset")
+        super().__init__(coordinator, "water_preset", "blf_water_preset")
 
     @property
     def available(self) -> bool:
@@ -196,11 +215,11 @@ class BLFSensor(BLFEntity, SensorEntity):
         self,
         coordinator: VevorHeaterCoordinator,
         key: str,
-        name: str,
+        translation_key: str,
         device_class: SensorDeviceClass | None = None,
         unit: str | None = None,
     ) -> None:
-        super().__init__(coordinator, key, name)
+        super().__init__(coordinator, key, translation_key)
         self._key = key
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = unit
@@ -215,7 +234,20 @@ class BLFSensor(BLFEntity, SensorEntity):
             return "Belief / JP Heater"
         if self._key == "voltage":
             return self.status.sensors[3] / 5
+        if self._key == "mode":
+            return MODE_STATE_KEYS.get(self.status.mode) if self.status.mode else None
+        if self._key == "error":
+            reported = self.status.error
+            if reported == "No fault":
+                return "no_fault"
+            return "alarm" if reported.startswith("Alarm") else "fault"
         return getattr(self.status, self._key)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        if self._key == "error":
+            return {"reported_error": self.status.error}
+        return None
 
 
 def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Entity]:
@@ -240,7 +272,7 @@ def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Ent
                 BLFNumber(
                     coordinator,
                     "room_target",
-                    "Target room temperature",
+                    "room_target",
                     (blf.TEMPERATURE, blf.AIR, blf.COMBINED),
                     5,
                     30 if profile == blf.Profile.CR12 else 35,
@@ -248,30 +280,36 @@ def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Ent
             )
         if profile == blf.Profile.COOLANT:
             entities.append(
-                BLFNumber(coordinator, "water_target", "Target coolant temperature", (blf.COOLANT,), 35, 95)
+                BLFNumber(coordinator, "water_target", "target_coolant_temperature", (blf.COOLANT,), 35, 95)
             )
         if profile in (blf.Profile.CR17_WATER, blf.Profile.CR17_COMBI):
-            entities.append(BLFNumber(coordinator, "water_target", "Target water temperature", (blf.WATER,), 40, 60))
+            entities.append(BLFNumber(coordinator, "water_target", "water_target", (blf.WATER,), 40, 60))
         if profile in (blf.Profile.AIR, blf.Profile.COOLANT, blf.Profile.CR12):
             high = {blf.Profile.COOLANT: 6, blf.Profile.CR12: 4}.get(profile, 7)
             entities.append(
-                BLFNumber(coordinator, "level", "Level", (blf.LEVEL, blf.VENTILATION, blf.COOLANT), 1, high)
+                BLFNumber(coordinator, "level", "level", (blf.LEVEL, blf.VENTILATION, blf.COOLANT), 1, high)
             )
         return entities
     if platform == "sensor":
         sensors = [
             BLFSensor(
-                coordinator, "voltage", "Supply voltage", SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT
+                coordinator, "voltage", "supply_voltage", SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT
             ),
-            BLFSensor(coordinator, "runtime", "Total runtime", SensorDeviceClass.DURATION, UnitOfTime.MINUTES),
-            BLFSensor(coordinator, "error", "Error"),
-            BLFSensor(coordinator, "mode", "Running state"),
-            BLFSensor(coordinator, "protocol", "Protocol"),
+            BLFSensor(coordinator, "runtime", "total_runtime", SensorDeviceClass.DURATION, UnitOfTime.MINUTES),
+            BLFSensor(coordinator, "error", "blf_error"),
+            BLFSensor(coordinator, "mode", "blf_running_mode"),
+            BLFSensor(coordinator, "protocol", "protocol"),
         ]
         if profile in (blf.Profile.AIR, blf.Profile.COOLANT, blf.Profile.CR12):
-            name = "Coolant temperature" if profile == blf.Profile.COOLANT else "Interior temperature"
+            translation_key = "cronus_coolant_temperature" if profile == blf.Profile.COOLANT else "cab_temp"
             sensors.append(
-                BLFSensor(coordinator, "temperature", name, SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS)
+                BLFSensor(
+                    coordinator,
+                    "temperature",
+                    translation_key,
+                    SensorDeviceClass.TEMPERATURE,
+                    UnitOfTemperature.CELSIUS,
+                )
             )
         sensors.append(BLFSignalStrength(coordinator))
         return list(sensors)
@@ -282,5 +320,5 @@ class BLFSignalStrength(SignalStrengthSensorMixin, BLFEntity, SensorEntity):
     """Report the last advertisement signal strength for a BLF heater."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
-        super().__init__(coordinator, "signal_strength", "Signal Strength")
+        super().__init__(coordinator, "signal_strength", "signal_strength")
         self._attr_unique_id = f"{coordinator.address}_signal_strength"

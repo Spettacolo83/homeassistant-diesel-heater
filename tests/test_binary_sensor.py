@@ -316,7 +316,7 @@ class TestVevorAutoStartStopSensor:
         coordinator = create_mock_coordinator()
         sensor = VevorAutoStartStopSensor(coordinator)
 
-        assert sensor._attr_name == "Auto Start/Stop"
+        assert sensor._attr_translation_key == "auto_start_stop_sensor"
 
     def test_device_info(self):
         """Test device_info is set correctly."""
@@ -378,21 +378,21 @@ class TestBinarySensorAttributes:
         coordinator = create_mock_coordinator()
         sensor = VevorHeaterActiveSensor(coordinator)
 
-        assert sensor._attr_name == "Active"
+        assert sensor._attr_translation_key == "active"
 
     def test_problem_sensor_name(self):
         """Test problem sensor name."""
         coordinator = create_mock_coordinator()
         sensor = VevorHeaterProblemSensor(coordinator)
 
-        assert sensor._attr_name == "Problem"
+        assert sensor._attr_translation_key == "problem"
 
     def test_connected_sensor_name(self):
         """Test connected sensor name."""
         coordinator = create_mock_coordinator()
         sensor = VevorHeaterConnectedSensor(coordinator)
 
-        assert sensor._attr_name == "Connected"
+        assert sensor._attr_translation_key == "connected"
 
     def test_active_sensor_device_class(self):
         """Test active sensor device class."""

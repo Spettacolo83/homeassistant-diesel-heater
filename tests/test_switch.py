@@ -109,7 +109,7 @@ class TestVevorHeaterPowerSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorHeaterPowerSwitch(coordinator)
 
-        assert switch._attr_name == "Power"
+        assert switch._attr_translation_key == "power"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -240,7 +240,7 @@ class TestVevorAutoStartStopSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorAutoStartStopSwitch(coordinator)
 
-        assert switch._attr_name == "Auto Start/Stop"
+        assert switch._attr_translation_key == "auto_start_stop"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -384,7 +384,7 @@ class TestVevorAutoOffsetSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorAutoOffsetSwitch(coordinator)
 
-        assert switch._attr_name == "Auto Temperature Offset"
+        assert switch._attr_translation_key == "auto_offset"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -491,7 +491,7 @@ class TestVevorTempUnitSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorTempUnitSwitch(coordinator)
 
-        assert switch._attr_name == "Fahrenheit Mode"
+        assert switch._attr_translation_key == "temp_unit"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -572,7 +572,7 @@ class TestVevorAltitudeUnitSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorAltitudeUnitSwitch(coordinator)
 
-        assert switch._attr_name == "Feet Mode"
+        assert switch._attr_translation_key == "altitude_unit"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -653,7 +653,7 @@ class TestVevorHighAltitudeSwitch:
         coordinator = create_mock_coordinator()
         switch = VevorHighAltitudeSwitch(coordinator)
 
-        assert switch._attr_name == "High Altitude Mode"
+        assert switch._attr_translation_key == "high_altitude"
 
     def test_icon(self):
         """Test icon attribute."""
@@ -805,8 +805,8 @@ class TestSwitchEntityAttributes:
         ]
 
         for switch in switches:
-            assert switch._attr_name is not None
-            assert len(switch._attr_name) > 0
+            assert switch._attr_translation_key is not None
+            assert len(switch._attr_translation_key) > 0
 
     def test_all_switches_have_icon(self):
         """Test all switches have icon set."""

@@ -1093,4 +1093,4 @@ class TestClimateEdgeCases:
         config_entry = create_mock_config_entry()
         climate = VevorHeaterClimate(coordinator, config_entry)
 
-        assert climate._attr_name is None
+        assert climate._attr_translation_key == "climate"

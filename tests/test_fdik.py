@@ -109,24 +109,24 @@ async def test_discovery_control_entities_and_reconnect():
             (
                 sensor,
                 {
-                    "Interior Temperature",
-                    "Supply Voltage",
-                    "Protocol",
-                    "Signal Strength",
-                    "Bluetooth connection source",
-                    "Running Step",
-                    "Running Mode",
-                    "Set Level",
-                    "Target Temperature",
-                    "Last Fault",
+                    "cab_temp",
+                    "supply_voltage",
+                    "protocol",
+                    "signal_strength",
+                    "bluetooth_connection_source",
+                    "running_step",
+                    "running_mode",
+                    "set_level",
+                    "fdik_target_temperature",
+                    "fdik_fault_code",
                 },
             ),
-            (switch, {"Power"}),
-            (button, {"Level Up", "Level Down", "Select Level Mode", "Select Temperature Mode"}),
+            (switch, {"power"}),
+            (button, {"level_up", "level_down", "level_mode", "temperature_mode"}),
         ):
             add = Mock()
             await platform.async_setup_entry(coordinator.hass, entry, add)
-            assert {entity._attr_name for entity in add.call_args.args[0]} == expected
+            assert {entity._attr_translation_key for entity in add.call_args.args[0]} == expected
 
         await coordinator._cleanup_connection()
         await coordinator._ensure_connected()
@@ -209,7 +209,7 @@ async def test_relative_and_mode_buttons_send_once_without_fake_state():
     client.write_gatt_char.side_effect = reply
     with patch.object(source.asyncio, "sleep", AsyncMock()):
         for entity in add.call_args.args[0]:
-            entity.name = entity._attr_name
+            entity.name = entity._attr_translation_key
             with pytest.raises(HomeAssistantError):
                 await entity.async_press()
     assert not await coordinator.async_fdik_control(10, 0)
@@ -249,7 +249,7 @@ async def test_alternating_status_fault_and_control_echo():
     assert await coordinator.async_fdik_control(5, 1)
     assert coordinator.data["set_level"] == 4
     coordinator._notification_callback(0, report(0xED, 5, 0, 0))
-    assert sensor.FDIKFaultSensor(coordinator).native_value == "E05 - Overheating"
+    assert sensor.FDIKFaultSensor(coordinator).native_value == "fdik_e05_overheating"
     assert await coordinator._send_command(1, 0)
     assert coordinator.data["running_step"] == source.RUNNING_STEP_COOLDOWN
     assert coordinator.data["supply_voltage"] == 12

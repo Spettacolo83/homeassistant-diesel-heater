@@ -22,7 +22,7 @@ def test_cbff_max_heat_requires_app_supported_board_and_power(board, power):
     coordinator._protocol_mode = 6
     coordinator.data.update(parsed)
     selector = VevorHeaterModeSelect(coordinator)
-    assert ("Max Heat" in selector.options) == (board in (1, 10))
+    assert ("max_heat" in selector.options) == (board in (1, 10))
 
     if board in (1, 10) and power == 2:
         packet = protocol.build_command(2, 4, 1234)
@@ -49,8 +49,8 @@ def test_cbff_max_heat_status_and_power_commands_preserve_native_mode(encrypted)
     h.data.update(p.parse(frame))
     h.data["connected"] = True
 
-    assert VevorHeaterModeSelect(h).current_option == "Max Heat"
-    assert VevorRunningModeSensor(h).native_value == "Max Heat"
+    assert VevorHeaterModeSelect(h).current_option == "max_heat"
+    assert VevorRunningModeSensor(h).native_value == "max_heat"
     assert h.data["set_temp"] is None
     assert h.data["set_level"] == 8
     assert not VevorHeaterLevelNumber(h).available

@@ -1,0 +1,1484 @@
+{
+  "pl": {
+    "entity.sensor.running_step.state.unknown_step": {
+      "text": "Unknown step",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.running_mode.state.unknown_mode": {
+      "text": "Unknown mode",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.running_mode.state.standby": {
+      "text": "Standby",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.running_mode.state.cooldown": {
+      "text": "Cooldown",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.unrecognised_fault": {
+      "text": "Unrecognised fault",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01": {
+      "text": "E01",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02": {
+      "text": "E02",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03": {
+      "text": "E03",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04": {
+      "text": "E04",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05": {
+      "text": "E05",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06": {
+      "text": "E06",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07": {
+      "text": "E07",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08": {
+      "text": "E08",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09": {
+      "text": "E09",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10": {
+      "text": "E10",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11": {
+      "text": "E11",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_1": {
+      "text": "E001",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_2": {
+      "text": "E002",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_3": {
+      "text": "E003",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_4": {
+      "text": "E004",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_5": {
+      "text": "E005",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_6": {
+      "text": "E006",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_7": {
+      "text": "E007",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_8": {
+      "text": "E008",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_9": {
+      "text": "E009",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_10": {
+      "text": "E0010",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_11": {
+      "text": "E0011",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_12": {
+      "text": "E0012",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_13": {
+      "text": "E0013",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_14": {
+      "text": "E0014",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e00_15": {
+      "text": "E0015",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_1": {
+      "text": "E011",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_2": {
+      "text": "E012",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_3": {
+      "text": "E013",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_4": {
+      "text": "E014",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_5": {
+      "text": "E015",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_6": {
+      "text": "E016",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_7": {
+      "text": "E017",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_8": {
+      "text": "E018",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_9": {
+      "text": "E019",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_10": {
+      "text": "E0110",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_11": {
+      "text": "E0111",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_12": {
+      "text": "E0112",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_13": {
+      "text": "E0113",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_14": {
+      "text": "E0114",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e01_15": {
+      "text": "E0115",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_1": {
+      "text": "E021",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_2": {
+      "text": "E022",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_3": {
+      "text": "E023",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_4": {
+      "text": "E024",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_5": {
+      "text": "E025",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_6": {
+      "text": "E026",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_7": {
+      "text": "E027",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_8": {
+      "text": "E028",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_9": {
+      "text": "E029",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_10": {
+      "text": "E0210",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_11": {
+      "text": "E0211",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_12": {
+      "text": "E0212",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_13": {
+      "text": "E0213",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_14": {
+      "text": "E0214",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e02_15": {
+      "text": "E0215",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_1": {
+      "text": "E031",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_2": {
+      "text": "E032",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_3": {
+      "text": "E033",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_4": {
+      "text": "E034",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_5": {
+      "text": "E035",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_6": {
+      "text": "E036",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_7": {
+      "text": "E037",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_8": {
+      "text": "E038",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_9": {
+      "text": "E039",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_10": {
+      "text": "E0310",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_11": {
+      "text": "E0311",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_12": {
+      "text": "E0312",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_13": {
+      "text": "E0313",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_14": {
+      "text": "E0314",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e03_15": {
+      "text": "E0315",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_1": {
+      "text": "E041",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_2": {
+      "text": "E042",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_3": {
+      "text": "E043",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_4": {
+      "text": "E044",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_5": {
+      "text": "E045",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_6": {
+      "text": "E046",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_7": {
+      "text": "E047",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_8": {
+      "text": "E048",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_9": {
+      "text": "E049",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_10": {
+      "text": "E0410",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_11": {
+      "text": "E0411",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_12": {
+      "text": "E0412",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_13": {
+      "text": "E0413",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_14": {
+      "text": "E0414",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e04_15": {
+      "text": "E0415",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_1": {
+      "text": "E051",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_2": {
+      "text": "E052",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_3": {
+      "text": "E053",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_4": {
+      "text": "E054",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_5": {
+      "text": "E055",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_6": {
+      "text": "E056",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_7": {
+      "text": "E057",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_8": {
+      "text": "E058",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_9": {
+      "text": "E059",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_10": {
+      "text": "E0510",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_11": {
+      "text": "E0511",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_12": {
+      "text": "E0512",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_13": {
+      "text": "E0513",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_14": {
+      "text": "E0514",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e05_15": {
+      "text": "E0515",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_1": {
+      "text": "E061",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_2": {
+      "text": "E062",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_3": {
+      "text": "E063",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_4": {
+      "text": "E064",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_5": {
+      "text": "E065",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_6": {
+      "text": "E066",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_7": {
+      "text": "E067",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_8": {
+      "text": "E068",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_9": {
+      "text": "E069",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_10": {
+      "text": "E0610",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_11": {
+      "text": "E0611",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_12": {
+      "text": "E0612",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_13": {
+      "text": "E0613",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_14": {
+      "text": "E0614",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e06_15": {
+      "text": "E0615",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_1": {
+      "text": "E071",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_2": {
+      "text": "E072",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_3": {
+      "text": "E073",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_4": {
+      "text": "E074",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_5": {
+      "text": "E075",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_6": {
+      "text": "E076",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_7": {
+      "text": "E077",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_8": {
+      "text": "E078",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_9": {
+      "text": "E079",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_10": {
+      "text": "E0710",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_11": {
+      "text": "E0711",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_12": {
+      "text": "E0712",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_13": {
+      "text": "E0713",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_14": {
+      "text": "E0714",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e07_15": {
+      "text": "E0715",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_1": {
+      "text": "E081",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_2": {
+      "text": "E082",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_3": {
+      "text": "E083",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_4": {
+      "text": "E084",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_5": {
+      "text": "E085",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_6": {
+      "text": "E086",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_7": {
+      "text": "E087",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_8": {
+      "text": "E088",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_9": {
+      "text": "E089",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_10": {
+      "text": "E0810",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_11": {
+      "text": "E0811",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_12": {
+      "text": "E0812",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_13": {
+      "text": "E0813",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_14": {
+      "text": "E0814",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e08_15": {
+      "text": "E0815",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_1": {
+      "text": "E091",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_2": {
+      "text": "E092",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_3": {
+      "text": "E093",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_4": {
+      "text": "E094",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_5": {
+      "text": "E095",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_6": {
+      "text": "E096",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_7": {
+      "text": "E097",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_8": {
+      "text": "E098",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_9": {
+      "text": "E099",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_10": {
+      "text": "E0910",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_11": {
+      "text": "E0911",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_12": {
+      "text": "E0912",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_13": {
+      "text": "E0913",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_14": {
+      "text": "E0914",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e09_15": {
+      "text": "E0915",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_1": {
+      "text": "E101",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_2": {
+      "text": "E102",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_3": {
+      "text": "E103",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_4": {
+      "text": "E104",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_5": {
+      "text": "E105",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_6": {
+      "text": "E106",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_7": {
+      "text": "E107",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_8": {
+      "text": "E108",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_9": {
+      "text": "E109",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_10": {
+      "text": "E1010",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_11": {
+      "text": "E1011",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_12": {
+      "text": "E1012",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_13": {
+      "text": "E1013",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_14": {
+      "text": "E1014",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e10_15": {
+      "text": "E1015",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_1": {
+      "text": "E111",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_2": {
+      "text": "E112",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_3": {
+      "text": "E113",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_4": {
+      "text": "E114",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_5": {
+      "text": "E115",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_6": {
+      "text": "E116",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_7": {
+      "text": "E117",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_8": {
+      "text": "E118",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_9": {
+      "text": "E119",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_10": {
+      "text": "E1110",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_11": {
+      "text": "E1111",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_12": {
+      "text": "E1112",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_13": {
+      "text": "E1113",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_14": {
+      "text": "E1114",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e11_15": {
+      "text": "E1115",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12": {
+      "text": "E12",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_1": {
+      "text": "E121",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_2": {
+      "text": "E122",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_3": {
+      "text": "E123",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_4": {
+      "text": "E124",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_5": {
+      "text": "E125",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_6": {
+      "text": "E126",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_7": {
+      "text": "E127",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_8": {
+      "text": "E128",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_9": {
+      "text": "E129",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_10": {
+      "text": "E1210",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_11": {
+      "text": "E1211",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_12": {
+      "text": "E1212",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_13": {
+      "text": "E1213",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_14": {
+      "text": "E1214",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e12_15": {
+      "text": "E1215",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13": {
+      "text": "E13",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_1": {
+      "text": "E131",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_2": {
+      "text": "E132",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_3": {
+      "text": "E133",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_4": {
+      "text": "E134",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_5": {
+      "text": "E135",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_6": {
+      "text": "E136",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_7": {
+      "text": "E137",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_8": {
+      "text": "E138",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_9": {
+      "text": "E139",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_10": {
+      "text": "E1310",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_11": {
+      "text": "E1311",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_12": {
+      "text": "E1312",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_13": {
+      "text": "E1313",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_14": {
+      "text": "E1314",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e13_15": {
+      "text": "E1315",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14": {
+      "text": "E14",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_1": {
+      "text": "E141",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_2": {
+      "text": "E142",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_3": {
+      "text": "E143",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_4": {
+      "text": "E144",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_5": {
+      "text": "E145",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_6": {
+      "text": "E146",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_7": {
+      "text": "E147",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_8": {
+      "text": "E148",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_9": {
+      "text": "E149",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_10": {
+      "text": "E1410",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_11": {
+      "text": "E1411",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_12": {
+      "text": "E1412",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_13": {
+      "text": "E1413",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_14": {
+      "text": "E1414",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e14_15": {
+      "text": "E1415",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15": {
+      "text": "E15",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_1": {
+      "text": "E151",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_2": {
+      "text": "E152",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_3": {
+      "text": "E153",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_4": {
+      "text": "E154",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_5": {
+      "text": "E155",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_6": {
+      "text": "E156",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_7": {
+      "text": "E157",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_8": {
+      "text": "E158",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_9": {
+      "text": "E159",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_10": {
+      "text": "E1510",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_11": {
+      "text": "E1511",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_12": {
+      "text": "E1512",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_13": {
+      "text": "E1513",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_14": {
+      "text": "E1514",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.hcalory_e15_15": {
+      "text": "E1515",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e01": {
+      "text": "E01",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e02": {
+      "text": "E02",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e03": {
+      "text": "E03",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e04": {
+      "text": "E04",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e05": {
+      "text": "E05",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e06": {
+      "text": "E06",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e07": {
+      "text": "E07",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e08": {
+      "text": "E08",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e09": {
+      "text": "E09",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e10": {
+      "text": "E10",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e11": {
+      "text": "E11",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e12": {
+      "text": "E12",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e13": {
+      "text": "E13",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e14": {
+      "text": "E14",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e15": {
+      "text": "E15",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e16": {
+      "text": "E16",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e17": {
+      "text": "E17",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e18": {
+      "text": "E18",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e19": {
+      "text": "E19",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e20": {
+      "text": "E20",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e21": {
+      "text": "E21",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e22": {
+      "text": "E22",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e23": {
+      "text": "E23",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e24": {
+      "text": "E24",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e25": {
+      "text": "E25",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e26": {
+      "text": "E26",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e27": {
+      "text": "E27",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e28": {
+      "text": "E28",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e29": {
+      "text": "E29",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e30": {
+      "text": "E30",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e31": {
+      "text": "E31",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e32": {
+      "text": "E32",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e33": {
+      "text": "E33",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e34": {
+      "text": "E34",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e35": {
+      "text": "E35",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e36": {
+      "text": "E36",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e37": {
+      "text": "E37",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e38": {
+      "text": "E38",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e39": {
+      "text": "E39",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e40": {
+      "text": "E40",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e41": {
+      "text": "E41",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e42": {
+      "text": "E42",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e43": {
+      "text": "E43",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e44": {
+      "text": "E44",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e45": {
+      "text": "E45",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e46": {
+      "text": "E46",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e47": {
+      "text": "E47",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e48": {
+      "text": "E48",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e49": {
+      "text": "E49",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e50": {
+      "text": "E50",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e51": {
+      "text": "E51",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e52": {
+      "text": "E52",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e53": {
+      "text": "E53",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e54": {
+      "text": "E54",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e55": {
+      "text": "E55",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e56": {
+      "text": "E56",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e57": {
+      "text": "E57",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e58": {
+      "text": "E58",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e59": {
+      "text": "E59",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e60": {
+      "text": "E60",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e61": {
+      "text": "E61",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e62": {
+      "text": "E62",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e63": {
+      "text": "E63",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e64": {
+      "text": "E64",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e65": {
+      "text": "E65",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e66": {
+      "text": "E66",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e67": {
+      "text": "E67",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e68": {
+      "text": "E68",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e69": {
+      "text": "E69",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e70": {
+      "text": "E70",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e71": {
+      "text": "E71",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e72": {
+      "text": "E72",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e73": {
+      "text": "E73",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e74": {
+      "text": "E74",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e75": {
+      "text": "E75",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e76": {
+      "text": "E76",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e77": {
+      "text": "E77",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e78": {
+      "text": "E78",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e79": {
+      "text": "E79",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e80": {
+      "text": "E80",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e81": {
+      "text": "E81",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e82": {
+      "text": "E82",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e83": {
+      "text": "E83",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e84": {
+      "text": "E84",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e85": {
+      "text": "E85",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e86": {
+      "text": "E86",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e87": {
+      "text": "E87",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e88": {
+      "text": "E88",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e89": {
+      "text": "E89",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e90": {
+      "text": "E90",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e91": {
+      "text": "E91",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e92": {
+      "text": "E92",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e93": {
+      "text": "E93",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e94": {
+      "text": "E94",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e95": {
+      "text": "E95",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e96": {
+      "text": "E96",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e97": {
+      "text": "E97",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e98": {
+      "text": "E98",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.error_code.state.warm_drive_e99": {
+      "text": "E99",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.sensor.blf_error.state.alarm": {
+      "text": "Alarm",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.language.state.unknown": {
+      "text": "Unknown",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.pump_type.state.unknown": {
+      "text": "Unknown",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.blf_water_preset.state.preset_40c": {
+      "text": "40 °C",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.blf_water_preset.state.preset_60c": {
+      "text": "60 °C",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.warm_drive_pump_flow.state.pump_flow_16ml": {
+      "text": "Pump flow 16 mL",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.warm_drive_pump_flow.state.pump_flow_22ml": {
+      "text": "Pump flow 22 mL",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.warm_drive_pump_flow.state.pump_flow_28ml": {
+      "text": "Pump flow 28 mL",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.warm_drive_pump_flow.state.pump_flow_32ml": {
+      "text": "Pump flow 32 mL",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.select.warm_drive_pump_flow.name": {
+      "text": "Pump flow",
+      "reason": "English loanword retained in reviewed Polish translation"
+    },
+    "entity.button.stop.name": {
+      "text": "Stop",
+      "reason": "English loanword retained in reviewed Polish translation"
+    }
+  }
+}

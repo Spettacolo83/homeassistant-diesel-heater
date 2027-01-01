@@ -87,7 +87,7 @@ class VevorHeaterPowerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEn
     """Vevor Heater power switch."""
 
     _attr_has_entity_name = True
-    _attr_name = "Power"
+    _attr_translation_key = "power"
     _attr_icon = "mdi:power"
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -158,7 +158,7 @@ class VevorBurnoffSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEntity
     """Enable automatic soot burn-off (in-run thresholds and dirty HA Off)."""
 
     _attr_has_entity_name = True
-    _attr_name = "Automatic Burn-off"
+    _attr_translation_key = "automatic_burnoff"
     _attr_icon = "mdi:fire"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -203,7 +203,7 @@ class VevorAutoStartStopSwitch(CoordinatorEntity[VevorHeaterCoordinator], Switch
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Auto Start/Stop"
+    _attr_translation_key = "auto_start_stop"
     _attr_icon = "mdi:thermostat-auto"
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -255,7 +255,7 @@ class VevorWarmDriveMaxHeatSwitch(CoordinatorEntity[VevorHeaterCoordinator], Swi
     """Warm Drive Max Heat switch backed by its 0x26 configuration field."""
 
     _attr_has_entity_name = True
-    _attr_name = "Max Heat"
+    _attr_translation_key = "warm_drive_max_heat"
     _attr_icon = "mdi:fire"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -299,7 +299,7 @@ class VevorAutoOffsetSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEnt
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Auto Temperature Offset"
+    _attr_translation_key = "auto_offset"
     _attr_icon = "mdi:thermometer-auto"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -353,7 +353,7 @@ class VevorTempUnitSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEntit
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Fahrenheit Mode"
+    _attr_translation_key = "temp_unit"
     _attr_icon = "mdi:temperature-fahrenheit"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -398,7 +398,7 @@ class VevorAltitudeUnitSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchE
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Feet Mode"
+    _attr_translation_key = "altitude_unit"
     _attr_icon = "mdi:altimeter"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -443,7 +443,7 @@ class VevorHighAltitudeSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchE
     """
 
     _attr_has_entity_name = True
-    _attr_name = "High Altitude Mode"
+    _attr_translation_key = "high_altitude"
     _attr_icon = "mdi:image-filter-hdr"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -504,7 +504,7 @@ class VevorTimerSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEntity):
     """
 
     _attr_has_entity_name = True
-    _attr_name = "Timer"
+    _attr_translation_key = "timer"
     _attr_icon = "mdi:timer"
     _attr_entity_category = EntityCategory.CONFIG
 

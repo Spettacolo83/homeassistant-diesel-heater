@@ -8,9 +8,6 @@ import pytest
 
 from custom_components.diesel_heater.const import (
     CONF_NEO_CONTROLLER_TYPE,
-    ERROR_NAMES,
-    RUNNING_MODE_NAMES,
-    RUNNING_STEP_NAMES,
 )
 from custom_components.diesel_heater.sensor import (
     VevorAltitudeSensor,
@@ -209,7 +206,7 @@ class TestRunningStepSensor:
 
         value = sensor.native_value
         # running_step 3 should map to a RUNNING_STEP_NAMES entry
-        assert value == RUNNING_STEP_NAMES.get(3, "Unknown (3)")
+        assert value == "running"
 
     def test_heatgenie_uses_its_own_app_state_labels(self):
         coordinator = create_mock_coordinator()
@@ -217,10 +214,10 @@ class TestRunningStepSensor:
         coordinator.data["heatgenie_raw_state"] = 5
         sensor = VevorRunningStepSensor(coordinator)
 
-        assert sensor.native_value == "Standby"
+        assert sensor.native_value == "heatgenie_standby"
 
         coordinator.data["heatgenie_raw_state"] = 4
-        assert sensor.native_value == "Cooldown"
+        assert sensor.native_value == "heatgenie_cooldown"
 
     def test_native_value_unknown_step(self):
         """Test native_value with unknown step code."""
@@ -229,7 +226,7 @@ class TestRunningStepSensor:
         sensor = VevorRunningStepSensor(coordinator)
 
         value = sensor.native_value
-        assert "Unknown" in value or "99" in value
+        assert value == "unknown_step"
 
 
 class TestRunningModeSensor:
@@ -242,7 +239,7 @@ class TestRunningModeSensor:
         sensor = VevorRunningModeSensor(coordinator)
 
         value = sensor.native_value
-        assert value == RUNNING_MODE_NAMES.get(1, "Unknown (1)")
+        assert value == "level"
 
 
 # ---------------------------------------------------------------------------
@@ -289,7 +286,7 @@ class TestErrorCodeSensor:
         sensor = VevorErrorCodeSensor(coordinator)
 
         value = sensor.native_value
-        assert value == ERROR_NAMES.get(0, "E00: Unknown Error")
+        assert value == "no_fault"
 
     def test_native_value_with_error(self):
         """Test native_value with error code."""
@@ -298,7 +295,7 @@ class TestErrorCodeSensor:
         sensor = VevorErrorCodeSensor(coordinator)
 
         value = sensor.native_value
-        assert "E01" in value or value == ERROR_NAMES.get(1, "E01: Unknown Error")
+        assert value == "aa55_startup_failure"
 
     def test_native_value_uses_warm_drive_fault_names(self):
         """Warm Drive faults use the names decoded by its app."""
@@ -308,7 +305,7 @@ class TestErrorCodeSensor:
         coordinator.data["error_code"] = 6
         coordinator.data["neo_controller_type"] = "air"
 
-        assert VevorErrorCodeSensor(coordinator).native_value == "E06 - Fan motor fault"
+        assert VevorErrorCodeSensor(coordinator).native_value == "warm_drive_fan_motor_fault"
 
 
 # ---------------------------------------------------------------------------
@@ -1542,23 +1539,23 @@ class TestCronusSensorSetup:
 def test_airheaterble_step_five_is_standby(protocol):
     coordinator = create_mock_coordinator(protocol_mode=protocol)
     coordinator.data["running_step"] = 5
-    assert VevorRunningStepSensor(coordinator).native_value == "Standby"
+    assert VevorRunningStepSensor(coordinator).native_value == "standby"
 
 
 @pytest.mark.parametrize("raw_state", [9, 10])
 def test_heatgenie_start_stop_step_has_app_label(raw_state):
     coordinator = create_mock_coordinator(protocol_mode=8)
     coordinator.data["heatgenie_raw_state"] = raw_state
-    assert VevorRunningStepSensor(coordinator).native_value == "Start/Stop Mode"
+    assert VevorRunningStepSensor(coordinator).native_value == "heatgenie_start_stop_mode"
 
 
 @pytest.mark.parametrize(
     ("protocol", "reported", "label"),
     [
-        (5, {"running_step": 6}, "Ventilation"),
-        (6, {"running_step": 0, "running_state": 0}, "Standby"),
-        (7, {"running_step": 6, "hcalory_status": 0xC}, "Ventilation"),
-        (8, {"heatgenie_raw_state": 10}, "Start/Stop Mode"),
+        (5, {"running_step": 6}, "ventilation"),
+        (6, {"running_step": 0, "running_state": 0}, "standby"),
+        (7, {"running_step": 6, "hcalory_status": 0xC}, "ventilation"),
+        (8, {"heatgenie_raw_state": 10}, "heatgenie_start_stop_mode"),
     ],
 )
 def test_mode_sensor_matches_reported_mode_selector(protocol, reported, label):

@@ -81,13 +81,20 @@ def test_aa_ventilation_keeps_board_gate(mode, board, offered):
     c._protocol_mode = mode
     c.data["motherboard_version"] = board
     assert c.supports_aa66_ventilation is offered
-    assert ("Ventilation" in VevorHeaterModeSelect(c)._writable_options()) is offered
+    assert ("ventilation" in VevorHeaterModeSelect(c)._writable_options()) is offered
 
 
 @pytest.mark.parametrize("mode", [2, 4])
 @pytest.mark.parametrize(
     "value,supported,label",
-    [(0, False, None), (255, True, "Off"), (200, True, "Off"), (201, True, "1"), (208, True, "8"), (100, True, "100")],
+    [
+        (0, False, None),
+        (255, True, "backlight_off"),
+        (200, True, "backlight_off"),
+        (201, True, "1"),
+        (208, True, "8"),
+        (100, True, "100"),
+    ],
 )
 def test_aa_backlight_encoding_and_presence(mode, value, supported, label):
     parser = ProtocolAA55Encrypted() if mode == 2 else ProtocolAA66Encrypted()
@@ -407,5 +414,5 @@ def test_extended_aa_confirmed_ventilation_renders_in_selector(mode):
     c._protocol_mode = mode
     c.data.update(connected=True, motherboard_version=3, running_mode=3, running_state=1, running_step=6)
     entity = VevorHeaterModeSelect(c)
-    assert entity.current_option == "Ventilation"
+    assert entity.current_option == "ventilation"
     assert entity.current_option in entity.options
