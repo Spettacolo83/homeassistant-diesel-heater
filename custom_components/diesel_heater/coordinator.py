@@ -5421,6 +5421,36 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             return
         await self.async_request_refresh()
 
+    def _abba_power_confirmed(self, enabled: bool) -> bool:
+        """Return whether parsed ABBA telemetry matches the requested power target."""
+        if self._protocol_mode != 5:
+            return False
+        running = self.data.get("running_state")
+        cooling = self.data.get("running_step") == RUNNING_STEP_COOLDOWN
+        if enabled:
+            return running == 1 and not cooling
+        return running == 0 or cooling
+
+    async def _confirm_abba_power_read_only(self, enabled: bool) -> bool:
+        """Poll ABBA status after a toggle without resending the relative power command (#236)."""
+        for attempt in range(4):
+            if attempt:
+                await asyncio.sleep(1.0)
+            if self._protocol_mode != 5:
+                return False
+            if not self._client or not self._client.is_connected:
+                return False
+            if not await self._send_command_unlocked(1, 0, timeout=2.0):
+                continue
+            if self._abba_power_confirmed(enabled):
+                self._logger.info(
+                    "ABBA power %s confirmed on delayed status (read %d/4)",
+                    "on" if enabled else "off",
+                    attempt + 1,
+                )
+                return True
+        return False
+
     async def _set_abba_power(self, enabled: bool) -> bool:
         """Serialize the status read and toggle used to satisfy a power request."""
         async with self._command_lock:
@@ -5438,7 +5468,13 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                 return True
             if not enabled:
                 self._burnoff.ha_power_off = True
-            return await self._send_command_unlocked(3, int(enabled))
+            if await self._send_command_unlocked(3, int(enabled)):
+                return True
+            if await self._confirm_abba_power_read_only(enabled):
+                return True
+            if not enabled:
+                self._burnoff.ha_power_off = False
+            return False
 
     async def _confirm_aa_standby(self) -> bool:
         """Use a new AirHeaterBLE status frame to confirm an already-off heater."""
