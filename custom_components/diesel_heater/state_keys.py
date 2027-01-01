@@ -294,6 +294,12 @@ def _hcalory_fault_key(error: int, extended: bool) -> str:
     return f"hcalory_e0{error}"
 
 
+def _warm_drive_water_fault_key(error: int) -> str:
+    """Water Neo/Warm Drive: E-label keys only (no air-heater fault descriptions)."""
+    return f"warm_drive_e{error:02d}"
+
+
+
 def fault_state_key(coordinator: VevorHeaterCoordinator) -> str | None:
     """Return a stable fault state key for the active error telemetry."""
     data = coordinator.data
@@ -305,7 +311,9 @@ def fault_state_key(coordinator: VevorHeaterCoordinator) -> str | None:
         return FAULT_NO_FAULT
 
     if coordinator.is_dz06_neo is True or coordinator.is_warm_drive_controller is True:
-        return WARM_DRIVE_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
+        if data.get("neo_controller_type") == "air":
+            return WARM_DRIVE_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
+        return _warm_drive_water_fault_key(error)
 
     if mode == 8:
         return HEATGENIE_FAULT_STATE_KEYS.get(error, FAULT_UNRECOGNISED)
@@ -470,6 +478,11 @@ for _hc_major in range(0, 16):
         _hc_key = _hcalory_fault_key(_hc_err, True)
         _hc_label = f"E{_hc_major:02d}" + (str(_hc_minor) if _hc_minor else "")
         STATE_LABELS.setdefault(_hc_key, _hc_label)
+
+
+for _wd_code in range(1, 100):
+    _wd_key = f"warm_drive_e{_wd_code:02d}"
+    STATE_LABELS.setdefault(_wd_key, f"E{_wd_code:02d}")
 
 def language_option_keys(cbff: bool) -> dict[int, str]:
     """Return the language wire-code mapping for this controller family."""

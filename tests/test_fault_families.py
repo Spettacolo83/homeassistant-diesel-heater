@@ -165,7 +165,12 @@ def test_legacy_neo_populates_fault_field_without_water_description_assumption(r
     frame[4] = raw
     c._handle_legacy_dz06_neo_status(frame)
     assert c.data["error_code"] == code
-    expected = "no_fault" if code == 0 else WARM_DRIVE_FAULT_STATE_KEYS.get(code, FAULT_UNRECOGNISED)
+    if code == 0:
+        expected = "no_fault"
+    elif kind == "air":
+        expected = WARM_DRIVE_FAULT_STATE_KEYS.get(code, FAULT_UNRECOGNISED)
+    else:
+        expected = f"warm_drive_e{code:02d}"
     text, problem = display(0, c.data, is_dz06_neo=True)
     assert text == expected
     assert problem is (code != 0)

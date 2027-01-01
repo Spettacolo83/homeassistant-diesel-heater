@@ -856,11 +856,12 @@ class TestSelectEntityAttributes:
         assert select._attr_translation_key == "language"
 
     def test_pump_type_select_name(self):
-        """Test pump type select has correct name."""
+        """Test pump type select uses pump_type or warm-drive pump flow catalog."""
         coordinator = create_mock_coordinator()
         select = VevorHeaterPumpTypeSelect(coordinator)
-
-        assert select._attr_translation_key == "pump_type"
+        assert select.translation_key == "pump_type"
+        coordinator.is_warm_drive_controller = True
+        assert VevorHeaterPumpTypeSelect(coordinator).translation_key == "warm_drive_pump_flow"
 
     def test_tank_volume_select_name(self):
         """Test tank volume select has correct name."""

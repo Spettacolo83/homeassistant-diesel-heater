@@ -345,7 +345,6 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
     """Select entity for Vevor Heater oil pump type."""
 
     _attr_has_entity_name = True
-    _attr_translation_key = "pump_type"
     _attr_icon = "mdi:pump"
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -359,6 +358,12 @@ class VevorHeaterPumpTypeSelect(SelectEntity):
             "model": "Diesel Heater",
         }
         self._attr_unique_id = f"{coordinator.address}_pump_type"
+
+    @property
+    def translation_key(self) -> str:
+        if self.coordinator.is_warm_drive_controller is True:
+            return "warm_drive_pump_flow"
+        return "pump_type"
 
     @property
     def available(self) -> bool:
