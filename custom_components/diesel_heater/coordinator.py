@@ -3625,6 +3625,11 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             # periodic updates still own runtime/fuel accounting and saves.
             self.last_update_success = True
             self.async_update_listeners()
+        elif protocol.protocol_mode == 5:
+            # ABBA/HeaterCC: confirmed status during control already updated
+            # self.data; notify entities without async_set_updated_data().
+            self.last_update_success = True
+            self.async_update_listeners()
 
     def _apply_ui_temperature_offset(self) -> None:
         """Apply HA-side UI temperature offset (display only, not sent to heater).
