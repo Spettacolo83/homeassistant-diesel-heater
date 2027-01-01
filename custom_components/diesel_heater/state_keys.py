@@ -296,6 +296,8 @@ def _hcalory_fault_key(error: int, extended: bool) -> str:
 
 def _warm_drive_water_fault_key(error: int) -> str:
     """Water Neo/Warm Drive: E-label keys only (no air-heater fault descriptions)."""
+    if error < 1 or error > 99:
+        return FAULT_UNRECOGNISED
     return f"warm_drive_e{error:02d}"
 
 
@@ -480,7 +482,7 @@ for _hc_major in range(0, 16):
         STATE_LABELS.setdefault(_hc_key, _hc_label)
 
 
-for _wd_code in range(1, 100):
+for _wd_code in range(1, 100):  # E01–E99
     _wd_key = f"warm_drive_e{_wd_code:02d}"
     STATE_LABELS.setdefault(_wd_key, f"E{_wd_code:02d}")
 

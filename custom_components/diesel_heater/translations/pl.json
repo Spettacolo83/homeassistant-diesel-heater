@@ -1051,10 +1051,6 @@
           "pump_22ul": "Pompa 22 µl",
           "pump_28ul": "Pompa 28 µl",
           "pump_32ul": "Pompa 32 µl",
-          "pump_flow_16ml": "Przepływ pompy 16 ml",
-          "pump_flow_22ml": "Przepływ pompy 22 ml",
-          "pump_flow_28ml": "Przepływ pompy 28 ml",
-          "pump_flow_32ml": "Przepływ pompy 32 ml",
           "unknown": "Unknown"
         }
       },

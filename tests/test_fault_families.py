@@ -309,3 +309,12 @@ def test_validated_hcalory_format_survives_missing_advertisement(monkeypatch):
     c._notification_callback(0, frame)
     assert c.data["hcalory_error_extended"] is True
     assert VevorErrorCodeSensor(c).native_value == "hcalory_e02_1"
+
+
+def test_neo_water_fault_above_catalog_range_uses_unrecognised_fault() -> None:
+    c = coordinator_for_layout(True, name="Neo")
+    c.data["neo_controller_type"] = "water"
+    c.data["error_code"] = 100
+    text, problem = display(0, c.data, is_dz06_neo=True)
+    assert text == FAULT_UNRECOGNISED
+    assert problem is True

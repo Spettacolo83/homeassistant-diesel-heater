@@ -1051,10 +1051,6 @@
           "pump_22ul": "Pump 22 µL",
           "pump_28ul": "Pump 28 µL",
           "pump_32ul": "Pump 32 µL",
-          "pump_flow_16ml": "Pump Flow 16Ml",
-          "pump_flow_22ml": "Pump Flow 22Ml",
-          "pump_flow_28ml": "Pump Flow 28Ml",
-          "pump_flow_32ml": "Pump Flow 32Ml",
           "unknown": "Unknown"
         }
       },
