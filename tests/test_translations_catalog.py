@@ -45,9 +45,12 @@ def test_locale_has_same_keys_as_en(path: Path, en_keys: set[str]) -> None:
     assert keys == en_keys
 
 
-def test_ha_language_file_count() -> None:
+def test_translation_locale_file_set() -> None:
+    """Translation stems match the integration fixture (HA UI langs + documented extras)."""
     catalog = json.loads(
-        (Path(__file__).resolve().parents[1] / "scripts" / "ha_language_stems.json").read_text(encoding="utf-8")
+        (Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "expected_translation_locales.json").read_text(
+            encoding="utf-8"
+        )
     )
     stems = {p.stem for p in TRANSLATIONS.glob("*.json")}
     assert stems == set(catalog)

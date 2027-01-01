@@ -4,8 +4,8 @@ Locales other than Polish are English fallbacks until community review (`pl.json
 is the only human-reviewed translation). Those files must match `en.json` exactly.
 
 Polish reuses some English loanwords/brands; those leaves are listed in
-tests/fixtures/translation_identical_terms.json (regenerate with
-scripts/generate_translation_allowlist.py when `pl.json` or `en.json` changes).
+tests/fixtures/translation_identical_terms.json (update manually when
+`pl.json` or `en.json` changes).
 """
 
 from __future__ import annotations
