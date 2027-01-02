@@ -193,7 +193,8 @@ def _known_scanner_sources(hass, extra_source: str | None = None) -> list[str]:
     scanners: Any = ()
     if hass is not None:
         try:
-            scanners = bluetooth.async_current_scanners(hass) or ()
+            current_scanners = getattr(bluetooth, "async_current_scanners", None)
+            scanners = (current_scanners(hass) or ()) if callable(current_scanners) else ()
         except Exception:
             scanners = ()
     iterator: list[Any]

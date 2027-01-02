@@ -528,9 +528,9 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             hass,
             DOMAIN,
             SERVICE_RECOVER_BLUETOOTH,
-            async_recover_bluetooth,
+            async_recover_bluetooth,  # type: ignore[arg-type]
             schema=SERVICE_RECOVER_BLUETOOTH_SCHEMA,
-            supports_response=SupportsResponse.ONLY,
+            supports_response=SupportsResponse.ONLY,  # type: ignore[call-arg]
         )
         _LOGGER.debug(
             "Registered bluetooth recovery service: %s.%s",
