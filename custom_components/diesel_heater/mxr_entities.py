@@ -138,7 +138,7 @@ class MXRProtocol(MXREntity, SensorEntity):
         super().__init__(coordinator, "mxr_protocol")
 
 
-class MXRSignalStrength(SignalStrengthSensorMixin, MXREntity, SensorEntity):
+class MXRSignalStrength(SignalStrengthSensorMixin, MXREntity, SensorEntity):  # type: ignore[misc]
     """Report the last advertisement signal strength for a MaXpeedingRods heater."""
 
     def __init__(self, coordinator: MXRCoordinator) -> None:

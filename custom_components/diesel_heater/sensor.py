@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any, cast
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -39,11 +40,11 @@ from .signal_strength import SignalStrengthSensorMixin
 from .temperature import NativeTemperatureMixin
 
 try:
-    from homeassistant.const import UnitOfRatio
+    from homeassistant.const import UnitOfRatio  # type: ignore[attr-defined]
 except ImportError:
     from homeassistant.const import CONCENTRATION_PARTS_PER_MILLION as CO_UNIT
 else:
-    CO_UNIT = UnitOfRatio.PARTS_PER_MILLION
+    CO_UNIT = UnitOfRatio.PARTS_PER_MILLION  # type: ignore[misc]
 
 
 PARALLEL_UPDATES = 1
@@ -61,14 +62,16 @@ async def async_setup_entry(
     from . import mxr_protocol as wire
 
     if entry.data.get(wire.MXR_CONFIG) is True:
+        from .mxr import MXRCoordinator
         from .mxr_entities import MXRExchanger, MXRProtocol, MXRSignalStrength
 
+        mxr = cast(MXRCoordinator, entry.runtime_data)
         async_add_entities(
             [
-                MXRExchanger(entry.runtime_data),
-                MXRProtocol(entry.runtime_data),
-                MXRSignalStrength(entry.runtime_data),
-                ConnectionSourceSensor(entry.runtime_data),
+                MXRExchanger(mxr),
+                MXRProtocol(mxr),
+                MXRSignalStrength(mxr),
+                ConnectionSourceSensor(mxr),
             ]
         )
         return
@@ -87,7 +90,7 @@ async def async_setup_entry(
     capabilities = controller_capabilities(coordinator)
 
     # Telemetry shared by the established protocols and ThermoConnect.
-    entities: list[VevorSensorBase] = [
+    entities: list[SensorEntity] = [
         VevorCabTemperatureSensor(coordinator),
         VevorSupplyVoltageSensor(coordinator),
         VevorProtocolSensor(coordinator),
@@ -446,7 +449,7 @@ class VevorHeaterOffsetSensor(VevorSensorBase):
         return self.coordinator.protocol_mode != 7 and super().available
 
 
-class VevorSignalStrengthSensor(SignalStrengthSensorMixin, VevorSensorBase):
+class VevorSignalStrengthSensor(SignalStrengthSensorMixin, VevorSensorBase):  # type: ignore[misc]
     """Report the heater's last advertisement signal strength."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
@@ -501,7 +504,9 @@ class VevorRunningModeSensor(VevorSensorBase):
         """Return the state."""
         mode = self.coordinator.data.get("running_mode")
         if self.coordinator.protocol_mode == PROTOCOL_MODE_FDIK:
-            return RUNNING_MODE_NAMES.get(mode) if self.coordinator.data.get("set_level") is not None else None
+            if not isinstance(mode, int) or self.coordinator.data.get("set_level") is None:
+                return None
+            return RUNNING_MODE_NAMES.get(mode)
         if (reported := reported_running_mode(self.coordinator)) is not None:
             return reported
         if mode is None or mode == RUNNING_MODE_MANUAL:
@@ -738,7 +743,7 @@ class VevorDailyFuelHistorySensor(VevorSensorBase):
         return len(history)
 
     @property
-    def extra_state_attributes(self) -> dict[str, any]:
+    def extra_state_attributes(self) -> dict[str, Any]:
         """Return the state attributes with daily consumption history."""
         history = self.coordinator.data.get("daily_fuel_history", {})
 
@@ -818,7 +823,7 @@ class VevorDailyRuntimeHistorySensor(VevorSensorBase):
         return len(history)
 
     @property
-    def extra_state_attributes(self) -> dict[str, any]:
+    def extra_state_attributes(self) -> dict[str, Any]:
         """Return the state attributes with daily runtime history."""
         history = self.coordinator.data.get("daily_runtime_history", {})
 
@@ -866,7 +871,7 @@ class VevorFuelRemainingSensor(VevorSensorBase):
         return self.coordinator.data.get("fuel_remaining")
 
     @property
-    def extra_state_attributes(self) -> dict[str, any]:
+    def extra_state_attributes(self) -> dict[str, Any]:
         """Return additional attributes."""
         tank_capacity = self.coordinator.data.get("tank_capacity")
         consumed = self.coordinator.data.get("fuel_consumed_since_reset", 0.0)

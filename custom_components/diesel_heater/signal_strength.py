@@ -95,15 +95,14 @@ def last_advertisement_signal(hass: HomeAssistant | None, address: str | None) -
 class SignalStrengthSensorMixin:
     """Shared diagnostic state for a heater's last advertisement signal."""
 
-    _attr_device_class: SensorDeviceClass | None = SensorDeviceClass.SIGNAL_STRENGTH
-    _attr_state_class: SensorStateClass | str | None = SensorStateClass.MEASUREMENT
-    _attr_native_unit_of_measurement: str | None = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
-    _attr_entity_category: EntityCategory | None = EntityCategory.DIAGNOSTIC
+    _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_entity_registry_enabled_default = False
-    _attr_translation_key: str | None = "signal_strength"
+    _attr_translation_key = "signal_strength"
 
     if TYPE_CHECKING:
-        # Provided by the Entity/CoordinatorEntity classes this mixin pairs with.
         coordinator: Any
         hass: HomeAssistant
 

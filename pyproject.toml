@@ -39,13 +39,15 @@ python_version = "3.12"
 ignore_missing_imports = true
 
 # Modules still carrying legacy typing debt; shrink this list over time.
+
 [[tool.mypy.overrides]]
-module = [
-    "diesel_heater.coordinator",
-    "diesel_heater.config_flow",
-    "diesel_heater.sensor",
-    "diesel_heater.mxr",
-    "diesel_heater.mxr_entities",
-    "diesel_heater.mxr_session",
+module = "diesel_heater.coordinator"
+disable_error_code = [
+    "arg-type",
+    "assignment",
+    "operator",
+    "attr-defined",
+    "index",
+    "dict-item",
+    "union-attr",
 ]
-ignore_errors = true
