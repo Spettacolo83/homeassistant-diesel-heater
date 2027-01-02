@@ -2199,6 +2199,41 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
             await self._disconnect_blf()
             raise
 
+    async def _maybe_auto_sync_time(self, connected_this_update: bool) -> None:
+        """Run the per-protocol automatic clock sync policy after a good status.
+
+        Identify the protocol from the first status response before attempting
+        any optional protocol-specific initialization. Sunster FEAA uses a
+        distinct 03/01 settings packet, never the AA55-style command 10 time
+        sync; AA66 encrypted confirms a previously queued clock write instead.
+        """
+        if self._protocol_mode == 4 and getattr(self, "_aa66_clock_confirmation", None) is not None:
+            await self._confirm_aa66_clock()
+            return
+        if connected_this_update and self._protocol_mode == 6 and not self._time_synced_this_session:
+            try:
+                self._logger.debug("Auto-syncing time after initial status...")
+                if await self._send_v21_time_sync(dt_util.now()):
+                    self._time_synced_this_session = True
+                    self._logger.info("Auto time sync completed")
+            except Exception as sync_err:
+                self._logger.warning("Auto time sync failed (non-critical): %s", sync_err)
+            return
+        if (
+            (connected_this_update or self._protocol_mode == 5)
+            and self._protocol_mode != 6
+            and self.supports_time_sync
+            and not self._time_synced_this_connection
+        ):
+            try:
+                self._logger.debug("Auto-syncing time after initial status...")
+                if await self.async_sync_time():
+                    self._time_synced_this_connection = True
+                    if getattr(self, "_aa66_clock_confirmation", None) is None:
+                        self._logger.info("Auto time sync completed")
+            except Exception as sync_err:
+                self._logger.warning("Auto time sync failed (non-critical): %s", sync_err)
+
     @ble_transaction
     async def _async_update_data(self) -> dict[str, Any]:
         """Update data from the heater."""
@@ -2331,36 +2366,9 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
                         async with self._feaa_command_lock:
                             await self._read_cbff_metadata_unlocked()
                     except Exception as err:
-                        self._logger.debug("CBFF metadata read failed: %s", err)
+                        self._logger.warning("CBFF metadata read failed: %s", err)
 
-                # Identify the protocol from the first status response before
-                # attempting any optional protocol-specific initialization.
-                # Sunster FEAA uses a distinct 03/01 settings packet, never
-                # the AA55-style command 10 time sync.
-                if self._protocol_mode == 4 and getattr(self, "_aa66_clock_confirmation", None) is not None:
-                    await self._confirm_aa66_clock()
-                elif connected_this_update and self._protocol_mode == 6 and not self._time_synced_this_session:
-                    try:
-                        self._logger.debug("Auto-syncing time after initial status...")
-                        if await self._send_v21_time_sync(dt_util.now()):
-                            self._time_synced_this_session = True
-                            self._logger.info("Auto time sync completed")
-                    except Exception as sync_err:
-                        self._logger.debug("Auto time sync failed (non-critical): %s", sync_err)
-                elif (
-                    (connected_this_update or self._protocol_mode == 5)
-                    and self._protocol_mode != 6
-                    and self.supports_time_sync
-                    and not self._time_synced_this_connection
-                ):
-                    try:
-                        self._logger.debug("Auto-syncing time after initial status...")
-                        if await self.async_sync_time():
-                            self._time_synced_this_connection = True
-                            if getattr(self, "_aa66_clock_confirmation", None) is None:
-                                self._logger.info("Auto time sync completed")
-                    except Exception as sync_err:
-                        self._logger.debug("Auto time sync failed (non-critical): %s", sync_err)
+                await self._maybe_auto_sync_time(connected_this_update)
 
                 # Update fuel consumption and runtime tracking
                 current_time = time.time()

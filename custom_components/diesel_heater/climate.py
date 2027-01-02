@@ -55,9 +55,12 @@ async def async_setup_entry(
     from . import mxr_protocol as wire
 
     if entry.data.get(wire.MXR_CONFIG) is True:
+        from typing import cast
+
+        from .mxr import MXRCoordinator
         from .mxr_entities import MXRClimate
 
-        async_add_entities([MXRClimate(entry.runtime_data)])
+        async_add_entities([MXRClimate(cast(MXRCoordinator, entry.runtime_data))])
         return
 
     coordinator = entry.runtime_data

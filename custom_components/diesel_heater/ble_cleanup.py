@@ -20,7 +20,7 @@ async def _close_owned_bluez_bus(client, bus) -> None:
         bus.disconnect()
     async with asyncio.timeout(3):
         await bus.wait_for_disconnect()
-    if getattr(backend, "_bus", None) is bus:
+    if backend is not None and getattr(backend, "_bus", None) is bus:
         backend._bus = None
 
 

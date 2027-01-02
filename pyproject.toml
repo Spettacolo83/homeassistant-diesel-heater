@@ -33,3 +33,19 @@ source = ["custom_components/diesel_heater", "diesel_heater_ble"]
 [tool.coverage.report]
 show_missing = true
 fail_under = 20
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+# Modules still carrying legacy typing debt; shrink this list over time.
+[[tool.mypy.overrides]]
+module = [
+    "diesel_heater.coordinator",
+    "diesel_heater.config_flow",
+    "diesel_heater.sensor",
+    "diesel_heater.mxr",
+    "diesel_heater.mxr_entities",
+    "diesel_heater.mxr_session",
+]
+ignore_errors = true

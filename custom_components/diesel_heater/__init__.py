@@ -14,7 +14,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import (
     ConfigEntryNotReady,
     HomeAssistantError,
@@ -530,7 +530,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             SERVICE_RECOVER_BLUETOOTH,
             async_recover_bluetooth,
             schema=SERVICE_RECOVER_BLUETOOTH_SCHEMA,
-            supports_response=True,
+            supports_response=SupportsResponse.ONLY,
         )
         _LOGGER.debug(
             "Registered bluetooth recovery service: %s.%s",

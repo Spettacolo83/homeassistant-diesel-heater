@@ -295,11 +295,11 @@ class VevorHeaterLanguageSelect(SelectEntity):
     def current_option(self) -> str | None:
         """Return the current language using this controller's mapping."""
         language_code = self.coordinator.data.get("language")
+        if language_code is None:
+            return None
         if self.coordinator.protocol_mode == 6:
             return CBFF_LANGUAGE_OPTIONS.get(language_code)
-        if language_code is not None:
-            return LANGUAGE_OPTIONS.get(language_code, f"Unknown ({language_code})")
-        return None
+        return LANGUAGE_OPTIONS.get(language_code, f"Unknown ({language_code})")
 
     async def async_select_option(self, option: str) -> None:
         """Change language only when the current options permit it."""
@@ -501,7 +501,10 @@ class VevorBacklightSelect(SelectEntity):
     @property
     def current_option(self) -> str | None:
         """Return the app label for the reported wire value."""
-        return self._choices().get(self.coordinator.data.get("backlight"))
+        backlight = self.coordinator.data.get("backlight")
+        if backlight is None:
+            return None
+        return self._choices().get(backlight)
 
     async def async_select_option(self, option: str) -> None:
         """Change the backlight brightness."""

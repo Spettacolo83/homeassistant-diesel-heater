@@ -12,6 +12,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, Sen
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.const import UnitOfElectricPotential, UnitOfTemperature, UnitOfTime
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import blf
@@ -33,13 +34,14 @@ class BLFEntity(CoordinatorEntity["VevorHeaterCoordinator"]):
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.address}_blf_{key}"
         self._attr_name = name
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, coordinator.address)},
-            "name": coordinator.config_entry.title,
-            "manufacturer": "Belief / JP Heater",
-            "model": f"{self.status.identity.profile} ({self.status.identity.product})",
-            "sw_version": str(self.status.identity.firmware),
-        }
+        entry = coordinator.config_entry
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, coordinator.address)},
+            name=entry.title if entry else coordinator.address,
+            manufacturer="Belief / JP Heater",
+            model=f"{self.status.identity.profile} ({self.status.identity.product})",
+            sw_version=str(self.status.identity.firmware),
+        )
 
     @property
     def status(self) -> blf.Status:
@@ -259,7 +261,7 @@ def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Ent
             )
         return entities
     if platform == "sensor":
-        sensors = [
+        sensors: list[SensorEntity] = [
             BLFSensor(
                 coordinator, "voltage", "Supply voltage", SensorDeviceClass.VOLTAGE, UnitOfElectricPotential.VOLT
             ),
@@ -278,7 +280,7 @@ def entities_for(platform: str, coordinator: VevorHeaterCoordinator) -> list[Ent
     return []
 
 
-class BLFSignalStrength(SignalStrengthSensorMixin, BLFEntity, SensorEntity):
+class BLFSignalStrength(SignalStrengthSensorMixin, BLFEntity, SensorEntity):  # type: ignore[misc]
     """Report the last advertisement signal strength for a BLF heater."""
 
     def __init__(self, coordinator: VevorHeaterCoordinator) -> None:
