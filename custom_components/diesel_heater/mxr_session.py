@@ -7,6 +7,7 @@ from datetime import datetime
 from struct import pack
 from time import time_ns
 
+from bleak.backends.characteristic import BleakGATTCharacteristic
 from bleak.exc import BleakError
 from bleak_retry_connector import establish_connection
 
@@ -25,8 +26,8 @@ class MXRSession:
         self.identity = identity
         self.credentials = credentials
         self.version = identity.version
-        self.client = None
-        self.writer = None
+        self.client: BleakClient | None = None
+        self.writer: BleakGATTCharacteristic | None = None
         self.values: dict[int, int | bool] = {}
         self._reported: dict[int, int] = {}
         self.key: bytes | None = None
@@ -60,7 +61,7 @@ class MXRSession:
             or "write-without-response" not in self.writer.properties
         ):
             raise wire.MXRError("The heater's Tuya notify/write characteristics were missing")
-        await self.client.start_notify(notify, self.receive)
+        await self.client.start_notify(notify, self.receive)  # type: ignore[arg-type]
 
     def next_sequence(self) -> int:
         self.sequence = (self.sequence % 0xFFFFFFFF) + 1
@@ -72,6 +73,7 @@ class MXRSession:
             if not client or not client.is_connected:
                 raise wire.MXRError("The heater disconnected")
             for chunk in wire.packets(self.version, sequence, command, payload, key=key, flag=flag, reply=reply):
+                assert self.writer is not None
                 await client.write_gatt_char(self.writer, chunk, response=False)
                 if flag == 0:
                     await asyncio.sleep(0.05)
@@ -176,7 +178,8 @@ class MXRSession:
             values, data = wire.datapoints(payload[start:], 2), payload[:7] + b"\0"
         elif command in (0x8011, 0x8012) and not payload:
             now = datetime.now().astimezone()
-            offset = int(now.utcoffset().total_seconds() / 36)
+            utc_offset = now.utcoffset()
+            offset = int((utc_offset.total_seconds() if utc_offset is not None else 0) / 36)
             data = (
                 str(time_ns() // 1_000_000).encode() + pack(">h", offset)
                 if command == 0x8011

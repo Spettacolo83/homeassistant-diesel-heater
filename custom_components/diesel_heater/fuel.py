@@ -126,7 +126,7 @@ def pump_delivery_for_type(pump_type: object, override: object = None) -> float 
 
     from .const import WARM_DRIVE_PUMP_FLOW_ML
 
-    if not isinstance(override, bool):
+    if isinstance(override, (int, float, str)) and not isinstance(override, bool):
         try:
             calibrated = float(override)
         except (TypeError, ValueError, OverflowError):

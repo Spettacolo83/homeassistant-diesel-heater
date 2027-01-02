@@ -5,15 +5,16 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.components import bluetooth
+from homeassistant.components.bluetooth import BluetoothCallbackMatcher
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.const import (
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
 )
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 
 # Bleak and habluetooth use -127 when an advertisement has no usable RSSI.
 MISSING_RSSI = -127
@@ -101,6 +102,14 @@ class SignalStrengthSensorMixin:
     _attr_entity_registry_enabled_default = False
     _attr_translation_key = "signal_strength"
 
+    if TYPE_CHECKING:
+        coordinator: Any
+        hass: HomeAssistant
+
+        def async_on_remove(self, func: CALLBACK_TYPE) -> None: ...
+
+        def async_write_ha_state(self) -> None: ...
+
     def _signal(self) -> AdvertisementSignal | None:
         hass = getattr(self, "hass", None) or getattr(self.coordinator, "hass", None)
         return last_advertisement_signal(hass, getattr(self.coordinator, "address", None))
@@ -131,12 +140,12 @@ class SignalStrengthSensorMixin:
 
     async def async_added_to_hass(self) -> None:
         """Refresh when Home Assistant hears a new advertisement."""
-        await super().async_added_to_hass()
+        await super().async_added_to_hass()  # type: ignore[misc]
         self.async_on_remove(
             bluetooth.async_register_callback(
                 self.hass,
                 self._async_advertisement,
-                {"address": self.coordinator.address, "connectable": False},
+                BluetoothCallbackMatcher(address=self.coordinator.address, connectable=False),
                 bluetooth.BluetoothScanningMode.PASSIVE,
             )
         )

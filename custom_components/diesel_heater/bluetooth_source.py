@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 from homeassistant.components import bluetooth
@@ -9,9 +10,9 @@ from homeassistant.components import bluetooth
 AUTO_BLUETOOTH_SOURCE = "auto"
 
 
-def preferred_bluetooth_source(data: dict[str, Any] | None) -> str | None:
+def preferred_bluetooth_source(data: Mapping[str, Any] | None) -> str | None:
     """Return a pinned scanner source, or None when Auto should choose."""
-    if not isinstance(data, dict):
+    if not isinstance(data, Mapping):
         return None
     value = data.get("bluetooth_source", AUTO_BLUETOOTH_SOURCE)
     if not isinstance(value, str):
@@ -189,12 +190,14 @@ def _known_scanner_sources(hass, extra_source: str | None = None) -> list[str]:
     """Return every Bluetooth scanner source Home Assistant currently knows."""
     sources: list[str] = []
     seen: set[str] = set()
-    scanners = ()
+    scanners: Any = ()
     if hass is not None:
         try:
-            scanners = bluetooth.async_current_scanners(hass) or ()
+            current_scanners = getattr(bluetooth, "async_current_scanners", None)
+            scanners = (current_scanners(hass) or ()) if callable(current_scanners) else ()
         except Exception:
             scanners = ()
+    iterator: list[Any]
     try:
         iterator = list(scanners)
     except Exception:
@@ -245,6 +248,7 @@ def bluetooth_source_choices(hass, address: str | None, current: str | None = No
     scanner_names: dict[str, str] = {}
     seeing: list[str] = []
     if hass is not None and address:
+        scanner_devices: Any
         try:
             scanner_devices = bluetooth.async_scanner_devices_by_address(hass, address, connectable=True)
         except Exception:
@@ -264,15 +268,15 @@ def bluetooth_source_choices(hass, address: str | None, current: str | None = No
                 scanner_names[value] = name
     missing = None
     if isinstance(current, str) and current.strip():
-        value = current.strip()
-        if value.lower() != AUTO_BLUETOOTH_SOURCE:
-            value = value.upper()
-            if value not in seen:
-                missing = value
+        pinned = current.strip()
+        if pinned.lower() != AUTO_BLUETOOTH_SOURCE:
+            pinned = pinned.upper()
+            if pinned not in seen:
+                missing = pinned
     label_sources = _known_scanner_sources(hass)
-    for value in (*seeing, missing):
-        if value and value not in label_sources:
-            label_sources.append(value)
+    for candidate in (*seeing, missing):
+        if candidate and candidate not in label_sources:
+            label_sources.append(candidate)
     labels = _labels_for_sources(hass, label_sources, scanner_names)
     for value in seeing:
         choices.append(

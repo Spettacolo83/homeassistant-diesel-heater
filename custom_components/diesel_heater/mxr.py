@@ -7,6 +7,7 @@ import logging
 import time
 from datetime import timedelta
 from secrets import token_hex
+from typing import Any, cast
 
 from bleak.exc import BleakError
 from homeassistant.components import bluetooth
@@ -80,6 +81,13 @@ async def async_enroll(hass, address, identity, supplied) -> None:
 class MXRCoordinator(DataUpdateCoordinator):
     """Own the persistent heater session, with no replay of failed controls."""
 
+    @property
+    def _entry(self):
+
+        if self.config_entry is None:
+            raise RuntimeError("MXR coordinator is not bound to a config entry")
+        return self.config_entry
+
     def __init__(self, hass, entry, credentials: wire.Credentials) -> None:
         self.release_between_polls = entry.data.get(CONF_CONNECTION_POLICY) == CONNECTION_RELEASE
         super().__init__(
@@ -107,10 +115,10 @@ class MXRCoordinator(DataUpdateCoordinator):
 
     def _received(self, session: MXRSession) -> None:
         if self.session is session and self.last_update_success and self.data is not None:
-            self.data = dict(session.values)
+            self.data = cast(dict[str, Any], dict(session.values))
             self.async_update_listeners()
 
-    async def _async_update_data(self) -> dict[int, int | bool]:
+    async def _async_update_data(self) -> dict[str, Any]:
         async with self._session_lock:
             if self._stopping:
                 raise UpdateFailed("The heater integration is unloading")
@@ -124,7 +132,7 @@ class MXRCoordinator(DataUpdateCoordinator):
                             self.hass,
                             self.address,
                             self.credentials,
-                            preferred_bluetooth_source(self.config_entry.data),
+                            preferred_bluetooth_source(self._entry.data),
                         )
                         await session.connect()
                         from .adapter_recovery import connection_source
@@ -150,7 +158,7 @@ class MXRCoordinator(DataUpdateCoordinator):
                     await self._disconnect()
                 except CONNECTION_ERRORS as err:
                     raise UpdateFailed(str(err)) from err
-            return values
+            return cast(dict[str, Any], values)
 
     async def _ensure_session(self) -> MXRSession:
         if self.connected:
@@ -169,7 +177,7 @@ class MXRCoordinator(DataUpdateCoordinator):
     def _schedule_recovery(self) -> None:
         from .const import CONF_ADAPTER_RECOVERY
 
-        if self._stopping or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False):
+        if self._stopping or not self._entry.data.get(CONF_ADAPTER_RECOVERY, False):
             return
         if self._recovery_task is not None and not self._recovery_task.done():
             return
@@ -188,7 +196,7 @@ class MXRCoordinator(DataUpdateCoordinator):
             # A poll/control or unload can win the lock before this queued task.
             if (
                 self._stopping
-                or not self.config_entry.data.get(CONF_ADAPTER_RECOVERY, False)
+                or not self._entry.data.get(CONF_ADAPTER_RECOVERY, False)
                 or self._consecutive_failures < self._internal_recovery_threshold
             ):
                 return False
@@ -231,7 +239,7 @@ class MXRCoordinator(DataUpdateCoordinator):
                     if self.release_between_polls:
                         required_dp = {wire.SETPOINT: wire.UNIT, wire.LEVEL: wire.MODE}.get(dp)
                         await session.poll(required_dp=required_dp)
-                        self.data = {**(self.data or {}), **session.values}
+                        self.data = cast(dict[str, Any], {**(self.data or {}), **session.values})
                         self.async_update_listeners()
                     if dp == wire.SETPOINT and session.values.get(wire.UNIT, 0) != 0:
                         raise HomeAssistantError("The heater must report Celsius before setting temperature")
@@ -239,7 +247,7 @@ class MXRCoordinator(DataUpdateCoordinator):
                         raise HomeAssistantError("Select Manual mode before setting the heat level")
                     await session.write(dp, value)
                     if self.release_between_polls:
-                        self.data = {**(self.data or {}), **session.values}
+                        self.data = cast(dict[str, Any], {**(self.data or {}), **session.values})
                         self.async_update_listeners()
             except (*CONNECTION_ERRORS, ValueError) as err:
                 raise HomeAssistantError("The heater did not confirm the requested setting") from err

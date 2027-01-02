@@ -323,7 +323,8 @@ class VevorAutoOffsetSwitch(CoordinatorEntity[VevorHeaterCoordinator], SwitchEnt
         if not self.coordinator.data.get("connected", False):
             return False
         # Only show as available if external sensor is configured
-        external_sensor = self.coordinator.config_entry.data.get(CONF_EXTERNAL_TEMP_SENSOR, "")
+        entry = self.coordinator.config_entry
+        external_sensor = entry.data.get(CONF_EXTERNAL_TEMP_SENSOR, "") if entry else ""
         return bool(external_sensor)
 
     @property

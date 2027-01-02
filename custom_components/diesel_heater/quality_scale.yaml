@@ -17,7 +17,7 @@ rules:
   appropriate-polling: done
 
   # Brand assets submitted to home-assistant/brands
-  brands: todo
+  brands: done  # approved in home-assistant/brands
 
   # Code is organized in common modules (coordinator, const, etc.)
   common-modules: done
@@ -29,19 +29,19 @@ rules:
   config-flow: done
 
   # Dependencies are available on PyPI (not bundled)
-  dependency-transparency: done  # diesel-heater-ble v0.1.1 published on PyPI
+  dependency-transparency: done  # diesel-heater-ble published on PyPI (manifest pins >=0.3.17)
 
   # Documentation exists for actions/services
-  docs-actions: todo
+  docs-actions: done  # docs/diesel_heater.markdown (Actions section)
 
   # High-level description in documentation
-  docs-high-level-description: todo
+  docs-high-level-description: done  # README.md and docs/diesel_heater.markdown
 
   # Installation instructions in documentation
-  docs-installation-instructions: todo
+  docs-installation-instructions: done  # docs/INSTALL.md
 
   # Removal instructions in documentation
-  docs-removal-instructions: todo
+  docs-removal-instructions: done  # docs/diesel_heater.markdown (Removing the integration)
 
   # Entities subscribe to events in async_added_to_hass
   entity-event-setup: done
@@ -73,10 +73,10 @@ rules:
   config-entry-unloading: done
 
   # Documentation for configuration parameters
-  docs-configuration-parameters: todo
+  docs-configuration-parameters: done  # docs/CONFIGURATION.md
 
   # Documentation for installation parameters
-  docs-installation-parameters: todo
+  docs-installation-parameters: done  # docs/INSTALL.md and docs/CONFIGURATION.md
 
   # Entities properly report unavailable state
   entity-unavailable: done
