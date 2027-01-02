@@ -1169,7 +1169,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # statistic_id must be unique per device and lowercase with valid characters
         device_id = self.address.replace(":", "_").lower()
         statistic_id = f"{DOMAIN}:{device_id}_daily_fuel_consumed"
-        metadata = StatisticMetaData(
+        metadata = StatisticMetaData(  # type: ignore[typeddict-unknown-key]
             has_mean=False,
             has_sum=True,
             mean_type=StatisticMeanType.NONE,
@@ -1232,7 +1232,7 @@ class VevorHeaterCoordinator(DataUpdateCoordinator):
         # statistic_id must be unique per device and lowercase with valid characters
         device_id = self.address.replace(":", "_").lower()
         statistic_id = f"{DOMAIN}:{device_id}_daily_runtime_hours"
-        metadata = StatisticMetaData(
+        metadata = StatisticMetaData(  # type: ignore[typeddict-unknown-key]
             has_mean=False,
             has_sum=True,
             mean_type=StatisticMeanType.NONE,

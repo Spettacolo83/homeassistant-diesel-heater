@@ -167,7 +167,7 @@ class VevorHeaterConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         device = bluetooth.async_ble_device_from_address(self.hass, data[CONF_ADDRESS], connectable=True)
         if device is None:
             return False
-        entry = config_entries.ConfigEntry(
+        entry = config_entries.ConfigEntry(  # type: ignore[call-arg]
             version=1,
             minor_version=1,
             domain=DOMAIN,
